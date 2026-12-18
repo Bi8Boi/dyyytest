@@ -166,7 +166,7 @@ label_0x1386ec: ;
     r56 = DYMsg(@[@"跟随全局", @"磨砂", @"标准液态", @"清透液态", @"无容器"], @selector(objectAtIndexedSubscript:), 0);
     r57 = DYMsg(r45, @selector(setTitle:forState:), r56, 0);
     r58 = DYMsg(r45, @selector(addTarget:action:forControlEvents:), self, @selector(handleModeBtnTap:), 64);
-    r59 = DYMsg(UIImageSymbolConfiguration, @selector(configurationWithPointSize:weight:), @selector(iconOnlyMode), @selector(handleModeBtnTap:));
+    r59 = DYMsg(objc_getClass("UIImageSymbolConfiguration"), @selector(configurationWithPointSize:weight:), @selector(iconOnlyMode), @selector(handleModeBtnTap:));
     r60 = DYMsg(objc_getClass("UIImage"), @selector(systemImageNamed:withConfiguration:), @"checkmark", r59);
     r61 = DYMsg(DYMsg(objc_getClass("UIImageView"), @selector(alloc)), @selector(initWithImage:), r60);
     r62 = DYMsg(r61, @selector(setTag:), 99);

@@ -16,7 +16,7 @@
 // [0x17fedc..0x17ff18] // Refs: NSNotificationCenter
 DYVal hook_or_fn_0x17fedc(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2;
-    r1 = objc_getClass("NSNotificationCenter").defaultCenter;
+    r1 = DYMsg(objc_getClass("NSNotificationCenter"), @selector(defaultCenter));
     r2 = DYMsg(r1, @selector(postNotificationName:object:), @"TKKSUnifiedCardsDidChangeNotification", arg0[0x20]);
     return r1;
 }
@@ -147,7 +147,7 @@ label_0x17e420: ;
 - (void)migrateInitialInstancesIfNeeded {
     DYVal r1, r2, r3, r4;
     DYVal v1;
-    r1 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r1 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r2 = DYMsg(r1, @selector(objectForKey:), @"tkks.naiwa.cards.unifiedInstances.v1");
     if (r2) goto label_0x17e4b0;
     r3 = DYMsg(self, @selector(defaultMigratedInstanceDicts));
@@ -242,7 +242,7 @@ label_0x17e698: ;
     DYVal r17, r18, r19, r20, r21, r22, r23, r24, r25;
     DYVal local_0x0, local_0x48;
     DYVal stack_chk_guard, v8;
-    r1 = templateForCardId.length;
+    r1 = DYMsg(templateForCardId, @selector(length));
     if (!r1) goto label_0x17e854;
     r2 = DYMsg(self[0x8], @selector(countByEnumeratingWithState:objects:count:), &local_0x0, &local_0x48, 16);
     if (!r2) goto label_0x17e780;
@@ -310,9 +310,9 @@ label_0x17e8a8: ;
     DYVal r1, r2, r3, r4, r5, r6, r7, r8, r9, r10;
     DYVal local_0x0, local_0x40;
     DYVal stack_chk_guard, v8;
-    r1 = isPrimaryInstanceId.length;
+    r1 = DYMsg(isPrimaryInstanceId, @selector(length));
     if (!r1) goto label_0x17e968;
-    r2 = forCardId.length;
+    r2 = DYMsg(forCardId, @selector(length));
     if (!r2) goto label_0x17e968;
     r3 = DYMsg(self, @selector(rawInstanceDicts));
     r4 = DYMsg(r3, @selector(countByEnumeratingWithState:objects:count:), &local_0x0, &local_0x40, 16);
@@ -353,7 +353,7 @@ label_0x17e990: ;
     DYVal r1, r2, r3, r4, r5, r6, r7, r8, r9, r10, r11, r12;
     DYVal local_0x10, local_0x50;
     DYVal stack_chk_guard, v1, v8;
-    r1 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r1 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r2 = DYMsg(r1, @selector(arrayForKey:), @"tkks.naiwa.cards.unifiedInstances.v1");
     r3 = DYMsg(objc_getClass("NSMutableArray"), @selector(array));
     r4 = DYMsg(((r2 == 0) ? DYVal(NSArray0__struct ) : DYVal(r2)), @selector(countByEnumeratingWithState:objects:count:), &local_0x10, &local_0x50, 16);
@@ -389,7 +389,7 @@ label_0x17ea9c: ;
 - (void)saveRawInstanceDicts:(id)saveRawInstanceDicts {
     DYVal r1, r2;
     DYVal v1;
-    r1 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r1 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r2 = DYMsg(r1, @selector(setObject:forKey:), saveRawInstanceDicts, @"tkks.naiwa.cards.unifiedInstances.v1");
     DYMsg(self, @selector(notifyChanged));
     return;
@@ -679,17 +679,17 @@ label_0x17f524: ;
 - (void)cleanupInstanceArtifacts:(id)cleanupInstanceArtifacts {
     DYVal r1, r2, r3, r4, r5, r6, r7, r8, r9, r10;
     DYVal v2;
-    r1 = cleanupInstanceArtifacts.length;
+    r1 = DYMsg(cleanupInstanceArtifacts, @selector(length));
     if (!r1) goto label_0x17f5ec;
     r2 = DYMsg(objc_getClass("TKKSCardMediaServer"), @selector(shared));
     r3 = DYMsg(r2, @selector(cleanupMediaForInstanceId:), cleanupInstanceArtifacts);
-    r4 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r4 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r5 = DYMsg(r4, @selector(dictionaryForKey:), @"tkks.naiwa.cards.states.v2");
     r6 = DYMsg(r5, @selector(objectForKeyedSubscript:), cleanupInstanceArtifacts);
     if (!r6) goto label_0x17f5e8;
     r7 = DYMsg(r5, @selector(mutableCopy));
     r8 = DYMsg(r7, @selector(removeObjectForKey:), cleanupInstanceArtifacts);
-    r9 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r9 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r10 = DYMsg(r9, @selector(setObject:forKey:), r7, @"tkks.naiwa.cards.states.v2");
 
 label_0x17f5ec: ;
@@ -720,7 +720,7 @@ label_0x17f66c: ;
     DYVal r1, r2, r3, r4, r5, r6, r7, r8, r9, r10, r11, r12, r13;
     DYVal local_0x10, local_0x50;
     DYVal stack_chk_guard, v8;
-    r1 = removeAllInstancesOfCardId.length;
+    r1 = DYMsg(removeAllInstancesOfCardId, @selector(length));
     if (!r1) goto label_0x17f798;
     r2 = DYMsg(self, @selector(rawInstanceDicts));
     r3 = DYMsg(r2, @selector(count));
@@ -790,7 +790,7 @@ label_0x17f828: ;
     DYVal r1, r2, r3, r4, r5, r6, r7, r8, r9, r10, r11;
     DYVal local_0x0, local_0x40;
     DYVal stack_chk_guard, v8;
-    r1 = nativeConfigForInstanceId.length;
+    r1 = DYMsg(nativeConfigForInstanceId, @selector(length));
     if (!r1) goto label_0x17f930;
     r2 = DYMsg(self, @selector(rawInstanceDicts));
     r3 = DYMsg(r2, @selector(countByEnumeratingWithState:objects:count:), &local_0x0, &local_0x40, 16);
@@ -835,9 +835,9 @@ label_0x17f94c: ;
 - (void)updateNativeConfig:(id)updateNativeConfig forInstanceId:(id)forInstanceId {
     DYVal r1, r2, r3, r4, r5, r6, r7, r8, r9, r10, r11, r12, r13, r14, r15, r16;
     DYVal r17, r18, r19, r20;
-    r1 = forInstanceId.length;
+    r1 = DYMsg(forInstanceId, @selector(length));
     if (!r1) goto label_0x17faac;
-    r2 = updateNativeConfig.count;
+    r2 = DYMsg(updateNativeConfig, @selector(count));
     if (!r2) goto label_0x17faac;
     r3 = DYMsg(self, @selector(rawInstanceDicts));
     r4 = DYMsg(r3, @selector(count));
@@ -878,7 +878,7 @@ label_0x17faac: ;
 - (void)setCustomHeight:(double)customHeight widthPercent:(double)widthPercent forInstanceId:(id)forInstanceId {
     DYVal r1, r2, r3, r4, r5, r6, r7, r8, r9, r10, r11, r12, r13, r14;
     double d8 = 0.0, d9 = 0.0;
-    r1 = customHeight.length;
+    r1 = DYMsg(customHeight, @selector(length));
     if (!r1) goto label_0x17fbe0;
     r2 = DYMsg(self, @selector(rawInstanceDicts));
     r3 = DYMsg(r2, @selector(count));
@@ -914,7 +914,7 @@ label_0x17fbdc: ;
 // [0x17fbec..0x17fce4]
 - (void)setGlassMode:(BOOL)glassMode forInstanceId:(id)forInstanceId {
     DYVal r1, r2, r3, r4, r5, r6, r7, r8, r9, r10, r11, r12;
-    r1 = forInstanceId.length;
+    r1 = DYMsg(forInstanceId, @selector(length));
     if (!r1) goto label_0x17fcd8;
     r2 = DYMsg(self, @selector(rawInstanceDicts));
     r3 = DYMsg(r2, @selector(count));
@@ -944,9 +944,9 @@ label_0x17fcd4: ;
 - (id)cardStateForInstanceId:(id)cardStateForInstanceId {
     DYVal r1, r2, r3, r4, r5, r6, r7, r8, r9, r10;
     DYVal v2;
-    r1 = cardStateForInstanceId.length;
+    r1 = DYMsg(cardStateForInstanceId, @selector(length));
     if (!r1) goto label_0x17fda0;
-    r2 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r2 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r3 = DYMsg(r2, @selector(dictionaryForKey:), @"tkks.naiwa.cards.states.v2");
     r4 = DYMsg(r3, @selector(objectForKeyedSubscript:), cardStateForInstanceId);
     r5 = DYMsg(objc_getClass("NSData"), @selector(class));
@@ -972,7 +972,7 @@ label_0x17fdb4: ;
 - (void)saveCardState:(id)saveCardState forInstanceId:(id)forInstanceId {
     DYVal r1, r2, r3, r4, r5, r6, r7, r8, r9, r10, r11, r12, r13;
     DYVal v0, v2;
-    r1 = forInstanceId.length;
+    r1 = DYMsg(forInstanceId, @selector(length));
     if (!r1) goto label_0x17fea8;
     r2 = DYMsg(objc_getClass("NSDictionary"), @selector(class));
     r3 = DYCallSDK(objc_opt_isKindOfClass, saveCardState, r2, saveCardState, forInstanceId);
@@ -982,7 +982,7 @@ label_0x17fdb4: ;
     if (!r5) goto label_0x17fea4;
     r6 = DYMsg(r4, @selector(length));
     if (r6 > 0x20000) goto label_0x17fea4;
-    r7 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r7 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r8 = DYMsg(r7, @selector(dictionaryForKey:), @"tkks.naiwa.cards.states.v2");
     if (!r8) goto label_0x17fe5c;
     r9 = DYMsg(r8, @selector(mutableCopy));
@@ -993,7 +993,7 @@ label_0x17fe5c: ;
 
 label_0x17fe70: ;
     r11 = DYMsg(v0, @selector(setObject:forKeyedSubscript:), r4, forInstanceId);
-    r12 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r12 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r13 = DYMsg(r12, @selector(setObject:forKey:), v0, @"tkks.naiwa.cards.states.v2");
     return;
 

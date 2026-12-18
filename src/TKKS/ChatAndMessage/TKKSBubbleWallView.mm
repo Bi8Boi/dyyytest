@@ -151,7 +151,7 @@ label_0x11c658: ;
     if (r18 < 64) goto label_0x11c6f8;
     r19 = DYCallSDK(CGImageGetHeight, r15);
     if (r19 < 64) goto label_0x11c6f8;
-    r20 = objc_getClass("UIScreen").mainScreen;
+    r20 = DYMsg(objc_getClass("UIScreen"), @selector(mainScreen));
     r21 = DYMsg(r20, @selector(scale));
     r22 = DYMsg(objc_getClass("UIImage"), @selector(imageWithCGImage:scale:orientation:), r15, 0, v4);
     r23 = hook_or_fn_0x11c710(r22, r15, 0);
@@ -254,7 +254,7 @@ label_0x11e7d4: ;
     ((TKKSBubbleWallView *)(id)DYVal(r1))->_avatarViews = r3;
     ((TKKSBubbleWallView *)(id)DYVal(r1))->_items = NSArray0__struct;
     ((TKKSBubbleWallView *)(id)DYVal(r1))->_hostScreenActive = 1;
-    r4 = objc_getClass("UIApplication").sharedApplication;
+    r4 = DYMsg(objc_getClass("UIApplication"), @selector(sharedApplication));
     r5 = DYMsg(r4, @selector(applicationState));
     ((TKKSBubbleWallView *)(id)DYVal(r1))->_appForegroundActive = (r5 != 2);
     r6 = DYMsg(objc_getClass("TKKSConfig"), @selector(shared));
@@ -274,7 +274,7 @@ label_0x11c97c: ;
 // [0x11c988..0x11c9dc]
 - (void)dealloc {
     DYVal r1, r2, r3, r4;
-    r1 = objc_getClass("NSNotificationCenter").defaultCenter;
+    r1 = DYMsg(objc_getClass("NSNotificationCenter"), @selector(defaultCenter));
     r2 = DYMsg(r1, @selector(removeObserver:), self);
     r3 = DYMsg(self, @selector(stopPhysicsLoop));
     r4 = DYMsgSuper(self, class_getSuperclass(objc_getClass("TKKSBubbleWallView")), @selector(dealloc));
@@ -284,7 +284,7 @@ label_0x11c97c: ;
 // [0x11c9dc..0x11ca44]
 - (void)registerAppLifecycleObservers {
     DYVal r1, r2, r3, r4;
-    r1 = objc_getClass("NSNotificationCenter").defaultCenter;
+    r1 = DYMsg(objc_getClass("NSNotificationCenter"), @selector(defaultCenter));
     r2 = DYMsg(r1, @selector(addObserver:selector:name:object:), self, @selector(handleAppDidBecomeActive), DYVal(UIApplicationDidBecomeActiveNotification), 0);
     r3 = DYMsg(r1, @selector(addObserver:selector:name:object:), self, @selector(handleAppWillResignActive), DYVal(UIApplicationWillResignActiveNotification), 0);
     r4 = DYMsg(r1, @selector(addObserver:selector:name:object:), self, @selector(handleAppWillResignActive), DYVal(UIApplicationDidEnterBackgroundNotification), 0);
@@ -372,7 +372,7 @@ label_0x11cdcc: ;
     DYVal local_0x0, local_0x28;
     double ftmp3 = 0.0;
     DYVal v4;
-    r1 = handleTap.view;
+    r1 = DYMsg(handleTap, @selector(view));
     r2 = DYMsg(r1, @selector(tag));
     if (r2 > 8) goto label_0x11cefc;
     if (self->_physicsEnabled != 1) goto label_0x11ce68;
@@ -424,7 +424,7 @@ label_0x11cf80: ;
     r2 = DYMsg(self, @selector(onLongPressBubbleIndex));
     if (!r2) goto label_0x11d000;
     r3 = DYMsg(self, @selector(onLongPressBubbleIndex));
-    r4 = handleLongPress.view;
+    r4 = DYMsg(handleLongPress, @selector(view));
     r5 = DYMsg(r4, @selector(tag));
     (r3[0x10])(r3, r5, handleLongPress);
     return;
@@ -779,7 +779,7 @@ label_0x11dabc: ;
     r11 = DYMsg(self->_displayLink, @selector(setPreferredFrameRateRange:), 0);
 
 label_0x11db14: ;
-    r12 = DYMsg(NSRunLoop, @selector(mainRunLoop));
+    r12 = DYMsg(objc_getClass("NSRunLoop"), @selector(mainRunLoop));
     r13 = DYMsg(self->_displayLink, @selector(addToRunLoop:forMode:), r12, DYVal(NSRunLoopCommonModes));
     return;
 }

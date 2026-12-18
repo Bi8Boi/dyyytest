@@ -86,7 +86,7 @@ __attribute__((constructor)) static void DYins_Constructor_004_0x00793c(void) {
     DYVal r1, r2, r3, r4, r5, r6;
     r1 = DYins_IsSupersededByNewerLoadedInstance(arg0, arg1, arg2, arg3);
     if ((r1 & 1)) goto label_0x0079d8;
-    r2 = objc_getClass("UIDevice").currentDevice;
+    r2 = DYMsg(objc_getClass("UIDevice"), @selector(currentDevice));
     r3 = DYMsg(r2, @selector(userInterfaceIdiom));
     if (r3 != 1) goto label_0x0079d8;
     r4 = DYCallSDK(class_getInstanceMethod, DYCallSDK(NSClassFromString, @"AWEDProgressChapterContainer"), @selector(progressWidth), arg2, arg3);
@@ -1043,7 +1043,7 @@ __attribute__((constructor)) static void DYins_Constructor_038_0x021330(void) {
     DYVal r1, r2, r3, r4, r5;
     r1 = DYins_IsSupersededByNewerLoadedInstance(arg0, arg1, arg2, arg3);
     if ((r1 & 1)) goto label_0x0213b8;
-    r2 = objc_getClass("UIDevice").currentDevice;
+    r2 = DYMsg(objc_getClass("UIDevice"), @selector(currentDevice));
     r3 = DYMsg(r2, @selector(userInterfaceIdiom));
     if (r3 != 1) goto label_0x0213b8;
     r4 = DYCallSDK(class_getInstanceMethod, DYCallSDK(NSClassFromString, @"AWEFeedTableViewController"), @selector(cellHeight), arg2, arg3);
@@ -1258,7 +1258,7 @@ __attribute__((constructor)) static void DYins_Constructor_042_0x04f448(void) {
     DYVal stack_chk_guard, v29, v30, v8;
     r1 = DYins_IsSupersededByNewerLoadedInstance(v30, arg1, arg2, arg3);
     if ((r1 & 1)) goto label_0x050450;
-    r2 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r2 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r3 = DYMsg(r2, @selector(objectForKey:), @"DYInsDockCustomIconsEnabled");
     if (r3) goto label_0x04f510;
     r4 = DYMsg(@[@"dock_home", @"dock_friends", @"dock_publish", @"dock_messages", @"dock_search", @"dock_profile", @"dock_fab"], @selector(countByEnumeratingWithState:objects:count:), &local_0x10, &local_0x1d0, 16);
@@ -1599,7 +1599,7 @@ __attribute__((constructor)) static void DYins_Constructor_045_0x153a6c(void) {
     r3 = DKSettingsRegisterItemBlock(@"DYInsCommentSortMenuStyle", __global_block_0x154fc8, arg2, arg3);
     r4 = DKSettingsRegisterItemBlock(@"DYInsCommentSortFrostBlur", __global_block_0x154f8c, arg2, arg3);
     r5 = DKSettingsRegisterItemBlock(@"DYInsCommentSortFrostTone", __global_block_0x154f30, arg2, arg3);
-    r6 = objc_getClass("NSNotificationCenter").defaultCenter;
+    r6 = DYMsg(objc_getClass("NSNotificationCenter"), @selector(defaultCenter));
     r7 = DYMsg(objc_getClass("NSOperationQueue"), @selector(mainQueue));
     r8 = DYMsg(r6, @selector(addObserverForName:object:queue:usingBlock:), @"DIProCommentWaveLayoutDidUpdate", 0, r7, __global_block_0x154f2c);
     r9 = DKPrefBool(@"DYInsCommentSortEnabled", __global_block_0x154f30, @"DIProCommentWaveLayoutDidUpdate", 0);
@@ -1640,7 +1640,7 @@ label_0x18baec: ;
 
 label_0x18bb00: ;
     r8 = DKSettingsRegisterItemBlock(@"DYInsCommentReplyBottomBarMode", __global_block_0x18d284);
-    r9 = objc_getClass("NSNotificationCenter").defaultCenter;
+    r9 = DYMsg(objc_getClass("NSNotificationCenter"), @selector(defaultCenter));
     r10 = DYMsg(objc_getClass("NSOperationQueue"), @selector(mainQueue));
     r11 = DYMsg(r9, @selector(addObserverForName:object:queue:usingBlock:), DYVal(UITextViewTextDidBeginEditingNotification), 0, r10, __global_block_0x18d164);
     g_data_0x88d368 = r11;
@@ -1724,7 +1724,7 @@ label_0x1d3e40: ;
     r30 = DKSettingsRegisterItemBlock(@"DYInsExtra_MiniAppAdSkipToast", __global_block_0x1d424c);
     r31 = DYCallSDK(dispatch_time, 0, 0xd09dc300);
     r32 = DYCallSDK(dispatch_after, r31, dispatch_main_q, __global_block_0x1d4180);
-    r33 = objc_getClass("NSNotificationCenter").defaultCenter;
+    r33 = DYMsg(objc_getClass("NSNotificationCenter"), @selector(defaultCenter));
     r34 = DYMsg(objc_getClass("NSOperationQueue"), @selector(mainQueue));
     r35 = DYMsg(r33, @selector(addObserverForName:object:queue:usingBlock:), DYVal(UIApplicationDidBecomeActiveNotification), 0, r34, __global_block_0x1d4108);
     return;
@@ -1894,7 +1894,7 @@ __attribute__((constructor)) static void DYins_Constructor_055_0x1e9aa8(void) {
 
 label_0x1e9acc: ;
     r2 = hook_or_fn_0x1e9044();
-    r3 = objc_getClass("NSNotificationCenter").defaultCenter;
+    r3 = DYMsg(objc_getClass("NSNotificationCenter"), @selector(defaultCenter));
     r4 = DYMsg(objc_getClass("NSOperationQueue"), @selector(mainQueue));
     r5 = DYMsg(r3, @selector(addObserverForName:object:queue:usingBlock:), @"TKKSConfigDidChangeNotification", 0, r4, __global_block_0x1ead94);
     r6 = DKSettingsRegisterItemBlock(@"DYInsPro_FontManager", __global_block_0x1eac90, @"TKKSConfigDidChangeNotification", 0);
@@ -2011,7 +2011,7 @@ __attribute__((constructor)) static void DYins_Constructor_058_0x1f60a4(void) {
     DYVal stack_chk_guard, v30, v8;
     r1 = DYins_IsSupersededByNewerLoadedInstance(v30, arg1, arg2, arg3);
     if ((r1 & 1)) goto label_0x1f66cc;
-    r2 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r2 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r3 = DYMsg(r2, @selector(boolForKey:), @"DYInsPro_DisableGlobalHDR");
     if (!r3) goto label_0x1f629c;
     r4 = DYCallSDK(object_getClass, DYCallSDK(objc_getClass, "AVPlayer"), arg1, @"DYInsPro_DisableGlobalHDR", arg3);
@@ -2090,7 +2090,7 @@ label_0x1f6494: ;
     DYins_GatedHookMethod("DIProSystemAndMedia", DYCallSDK(objc_getClass, "AWEIMPhotoPickerFunctionModel"), @selector(isSelected), &hook_or_fn_0x1f6cc0, 0x88df48);
 
 label_0x1f64fc: ;
-    r24 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r24 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r25 = DYMsg(r24, @selector(dictionaryRepresentation));
     r26 = DYMsg(r25, @selector(countByEnumeratingWithState:objects:count:), &local_0x0, &local_0x48, 16);
     if (!r26) goto label_0x1f6584;
@@ -2166,7 +2166,7 @@ __attribute__((constructor)) static void DYins_Constructor_060_0x1f94e0(void) {
     r1 = DYins_IsSupersededByNewerLoadedInstance(arg0, arg1, arg2, arg3);
     if (!(r1 & 1)) goto label_0x1f9500;
     return;
-    r2 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r2 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r3 = DYMsg(r2, @selector(boolForKey:), @"DYInsToastCenterDefaultFixV1");
     if ((r3 & 1)) goto label_0x1f9568;
     r4 = DYMsg(r2, @selector(setBool:forKey:), 1, @"DYInsToastCenterDefaultFixV1");
@@ -2276,7 +2276,7 @@ __attribute__((constructor)) static void DYins_Constructor_062_0x20e0ec(void) {
     DYins_GatedHookMethod("DKCommentGlass", DYCallSDK(NSClassFromString, @"AWECommentInputViewSwiftImpl.CommentInputContainerView"), @selector(setCenter:), &hook_or_fn_0x20e744, 0x88e0f0);
 
 label_0x20e2c8: ;
-    r15 = objc_getClass("NSNotificationCenter").defaultCenter;
+    r15 = DYMsg(objc_getClass("NSNotificationCenter"), @selector(defaultCenter));
     r16 = DYMsg(objc_getClass("NSOperationQueue"), @selector(mainQueue));
     r17 = DYMsg(r15, @selector(addObserverForName:object:queue:usingBlock:), DYVal(UIKeyboardWillShowNotification), 0, r16, __global_block_0x210fec);
     r18 = DYMsg(objc_getClass("NSOperationQueue"), @selector(mainQueue));
@@ -2470,7 +2470,7 @@ __attribute__((constructor)) static void DYins_Constructor_068_0x2f7a48(void) {
 label_0x2f7a68: ;
     r2 = DYMsg(objc_getClass("NSHashTable"), @selector(weakObjectsHashTable));
     g_data_0x88e8a0 = r2;
-    r3 = objc_getClass("NSNotificationCenter").defaultCenter;
+    r3 = DYMsg(objc_getClass("NSNotificationCenter"), @selector(defaultCenter));
     r4 = DYMsg(r3, @selector(addObserverForName:object:queue:usingBlock:), DYVal(NSUserDefaultsDidChangeNotification), 0, 0, __global_block_0x2f9288);
     if (!DYCallSDK(objc_getClass, "AWEFeedABTestServiceObjc")) goto label_0x2f7af8;
     r5 = DYCallSDK(object_getClass, DYCallSDK(objc_getClass, "AWEFeedABTestServiceObjc"), DYVal(NSUserDefaultsDidChangeNotification), 0);
@@ -2512,7 +2512,7 @@ __attribute__((constructor)) static void DYins_Constructor_069_0x30f82c(void) {
     return;
 
 label_0x30f848: ;
-    r2 = objc_getClass("NSNotificationCenter").defaultCenter;
+    r2 = DYMsg(objc_getClass("NSNotificationCenter"), @selector(defaultCenter));
     r3 = DYMsg(r2, @selector(addObserverForName:object:queue:usingBlock:), DYVal(NSUserDefaultsDidChangeNotification), 0, 0, __global_block_0x312ba8);
     r4 = DKSettingsRegisterItemBlock(@"DYInsFilterAd", __global_block_0x312b8c, DYVal(NSUserDefaultsDidChangeNotification), 0);
     r5 = DKSettingsRegisterItemBlock(@"DYInsFilterLive", __global_block_0x312b70, DYVal(NSUserDefaultsDidChangeNotification), 0);
@@ -2646,7 +2646,7 @@ label_0x36fb20: ;
     r7 = DKSettingsRegisterItemBlock(@"DYInsGroupTGChat", __global_block_0x370e4c);
     r8 = DKSettingsRegisterItemBlock(@"DYInsGroupTGGather", __global_block_0x370dd8);
     r9 = DKSettingsRegisterItemBlock(@"DYInsGroupQQ", __global_block_0x370d64);
-    r10 = objc_getClass("NSNotificationCenter").defaultCenter;
+    r10 = DYMsg(objc_getClass("NSNotificationCenter"), @selector(defaultCenter));
     r11 = DYMsg(objc_getClass("NSOperationQueue"), @selector(mainQueue));
     r12 = DYMsg(r10, @selector(addObserverForName:object:queue:usingBlock:), DYVal(UIApplicationDidBecomeActiveNotification), 0, r11, __global_block_0x370d60);
     DYCallSDK(dispatch_async, dispatch_main_q, __global_block_0x36fc24, DYVal(UIApplicationDidBecomeActiveNotification), 0);
@@ -2662,7 +2662,7 @@ __attribute__((constructor)) static void DYins_Constructor_075_0x374820(void) {
     return;
 
 label_0x374844: ;
-    r2 = objc_getClass("UIDevice").currentDevice;
+    r2 = DYMsg(objc_getClass("UIDevice"), @selector(currentDevice));
     r3 = DYMsg(r2, @selector(systemVersion));
     r4 = hook_or_fn_0x45a5f0(r3);
     r5 = DYMsg(objc_getClass("NSString"), @selector(stringWithFormat:), @"v=%@ iOS=%@ glass=%d");
@@ -2729,7 +2729,7 @@ label_0x3829c0: ;
     r3 = hook_or_fn_0x382a90(r2);
 
 label_0x3829cc: ;
-    r4 = objc_getClass("NSNotificationCenter").defaultCenter;
+    r4 = DYMsg(objc_getClass("NSNotificationCenter"), @selector(defaultCenter));
     r5 = DYMsg(objc_getClass("NSOperationQueue"), @selector(mainQueue));
     r6 = DYMsg(r4, @selector(addObserverForName:object:queue:usingBlock:), @"DYInsThemeDidChangeNotification", 0, r5, __global_block_0x385b04);
     r7 = DKSettingsRegisterItemBlock(@"DYInsBottomInputGlass", __global_block_0x384ce8, @"DYInsThemeDidChangeNotification", 0);
@@ -2870,7 +2870,7 @@ label_0x399d1c: ;
     r2 = DKSettingsRegisterItemBlock(@"DYInsCacheCleanNow", __global_block_0x39a85c);
     r3 = DKSettingsRegisterItemBlock(@"DYInsCacheAutoCleanOnLaunch", __global_block_0x39a840);
     r4 = DKSettingsRegisterItemBlock(@"DYInsCacheHidePrompt", __global_block_0x39a824);
-    r5 = objc_getClass("NSNotificationCenter").defaultCenter;
+    r5 = DYMsg(objc_getClass("NSNotificationCenter"), @selector(defaultCenter));
     r6 = DYMsg(objc_getClass("NSOperationQueue"), @selector(mainQueue));
     r7 = DYMsg(r5, @selector(addObserverForName:object:queue:usingBlock:), DYVal(UIApplicationDidFinishLaunchingNotification), 0, r6, __global_block_0x399dbc);
     return;
@@ -2897,7 +2897,7 @@ label_0x3a35f8: ;
     r5 = hook_or_fn_0x3a365c();
 
 label_0x3a35fc: ;
-    r6 = objc_getClass("NSNotificationCenter").defaultCenter;
+    r6 = DYMsg(objc_getClass("NSNotificationCenter"), @selector(defaultCenter));
     r7 = DYMsg(objc_getClass("NSOperationQueue"), @selector(mainQueue));
     r8 = DYMsg(r6, @selector(addObserverForName:object:queue:usingBlock:), @"DYInsThemeDidChangeNotification", 0, r7, __global_block_0x3a3684);
     return;
@@ -3618,7 +3618,7 @@ __attribute__((constructor)) static void DYins_Constructor_101_0x442304(void) {
     return;
 
 label_0x442324: ;
-    r2 = objc_getClass("NSNotificationCenter").defaultCenter;
+    r2 = DYMsg(objc_getClass("NSNotificationCenter"), @selector(defaultCenter));
     r3 = DYMsg(objc_getClass("NSOperationQueue"), @selector(mainQueue));
     r4 = DYMsg(r2, @selector(addObserverForName:object:queue:usingBlock:), DYVal(UIApplicationWillResignActiveNotification), 0, r3, __global_block_0x443c68);
     r5 = DYMsg(objc_getClass("NSOperationQueue"), @selector(mainQueue));
@@ -3762,7 +3762,7 @@ __attribute__((constructor)) static void DYins_Constructor_106_0x4579b8(void) {
     r11 = DYMsg(r9, @selector(count));
     if (!r11) goto label_0x457b2c;
     g_data_0x88bf0f = 1;
-    r12 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r12 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r13 = DYMsg(r9, @selector(countByEnumeratingWithState:objects:count:), &local_0xe0, (v29 - 0xf0), 16);
     if (!r13) goto label_0x457b18;
 
@@ -4077,7 +4077,7 @@ label_0x4748bc: ;
     r10 = DYCallSDK(class_getSuperclass, DYCallSDK(objc_getClass, "IESLiveUserSeqlistFragment"), DYCallSDK(objc_getClass, "IESLiveAudienceViewController"), @selector(viewDidDisappear:), &hook_or_fn_0x475b0c);
     g_data_0x890a60 = r10;
     DYins_GatedHookMethod("DILivePrestreamGlass", DYCallSDK(objc_getClass, "IESLiveUserSeqlistFragment"), @selector(refreshVerticalUserCount:horizontalUserCount:trueValue:), &hook_or_fn_0x475b34, 0x890a68);
-    r11 = objc_getClass("NSNotificationCenter").defaultCenter;
+    r11 = DYMsg(objc_getClass("NSNotificationCenter"), @selector(defaultCenter));
     r12 = DYMsg(objc_getClass("NSOperationQueue"), @selector(mainQueue));
     r13 = DYMsg(r11, @selector(addObserverForName:object:queue:usingBlock:), @"DYInsLiveExactCountDidUpdateNotification", 0, r12, __global_block_0x4799f4);
     r14 = hook_or_fn_0x3751a8(@"live_prestream", __global_block_0x4799c8, @"DYInsLiveExactCountDidUpdateNotification", 0);
@@ -4098,7 +4098,7 @@ __attribute__((constructor)) static void DYins_Constructor_111_0x47c4dc(void) {
     DYVal stack_chk_guard, v29, v30, v8;
     r1 = DYins_IsSupersededByNewerLoadedInstance(v30, arg1, arg2, arg3);
     if ((r1 & 1)) goto label_0x47c680;
-    r2 = __global_block_0x47c6e4.copy;
+    r2 = DYMsg(__global_block_0x47c6e4, @selector(copy));
     g_data_0x88ef70 = r2;
     r3 = DYMsg(objc_getClass("NSArray"), @selector(arrayWithObjects:count:), (v29 - 0xf0), 2);
     r4 = DYMsg(r3, @selector(countByEnumeratingWithState:objects:count:), &local_0x40, (v29 - 0xe0), 16);
@@ -4107,7 +4107,7 @@ __attribute__((constructor)) static void DYins_Constructor_111_0x47c4dc(void) {
 label_0x47c568: ;
     if ((*DYVal(v8)) == @selector(iconOnlyMode)) goto label_0x47c578;
     r5 = DYCallSDK(objc_enumerationMutation, r3);
-    r6 = objc_getClass("NSNotificationCenter").defaultCenter;
+    r6 = DYMsg(objc_getClass("NSNotificationCenter"), @selector(defaultCenter));
     r7 = DYMsg(objc_getClass("NSOperationQueue"), @selector(mainQueue));
     r8 = DYMsg(r6, @selector(addObserverForName:object:queue:usingBlock:), (*DYVal(v8))[0], 0, r7, __global_block_0x47c6c0);
     if ((0 + 1) < r4) goto label_0x47c56c;
@@ -4119,7 +4119,7 @@ label_0x47c568: ;
 label_0x47c604: ;
     if ((*DYVal(v8)) == (*(*DYVal(v8)))) goto label_0x47c614;
     r11 = DYCallSDK(objc_enumerationMutation, @[@"AWERelationFollowedNotification", @"AWERelationUnFollowedNotification"]);
-    r12 = objc_getClass("NSNotificationCenter").defaultCenter;
+    r12 = DYMsg(objc_getClass("NSNotificationCenter"), @selector(defaultCenter));
     r13 = DYMsg(objc_getClass("NSOperationQueue"), @selector(mainQueue));
     r14 = DYMsg(r12, @selector(addObserverForName:object:queue:usingBlock:), (*DYVal(v8))[0], 0, r13, __global_block_0x47c69c);
     if ((0 + 1) < r10) goto label_0x47c608;
@@ -4492,16 +4492,16 @@ __attribute__((constructor)) static void DYins_Constructor_120_0x4aa480(void) {
     DYins_GatedHookMethod("DIXStyle", DYCallSDK(objc_getClass, "AWECommentContainerViewController"), @selector(viewDidDisappear:), &hook_or_fn_0x4ab2d0, 0x890f88);
 
 label_0x4aa670: ;
-    r10 = objc_getClass("NSNotificationCenter").defaultCenter;
+    r10 = DYMsg(objc_getClass("NSNotificationCenter"), @selector(defaultCenter));
     r11 = DYMsg(objc_getClass("NSOperationQueue"), @selector(mainQueue));
     r12 = DYMsg(r10, @selector(addObserverForName:object:queue:usingBlock:), DYVal(UIApplicationDidEnterBackgroundNotification), 0, r11, __global_block_0x4acb64);
-    r13 = objc_getClass("NSNotificationCenter").defaultCenter;
+    r13 = DYMsg(objc_getClass("NSNotificationCenter"), @selector(defaultCenter));
     r14 = DYMsg(objc_getClass("NSOperationQueue"), @selector(mainQueue));
     r15 = DYMsg(r13, @selector(addObserverForName:object:queue:usingBlock:), DYVal(UIApplicationWillResignActiveNotification), 0, r14, __global_block_0x4acb40);
-    r16 = objc_getClass("NSNotificationCenter").defaultCenter;
+    r16 = DYMsg(objc_getClass("NSNotificationCenter"), @selector(defaultCenter));
     r17 = DYMsg(objc_getClass("NSOperationQueue"), @selector(mainQueue));
     r18 = DYMsg(r16, @selector(addObserverForName:object:queue:usingBlock:), DYVal(UIApplicationDidBecomeActiveNotification), 0, r17, __global_block_0x4acb20);
-    r19 = objc_getClass("NSNotificationCenter").defaultCenter;
+    r19 = DYMsg(objc_getClass("NSNotificationCenter"), @selector(defaultCenter));
     r20 = DYMsg(objc_getClass("NSOperationQueue"), @selector(mainQueue));
     r21 = DYMsg(r19, @selector(addObserverForName:object:queue:usingBlock:), @"DIInsCleanScreenDidChangeNotification", 0, r20, __global_block_0x4acaf8);
     r22 = DKSettingsRegisterItemBlock(@"DYInsXStyleEnabled", __global_block_0x4ac980, @"DIInsCleanScreenDidChangeNotification", 0);
@@ -4592,7 +4592,7 @@ label_0x4ae5d8: ;
     r3 = hook_or_fn_0x4ae774(r2);
 
 label_0x4ae5e8: ;
-    r4 = objc_getClass("NSNotificationCenter").defaultCenter;
+    r4 = DYMsg(objc_getClass("NSNotificationCenter"), @selector(defaultCenter));
     r5 = DYMsg(objc_getClass("NSOperationQueue"), @selector(mainQueue));
     r6 = DYMsg(r4, @selector(addObserverForName:object:queue:usingBlock:), DYVal(UIScreenCapturedDidChangeNotification), 0, r5, __global_block_0x4ae980);
     r7 = DKSettingsRegisterItemBlock(@"DYInsTouchVisualizerEnabled", __global_block_0x4ae908, DYVal(UIScreenCapturedDidChangeNotification), 0);
@@ -5517,7 +5517,7 @@ __attribute__((constructor)) static void DYins_Constructor_155_0x4ed838(void) {
     g_data_0x88ce10 = r5;
 
 label_0x4ed93c: ;
-    r6 = __global_block_0x4eda14.copy;
+    r6 = DYMsg(__global_block_0x4eda14, @selector(copy));
     r7 = DYMsg(g_data_0x88ce10, @selector(addObject:), r6);
     if (!g_data_0x891850) goto label_0x4ed99c;
     r8 = DYCallSDK(class_getSuperclass, g_data_0x891850, r6);

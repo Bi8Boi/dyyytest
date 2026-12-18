@@ -653,7 +653,7 @@ label_0x17cb9c: ;
     ((TKKSUnifiedCardStackView *)(id)DYVal(r1))->_slotsByInstanceId = r4;
     ((TKKSUnifiedCardStackView *)(id)DYVal(r1))->_orderedInstances = NSArray0__struct;
     *&local_0x28 = /* weak */ r1;
-    r5 = objc_getClass("NSNotificationCenter").defaultCenter;
+    r5 = DYMsg(objc_getClass("NSNotificationCenter"), @selector(defaultCenter));
     r6 = DYMsg(objc_getClass("NSOperationQueue"), @selector(mainQueue));
     r7 = DYMsg(r5, @selector(addObserverForName:object:queue:usingBlock:), @"TKKSUnifiedCardsDidChangeNotification", 0, r6, &local_0x0);
     ((TKKSUnifiedCardStackView *)(id)DYVal(r1))->_storeObserver = r7;
@@ -674,7 +674,7 @@ label_0x179604: ;
 - (void)dealloc {
     DYVal r1, r2, r3;
     if (!self->_storeObserver) goto label_0x179654;
-    r1 = objc_getClass("NSNotificationCenter").defaultCenter;
+    r1 = DYMsg(objc_getClass("NSNotificationCenter"), @selector(defaultCenter));
     r2 = DYMsg(r1, @selector(removeObserver:), self->_storeObserver);
 
 label_0x179654: ;

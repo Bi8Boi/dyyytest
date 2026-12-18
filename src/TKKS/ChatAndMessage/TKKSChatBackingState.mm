@@ -402,9 +402,9 @@ label_0x053694: ;
 // [0x0536d0..0x053760] // GlobalBlock struct @ 0x73b0c8 | Keys: DYInsDYskinChatStyle | Refs: NSUserDefaults, TKKSConfig
 DYVal __global_block_invoke_0x0536d0(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4, r5, r6, r7, r8;
-    r1 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r1 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r2 = DYMsg(r1, @selector(setInteger:forKey:), arg1, @"DYInsDYskinChatStyle");
-    r3 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r3 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r4 = DYMsg(r3, @selector(synchronize));
     r5 = DYMsg(objc_getClass("TKKSConfig"), @selector(shared));
     r6 = DYMsg(r5, @selector(setChatMessageStyleEnabled:), 1);
@@ -430,7 +430,7 @@ DYVal __global_block_invoke_0x0537cc(DYVal arg0, DYVal arg1, DYVal arg2, DYVal a
     r1 = hook_or_fn_0x05115c(v30, arg1, arg2, arg3);
     r2 = DKPrefBool(@"DYInsDYskinChatEnabled", arg1, arg2, arg3);
     if (!(r2 & 1)) goto label_0x053864;
-    r3 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r3 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r4 = DYMsg(r3, @selector(boolForKey:), @"DYInsChatInputGlass");
     r5 = DYMsg(r3, @selector(integerForKey:), @"DYInsChatTopCenter");
     if ((r4 & 1)) goto label_0x0538a8;
@@ -792,9 +792,9 @@ label_0x054430: ;
 // [0x054438..0x0544a8] // GlobalBlock struct @ 0x73adc8 | Keys: DYInsDYskinMsgBoardCardStyle | Refs: NSUserDefaults, TKKSConfig
 DYVal __global_block_invoke_0x054438(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4, r5, r6;
-    r1 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r1 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r2 = DYMsg(r1, @selector(setInteger:forKey:), arg1, @"DYInsDYskinMsgBoardCardStyle");
-    r3 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r3 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r4 = DYMsg(r3, @selector(synchronize));
     r5 = DYMsg(objc_getClass("TKKSConfig"), @selector(shared));
     r6 = DYMsg(r5, @selector(setBoardCardStyle:), arg1);
@@ -854,9 +854,9 @@ label_0x054634: ;
 // [0x05463c..0x0546ac] // GlobalBlock struct @ 0x73ad88 | Keys: DYInsDYskinMsgListStyle | Refs: NSUserDefaults, TKKSConfig
 DYVal __global_block_invoke_0x05463c(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4, r5, r6;
-    r1 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r1 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r2 = DYMsg(r1, @selector(setInteger:forKey:), arg1, @"DYInsDYskinMsgListStyle");
-    r3 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r3 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r4 = DYMsg(r3, @selector(synchronize));
     r5 = DYMsg(objc_getClass("TKKSConfig"), @selector(shared));
     r6 = DYMsg(r5, @selector(setMessageListStyle:), arg1);
@@ -914,9 +914,9 @@ label_0x05480c: ;
 // [0x054814..0x054884] // GlobalBlock struct @ 0x73ad18 | Keys: DYInsDYskinMsgHeaderMode | Refs: NSUserDefaults, TKKSConfig
 DYVal __global_block_invoke_0x054814(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4, r5, r6;
-    r1 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r1 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r2 = DYMsg(r1, @selector(setInteger:forKey:), arg1, @"DYInsDYskinMsgHeaderMode");
-    r3 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r3 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r4 = DYMsg(r3, @selector(synchronize));
     r5 = DYMsg(objc_getClass("TKKSConfig"), @selector(shared));
     r6 = DYMsg(r5, @selector(setHeaderMode:), arg1);
@@ -1104,11 +1104,11 @@ DYVal __global_block_invoke_0x054db0(DYVal arg0, DYVal arg1, DYVal arg2, DYVal a
     r7 = DYMsg(r3, @selector(homeRailHasIconChoices));
     if ((r7 & 1)) goto label_0x054e38;
     r8 = DYMsg(r3, @selector(setHomeRailGlassStyle:), 1);
-    r9 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r9 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r10 = DYMsg(r9, @selector(setInteger:forKey:), 1, @"DYInsDYskinHomeRailGlassStyle");
 
 label_0x054e3c: ;
-    r11 = objc_getClass("NSNotificationCenter").defaultCenter;
+    r11 = DYMsg(objc_getClass("NSNotificationCenter"), @selector(defaultCenter));
     r12 = DYMsg(r11, @selector(postNotificationName:object:), @"TKKSConfigDidChangeNotification", 0);
     return hook_or_fn_0x4b5278(r11, @"TKKSConfigDidChangeNotification", 0);
 
@@ -1331,10 +1331,10 @@ DYVal hook_or_fn_0x0554d8(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4, r5, r6, r7, r8, r9, r10, r11, r12, r13, r14, r15;
     DYVal v0;
     if (!arg1) goto label_0x0555b8;
-    r1 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r1 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r2 = DYMsg(r1, @selector(boolForKey:), @"DYInsDockCustomIconsEnabled");
     if ((r2 & 1)) goto label_0x055544;
-    r3 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r3 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r4 = DYMsg(r3, @selector(setBool:forKey:), 1, @"DYInsDockCustomIconsEnabled");
     r5 = DYMsg(objc_getClass("TKKSConfig"), @selector(shared));
     r6 = DYMsg(r5, @selector(notifyChange));

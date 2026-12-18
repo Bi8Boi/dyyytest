@@ -27,7 +27,7 @@ DYVal hook_or_fn_0x0f0f98(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     if ((r4 & 1)) goto label_0x0f1048;
 
 label_0x0f1004: ;
-    r5 = objc_getClass("CALayer").layer;
+    r5 = DYMsg(objc_getClass("CALayer"), @selector(layer));
     r6 = DYMsg(r5, @selector(setFrame:), CGRectMake(d0, d1, d2, d3));
     r7 = DYCallSDK(objc_setAssociatedObject, r5, g_data_0x88a5a0, kCFBooleanTrue, 1);
     r8 = DYMsg(arg0, @selector(layer));
@@ -236,7 +236,7 @@ label_0x0f1554: ;
 
 label_0x0f156c: ;
     if (d8 <= 16) goto label_0x0f1680;
-    r5 = objc_getClass("UIApplication").sharedApplication;
+    r5 = DYMsg(objc_getClass("UIApplication"), @selector(sharedApplication));
     r6 = DYMsg(r5, @selector(connectedScenes));
     r7 = DYMsg(r6, @selector(countByEnumeratingWithState:objects:count:), &local_0x50, (v29 - 0x100), 16);
     if (!r7) goto label_0x0f1678;
@@ -943,7 +943,7 @@ DYVal hook_or_fn_0x0f64b8(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
 DYVal hook_or_fn_0x0f64bc(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3;
     DYVal v1;
-    r1 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r1 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r2 = DYMsg(r1, @selector(setObject:forKey:), ((arg1 == 0) ? DYVal(NSArray0__struct ) : DYVal(arg1)), @"tkks.cards.orbitSids.v1");
     r3 = DYMsg(*(arg0 + 0x20), @selector(scheduleDebouncedBroadcastForce:), 1);
     return *(arg0 + 0x20);
@@ -980,7 +980,7 @@ DYVal hook_or_fn_0x0f6694(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     r2 = DYMsg(r1, @selector(mutableCopy));
     r3 = DYMsg(objc_getClass("NSDictionary"), @selector(dictionaryWithObjects:forKeys:count:), &local_0x28, &local_0x8, 4);
     r4 = DYMsg(r2, @selector(addObject:), r3);
-    r5 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r5 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r6 = DYMsg(r5, @selector(setObject:forKey:), r2, @"tkks.cards.customGroups.v1");
     r7 = DYMsg(*(arg0 + 0x30), @selector(selectGroupId:), arg0[0x20]);
     if (stack_chk_guard != @selector(iconOnlyMode)) goto label_0x0f6780;
@@ -999,7 +999,7 @@ DYVal __global_block_invoke_0x0f6784(DYVal arg0, DYVal arg1, DYVal arg2, DYVal a
 DYVal hook_or_fn_0x0f6794(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3;
     r1 = DYMsg(*(arg0 + 0x20), @selector(setPendingDebounceBlock:), 0);
-    r2 = objc_getClass("NSNotificationCenter").defaultCenter;
+    r2 = DYMsg(objc_getClass("NSNotificationCenter"), @selector(defaultCenter));
     r3 = DYMsg(r2, @selector(postNotificationName:object:), @"TKKSCardDataBusDidUpdateNotification", *(arg0 + 0x20));
     return r2;
 }
@@ -1030,7 +1030,7 @@ label_0x0f687c: ;
 // [0x0f6890..0x0f68cc] // Refs: NSNotificationCenter
 DYVal hook_or_fn_0x0f6890(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2;
-    r1 = objc_getClass("NSNotificationCenter").defaultCenter;
+    r1 = DYMsg(objc_getClass("NSNotificationCenter"), @selector(defaultCenter));
     r2 = DYMsg(r1, @selector(postNotificationName:object:), @"TKKSCardActiveGroupDidChangeNotification", arg0[0x20]);
     return r1;
 }
@@ -1059,10 +1059,10 @@ DYVal hook_or_fn_0x0f68cc(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     *(r1 + 0x30) = NSArray0__struct;
     r2 = DYMsg(DYMsg(objc_getClass("TKKSMessageStore"), @selector(alloc)), @selector(init));
     r3 = DYMsg(r1, @selector(ingestMessageStore:), r2);
-    r4 = objc_getClass("UIDevice").currentDevice;
+    r4 = DYMsg(objc_getClass("UIDevice"), @selector(currentDevice));
     r5 = DYMsg(r4, @selector(setBatteryMonitoringEnabled:), 1);
     *&local_0x28 = /* weak */ r1;
-    r6 = objc_getClass("NSNotificationCenter").defaultCenter;
+    r6 = DYMsg(objc_getClass("NSNotificationCenter"), @selector(defaultCenter));
     r7 = DYMsg(objc_getClass("NSOperationQueue"), @selector(mainQueue));
     r8 = DYMsg(r6, @selector(addObserverForName:object:queue:usingBlock:), @"TKKSMusicPlayerStateDidChangeNotification", 0, r7, &local_0x0);
     *(r1 + 0x40) = r8;
@@ -1080,7 +1080,7 @@ label_0x0f290c: ;
 - (void)dealloc {
     DYVal r1, r2, r3;
     if (!self[0x40]) goto label_0x0f2950;
-    r1 = objc_getClass("NSNotificationCenter").defaultCenter;
+    r1 = DYMsg(objc_getClass("NSNotificationCenter"), @selector(defaultCenter));
     r2 = DYMsg(r1, @selector(removeObserver:), self[0x40]);
 
 label_0x0f2950: ;
@@ -1092,7 +1092,7 @@ label_0x0f2950: ;
 - (id)activeGroupId {
     DYVal r1, r2, r3;
     DYVal v1;
-    r1 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r1 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r2 = DYMsg(r1, @selector(stringForKey:), @"tkks.cards.activeGroupId.v1");
     r3 = DYMsg(r2, @selector(length));
     return ((r3 == 0) ? DYVal(@"all" ) : DYVal(r2));
@@ -1102,7 +1102,7 @@ label_0x0f2950: ;
 - (BOOL)syncGroupToList {
     DYVal r1, r2, r3;
     DYVal v1;
-    r1 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r1 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r2 = DYMsg(r1, @selector(objectForKey:), @"tkks.cards.syncGroupToList.v1");
     if (!r2) goto label_0x0f2a18;
     r3 = DYMsg(r1, @selector(boolForKey:), @"tkks.cards.syncGroupToList.v1");
@@ -1119,9 +1119,9 @@ label_0x0f2a1c: ;
 - (void)setSyncGroupToList:(BOOL)syncGroupToList {
     DYVal r1, r2, r3, r4;
     DYVal v1;
-    r1 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r1 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r2 = DYMsg(r1, @selector(setBool:forKey:), syncGroupToList, @"tkks.cards.syncGroupToList.v1");
-    r3 = objc_getClass("NSNotificationCenter").defaultCenter;
+    r3 = DYMsg(objc_getClass("NSNotificationCenter"), @selector(defaultCenter));
     r4 = DYMsg(r3, @selector(postNotificationName:object:), @"TKKSCardActiveGroupDidChangeNotification", self);
     return;
 }
@@ -1130,7 +1130,7 @@ label_0x0f2a1c: ;
 - (id)customGroups {
     DYVal r1, r2, r3, r4;
     DYVal cond, v1;
-    r1 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r1 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r2 = DYMsg(r1, @selector(arrayForKey:), @"tkks.cards.customGroups.v1");
     r3 = DYMsg(objc_getClass("NSArray"), @selector(class));
     r4 = DYCallSDK(objc_opt_isKindOfClass, r2, r3, @"tkks.cards.customGroups.v1");
@@ -1141,7 +1141,7 @@ label_0x0f2a1c: ;
 - (id)orbitSids {
     DYVal r1, r2, r3, r4;
     DYVal cond, v1;
-    r1 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r1 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r2 = DYMsg(r1, @selector(arrayForKey:), @"tkks.cards.orbitSids.v1");
     r3 = DYMsg(objc_getClass("NSArray"), @selector(class));
     r4 = DYCallSDK(objc_opt_isKindOfClass, r2, r3, @"tkks.cards.orbitSids.v1");
@@ -1220,8 +1220,8 @@ label_0x0f2cbc: ;
     DYVal r1, r2, r3, r4, r5;
     DYVal local_0x8;
     DYVal v1;
-    r1 = selectGroupId.length;
-    r2 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r1 = DYMsg(selectGroupId, @selector(length));
+    r2 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r3 = DYMsg(r2, @selector(setObject:forKey:), ((r1 == 0) ? DYVal(@"all" ) : DYVal(selectGroupId)), @"tkks.cards.activeGroupId.v1");
     r4 = DYMsg(self, @selector(scheduleDebouncedBroadcastForce:), 1);
     r5 = DYCallSDK(dispatch_async, dispatch_main_q, &local_0x8, 1, @"tkks.cards.activeGroupId.v1");
@@ -1695,7 +1695,7 @@ label_0x0f4210: ;
     DYVal r1, r2, r3, r4, r5, r6, r7, r8, r9, r10, r11;
     DYVal local_0x0, local_0x40;
     DYVal stack_chk_guard, v8;
-    r1 = chatItemForSid.length;
+    r1 = DYMsg(chatItemForSid, @selector(length));
     if (!r1) goto label_0x0f42e8;
     r2 = DYMsg(self, @selector(chatBySid));
     r3 = DYMsg(r2, @selector(objectForKeyedSubscript:), chatItemForSid);
@@ -2090,7 +2090,7 @@ label_0x0f54a8: ;
     r43 = DYMsg(r42, @selector(addObjectsFromArray:), r42);
 
 label_0x0f54f0: ;
-    r44 = objc_getClass("UIDevice").currentDevice;
+    r44 = DYMsg(objc_getClass("UIDevice"), @selector(currentDevice));
     r45 = DYMsg(r44, @selector(batteryLevel));
     if (d0 >= 0.0) goto label_0x0f551c;
     goto label_0x0f5534;

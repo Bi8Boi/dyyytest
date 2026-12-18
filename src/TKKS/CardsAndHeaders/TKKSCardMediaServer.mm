@@ -111,7 +111,7 @@ DYVal hook_or_fn_0x0f7e90(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
 DYVal hook_or_fn_0x0f7edc(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4, r5, r6, r7, r8;
     r1 = DYMsg(DYMsg(objc_getClass("PHPickerConfiguration"), @selector(alloc)), @selector(init));
-    r2 = DYMsg(PHPickerFilter, @selector(imagesFilter));
+    r2 = DYMsg(objc_getClass("PHPickerFilter"), @selector(imagesFilter));
     r3 = DYMsg(r1, @selector(setFilter:), r2);
     r4 = DYMsg(r1, @selector(setSelectionLimit:), ((arg0[0x30] != 0) ? 9 : (0 + 1)));
     r5 = DYMsg(r1, @selector(setPreferredAssetRepresentationMode:), 1);
@@ -132,7 +132,7 @@ DYVal hook_or_fn_0x0f7f7c(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
 DYVal hook_or_fn_0x0f7fa4(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4;
     DYVal local_0x8;
-    r1 = objc_getClass("UIApplication").sharedApplication;
+    r1 = DYMsg(objc_getClass("UIApplication"), @selector(sharedApplication));
     r2 = DYMsg(r1, @selector(beginBackgroundTaskWithName:expirationHandler:), @"TKKSCardMediaUpload", &local_0x8);
     r3 = DYMsg(*(arg0 + 0x20), @selector(setPhotoBgTask:), r2);
     return (&local_0x8 + 0x20);
@@ -275,7 +275,7 @@ DYVal hook_or_fn_0x0f84d0(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2;
     DYVal v0;
     if (!arg0[0x20]) goto label_0x0f8514;
-    r1 = objc_getClass("UIApplication").sharedApplication;
+    r1 = DYMsg(objc_getClass("UIApplication"), @selector(sharedApplication));
     r2 = DYMsg(r1, @selector(openURL:options:completionHandler:), arg0[0x20], NSDictionary0__struct, 0);
     return r1;
 
@@ -293,7 +293,7 @@ DYVal hook_or_fn_0x0f8518(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
 // [0x0f853c..0x0f8574] // Refs: UIApplication
 DYVal hook_or_fn_0x0f853c(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2;
-    r1 = objc_getClass("UIApplication").sharedApplication;
+    r1 = DYMsg(objc_getClass("UIApplication"), @selector(sharedApplication));
     r2 = DYMsg(r1, @selector(endBackgroundTask:), arg0[0x20]);
     return r1;
 }
@@ -702,10 +702,10 @@ label_0x0f6bbc: ;
 - (id)registerAvatarForKey:(id)registerAvatarForKey urlString:(id)urlString fallbackImage:(id)fallbackImage displayName:(id)displayName {
     DYVal r1, r2, r3, r4, r5, r6, r7, r8, r9, r10, r11, r12, r13, r14, r15, r16;
     DYVal r17, r18, r19;
-    r1 = registerAvatarForKey.length;
+    r1 = DYMsg(registerAvatarForKey, @selector(length));
     if (!r1) goto label_0x0f6c64;
     goto label_0x0f6cac;
-    r2 = urlString.length;
+    r2 = DYMsg(urlString, @selector(length));
     if (!r2) goto label_0x0f6ca0;
     r3 = DYMsg(urlString, @selector(hash));
     r4 = DYMsg(objc_getClass("NSString"), @selector(stringWithFormat:), @"u_%lu");
@@ -726,14 +726,14 @@ label_0x0f6cc8: ;
 label_0x0f6cfc: ;
     r8 = DYMsg(DYMsg(objc_getClass("TKKSAvatarEntry"), @selector(alloc)), @selector(init));
     r9 = DYMsg(r8, @selector(setKey:), r5);
-    r10 = urlString.length;
+    r10 = DYMsg(urlString, @selector(length));
     if (!r10) goto label_0x0f6d28;
     r11 = DYMsg(r8, @selector(setUrlString:), urlString);
 
 label_0x0f6d28: ;
     if (!fallbackImage) goto label_0x0f6d34;
     r12 = DYMsg(r8, @selector(setFallbackImage:), fallbackImage);
-    r13 = displayName.length;
+    r13 = DYMsg(displayName, @selector(length));
     if (!r13) goto label_0x0f6d44;
     r14 = DYMsg(r8, @selector(setDisplayName:), displayName);
 
@@ -830,7 +830,7 @@ label_0x0f7060: ;
     DYVal local_0x18, local_0x30;
     DYVal stack_chk_guard, v30;
     if (!saveImage) goto label_0x0f7264;
-    r1 = forInstanceId.length;
+    r1 = DYMsg(forInstanceId, @selector(length));
     if (!r1) goto label_0x0f7264;
     r2 = hook_or_fn_0x0f866c(forInstanceId, v30, saveImage, forInstanceId);
     r3 = DYMsg(self, @selector(cardMediaRootDirectory));
@@ -876,7 +876,7 @@ label_0x0f7294: ;
     DYVal r1, r2, r3, r4, r5;
     DYVal local_0x8;
     DYVal v30;
-    r1 = cleanupMediaForInstanceId.length;
+    r1 = DYMsg(cleanupMediaForInstanceId, @selector(length));
     if (!r1) goto label_0x0f7344;
     r2 = DYMsg(self, @selector(cardMediaRootDirectory));
     r3 = hook_or_fn_0x0f866c(cleanupMediaForInstanceId, v30, cleanupMediaForInstanceId);
@@ -1035,7 +1035,7 @@ label_0x0f7914: ;
     DYVal local_0x38, local_0x70, local_0x8, local_0xb8;
     DYVal stack_chk_guard, v30, v8;
     r1 = DYMsg(picker, @selector(dismissViewControllerAnimated:completion:), 1, 0);
-    r2 = didFinishPicking.count;
+    r2 = DYMsg(didFinishPicking, @selector(count));
     if (!r2) goto label_0x0f7b68;
     r3 = DYMsg(objc_getClass("NSMutableArray"), @selector(array));
     r4 = DYCallSDK(dispatch_group_create, r3, v30, 1, 0);

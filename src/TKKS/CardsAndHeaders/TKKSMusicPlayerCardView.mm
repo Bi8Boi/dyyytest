@@ -56,7 +56,7 @@ label_0x160c28: ;
     r8 = DYMsg(r1, @selector(configureAudioSessionForBackgroundPlayback));
     r9 = DYMsg(r1, @selector(setupWebView));
     *&local_0x28 = /* weak */ r1;
-    r10 = objc_getClass("NSNotificationCenter").defaultCenter;
+    r10 = DYMsg(objc_getClass("NSNotificationCenter"), @selector(defaultCenter));
     r11 = DYMsg(objc_getClass("NSOperationQueue"), @selector(mainQueue));
     r12 = DYMsg(r10, @selector(addObserverForName:object:queue:usingBlock:), @"TKKSMusicPlayerCommandNotification", 0, r11, &local_0x0);
     ((TKKSMusicPlayerCardView *)(id)DYVal(r1))->_cmdObserver = r12;
@@ -74,7 +74,7 @@ label_0x16033c: ;
 - (void)dealloc {
     DYVal r1, r2, r3, r4, r5, r6;
     if (!self->_cmdObserver) goto label_0x160388;
-    r1 = objc_getClass("NSNotificationCenter").defaultCenter;
+    r1 = DYMsg(objc_getClass("NSNotificationCenter"), @selector(defaultCenter));
     r2 = DYMsg(r1, @selector(removeObserver:), self->_cmdObserver);
 
 label_0x160388: ;
@@ -187,7 +187,7 @@ label_0x160438: ;
 // [0x1608a8..0x160910]
 - (void)executeCommand:(id)executeCommand {
     DYVal r1, r2, r3;
-    r1 = executeCommand.length;
+    r1 = DYMsg(executeCommand, @selector(length));
     if (!r1) goto label_0x160904;
     r2 = DYMsg(objc_getClass("NSString"), @selector(stringWithFormat:), @"window.__tkksCommand&&window.__tkksCommand('%@');");
     r3 = DYMsg(self->_webView, @selector(evaluateJavaScript:completionHandler:), r2, 0);

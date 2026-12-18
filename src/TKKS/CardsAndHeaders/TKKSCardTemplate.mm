@@ -100,7 +100,7 @@ DYVal hook_or_fn_0x17ce10(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r17, r18, r19, r20, r21, r22;
     DYVal local_0x0, local_0x40, local_0x88;
     DYVal stack_chk_guard, v29, v8;
-    r1 = objc_getClass("UIApplication").sharedApplication;
+    r1 = DYMsg(objc_getClass("UIApplication"), @selector(sharedApplication));
     r2 = DYMsg(r1, @selector(connectedScenes));
     r3 = DYMsg(r2, @selector(countByEnumeratingWithState:objects:count:), &local_0x40, (v29 - 0xd8), 16);
     if (!r3) goto label_0x17cfe8;

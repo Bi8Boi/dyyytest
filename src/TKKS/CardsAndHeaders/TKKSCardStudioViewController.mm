@@ -265,7 +265,7 @@ label_0x123908: ;
 // [0x123918..0x123994] // Refs: UIImage, UIImageSymbolConfiguration
 DYVal hook_or_fn_0x123918(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3;
-    r1 = DYMsg(UIImageSymbolConfiguration, @selector(configurationWithPointSize:weight:), 5, arg3);
+    r1 = DYMsg(objc_getClass("UIImageSymbolConfiguration"), @selector(configurationWithPointSize:weight:), 5, arg3);
     r2 = DYMsg(objc_getClass("UIImage"), @selector(systemImageNamed:withConfiguration:), arg0, r1);
     r3 = DYMsg(r2, @selector(imageWithRenderingMode:), 2);
     return r3;
@@ -441,15 +441,15 @@ label_0x120718: ;
     r89 = DYMsg(self, @selector(view));
     r90 = DYMsg(r89, @selector(addSubview:), self->_tableView);
     *&local_0x28 = /* weak */ self;
-    r91 = objc_getClass("NSNotificationCenter").defaultCenter;
+    r91 = DYMsg(objc_getClass("NSNotificationCenter"), @selector(defaultCenter));
     r92 = DYMsg(objc_getClass("NSOperationQueue"), @selector(mainQueue));
     r93 = DYMsg(r91, @selector(addObserverForName:object:queue:usingBlock:), @"TKKSUnifiedCardsDidChangeNotification", 0, r92, &local_0x0);
     self->_storeObserver = r93;
-    r94 = objc_getClass("NSNotificationCenter").defaultCenter;
+    r94 = DYMsg(objc_getClass("NSNotificationCenter"), @selector(defaultCenter));
     r95 = DYMsg(objc_getClass("NSOperationQueue"), @selector(mainQueue));
     r96 = DYMsg(r94, @selector(addObserverForName:object:queue:usingBlock:), @"TKKSExternalCardsDidChangeNotification", 0, r95, &local_0x0);
     self->_extObserver = r96;
-    r97 = objc_getClass("NSNotificationCenter").defaultCenter;
+    r97 = DYMsg(objc_getClass("NSNotificationCenter"), @selector(defaultCenter));
     r98 = DYMsg(objc_getClass("NSOperationQueue"), @selector(mainQueue));
     r99 = DYMsg(r97, @selector(addObserverForName:object:queue:usingBlock:), @"TKKSConfigDidChangeNotification", 0, r98, &local_0x0);
     self->_cfgObserver = r99;
@@ -497,17 +497,17 @@ label_0x120718: ;
     r1 = DYMsg(self, @selector(previewOverlay));
     r2 = DYMsg(r1, @selector(setOverlayVisibleOnScreen:), 0);
     if (!self->_storeObserver) goto label_0x120ee8;
-    r3 = objc_getClass("NSNotificationCenter").defaultCenter;
+    r3 = DYMsg(objc_getClass("NSNotificationCenter"), @selector(defaultCenter));
     r4 = DYMsg(r3, @selector(removeObserver:), self->_storeObserver);
 
 label_0x120ee8: ;
     if (!self->_extObserver) goto label_0x120f14;
-    r5 = objc_getClass("NSNotificationCenter").defaultCenter;
+    r5 = DYMsg(objc_getClass("NSNotificationCenter"), @selector(defaultCenter));
     r6 = DYMsg(r5, @selector(removeObserver:), self->_extObserver);
 
 label_0x120f14: ;
     if (!self->_cfgObserver) goto label_0x120f40;
-    r7 = objc_getClass("NSNotificationCenter").defaultCenter;
+    r7 = DYMsg(objc_getClass("NSNotificationCenter"), @selector(defaultCenter));
     r8 = DYMsg(r7, @selector(removeObserver:), self->_cfgObserver);
 
 label_0x120f40: ;
@@ -1050,7 +1050,7 @@ label_0x1225c0: ;
 
 label_0x12261c: ;
     r46 = DYMsg(objc_getClass("DAITheme")[0xd70], @selector(shared));
-    r47 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r47 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r48 = DYMsg(r46, @selector(headerMode));
     if (r48 != 2) goto label_0x122b98;
     r49 = DYMsg(r47, @selector(integerForKey:), @"DYInsDYskinPrevHeaderModeBeforeFullBoard");

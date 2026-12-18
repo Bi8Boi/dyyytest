@@ -93,7 +93,7 @@ label_0x11f910: ;
     r36 = DYMsg(r35, @selector(setCornerRadius:), 18);
     r37 = DYMsg(objc_getClass("DAITheme"), @selector(primaryText));
     r38 = DYMsg(self->_closeBtn, @selector(setTintColor:), r37);
-    r39 = DYMsg(UIImageSymbolConfiguration, @selector(configurationWithPointSize:weight:), 6, r22);
+    r39 = DYMsg(objc_getClass("UIImageSymbolConfiguration"), @selector(configurationWithPointSize:weight:), 6, r22);
     r40 = DYMsg(objc_getClass("UIImage"), @selector(systemImageNamed:withConfiguration:), @"xmark", r39);
     r41 = DYMsg(self->_closeBtn, @selector(setImage:forState:), r40, 0);
     r42 = DYMsg(self->_closeBtn, @selector(addTarget:action:forControlEvents:), self, @selector(closeTapped), 64);

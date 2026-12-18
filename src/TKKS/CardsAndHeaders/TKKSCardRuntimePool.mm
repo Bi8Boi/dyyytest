@@ -75,9 +75,9 @@ label_0x0fcdf8: ;
     r5 = DYMsg(DYMsg(objc_getClass("NSOperationQueue"), @selector(alloc)), @selector(init));
     *(r1 + 0x28) = r5;
     r6 = DYMsg(r1[0x28], @selector(setMaxConcurrentOperationCount:), 1);
-    r7 = objc_getClass("NSNotificationCenter").defaultCenter;
+    r7 = DYMsg(objc_getClass("NSNotificationCenter"), @selector(defaultCenter));
     r8 = DYMsg(r7, @selector(addObserver:selector:name:object:), r1, @selector(appDidEnterBackground), DYVal(UIApplicationDidEnterBackgroundNotification), 0);
-    r9 = objc_getClass("NSNotificationCenter").defaultCenter;
+    r9 = DYMsg(objc_getClass("NSNotificationCenter"), @selector(defaultCenter));
     r10 = DYMsg(r9, @selector(addObserver:selector:name:object:), r1, @selector(appWillEnterForeground), DYVal(UIApplicationWillEnterForegroundNotification), 0);
 
 label_0x0fc9e0: ;

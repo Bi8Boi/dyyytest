@@ -16,7 +16,7 @@
 DYVal hook_or_fn_0x0fbac0(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4;
     DYVal local_0x8;
-    r1 = objc_getClass("UIApplication").sharedApplication;
+    r1 = DYMsg(objc_getClass("UIApplication"), @selector(sharedApplication));
     r2 = DYMsg(r1, @selector(beginBackgroundTaskWithName:expirationHandler:), @"TKKSCardImport", &local_0x8);
     r3 = DYMsg(*(arg0 + 0x20), @selector(setBgTaskId:), r2);
     return (&local_0x8 + 0x20);
@@ -59,7 +59,7 @@ DYVal hook_or_fn_0x0fbc44(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2;
     DYVal v0;
     if (!arg0[0x20]) goto label_0x0fbc88;
-    r1 = objc_getClass("UIApplication").sharedApplication;
+    r1 = DYMsg(objc_getClass("UIApplication"), @selector(sharedApplication));
     r2 = DYMsg(r1, @selector(openURL:options:completionHandler:), arg0[0x20], NSDictionary0__struct, 0);
     return r1;
 
@@ -135,7 +135,7 @@ DYVal hook_or_fn_0x0fbe44(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
 // [0x0fbe54..0x0fbe8c] // Refs: UIApplication
 DYVal hook_or_fn_0x0fbe54(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2;
-    r1 = objc_getClass("UIApplication").sharedApplication;
+    r1 = DYMsg(objc_getClass("UIApplication"), @selector(sharedApplication));
     r2 = DYMsg(r1, @selector(endBackgroundTask:), arg0[0x20]);
     return r1;
 }
@@ -271,9 +271,9 @@ DYVal hook_or_fn_0x0fc2f4(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4, r5;
     DYVal local_0x10, local_0x8;
     DYVal stack_chk_guard;
-    r1 = objc_getClass("NSNotificationCenter").defaultCenter;
+    r1 = DYMsg(objc_getClass("NSNotificationCenter"), @selector(defaultCenter));
     r2 = DYMsg(r1, @selector(postNotificationName:object:), @"TKKSExternalCardsDidChangeNotification", arg0[0x20]);
-    r3 = objc_getClass("NSNotificationCenter").defaultCenter;
+    r3 = DYMsg(objc_getClass("NSNotificationCenter"), @selector(defaultCenter));
     r4 = DYMsg(objc_getClass("NSDictionary"), @selector(dictionaryWithObjects:forKeys:count:), &local_0x10, &local_0x8, 1);
     r5 = DYMsg(r3, @selector(postNotificationName:object:userInfo:), @"TKKSUnifiedCardsDidChangeNotification", 0, r4);
     if (stack_chk_guard != stack_chk_guard) goto label_0x0fc398;
@@ -421,7 +421,7 @@ label_0x0fc7d0: ;
 // [0x0fc7e8..0x0fc820] // Refs: NSNotificationCenter
 DYVal hook_or_fn_0x0fc7e8(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2;
-    r1 = objc_getClass("NSNotificationCenter").defaultCenter;
+    r1 = DYMsg(objc_getClass("NSNotificationCenter"), @selector(defaultCenter));
     r2 = DYMsg(r1, @selector(postNotificationName:object:), @"TKKSExternalCardsDidChangeNotification", arg0[0x20]);
     return r1;
 }
@@ -686,7 +686,7 @@ label_0x0f9b90: ;
 // [0x0f9c28..0x0f9c8c]
 - (id)metaForCardId:(id)metaForCardId {
     DYVal r1, r2, r3, r4, r5, r6;
-    r1 = metaForCardId.length;
+    r1 = DYMsg(metaForCardId, @selector(length));
     if (!r1) goto label_0x0f9c70;
     r2 = DYCallSDK(objc_sync_enter, self, metaForCardId);
     r3 = DYMsg(self[0x20], @selector(objectForKeyedSubscript:), metaForCardId);
@@ -840,9 +840,9 @@ label_0x0fa080: ;
     r1 = (chkstk_darwin)(self, v30, processRawArchiveData, fileName);
     r2 = hook_or_fn_0x0fc0d4(fileName, v30, processRawArchiveData, fileName);
     if (!(r2 & 1)) goto label_0x0fa1dc;
-    r3 = processRawArchiveData.length;
+    r3 = DYMsg(processRawArchiveData, @selector(length));
     if (r3 < 22) goto label_0x0fa118;
-    r4 = processRawArchiveData.length;
+    r4 = DYMsg(processRawArchiveData, @selector(length));
     if (r4 <= 0x4000000) goto label_0x0fa324;
 
 label_0x0fa118: ;
@@ -1234,7 +1234,7 @@ label_0x0fad94: ;
     DYVal stack_chk_guard;
     if (!presentSystemDocumentPickerFromViewController) goto label_0x0faf34;
     r1 = DYMsg(self, @selector(setPendingPickerCompletion:), completion);
-    r2 = DYMsg(UTType, @selector(typeWithFilenameExtension:conformingToType:), @"naiwacard", DYVal(UTTypeData));
+    r2 = DYMsg(objc_getClass("UTType"), @selector(typeWithFilenameExtension:conformingToType:), @"naiwacard", DYVal(UTTypeData));
     r3 = DYMsg(objc_getClass("NSArray"), @selector(arrayWithObjects:count:), &local_0x8, 2);
     r4 = DYMsg(DYMsg(objc_getClass("UIDocumentPickerViewController"), @selector(alloc)), @selector(initForOpeningContentTypes:asCopy:), r3, 1);
     r5 = DYMsg(r4, @selector(setDelegate:), self);

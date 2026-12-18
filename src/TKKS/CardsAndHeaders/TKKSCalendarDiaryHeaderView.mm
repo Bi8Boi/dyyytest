@@ -369,7 +369,7 @@ label_0x14b1e0: ;
     r1 = DYMsg(objc_getClass("TKKSConfig"), @selector(shared));
     r2 = DYMsg(objc_getClass("NSDate"), @selector(date));
     r3 = DYMsg(DYMsg(objc_getClass("NSDateFormatter"), @selector(alloc)), @selector(init));
-    r4 = DYMsg(NSLocale, @selector(localeWithLocaleIdentifier:), @"en_US_POSIX");
+    r4 = DYMsg(objc_getClass("NSLocale"), @selector(localeWithLocaleIdentifier:), @"en_US_POSIX");
     r5 = DYMsg(r3, @selector(setLocale:), r4);
     r6 = DYMsg(r3, @selector(setDateFormat:), @"MMM · EEE");
     r7 = DYMsg(r3, @selector(stringFromDate:), r2);

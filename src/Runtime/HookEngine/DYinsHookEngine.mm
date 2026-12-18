@@ -1461,7 +1461,7 @@ label_0x397350: ;
     if ((r402 & 1)) goto label_0x396530;
     r403 = hook_or_fn_0x39803c(@"tkks.typography.fontFile.v1");
     if ((r403 & 1)) goto label_0x396530;
-    r404 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r404 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r405 = DYMsg(r404, @selector(objectForKey:), @"tkks.typography.globalFontScale.v1");
     if (!r405) goto label_0x3975b4;
     r406 = DYMsg(r405, @selector(doubleValue));
@@ -1646,7 +1646,7 @@ DYVal hook_or_fn_0x397684(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
 // [0x397690..0x3976d4] // Refs: NSUserDefaults
 DYVal DYins_PrefBoolForKey(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2;
-    r1 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r1 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r2 = DYMsg(r1, @selector(boolForKey:), arg0);
     return r2;
 }
@@ -1705,7 +1705,7 @@ DYVal hook_or_fn_0x397794(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
 // [0x3977a0..0x3977ec] // Refs: NSUserDefaults
 DYVal hook_or_fn_0x3977a0(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2;
-    r1 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r1 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r2 = DYMsg(r1, @selector(integerForKey:), arg0);
     return (r2 != 0);
 }
@@ -1750,7 +1750,7 @@ DYVal hook_or_fn_0x397860(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
 // [0x39786c..0x3978d4] // Refs: NSUserDefaults
 DYVal hook_or_fn_0x39786c(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3;
-    r1 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r1 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r2 = DYMsg(r1, @selector(objectForKey:), arg0);
     if (!r2) goto label_0x3978c0;
     r3 = DYMsg(r2, @selector(integerValue));
@@ -2072,7 +2072,7 @@ label_0x39802c: ;
 // [0x39803c..0x3980ac] // Refs: NSString, NSUserDefaults
 DYVal hook_or_fn_0x39803c(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4, r5;
-    r1 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r1 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r2 = DYMsg(r1, @selector(objectForKey:), arg0);
     r3 = DYMsg(objc_getClass("NSString"), @selector(class));
     r4 = DYCallSDK(objc_opt_isKindOfClass, r2, r3, arg0, arg3);
@@ -2107,7 +2107,7 @@ DYVal hook_or_fn_0x3980f0(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4, r5, r6, r7, r8, r9, r10, r11, r12, r13;
     DYVal local_0x0, local_0x48;
     DYVal stack_chk_guard, v8;
-    r1 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r1 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r2 = DYMsg(r1, @selector(dictionaryRepresentation));
     r3 = DYMsg(r2, @selector(countByEnumeratingWithState:objects:count:), &local_0x0, &local_0x48, 16);
     if (!r3) goto label_0x3981d4;
@@ -2209,7 +2209,7 @@ label_0x3982f8: ;
 // [0x398308..0x398374] // Refs: NSUserDefaults
 DYVal hook_or_fn_0x398308(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3;
-    r1 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r1 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r2 = DYMsg(r1, @selector(objectForKey:), arg0);
     if (!r2) goto label_0x398360;
     r3 = DYMsg(r2, @selector(doubleValue));
@@ -2225,7 +2225,7 @@ label_0x398364: ;
 // [0x398374..0x3983b4] // Keys: DYInsTabBarGlassStyle | Refs: NSUserDefaults
 DYVal hook_or_fn_0x398374(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2;
-    r1 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r1 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r2 = DYMsg(r1, @selector(integerForKey:), @"DYInsTabBarGlassStyle");
     return r2;
 }
