@@ -16,13 +16,13 @@
 // [0x0ce650..0x0ce6f8]
 - (BOOL)pointInside:(CGPoint)pointInside withEvent:(id)withEvent {
     DYVal r1, r2, r3, r4, r5;
-    r1 = [self activePlatter];
+    r1 = DYMsg(self, @selector(activePlatter));
     if (!r1) goto label_0x0ce6cc;
-    r2 = [super pointInside:pointInside withEvent:withEvent];
+    r2 = DYMsgSuper(self, class_getSuperclass(objc_getClass("TKKSSystemDockBar")), @selector(pointInside:withEvent:), pointInside, withEvent);
     if (!r2) goto label_0x0ce6cc;
-    r3 = [(id)r1 bounds];
-    r4 = [self convertPoint:r1 toView:withEvent];
-    r5 = DY_SDK_CALL(CGRectContainsPoint, r4, @selector(pointInside:withEvent:), r1, withEvent);
+    r3 = DYMsg(r1, @selector(bounds));
+    r4 = DYMsg(self, @selector(convertPoint:toView:), r1, withEvent);
+    r5 = DYCallSDK(CGRectContainsPoint, r4, @selector(pointInside:withEvent:), r1, withEvent);
     goto label_0x0ce6d0;
 
 label_0x0ce6cc: ;
@@ -43,10 +43,5 @@ label_0x0ce6d0: ;
     return;
 }
 
-// [0x0ce724..0x0ce730]
-- (void).cxx_destruct {
-    // Compiler-synthesized ARC ivar destructor (.cxx_destruct)
-    return;
-}
 
 @end

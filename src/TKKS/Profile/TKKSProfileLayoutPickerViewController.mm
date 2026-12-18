@@ -15,65 +15,65 @@
 // [0x1714a4..0x1714e0] // GlobalBlock struct @ 0x73ef60
 DYVal __global_block_invoke_0x1714a4(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4;
-    r1 = [(id)arg1 setFrameless:1];
-    r2 = [(id)arg1 setCenteredText:1];
-    r3 = [(id)arg1 setShowOrbitalGlow:1];
-    r4 = [(id)arg1 setAvatarSize:1];
+    r1 = DYMsg(arg1, @selector(setFrameless:), 1);
+    r2 = DYMsg(arg1, @selector(setCenteredText:), 1);
+    r3 = DYMsg(arg1, @selector(setShowOrbitalGlow:), 1);
+    r4 = DYMsg(arg1, @selector(setAvatarSize:), 1);
     return arg1;
 }
 
 // [0x1714e0..0x171538] // GlobalBlock struct @ 0x73ef40
 DYVal __global_block_invoke_0x1714e0(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4, r5, r6;
-    r1 = [(id)arg1 setAvatarOnRight:1];
-    r2 = [(id)arg1 setAvatarCornerRatio:1];
-    r3 = [(id)arg1 setAvatarSize:1];
-    r4 = [(id)arg1 setAvatarTiltRad:1];
-    r5 = [(id)arg1 setCardCornerRadius:1];
-    r6 = [(id)arg1 setTopStamp:@"✦ GLASS FLOAT"];
+    r1 = DYMsg(arg1, @selector(setAvatarOnRight:), 1);
+    r2 = DYMsg(arg1, @selector(setAvatarCornerRatio:), 1);
+    r3 = DYMsg(arg1, @selector(setAvatarSize:), 1);
+    r4 = DYMsg(arg1, @selector(setAvatarTiltRad:), 1);
+    r5 = DYMsg(arg1, @selector(setCardCornerRadius:), 1);
+    r6 = DYMsg(arg1, @selector(setTopStamp:), @"✦ GLASS FLOAT");
     return arg1;
 }
 
 // [0x171538..0x171588] // GlobalBlock struct @ 0x73ef20
 DYVal __global_block_invoke_0x171538(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4, r5;
-    r1 = [(id)arg1 setShowPolaroidMat:1];
-    r2 = [(id)arg1 setAvatarTiltRad:1];
-    r3 = [(id)arg1 setAvatarCornerRatio:1];
-    r4 = [(id)arg1 setAvatarSize:1];
-    r5 = [(id)arg1 setCardCornerRadius:1];
+    r1 = DYMsg(arg1, @selector(setShowPolaroidMat:), 1);
+    r2 = DYMsg(arg1, @selector(setAvatarTiltRad:), 1);
+    r3 = DYMsg(arg1, @selector(setAvatarCornerRatio:), 1);
+    r4 = DYMsg(arg1, @selector(setAvatarSize:), 1);
+    r5 = DYMsg(arg1, @selector(setCardCornerRadius:), 1);
     return arg1;
 }
 
 // [0x171588..0x1715d0] // GlobalBlock struct @ 0x73ef00
 DYVal __global_block_invoke_0x171588(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4, r5;
-    r1 = [(id)arg1 setFrameless:1];
-    r2 = [(id)arg1 setAvatarOnRight:1];
-    r3 = [(id)arg1 setAvatarSize:1];
-    r4 = [(id)arg1 setShowHairline:1];
-    r5 = [(id)arg1 setTopStamp:@"ISSUE 09 · PROFILE"];
+    r1 = DYMsg(arg1, @selector(setFrameless:), 1);
+    r2 = DYMsg(arg1, @selector(setAvatarOnRight:), 1);
+    r3 = DYMsg(arg1, @selector(setAvatarSize:), 1);
+    r4 = DYMsg(arg1, @selector(setShowHairline:), 1);
+    r5 = DYMsg(arg1, @selector(setTopStamp:), @"ISSUE 09 · PROFILE");
     return arg1;
 }
 
 // [0x1715d0..0x171614] // GlobalBlock struct @ 0x73eee0
 DYVal __global_block_invoke_0x1715d0(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4, r5;
-    r1 = [(id)arg1 setShowVinylDisc:1];
-    r2 = [(id)arg1 setCenteredText:1];
-    r3 = [(id)arg1 setFrameless:1];
-    r4 = [(id)arg1 setAvatarSize:1];
-    r5 = [(id)arg1 setTopStamp:@"SIDE A · NOW PLAYING"];
+    r1 = DYMsg(arg1, @selector(setShowVinylDisc:), 1);
+    r2 = DYMsg(arg1, @selector(setCenteredText:), 1);
+    r3 = DYMsg(arg1, @selector(setFrameless:), 1);
+    r4 = DYMsg(arg1, @selector(setAvatarSize:), 1);
+    r5 = DYMsg(arg1, @selector(setTopStamp:), @"SIDE A · NOW PLAYING");
     return arg1;
 }
 
 // [0x171614..0x17164c] // GlobalBlock struct @ 0x73eec0
 DYVal __global_block_invoke_0x171614(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4;
-    r1 = [(id)arg1 setDoubleTier:1];
-    r2 = [(id)arg1 setCenteredText:1];
-    r3 = [(id)arg1 setAvatarSize:1];
-    r4 = [(id)arg1 setCardCornerRadius:1];
+    r1 = DYMsg(arg1, @selector(setDoubleTier:), 1);
+    r2 = DYMsg(arg1, @selector(setCenteredText:), 1);
+    r3 = DYMsg(arg1, @selector(setAvatarSize:), 1);
+    r4 = DYMsg(arg1, @selector(setCardCornerRadius:), 1);
     return arg1;
 }
 
@@ -81,21 +81,21 @@ DYVal __global_block_invoke_0x171614(DYVal arg0, DYVal arg1, DYVal arg2, DYVal a
 DYVal __global_block_invoke_0x17164c(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4, r5, r6, r7;
     DYVal v4, v5;
-    r1 = [(id)arg1 setSpineText:@"风\n雅\n小\n志"];
-    r2 = [(id)arg1 setAvatarSize:@"风\n雅\n小\n志"];
-    r3 = [(id)arg1 setCardCornerRadius:@"风\n雅\n小\n志"];
-    r4 = [UIColor colorWithRed:@"风\n雅\n小\n志" green:arg3 blue:v4 alpha:v5];
-    r5 = [(id)arg1 setTintLight:r4];
-    r6 = [UIColor colorWithRed:r4 green:arg3 blue:v4 alpha:v5];
-    r7 = [(id)arg1 setTintDark:r6];
+    r1 = DYMsg(arg1, @selector(setSpineText:), @"风\n雅\n小\n志");
+    r2 = DYMsg(arg1, @selector(setAvatarSize:), @"风\n雅\n小\n志");
+    r3 = DYMsg(arg1, @selector(setCardCornerRadius:), @"风\n雅\n小\n志");
+    r4 = DYMsg(objc_getClass("UIColor"), @selector(colorWithRed:green:blue:alpha:), @"风\n雅\n小\n志", arg3, v4, v5);
+    r5 = DYMsg(arg1, @selector(setTintLight:), r4);
+    r6 = DYMsg(objc_getClass("UIColor"), @selector(colorWithRed:green:blue:alpha:), r4, arg3, v4, v5);
+    r7 = DYMsg(arg1, @selector(setTintDark:), r6);
     return r6;
 }
 
 // [0x1716fc..0x171728] // GlobalBlock struct @ 0x73ee80
 DYVal __global_block_invoke_0x1716fc(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2;
-    r1 = [(id)arg1 setAvatarSize:arg2];
-    r2 = [(id)arg1 setCardCornerRadius:arg2];
+    r1 = DYMsg(arg1, @selector(setAvatarSize:), arg2);
+    r2 = DYMsg(arg1, @selector(setCardCornerRadius:), arg2);
     return arg1;
 }
 
@@ -103,45 +103,45 @@ DYVal __global_block_invoke_0x1716fc(DYVal arg0, DYVal arg1, DYVal arg2, DYVal a
 DYVal __global_block_invoke_0x171728(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4, r5, r6, r7, r8;
     DYVal v4, v5;
-    r1 = [(id)arg1 setAvatarCornerRatio:arg2];
-    r2 = [(id)arg1 setAvatarSize:arg2];
-    r3 = [(id)arg1 setCardCornerRadius:arg2];
-    r4 = [(id)arg1 setTopStamp:@"FRAME 024 · LEICA M"];
-    r5 = [UIColor colorWithRed:@"FRAME 024 · LEICA M" green:arg3 blue:v4 alpha:v5];
-    r6 = [(id)arg1 setTintLight:r5];
-    r7 = [UIColor colorWithRed:r5 green:arg3 blue:v4 alpha:v5];
-    r8 = [(id)arg1 setTintDark:r7];
+    r1 = DYMsg(arg1, @selector(setAvatarCornerRatio:), arg2);
+    r2 = DYMsg(arg1, @selector(setAvatarSize:), arg2);
+    r3 = DYMsg(arg1, @selector(setCardCornerRadius:), arg2);
+    r4 = DYMsg(arg1, @selector(setTopStamp:), @"FRAME 024 · LEICA M");
+    r5 = DYMsg(objc_getClass("UIColor"), @selector(colorWithRed:green:blue:alpha:), @"FRAME 024 · LEICA M", arg3, v4, v5);
+    r6 = DYMsg(arg1, @selector(setTintLight:), r5);
+    r7 = DYMsg(objc_getClass("UIColor"), @selector(colorWithRed:green:blue:alpha:), r5, arg3, v4, v5);
+    r8 = DYMsg(arg1, @selector(setTintDark:), r7);
     return r7;
 }
 
 // [0x1717e8..0x171828] // GlobalBlock struct @ 0x73ee40
 DYVal __global_block_invoke_0x1717e8(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4;
-    r1 = [(id)arg1 setAvatarCornerRatio:arg2];
-    r2 = [(id)arg1 setAvatarSize:arg2];
-    r3 = [(id)arg1 setCardCornerRadius:arg2];
-    r4 = [(id)arg1 setTopStamp:@"FEATURED CREATOR"];
+    r1 = DYMsg(arg1, @selector(setAvatarCornerRatio:), arg2);
+    r2 = DYMsg(arg1, @selector(setAvatarSize:), arg2);
+    r3 = DYMsg(arg1, @selector(setCardCornerRadius:), arg2);
+    r4 = DYMsg(arg1, @selector(setTopStamp:), @"FEATURED CREATOR");
     return arg1;
 }
 
 // [0x171828..0x171868] // GlobalBlock struct @ 0x73ee20
 DYVal __global_block_invoke_0x171828(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4, r5;
-    r1 = [(id)arg1 setShowBackDeck:1];
-    r2 = [(id)arg1 setCenteredText:1];
-    r3 = [(id)arg1 setShowOrbitalGlow:1];
-    r4 = [(id)arg1 setCardCornerRadius:1];
-    r5 = [(id)arg1 setAvatarSize:1];
+    r1 = DYMsg(arg1, @selector(setShowBackDeck:), 1);
+    r2 = DYMsg(arg1, @selector(setCenteredText:), 1);
+    r3 = DYMsg(arg1, @selector(setShowOrbitalGlow:), 1);
+    r4 = DYMsg(arg1, @selector(setCardCornerRadius:), 1);
+    r5 = DYMsg(arg1, @selector(setAvatarSize:), 1);
     return arg1;
 }
 
 // [0x171868..0x1718ac] // GlobalBlock struct @ 0x73ee00
 DYVal __global_block_invoke_0x171868(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4;
-    r1 = [(id)arg1 setFrameless:1];
-    r2 = [(id)arg1 setSpineText:@"个\n人\n档\n案\n·\n志"];
-    r3 = [(id)arg1 setShowHairline:1];
-    r4 = [(id)arg1 setAvatarSize:1];
+    r1 = DYMsg(arg1, @selector(setFrameless:), 1);
+    r2 = DYMsg(arg1, @selector(setSpineText:), @"个\n人\n档\n案\n·\n志");
+    r3 = DYMsg(arg1, @selector(setShowHairline:), 1);
+    r4 = DYMsg(arg1, @selector(setAvatarSize:), 1);
     return arg1;
 }
 
@@ -149,14 +149,14 @@ DYVal __global_block_invoke_0x171868(DYVal arg0, DYVal arg1, DYVal arg2, DYVal a
 DYVal __global_block_invoke_0x1718ac(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4, r5, r6, r7, r8;
     DYVal v4, v5;
-    r1 = [(id)arg1 setShowBarcode:1];
-    r2 = [(id)arg1 setTopStamp:@"TK-2026  ·  BOARDING PASS  ·  VIP GATE A1"];
-    r3 = [(id)arg1 setAvatarSize:@"TK-2026  ·  BOARDING PASS  ·  VIP GATE A1"];
-    r4 = [(id)arg1 setCardCornerRadius:@"TK-2026  ·  BOARDING PASS  ·  VIP GATE A1"];
-    r5 = [UIColor colorWithRed:@"TK-2026  ·  BOARDING PASS  ·  VIP GATE A1" green:arg3 blue:v4 alpha:v5];
-    r6 = [(id)arg1 setTintLight:r5];
-    r7 = [UIColor colorWithRed:r5 green:arg3 blue:v4 alpha:v5];
-    r8 = [(id)arg1 setTintDark:r7];
+    r1 = DYMsg(arg1, @selector(setShowBarcode:), 1);
+    r2 = DYMsg(arg1, @selector(setTopStamp:), @"TK-2026  ·  BOARDING PASS  ·  VIP GATE A1");
+    r3 = DYMsg(arg1, @selector(setAvatarSize:), @"TK-2026  ·  BOARDING PASS  ·  VIP GATE A1");
+    r4 = DYMsg(arg1, @selector(setCardCornerRadius:), @"TK-2026  ·  BOARDING PASS  ·  VIP GATE A1");
+    r5 = DYMsg(objc_getClass("UIColor"), @selector(colorWithRed:green:blue:alpha:), @"TK-2026  ·  BOARDING PASS  ·  VIP GATE A1", arg3, v4, v5);
+    r6 = DYMsg(arg1, @selector(setTintLight:), r5);
+    r7 = DYMsg(objc_getClass("UIColor"), @selector(colorWithRed:green:blue:alpha:), r5, arg3, v4, v5);
+    r8 = DYMsg(arg1, @selector(setTintDark:), r7);
     return r7;
 }
 
@@ -164,13 +164,13 @@ DYVal __global_block_invoke_0x1718ac(DYVal arg0, DYVal arg1, DYVal arg2, DYVal a
 DYVal __global_block_invoke_0x171960(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4, r5, r6, r7;
     DYVal v4, v5;
-    r1 = [(id)arg1 setShowVinylDisc:1];
-    r2 = [(id)arg1 setAvatarCornerRatio:1];
-    r3 = [(id)arg1 setAvatarSize:1];
-    r4 = [UIColor colorWithRed:1 green:arg3 blue:v4 alpha:v5];
-    r5 = [(id)arg1 setTintLight:r4];
-    r6 = [UIColor colorWithRed:r4 green:arg3 blue:v4 alpha:v5];
-    r7 = [(id)arg1 setTintDark:r6];
+    r1 = DYMsg(arg1, @selector(setShowVinylDisc:), 1);
+    r2 = DYMsg(arg1, @selector(setAvatarCornerRatio:), 1);
+    r3 = DYMsg(arg1, @selector(setAvatarSize:), 1);
+    r4 = DYMsg(objc_getClass("UIColor"), @selector(colorWithRed:green:blue:alpha:), 1, arg3, v4, v5);
+    r5 = DYMsg(arg1, @selector(setTintLight:), r4);
+    r6 = DYMsg(objc_getClass("UIColor"), @selector(colorWithRed:green:blue:alpha:), r4, arg3, v4, v5);
+    r7 = DYMsg(arg1, @selector(setTintDark:), r6);
     return r6;
 }
 
@@ -178,43 +178,43 @@ DYVal __global_block_invoke_0x171960(DYVal arg0, DYVal arg1, DYVal arg2, DYVal a
 DYVal __global_block_invoke_0x171a14(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4, r5, r6, r7, r8, r9;
     DYVal v4, v5;
-    r1 = [(id)arg1 setAvatarCornerRatio:arg2];
-    r2 = [(id)arg1 setAvatarSize:arg2];
-    r3 = [(id)arg1 setShowHairline:1];
-    r4 = [(id)arg1 setShowOrbitalGlow:1];
-    r5 = [(id)arg1 setCardCornerRadius:1];
-    r6 = [UIColor colorWithRed:1 green:arg3 blue:v4 alpha:v5];
-    r7 = [(id)arg1 setTintLight:r6];
-    r8 = [UIColor colorWithRed:r6 green:arg3 blue:v4 alpha:v5];
-    r9 = [(id)arg1 setTintDark:r8];
+    r1 = DYMsg(arg1, @selector(setAvatarCornerRatio:), arg2);
+    r2 = DYMsg(arg1, @selector(setAvatarSize:), arg2);
+    r3 = DYMsg(arg1, @selector(setShowHairline:), 1);
+    r4 = DYMsg(arg1, @selector(setShowOrbitalGlow:), 1);
+    r5 = DYMsg(arg1, @selector(setCardCornerRadius:), 1);
+    r6 = DYMsg(objc_getClass("UIColor"), @selector(colorWithRed:green:blue:alpha:), 1, arg3, v4, v5);
+    r7 = DYMsg(arg1, @selector(setTintLight:), r6);
+    r8 = DYMsg(objc_getClass("UIColor"), @selector(colorWithRed:green:blue:alpha:), r6, arg3, v4, v5);
+    r9 = DYMsg(arg1, @selector(setTintDark:), r8);
     return r8;
 }
 
 // [0x171ad0..0x171b18] // GlobalBlock struct @ 0x73ed80
 DYVal __global_block_invoke_0x171ad0(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4;
-    r1 = [(id)arg1 setShowPolaroidMat:1];
-    r2 = [(id)arg1 setAvatarTiltRad:1];
-    r3 = [(id)arg1 setAvatarCornerRatio:1];
-    r4 = [(id)arg1 setAvatarSize:1];
+    r1 = DYMsg(arg1, @selector(setShowPolaroidMat:), 1);
+    r2 = DYMsg(arg1, @selector(setAvatarTiltRad:), 1);
+    r3 = DYMsg(arg1, @selector(setAvatarCornerRatio:), 1);
+    r4 = DYMsg(arg1, @selector(setAvatarSize:), 1);
     return arg1;
 }
 
 // [0x171b18..0x171b3c] // GlobalBlock struct @ 0x73ed60
 DYVal __global_block_invoke_0x171b18(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2;
-    r1 = [(id)arg1 setCenteredText:1];
-    r2 = [(id)arg1 setCardCornerRadius:1];
+    r1 = DYMsg(arg1, @selector(setCenteredText:), 1);
+    r2 = DYMsg(arg1, @selector(setCardCornerRadius:), 1);
     return arg1;
 }
 
 // [0x171b3c..0x171b74] // GlobalBlock struct @ 0x73ed40
 DYVal __global_block_invoke_0x171b3c(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4;
-    r1 = [(id)arg1 setCenteredText:1];
-    r2 = [(id)arg1 setShowOrbitalGlow:1];
-    r3 = [(id)arg1 setFrameless:1];
-    r4 = [(id)arg1 setAvatarSize:1];
+    r1 = DYMsg(arg1, @selector(setCenteredText:), 1);
+    r2 = DYMsg(arg1, @selector(setShowOrbitalGlow:), 1);
+    r3 = DYMsg(arg1, @selector(setFrameless:), 1);
+    r4 = DYMsg(arg1, @selector(setAvatarSize:), 1);
     return arg1;
 }
 
@@ -225,24 +225,24 @@ DYVal __global_block_invoke_0x171b3c(DYVal arg0, DYVal arg1, DYVal arg2, DYVal a
 // [0x171b74..0x171c90]
 - (id)initWithTitle:(id)title selectedMode:(NSInteger)selectedMode onSelect:(id /* block */)onSelect {
     DYVal r1, r2, r3, r4, r5, r6, r7, r8, r9;
-    r1 = [super initWithStyle:2];
+    r1 = DYMsgSuper(self, class_getSuperclass(objc_getClass("TKKSProfileLayoutPickerViewController")), @selector(initWithStyle:), 2);
     if (!r1) goto label_0x171c7c;
-    r2 = [(id)r1 setTitle:((title == 0) ? @"选择主页排版（18 套精雕）" : title)];
-    r1->_selectedMode = selectedMode;
+    r2 = DYMsg(r1, @selector(setTitle:), ((title == 0) ? DYVal(@"选择主页排版（18 套精雕）" ) : DYVal(title)));
+    ((TKKSProfileLayoutPickerViewController *)(id)DYVal(r1))->_selectedMode = selectedMode;
     r3 = onSelect.copy;
-    r1->_onSelect = r3;
-    r4 = [TKKSProfileLayoutCatalog allSpecs];
-    r5 = [(id)r4 count];
-    r6 = [(id)r4 subarrayWithRange:0];
-    r1->_classicSpecs = r6;
-    r7 = [(id)r4 count];
+    ((TKKSProfileLayoutPickerViewController *)(id)DYVal(r1))->_onSelect = r3;
+    r4 = DYMsg(objc_getClass("TKKSProfileLayoutCatalog"), @selector(allSpecs));
+    r5 = DYMsg(r4, @selector(count));
+    r6 = DYMsg(r4, @selector(subarrayWithRange:), 0);
+    ((TKKSProfileLayoutPickerViewController *)(id)DYVal(r1))->_classicSpecs = r6;
+    r7 = DYMsg(r4, @selector(count));
     if (r7 < 9) goto label_0x171c50;
-    r8 = [(id)r4 count];
-    r9 = [(id)r4 subarrayWithRange:8];
+    r8 = DYMsg(r4, @selector(count));
+    r9 = DYMsg(r4, @selector(subarrayWithRange:), 8);
     goto label_0x171c54;
 
 label_0x171c54: ;
-    r1->_bespokeSpecs = NSArray0__struct;
+    ((TKKSProfileLayoutPickerViewController *)(id)DYVal(r1))->_bespokeSpecs = NSArray0__struct;
     if (r7 < 9) goto label_0x171c78;
     return r1;
 
@@ -255,16 +255,16 @@ label_0x171c7c: ;
 // [0x171c90..0x171d00]
 - (void)viewDidLoad {
     DYVal r1, r2, r3, r4;
-    r1 = [super viewDidLoad];
-    r2 = [[UIBarButtonItem alloc] initWithBarButtonSystemItem:0 target:self action:@selector(closeSelf)];
-    r3 = [self navigationItem];
-    r4 = [(id)r3 setRightBarButtonItem:r2];
+    r1 = DYMsgSuper(self, class_getSuperclass(objc_getClass("TKKSProfileLayoutPickerViewController")), @selector(viewDidLoad));
+    r2 = DYMsg(DYMsg(objc_getClass("UIBarButtonItem"), @selector(alloc)), @selector(initWithBarButtonSystemItem:target:action:), 0, self, @selector(closeSelf));
+    r3 = DYMsg(self, @selector(navigationItem));
+    r4 = DYMsg(r3, @selector(setRightBarButtonItem:), r2);
     return;
 }
 
 // [0x171d00..0x171d04]
 - (void)closeSelf {
-    [self dismissViewControllerAnimated:1 completion:0];
+    DYMsg(self, @selector(dismissViewControllerAnimated:completion:), 1, 0);
     return;
 }
 
@@ -275,13 +275,13 @@ label_0x171c7c: ;
 
 // [0x171d08..0x171d2c]
 - (NSInteger)tableView:(id)tableView numberOfRowsInSection:(NSInteger)numberOfRowsInSection {
-    return [self[0x87da8c[((numberOfRowsInSection == 0) ? 0xbac : 0xba8)]] count];
+    return DYMsg(self[DYVal(0x87da8c)[((numberOfRowsInSection == 0) ? DYVal(0xbac ) : DYVal(0xba8))]], @selector(count));
 }
 
 // [0x171d2c..0x171d48]
 - (id)tableView:(id)tableView titleForHeaderInSection:(NSInteger)titleForHeaderInSection {
     DYVal tmp1;
-    tmp1 = ((titleForHeaderInSection == 0) ? @"全新精雕 10 套（N1–N10 · 预览同款 1:1 还原）" : @"经典精修 8 套（P1–P8）");
+    tmp1 = ((titleForHeaderInSection == 0) ? DYVal(@"全新精雕 10 套（N1–N10 · 预览同款 1) : DYVal(1 还原）" : @"经典精修 8 套（P1–P8）"));
     return tmp1;
 }
 
@@ -289,49 +289,49 @@ label_0x171c7c: ;
 - (id)tableView:(id)tableView cellForRowAtIndexPath:(id)cellForRowAtIndexPath {
     DYVal r1, r2, r3, r4, r5, r6, r7, r8, r9, r10, r11, r12, r13, r14, r15, r16;
     DYVal r17, r18, r19, r20, r21, r22, r23, r24, r25;
-    r1 = [[UITableViewCell alloc] initWithStyle:3 reuseIdentifier:0];
-    r2 = [cellForRowAtIndexPath section];
-    r3 = [cellForRowAtIndexPath row];
-    r4 = [self[0x87da8c[((r2 == 0) ? 0xbac : 0xba8)]] objectAtIndexedSubscript:r3];
-    r5 = [(id)r4 mode];
-    r6 = [(id)r4 title];
-    r7 = [(id)r1 textLabel];
-    r8 = [(id)r7 setText:r6];
-    r9 = [UIFont systemFontOfSize:r6 weight:0];
-    r10 = [(id)r1 textLabel];
-    r11 = [(id)r10 setFont:r9];
-    r12 = [(id)r4 subtitle];
-    r13 = [(id)r1 detailTextLabel];
-    r14 = [(id)r13 setText:r12];
-    r15 = [UIColor secondaryLabelColor];
-    r16 = [(id)r1 detailTextLabel];
-    r17 = [(id)r16 setTextColor:r15];
-    r18 = [(id)r4 symbolName];
-    r19 = [UIImage systemImageNamed:r18];
-    r20 = [(id)r1 imageView];
-    r21 = [(id)r20 setImage:r19];
-    r22 = [(id)r4 accentColor];
-    r23 = [(id)r1 imageView];
-    r24 = [(id)r23 setTintColor:r22];
-    r25 = [(id)r1 setAccessoryType:((r5 == self->_selectedMode) ? 3 : 0)];
+    r1 = DYMsg(DYMsg(objc_getClass("UITableViewCell"), @selector(alloc)), @selector(initWithStyle:reuseIdentifier:), 3, 0);
+    r2 = DYMsg(cellForRowAtIndexPath, @selector(section));
+    r3 = DYMsg(cellForRowAtIndexPath, @selector(row));
+    r4 = DYMsg(self[DYVal(0x87da8c)[((r2 == 0) ? DYVal(0xbac ) : DYVal(0xba8))]], @selector(objectAtIndexedSubscript:), r3);
+    r5 = DYMsg(r4, @selector(mode));
+    r6 = DYMsg(r4, @selector(title));
+    r7 = DYMsg(r1, @selector(textLabel));
+    r8 = DYMsg(r7, @selector(setText:), r6);
+    r9 = DYMsg(objc_getClass("UIFont"), @selector(systemFontOfSize:weight:), r6, 0);
+    r10 = DYMsg(r1, @selector(textLabel));
+    r11 = DYMsg(r10, @selector(setFont:), r9);
+    r12 = DYMsg(r4, @selector(subtitle));
+    r13 = DYMsg(r1, @selector(detailTextLabel));
+    r14 = DYMsg(r13, @selector(setText:), r12);
+    r15 = DYMsg(objc_getClass("UIColor"), @selector(secondaryLabelColor));
+    r16 = DYMsg(r1, @selector(detailTextLabel));
+    r17 = DYMsg(r16, @selector(setTextColor:), r15);
+    r18 = DYMsg(r4, @selector(symbolName));
+    r19 = DYMsg(objc_getClass("UIImage"), @selector(systemImageNamed:), r18);
+    r20 = DYMsg(r1, @selector(imageView));
+    r21 = DYMsg(r20, @selector(setImage:), r19);
+    r22 = DYMsg(r4, @selector(accentColor));
+    r23 = DYMsg(r1, @selector(imageView));
+    r24 = DYMsg(r23, @selector(setTintColor:), r22);
+    r25 = DYMsg(r1, @selector(setAccessoryType:), ((r5 == self->_selectedMode) ? DYVal(3 ) : DYVal(0)));
     return r1;
 }
 
 // [0x171f34..0x171fec]
 - (void)tableView:(id)tableView didSelectRowAtIndexPath:(id)didSelectRowAtIndexPath {
     DYVal r1, r2, r3, r4, r5, r6, r7, r8, r9, r10;
-    r1 = [tableView deselectRowAtIndexPath:didSelectRowAtIndexPath animated:1];
-    r2 = [didSelectRowAtIndexPath section];
-    r3 = [didSelectRowAtIndexPath row];
-    r4 = [self[0x87da8c[((r2 == 0) ? 0xbac : 0xba8)]] objectAtIndexedSubscript:r3];
-    r5 = [(id)r4 mode];
+    r1 = DYMsg(tableView, @selector(deselectRowAtIndexPath:animated:), didSelectRowAtIndexPath, 1);
+    r2 = DYMsg(didSelectRowAtIndexPath, @selector(section));
+    r3 = DYMsg(didSelectRowAtIndexPath, @selector(row));
+    r4 = DYMsg(self[DYVal(0x87da8c)[((r2 == 0) ? DYVal(0xbac ) : DYVal(0xba8))]], @selector(objectAtIndexedSubscript:), r3);
+    r5 = DYMsg(r4, @selector(mode));
     self->_selectedMode = r5;
     if (!self->_onSelect) goto label_0x171fc0;
-    r6 = [(id)r4 mode];
+    r6 = DYMsg(r4, @selector(mode));
     r7 = (self->_onSelect[0x10])(self->_onSelect, r6, r3, 1);
-    r8 = [tableView reloadData];
-    r9 = [[UIImpactFeedbackGenerator alloc] initWithStyle:0];
-    r10 = [(id)r9 impactOccurred];
+    r8 = DYMsg(tableView, @selector(reloadData));
+    r9 = DYMsg(DYMsg(objc_getClass("UIImpactFeedbackGenerator"), @selector(alloc)), @selector(initWithStyle:), 0);
+    r10 = DYMsg(r9, @selector(impactOccurred));
     return;
 
 label_0x171fc0: ;
@@ -382,10 +382,5 @@ label_0x171fc0: ;
     return;
 }
 
-// [0x17204c..0x172078]
-- (void).cxx_destruct {
-    // Compiler-synthesized ARC ivar destructor (.cxx_destruct)
-    return;
-}
 
 @end

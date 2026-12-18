@@ -15,14 +15,14 @@
 // [0x4b0764..0x4b0784] // Refs: UISelectionFeedbackGenerator
 DYVal hook_or_fn_0x4b0764(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2;
-    r1 = [UISelectionFeedbackGenerator new];
-    r2 = [(id)r1 selectionChanged];
+    r1 = DYMsg(objc_getClass("UISelectionFeedbackGenerator"), @selector(new));
+    r2 = DYMsg(r1, @selector(selectionChanged));
     return r1;
 }
 
 // [0x4b0784..0x4b078c]
 DYVal hook_or_fn_0x4b0784(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
-    return [arg0[0x20] layoutSubviews];
+    return DYMsg(arg0[0x20], @selector(layoutSubviews));
 }
 
 // [0x4b078c..0x4b079c]
@@ -40,7 +40,7 @@ DYVal hook_or_fn_0x4b079c(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
 DYVal hook_or_fn_0x4b07bc(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1;
     DYVal local_0x8;
-    r1 = [UIColor colorWithDynamicProvider:&local_0x8];
+    r1 = DYMsg(objc_getClass("UIColor"), @selector(colorWithDynamicProvider:), &local_0x8);
     return r1;
 }
 
@@ -53,38 +53,38 @@ DYVal hook_or_fn_0x4b07bc(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4, r5, r6, r7, r8, r9, r10, r11, r12, r13, r14, r15, r16;
     DYVal r17, r18, r19, r20, r21, r22, r23, r24, r25, r26, r27, r28;
     double d1 = 0.0, d2 = 0.0, d3 = 0.0;
-    r1 = [super initWithFrame:CGRectMake(frame, d1, d2, d3)];
+    r1 = DYMsgSuper(self, class_getSuperclass(objc_getClass("DISegmentedPillControl")), @selector(initWithFrame:), CGRectMake(frame, d1, d2, d3));
     if (!r1) goto label_0x4b005c;
     r2 = hook_or_fn_0x4b07bc(0xeeeef0, 0x222226, frame);
-    r3 = [(id)r1 setBackgroundColor:r2];
-    r4 = [(id)r1 layer];
-    r5 = [(id)r4 setCornerRadius:9];
-    r6 = [(id)r1 layer];
-    r7 = [(id)r6 setCornerCurve:(*kCACornerCurveContinuous)];
-    r8 = [(id)r1 setClipsToBounds:0];
-    r9 = [NSMutableArray array];
-    r1->_buttons = r9;
-    r1->_enabled = 1;
-    r10 = [UIView new];
-    r1->_thumbView = r10;
+    r3 = DYMsg(r1, @selector(setBackgroundColor:), r2);
+    r4 = DYMsg(r1, @selector(layer));
+    r5 = DYMsg(r4, @selector(setCornerRadius:), 9);
+    r6 = DYMsg(r1, @selector(layer));
+    r7 = DYMsg(r6, @selector(setCornerCurve:), DYVal(kCACornerCurveContinuous));
+    r8 = DYMsg(r1, @selector(setClipsToBounds:), 0);
+    r9 = DYMsg(objc_getClass("NSMutableArray"), @selector(array));
+    ((DISegmentedPillControl *)(id)DYVal(r1))->_buttons = r9;
+    ((DISegmentedPillControl *)(id)DYVal(r1))->_enabled = 1;
+    r10 = DYMsg(objc_getClass("UIView"), @selector(new));
+    ((DISegmentedPillControl *)(id)DYVal(r1))->_thumbView = r10;
     r11 = hook_or_fn_0x4b07bc(16777215, 0x3a3a40, 0);
-    r12 = [r1->_thumbView setBackgroundColor:r11];
-    r13 = [r1->_thumbView layer];
-    r14 = [(id)r13 setCornerRadius:7];
-    r15 = [r1->_thumbView layer];
-    r16 = [(id)r15 setCornerCurve:(*kCACornerCurveContinuous)];
-    r17 = [UIColor blackColor];
-    r18 = [(id)r17 CGColor];
-    r19 = [r1->_thumbView layer];
-    r20 = [(id)r19 setShadowColor:r18];
-    r21 = [r1->_thumbView layer];
-    r22 = [(id)r21 setShadowOpacity:r18];
-    r23 = [r1->_thumbView layer];
-    r24 = [(id)r23 setShadowRadius:r18];
-    r25 = [r1->_thumbView layer];
-    r26 = [(id)r25 setShadowOffset:r18];
-    r27 = [r1->_thumbView setUserInteractionEnabled:0];
-    r28 = [(id)r1 addSubview:r1->_thumbView];
+    r12 = DYMsg(((DISegmentedPillControl *)(id)DYVal(r1))->_thumbView, @selector(setBackgroundColor:), r11);
+    r13 = DYMsg(((DISegmentedPillControl *)(id)DYVal(r1))->_thumbView, @selector(layer));
+    r14 = DYMsg(r13, @selector(setCornerRadius:), 7);
+    r15 = DYMsg(((DISegmentedPillControl *)(id)DYVal(r1))->_thumbView, @selector(layer));
+    r16 = DYMsg(r15, @selector(setCornerCurve:), DYVal(kCACornerCurveContinuous));
+    r17 = DYMsg(objc_getClass("UIColor"), @selector(blackColor));
+    r18 = DYMsg(r17, @selector(CGColor));
+    r19 = DYMsg(((DISegmentedPillControl *)(id)DYVal(r1))->_thumbView, @selector(layer));
+    r20 = DYMsg(r19, @selector(setShadowColor:), r18);
+    r21 = DYMsg(((DISegmentedPillControl *)(id)DYVal(r1))->_thumbView, @selector(layer));
+    r22 = DYMsg(r21, @selector(setShadowOpacity:), r18);
+    r23 = DYMsg(((DISegmentedPillControl *)(id)DYVal(r1))->_thumbView, @selector(layer));
+    r24 = DYMsg(r23, @selector(setShadowRadius:), r18);
+    r25 = DYMsg(((DISegmentedPillControl *)(id)DYVal(r1))->_thumbView, @selector(layer));
+    r26 = DYMsg(r25, @selector(setShadowOffset:), r18);
+    r27 = DYMsg(((DISegmentedPillControl *)(id)DYVal(r1))->_thumbView, @selector(setUserInteractionEnabled:), 0);
+    r28 = DYMsg(r1, @selector(addSubview:), ((DISegmentedPillControl *)(id)DYVal(r1))->_thumbView);
 
 label_0x4b005c: ;
     return r1;
@@ -97,49 +97,49 @@ label_0x4b005c: ;
     DYVal local_0x0, local_0x48;
     DYVal stack_chk_guard, v8;
     self->_enabled = enabled;
-    r1 = [self setUserInteractionEnabled:enabled];
-    r2 = [self setAlpha:0.42];
-    r3 = [self options];
-    r4 = [(id)r3 isEqualToArray:options];
+    r1 = DYMsg(self, @selector(setUserInteractionEnabled:), enabled);
+    r2 = DYMsg(self, @selector(setAlpha:), 0.42);
+    r3 = DYMsg(self, @selector(options));
+    r4 = DYMsg(r3, @selector(isEqualToArray:), options);
     if (!(r4 & 1)) goto label_0x4b00f4;
     r5 = options.count;
     if (!r5) goto label_0x4b01f0;
     r6 = options.count;
     goto label_0x4b01f4;
     r7 = options.copy;
-    r8 = [self setOptions:r7];
-    r9 = [self buttons];
-    r10 = [(id)r9 countByEnumeratingWithState:&local_0x0 objects:&local_0x48 count:16];
+    r8 = DYMsg(self, @selector(setOptions:), r7);
+    r9 = DYMsg(self, @selector(buttons));
+    r10 = DYMsg(r9, @selector(countByEnumeratingWithState:objects:count:), &local_0x0, &local_0x48, 16);
     if (!r10) goto label_0x4b014c;
 
 label_0x4b0120: ;
-    if ((*v8) == (*(((r6 - 1) < selectedIndex) ? (r6 - 1) : selectedIndex))) goto label_0x4b0130;
-    r11 = DY_SDK_CALL(objc_enumerationMutation, r9);
-    r12 = [(*v8)[0] removeFromSuperview];
+    if ((*DYVal(v8)) == (*(((r6 - 1) < selectedIndex) ? (r6 - 1) : selectedIndex))) goto label_0x4b0130;
+    r11 = DYCallSDK(objc_enumerationMutation, r9);
+    r12 = DYMsg((*DYVal(v8))[0], @selector(removeFromSuperview));
     if ((0 + 1) < r10) goto label_0x4b0124;
-    r13 = [(id)r9 countByEnumeratingWithState:&local_0x0 objects:&local_0x48 count:16];
+    r13 = DYMsg(r9, @selector(countByEnumeratingWithState:objects:count:), &local_0x0, &local_0x48, 16);
     if (r13) goto label_0x4b0120;
-    r14 = [self buttons];
-    r15 = [(id)r14 removeAllObjects];
+    r14 = DYMsg(self, @selector(buttons));
+    r15 = DYMsg(r14, @selector(removeAllObjects));
     r16 = options.count;
     if (0 >= r16) goto label_0x4b00d4;
-    r17 = [UIButton buttonWithType:0];
-    r18 = [(id)r17 setTag:0];
-    r19 = [options objectAtIndexedSubscript:0];
-    r20 = [(id)r17 setTitle:r19 forState:0];
-    r21 = [(id)r17 addTarget:self action:@selector(handleSegmentTap:) forControlEvents:64];
-    r22 = [self addSubview:r17];
-    r23 = [self buttons];
-    r24 = [(id)r23 addObject:r17];
+    r17 = DYMsg(objc_getClass("UIButton"), @selector(buttonWithType:), 0);
+    r18 = DYMsg(r17, @selector(setTag:), 0);
+    r19 = DYMsg(options, @selector(objectAtIndexedSubscript:), 0);
+    r20 = DYMsg(r17, @selector(setTitle:forState:), r19, 0);
+    r21 = DYMsg(r17, @selector(addTarget:action:forControlEvents:), self, @selector(handleSegmentTap:), 64);
+    r22 = DYMsg(self, @selector(addSubview:), r17);
+    r23 = DYMsg(self, @selector(buttons));
+    r24 = DYMsg(r23, @selector(addObject:), r17);
     goto label_0x4b0178;
 
 label_0x4b01f0: ;
 
 label_0x4b01f4: ;
     self->_selectedIndex = v8;
-    r25 = [self updateTitleStyles];
-    r26 = [self setNeedsLayout];
-    if ((*stack_chk_guard) != v8) goto label_0x4b0220;
+    r25 = DYMsg(self, @selector(updateTitleStyles));
+    r26 = DYMsg(self, @selector(setNeedsLayout));
+    if (stack_chk_guard != v8) goto label_0x4b0220;
     return;
 
 label_0x4b0220: ;
@@ -159,22 +159,22 @@ label_0x4b0178: ;
     DYVal v3;
 
 label_0x4b024c: ;
-    r1 = [self buttons];
-    r2 = [(id)r1 count];
+    r1 = DYMsg(self, @selector(buttons));
+    r2 = DYMsg(r1, @selector(count));
     if (0 >= r2) goto label_0x4b0304;
-    r3 = [self selectedIndex];
-    r4 = [self buttons];
-    r5 = [(id)r4 objectAtIndexedSubscript:0];
-    r6 = [UIFont systemFontOfSize:0 weight:v3];
-    r7 = [(id)r5 titleLabel];
-    r8 = [(id)r7 setFont:r6];
+    r3 = DYMsg(self, @selector(selectedIndex));
+    r4 = DYMsg(self, @selector(buttons));
+    r5 = DYMsg(r4, @selector(objectAtIndexedSubscript:), 0);
+    r6 = DYMsg(objc_getClass("UIFont"), @selector(systemFontOfSize:weight:), 0, v3);
+    r7 = DYMsg(r5, @selector(titleLabel));
+    r8 = DYMsg(r7, @selector(setFont:), r6);
     if (0 != r3) goto label_0x4b02e4;
     r9 = hook_or_fn_0x4b078c(r6, r6);
     goto label_0x4b02f0;
 
 label_0x4b02e4: ;
     r10 = hook_or_fn_0x4b079c();
-    r11 = [(id)r5 setTitleColor:r10 forState:0];
+    r11 = DYMsg(r5, @selector(setTitleColor:forState:), r10, 0);
     goto label_0x4b024c;
 
 label_0x4b0304: ;
@@ -189,28 +189,28 @@ label_0x4b02f0: ;
     DYVal r1, r2, r3, r4, r5, r6, r7, r8, r9;
     DYVal local_0x10, local_0x50, local_0x58, local_0x60;
     DYVal stack_chk_guard, v2, v3, v8;
-    r1 = [self options];
-    r2 = [(id)r1 count];
+    r1 = DYMsg(self, @selector(options));
+    r2 = DYMsg(r1, @selector(count));
     if (!r2) goto label_0x4b0470;
-    r3 = [self options];
-    r4 = [(id)r3 countByEnumeratingWithState:&local_0x10 objects:&local_0x60 count:16];
+    r3 = DYMsg(self, @selector(options));
+    r4 = DYMsg(r3, @selector(countByEnumeratingWithState:objects:count:), &local_0x10, &local_0x60, 16);
     if (!r4) goto label_0x4b043c;
 
 label_0x4b03b0: ;
-    if ((*v8) == (*0x4041000000000000)) goto label_0x4b03c0;
-    r5 = DY_SDK_CALL(objc_enumerationMutation, r3);
+    if ((*DYVal(v8)) == ((*DYVal(0x4041000000000000)))) goto label_0x4b03c0;
+    r5 = DYCallSDK(objc_enumerationMutation, r3);
 
 label_0x4b03c0: ;
-    r6 = [UIFont systemFontOfSize:v2 weight:v3];
-    r7 = [NSDictionary dictionaryWithObjects:&local_0x58 forKeys:&local_0x50 count:1];
-    r8 = [v8[0] sizeWithAttributes:r7];
+    r6 = DYMsg(objc_getClass("UIFont"), @selector(systemFontOfSize:weight:), v2, v3);
+    r7 = DYMsg(objc_getClass("NSDictionary"), @selector(dictionaryWithObjects:forKeys:count:), &local_0x58, &local_0x50, 1);
+    r8 = DYMsg(v8[0], @selector(sizeWithAttributes:), r7);
     if ((0 + 1) < r4) goto label_0x4b03b4;
-    r9 = [(id)r3 countByEnumeratingWithState:&local_0x10 objects:&local_0x60 count:16];
+    r9 = DYMsg(r3, @selector(countByEnumeratingWithState:objects:count:), &local_0x10, &local_0x60, 16);
     if (r9) goto label_0x4b03b0;
     goto label_0x4b0474;
 
 label_0x4b0470: ;
-    if ((*stack_chk_guard) != v8) goto label_0x4b0490;
+    if (stack_chk_guard != v8) goto label_0x4b0490;
     return 0.0;
 
 label_0x4b0490: ;
@@ -225,24 +225,24 @@ label_0x4b0474: ;
 - (void)layoutSubviews {
     DYVal r1, r2, r3, r4, r5, r6, r7, r8, r9, r10, r11, r12, r13;
     double d0 = 0.0, d2 = 0.0, d3 = 0.0;
-    r1 = [super layoutSubviews];
-    r2 = [self buttons];
-    r3 = [(id)r2 count];
+    r1 = DYMsgSuper(self, class_getSuperclass(objc_getClass("DISegmentedPillControl")), @selector(layoutSubviews));
+    r2 = DYMsg(self, @selector(buttons));
+    r3 = DYMsg(r2, @selector(count));
     if (!r3) goto label_0x4b0588;
-    r4 = [self bounds];
-    r5 = DY_SDK_CALL(CGRectGetWidth, r4, @selector(layoutSubviews));
-    r6 = [self bounds];
-    r7 = DY_SDK_CALL(CGRectGetHeight, r6, @selector(layoutSubviews));
+    r4 = DYMsg(self, @selector(bounds));
+    r5 = DYCallSDK(CGRectGetWidth, r4, @selector(layoutSubviews));
+    r6 = DYMsg(self, @selector(bounds));
+    r7 = DYCallSDK(CGRectGetHeight, r6, @selector(layoutSubviews));
 
 label_0x4b0504: ;
     if (r3 == 0) goto label_0x4b0554;
-    r8 = [self buttons];
-    r9 = [(id)r8 objectAtIndexedSubscript:0];
-    r10 = [(id)r9 setFrame:CGRectMake(d0, 2, d2, d3)];
+    r8 = DYMsg(self, @selector(buttons));
+    r9 = DYMsg(r8, @selector(objectAtIndexedSubscript:), 0);
+    r10 = DYMsg(r9, @selector(setFrame:), CGRectMake(d0, 2, d2, d3));
     goto label_0x4b0504;
-    r11 = [self selectedIndex];
-    r12 = [self thumbView];
-    r13 = [(id)r12 setFrame:CGRectMake(d0, 2, d2, d3)];
+    r11 = DYMsg(self, @selector(selectedIndex));
+    r12 = DYMsg(self, @selector(thumbView));
+    r13 = DYMsg(r12, @selector(setFrame:), CGRectMake(d0, 2, d2, d3));
 
 label_0x4b0588: ;
     return;
@@ -256,18 +256,18 @@ label_0x4b0554: ;
     DYVal r1, r2, r3, r4, r5, r6, r7, r8;
     DYVal local_0x8;
     DYVal v5, v6, v7;
-    r1 = [self enabled];
+    r1 = DYMsg(self, @selector(enabled));
     if (!r1) goto label_0x4b0658;
-    r2 = [handleSegmentTap tag];
-    r3 = [self selectedIndex];
+    r2 = DYMsg(handleSegmentTap, @selector(tag));
+    r3 = DYMsg(self, @selector(selectedIndex));
     if (r2 == r3) goto label_0x4b0658;
     self->_selectedIndex = r2;
     r4 = hook_or_fn_0x4b0764(r3, handleSegmentTap);
-    r5 = [self updateTitleStyles];
-    r6 = [UIView animateWithDuration:6 delay:&local_0x8 usingSpringWithDamping:0 initialSpringVelocity:v5 options:v6 animations:v7 completion:0x5c0000];
-    r7 = [self onSelect];
+    r5 = DYMsg(self, @selector(updateTitleStyles));
+    r6 = DYMsg(objc_getClass("UIView"), @selector(animateWithDuration:delay:usingSpringWithDamping:initialSpringVelocity:options:animations:completion:), 6, &local_0x8, 0, v5, v6, v7, 0x5c0000);
+    r7 = DYMsg(self, @selector(onSelect));
     if (!r7) goto label_0x4b0658;
-    r8 = [self onSelect];
+    r8 = DYMsg(self, @selector(onSelect));
     (r8[0x10])(r8, r2, 6, &local_0x8);
     return;
     return;
@@ -342,10 +342,5 @@ label_0x4b0658: ;
     return;
 }
 
-// [0x4b0734..0x4b0764]
-- (void).cxx_destruct {
-    // Compiler-synthesized ARC ivar destructor (.cxx_destruct)
-    return;
-}
 
 @end

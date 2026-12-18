@@ -14,7 +14,7 @@
 // [0x3e6c98..0x3e6cbc]
 DYVal hook_or_fn_0x3e6c98(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1;
-    r1 = [arg0[0x20] new];
+    r1 = DYMsg(arg0[0x20], @selector(new));
     g_data_0x88fa18 = r1;
     return g_data_0x88fa18;
 }
@@ -67,10 +67,5 @@ DYVal hook_or_fn_0x3e6c98(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     return;
 }
 
-// [0x3e6ce4..0x3e6d00]
-- (void).cxx_destruct {
-    // Compiler-synthesized ARC ivar destructor (.cxx_destruct)
-    return;
-}
 
 @end

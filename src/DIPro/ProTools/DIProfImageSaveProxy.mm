@@ -15,7 +15,7 @@
 // [0x4270f8..0x42711c]
 DYVal hook_or_fn_0x4270f8(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal v8, v9;
-    return hook_or_fn_0x42711c(v8, ((v9 == 0) ? @"已保存头像到相册" : @"保存失败，请检查相册权限"), arg2, arg3);
+    return hook_or_fn_0x42711c(v8, ((v9 == 0) ? DYVal(@"已保存头像到相册" ) : DYVal(@"保存失败，请检查相册权限")), arg2, arg3);
 }
 
 // [0x42711c..0x427478] // Refs: UIColor, UIFont, UILabel, UIView
@@ -28,59 +28,59 @@ DYVal hook_or_fn_0x42711c(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal v30, v5, v6, v7;
     double d2 = 0.0, d8 = 0.0;
     if (!arg0) goto label_0x427458;
-    r1 = [(id)arg1 length];
+    r1 = DYMsg(arg1, @selector(length));
     if (!r1) goto label_0x427458;
     r2 = hook_or_fn_0x45f0b4(0, 0, v30, arg3);
-    r3 = [[UIVisualEffectView alloc] initWithEffect:r2];
-    r4 = [(id)r3 layer];
-    r5 = [(id)r4 setCornerRadius:26.5];
-    r6 = [(id)r3 layer];
-    r7 = [(id)r6 setCornerCurve:(*kCACornerCurveContinuous)];
-    r8 = [(id)r3 setClipsToBounds:1];
-    r9 = [(id)r3 layer];
-    r10 = [(id)r9 setBorderWidth:0.5];
-    r11 = [UIColor colorWithWhite:1 alpha:arg3];
-    r12 = [(id)r11 CGColor];
-    r13 = [(id)r3 layer];
-    r14 = [(id)r13 setBorderColor:r12];
-    r15 = [UIView new];
-    r16 = [UIColor clearColor];
-    r17 = [(id)r15 setBackgroundColor:r16];
-    r18 = [UIColor blackColor];
-    r19 = [(id)r18 CGColor];
-    r20 = [(id)r15 layer];
-    r21 = [(id)r20 setShadowColor:r19];
-    r22 = [(id)r15 layer];
-    r23 = [(id)r22 setShadowOpacity:r19];
-    r24 = [(id)r15 layer];
-    r25 = [(id)r24 setShadowRadius:r19];
-    r26 = [(id)r15 layer];
-    r27 = [(id)r26 setShadowOffset:r19];
-    r28 = [(id)r15 addSubview:r3];
-    r29 = [UILabel new];
-    r30 = [(id)r29 setText:arg1];
-    r31 = [UIFont systemFontOfSize:arg1 weight:arg3];
-    r32 = [(id)r29 setFont:r31];
-    r33 = [UIColor colorWithDynamicProvider:__global_block_0x427560];
-    r34 = [(id)r29 setTextColor:r33];
-    r35 = [(id)r29 setTextAlignment:1];
-    r36 = [(id)r3 contentView];
-    r37 = [(id)r36 addSubview:r29];
-    r38 = [(id)r29 sizeThatFits:r29];
-    r39 = [(id)arg0 bounds];
-    r40 = DY_SDK_CALL(CGRectGetWidth, r39, 0, r29, arg3);
-    r41 = [(id)arg0 bounds];
-    r42 = DY_SDK_CALL(CGRectGetHeight, r41, 0, r29, arg3);
-    r43 = [(id)r15 setFrame:CGRectMake((((240 + 38) - d8) + -53), ((((240 + 38) - d8) + -53) * 0.5), d2, 53)];
-    r44 = [(id)r15 bounds];
-    r45 = [(id)r3 setFrame:CGRectMake((((240 + 38) - d8) + -53), ((((240 + 38) - d8) + -53) * 0.5), d2, 53)];
-    r46 = [(id)r3 bounds];
-    r47 = [(id)r29 setFrame:CGRectMake((((240 + 38) - d8) + -53), ((((240 + 38) - d8) + -53) * 0.5), d2, 53)];
-    r48 = [(id)r15 setAlpha:0.0];
-    r49 = DY_SDK_CALL(CGAffineTransformMakeScale, r48, 0, r29, arg3);
-    r50 = [(id)r15 setTransform:&local_0x50];
-    r51 = [(id)arg0 addSubview:r15];
-    r52 = [UIView animateWithDuration:0 delay:&local_0x28 usingSpringWithDamping:&local_0x0 initialSpringVelocity:v5 options:v6 animations:v7 completion:0x5c0000];
+    r3 = DYMsg(DYMsg(objc_getClass("UIVisualEffectView"), @selector(alloc)), @selector(initWithEffect:), r2);
+    r4 = DYMsg(r3, @selector(layer));
+    r5 = DYMsg(r4, @selector(setCornerRadius:), 26.5);
+    r6 = DYMsg(r3, @selector(layer));
+    r7 = DYMsg(r6, @selector(setCornerCurve:), DYVal(kCACornerCurveContinuous));
+    r8 = DYMsg(r3, @selector(setClipsToBounds:), 1);
+    r9 = DYMsg(r3, @selector(layer));
+    r10 = DYMsg(r9, @selector(setBorderWidth:), 0.5);
+    r11 = DYMsg(objc_getClass("UIColor"), @selector(colorWithWhite:alpha:), 1, arg3);
+    r12 = DYMsg(r11, @selector(CGColor));
+    r13 = DYMsg(r3, @selector(layer));
+    r14 = DYMsg(r13, @selector(setBorderColor:), r12);
+    r15 = DYMsg(objc_getClass("UIView"), @selector(new));
+    r16 = DYMsg(objc_getClass("UIColor"), @selector(clearColor));
+    r17 = DYMsg(r15, @selector(setBackgroundColor:), r16);
+    r18 = DYMsg(objc_getClass("UIColor"), @selector(blackColor));
+    r19 = DYMsg(r18, @selector(CGColor));
+    r20 = DYMsg(r15, @selector(layer));
+    r21 = DYMsg(r20, @selector(setShadowColor:), r19);
+    r22 = DYMsg(r15, @selector(layer));
+    r23 = DYMsg(r22, @selector(setShadowOpacity:), r19);
+    r24 = DYMsg(r15, @selector(layer));
+    r25 = DYMsg(r24, @selector(setShadowRadius:), r19);
+    r26 = DYMsg(r15, @selector(layer));
+    r27 = DYMsg(r26, @selector(setShadowOffset:), r19);
+    r28 = DYMsg(r15, @selector(addSubview:), r3);
+    r29 = DYMsg(objc_getClass("UILabel"), @selector(new));
+    r30 = DYMsg(r29, @selector(setText:), arg1);
+    r31 = DYMsg(objc_getClass("UIFont"), @selector(systemFontOfSize:weight:), arg1, arg3);
+    r32 = DYMsg(r29, @selector(setFont:), r31);
+    r33 = DYMsg(objc_getClass("UIColor"), @selector(colorWithDynamicProvider:), __global_block_0x427560);
+    r34 = DYMsg(r29, @selector(setTextColor:), r33);
+    r35 = DYMsg(r29, @selector(setTextAlignment:), 1);
+    r36 = DYMsg(r3, @selector(contentView));
+    r37 = DYMsg(r36, @selector(addSubview:), r29);
+    r38 = DYMsg(r29, @selector(sizeThatFits:), r29);
+    r39 = DYMsg(arg0, @selector(bounds));
+    r40 = DYCallSDK(CGRectGetWidth, r39, 0, r29, arg3);
+    r41 = DYMsg(arg0, @selector(bounds));
+    r42 = DYCallSDK(CGRectGetHeight, r41, 0, r29, arg3);
+    r43 = DYMsg(r15, @selector(setFrame:), CGRectMake((((240 + 38) - d8) + -53), ((((240 + 38) - d8) + -53) * 0.5), d2, 53));
+    r44 = DYMsg(r15, @selector(bounds));
+    r45 = DYMsg(r3, @selector(setFrame:), CGRectMake((((240 + 38) - d8) + -53), ((((240 + 38) - d8) + -53) * 0.5), d2, 53));
+    r46 = DYMsg(r3, @selector(bounds));
+    r47 = DYMsg(r29, @selector(setFrame:), CGRectMake((((240 + 38) - d8) + -53), ((((240 + 38) - d8) + -53) * 0.5), d2, 53));
+    r48 = DYMsg(r15, @selector(setAlpha:), 0.0);
+    r49 = DYCallSDK(CGAffineTransformMakeScale, r48, 0, r29, arg3);
+    r50 = DYMsg(r15, @selector(setTransform:), &local_0x50);
+    r51 = DYMsg(arg0, @selector(addSubview:), r15);
+    r52 = DYMsg(objc_getClass("UIView"), @selector(animateWithDuration:delay:usingSpringWithDamping:initialSpringVelocity:options:animations:completion:), 0, &local_0x28, &local_0x0, v5, v6, v7, 0x5c0000);
     return v30;
 
 label_0x427458: ;
@@ -96,13 +96,13 @@ label_0x427458: ;
     DYVal r1, r2, r3, r4, r5;
     DYVal local_0x0;
     DYVal v30;
-    r1 = [self window];
+    r1 = DYMsg(self, @selector(window));
     if (!r1) goto label_0x427068;
     goto label_0x42708c;
-    r2 = UIApplication.sharedApplication;
-    r3 = [(id)r2 keyWindow];
-    r4 = DY_SDK_CALL(dispatch_async, dispatch_main_q, &local_0x0, v30, didFinishSavingWithError);
-    r5 = DY_SDK_CALL(objc_setAssociatedObject, self, 0, 1);
+    r2 = objc_getClass("UIApplication").sharedApplication;
+    r3 = DYMsg(r2, @selector(keyWindow));
+    r4 = DYCallSDK(dispatch_async, dispatch_main_q, &local_0x0, v30, didFinishSavingWithError);
+    r5 = DYCallSDK(objc_setAssociatedObject, self, 0, 1);
     return;
 
 label_0x427068: ;
@@ -121,10 +121,5 @@ label_0x42708c: ;
     return;
 }
 
-// [0x4270f4..0x4270f8]
-- (void).cxx_destruct {
-    // Compiler-synthesized ARC ivar destructor (.cxx_destruct)
-    return;
-}
 
 @end

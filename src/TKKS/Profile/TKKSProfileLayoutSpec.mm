@@ -15,7 +15,7 @@
 DYVal hook_or_fn_0x170960(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1;
     DYVal local_0x0;
-    r1 = [arg0[0x20] setTransform:&local_0x0];
+    r1 = DYMsg(arg0[0x20], @selector(setTransform:), &local_0x0);
     return r1;
 }
 
@@ -353,10 +353,5 @@ DYVal hook_or_fn_0x170960(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     return;
 }
 
-// [0x170aec..0x170b34]
-- (void).cxx_destruct {
-    // Compiler-synthesized ARC ivar destructor (.cxx_destruct)
-    return;
-}
 
 @end

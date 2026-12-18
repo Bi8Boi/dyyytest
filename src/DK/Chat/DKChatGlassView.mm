@@ -21,7 +21,7 @@
 // [0x4dbc9c..0x4dbcc8]
 - (void)applyEffect:(id)applyEffect {
     DYVal r1;
-    r1 = [super setEffect:applyEffect];
+    r1 = DYMsgSuper(self, class_getSuperclass(objc_getClass("DKChatGlassView")), @selector(setEffect:), applyEffect);
     return;
 }
 

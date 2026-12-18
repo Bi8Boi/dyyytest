@@ -17,10 +17,10 @@ DYVal hook_or_fn_0x1d22f0(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4, r5;
     DYVal local_0x0, local_0x30;
     DYVal v5, v6;
-    r1 = [(id)*(arg0 + 0x38) resignFirstResponder];
-    r2 = [arg0[0x20] view];
-    r3 = [(id)r2 setUserInteractionEnabled:0];
-    r4 = [UIView animateWithDuration:0 delay:&local_0x30 options:&local_0x0 animations:v5 completion:v6];
+    r1 = DYMsg(*(arg0 + 0x38), @selector(resignFirstResponder));
+    r2 = DYMsg(arg0[0x20], @selector(view));
+    r3 = DYMsg(r2, @selector(setUserInteractionEnabled:), 0);
+    r4 = DYMsg(objc_getClass("UIView"), @selector(animateWithDuration:delay:options:animations:completion:), 0, &local_0x30, &local_0x0, v5, v6);
     return arg1;
     r5 = __Unwind_Resume(arg1, (arg0 + 0x40), 0, &local_0x30);
     return (DYVal)DYVal();
@@ -30,9 +30,9 @@ DYVal hook_or_fn_0x1d22f0(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
 DYVal hook_or_fn_0x1d2394(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2;
     DYVal local_0x0;
-    r1 = [(id)*(arg0 + 0x30) text];
+    r1 = DYMsg(*(arg0 + 0x30), @selector(text));
     r2 = (*(arg0 + 0x30)[0x10])(*(arg0 + 0x30), &local_0x0, arg2, arg3);
-    return ((r1 == 0) ? @"" : r1);
+    return ((r1 == 0) ? DYVal(@"" ) : DYVal(r1));
 }
 
 // [0x1d241c..0x1d2424]
@@ -52,7 +52,7 @@ DYVal hook_or_fn_0x1d242c(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2;
     DYVal local_0x30, local_0x8;
     DYVal v5, v6, v7;
-    r1 = [UIView animateWithDuration:arg2 delay:&local_0x30 usingSpringWithDamping:&local_0x8 initialSpringVelocity:v5 options:v6 animations:v7 completion:0x5c0000];
+    r1 = DYMsg(objc_getClass("UIView"), @selector(animateWithDuration:delay:usingSpringWithDamping:initialSpringVelocity:options:animations:completion:), arg2, &local_0x30, &local_0x8, v5, v6, v7, 0x5c0000);
     return arg0[0x20];
     r2 = __Unwind_Resume(arg0[0x20], (arg0 + 0x30), arg2, &local_0x30);
     return (DYVal)DYVal();
@@ -62,16 +62,16 @@ DYVal hook_or_fn_0x1d242c(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
 DYVal hook_or_fn_0x1d24dc(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3;
     DYVal local_0x0;
-    r1 = [arg0[0x20] setAlpha:1];
-    r2 = [arg0[0x28] setAlpha:1];
-    r3 = [arg0[0x28] setTransform:&local_0x0];
+    r1 = DYMsg(arg0[0x20], @selector(setAlpha:), 1);
+    r2 = DYMsg(arg0[0x28], @selector(setAlpha:), 1);
+    r3 = DYMsg(arg0[0x28], @selector(setTransform:), &local_0x0);
     return r3;
 }
 
 // [0x1d2508..0x1d2528]
 DYVal hook_or_fn_0x1d2508(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1;
-    r1 = [(id)*(arg0 + 0x20) becomeFirstResponder];
+    r1 = DYMsg(*(arg0 + 0x20), @selector(becomeFirstResponder));
     return *(arg0 + 0x20);
 }
 
@@ -87,7 +87,7 @@ DYVal hook_or_fn_0x1d254c(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2;
     r1 = __Block_object_assign((arg0 + 0x20), arg1[0x20], 7, arg3);
     r2 = __Block_object_assign((arg0 + 0x28), arg1[0x28], 7, arg3);
-    return DY_SDK_CALL(objc_copyWeak, (arg0 + 0x30), (arg1 + 0x30), 7, arg3);
+    return DYCallSDK(objc_copyWeak, (arg0 + 0x30), (arg1 + 0x30), 7, arg3);
 }
 
 // [0x1d256c..0x1d2580]
@@ -102,24 +102,24 @@ label_0x1d257c: ;
 
 // [0x1d2580..0x1d25a8]
 DYVal hook_or_fn_0x1d2580(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
-    return DY_SDK_CALL(objc_copyWeak, (arg0 + 0x40), (arg1 + 0x40), arg2, arg3);
+    return DYCallSDK(objc_copyWeak, (arg0 + 0x40), (arg1 + 0x40), arg2, arg3);
 }
 
 // [0x1d25a8..0x1d25dc]
 DYVal hook_or_fn_0x1d25a8(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4;
     DYVal local_0x0;
-    r1 = [arg0[0x20] setAlpha:0.0];
-    r2 = [arg0[0x28] setAlpha:0.0];
-    r3 = DY_SDK_CALL(CGAffineTransformMakeScale, r2, arg1, arg2, arg3);
-    r4 = [arg0[0x28] setTransform:&local_0x0];
+    r1 = DYMsg(arg0[0x20], @selector(setAlpha:), 0.0);
+    r2 = DYMsg(arg0[0x28], @selector(setAlpha:), 0.0);
+    r3 = DYCallSDK(CGAffineTransformMakeScale, r2, arg1, arg2, arg3);
+    r4 = DYMsg(arg0[0x28], @selector(setTransform:), &local_0x0);
     return r4;
 }
 
 // [0x1d25dc..0x1d2604]
 DYVal hook_or_fn_0x1d25dc(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1;
-    r1 = [(id)*(arg0 + 0x28) dismissViewControllerAnimated:0 completion:arg0[0x20]];
+    r1 = DYMsg(*(arg0 + 0x28), @selector(dismissViewControllerAnimated:completion:), 0, arg0[0x20]);
     return *(arg0 + 0x28);
 }
 
@@ -127,7 +127,7 @@ DYVal hook_or_fn_0x1d25dc(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
 DYVal hook_or_fn_0x1d2604(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1;
     DYVal local_0x8;
-    r1 = [UIColor colorWithDynamicProvider:&local_0x8];
+    r1 = DYMsg(objc_getClass("UIColor"), @selector(colorWithDynamicProvider:), &local_0x8);
     return r1;
 }
 
@@ -138,54 +138,54 @@ DYVal hook_or_fn_0x1d2648(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r33, r34, r35;
     DYVal local_0x8;
     DYVal v0;
-    r1 = [UIButton buttonWithType:1];
-    r2 = [(id)arg1 title];
-    r3 = [(id)r1 setTitle:((r2 == 0) ? @"确定" : r2) forState:0];
-    r4 = [(id)r1 titleLabel];
-    r5 = [(id)r4 setLineBreakMode:4];
-    r6 = [(id)r1 layer];
-    r7 = [(id)r6 setCornerRadius:13];
-    r8 = [(id)r1 layer];
-    r9 = [(id)r8 setCornerCurve:(*kCACornerCurveContinuous)];
-    r10 = [(id)arg1 style];
+    r1 = DYMsg(objc_getClass("UIButton"), @selector(buttonWithType:), 1);
+    r2 = DYMsg(arg1, @selector(title));
+    r3 = DYMsg(r1, @selector(setTitle:forState:), ((r2 == 0) ? DYVal(@"确定" ) : DYVal(r2)), 0);
+    r4 = DYMsg(r1, @selector(titleLabel));
+    r5 = DYMsg(r4, @selector(setLineBreakMode:), 4);
+    r6 = DYMsg(r1, @selector(layer));
+    r7 = DYMsg(r6, @selector(setCornerRadius:), 13);
+    r8 = DYMsg(r1, @selector(layer));
+    r9 = DYMsg(r8, @selector(setCornerCurve:), DYVal(kCACornerCurveContinuous));
+    r10 = DYMsg(arg1, @selector(style));
     if (!r10) goto label_0x1d275c;
-    r11 = [(id)arg1 style];
+    r11 = DYMsg(arg1, @selector(style));
     if (r11 != 2) goto label_0x1d2790;
-    r12 = [arg0[0x40] coralDanger];
-    r13 = [(id)r12 colorWithAlphaComponent:(*kCACornerCurveContinuous)];
-    r14 = [(id)r1 setBackgroundColor:r13];
-    r15 = [arg0[0x40] coralDanger];
+    r12 = DYMsg(arg0[0x40], @selector(coralDanger));
+    r13 = DYMsg(r12, @selector(colorWithAlphaComponent:), DYVal(kCACornerCurveContinuous));
+    r14 = DYMsg(r1, @selector(setBackgroundColor:), r13);
+    r15 = DYMsg(arg0[0x40], @selector(coralDanger));
     goto label_0x1d27f4;
 
 label_0x1d275c: ;
-    r16 = [arg0[0x40] monoAccentBg];
-    r17 = [(id)r1 setBackgroundColor:r16];
-    r18 = [arg0[0x40] monoAccentFg];
+    r16 = DYMsg(arg0[0x40], @selector(monoAccentBg));
+    r17 = DYMsg(r1, @selector(setBackgroundColor:), r16);
+    r18 = DYMsg(arg0[0x40], @selector(monoAccentFg));
     goto label_0x1d27d4;
-    r19 = [(id)arg1 style];
-    r20 = [arg0[0x40] monoSoftBg];
-    r21 = [(id)r1 setBackgroundColor:r20];
+    r19 = DYMsg(arg1, @selector(style));
+    r20 = DYMsg(arg0[0x40], @selector(monoSoftBg));
+    r21 = DYMsg(r1, @selector(setBackgroundColor:), r20);
     if (r19 != 1) goto label_0x1d27dc;
-    r22 = [arg0[0x40] primaryText];
+    r22 = DYMsg(arg0[0x40], @selector(primaryText));
 
 label_0x1d27d4: ;
     goto label_0x1d27f4;
 
 label_0x1d27dc: ;
-    r23 = [(id)v0 secondaryText];
+    r23 = DYMsg(v0, @selector(secondaryText));
 
 label_0x1d27f4: ;
-    r24 = [(id)r1 setTitleColor:r23 forState:0];
-    r25 = [UIFont systemFontOfSize:r23 weight:0];
-    r26 = [(id)r1 titleLabel];
-    r27 = [(id)r26 setFont:r25];
-    r28 = [(id)r1 heightAnchor];
-    r29 = [(id)r28 constraintEqualToConstant:r25];
-    r30 = [(id)r29 setActive:1];
-    r31 = [(id)arg1 handler];
-    r32 = [(id)r31 copy];
-    r33 = [UIAction actionWithHandler:&local_0x8];
-    r34 = [(id)r1 addAction:r33 forControlEvents:64];
+    r24 = DYMsg(r1, @selector(setTitleColor:forState:), r23, 0);
+    r25 = DYMsg(objc_getClass("UIFont"), @selector(systemFontOfSize:weight:), r23, 0);
+    r26 = DYMsg(r1, @selector(titleLabel));
+    r27 = DYMsg(r26, @selector(setFont:), r25);
+    r28 = DYMsg(r1, @selector(heightAnchor));
+    r29 = DYMsg(r28, @selector(constraintEqualToConstant:), r25);
+    r30 = DYMsg(r29, @selector(setActive:), 1);
+    r31 = DYMsg(arg1, @selector(handler));
+    r32 = DYMsg(r31, @selector(copy));
+    r33 = DYMsg(UIAction, @selector(actionWithHandler:), &local_0x8);
+    r34 = DYMsg(r1, @selector(addAction:forControlEvents:), r33, 64);
     return r1;
     r35 = __Unwind_Resume(r1, (arg0 + 0x38), r33, 64);
 
@@ -198,9 +198,9 @@ DYVal hook_or_fn_0x1d2940(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4;
     DYVal local_0x0, local_0x30;
     DYVal v5, v6;
-    r1 = [arg0[0x20] view];
-    r2 = [(id)r1 setUserInteractionEnabled:0];
-    r3 = [UIView animateWithDuration:0 delay:&local_0x30 options:&local_0x0 animations:v5 completion:v6];
+    r1 = DYMsg(arg0[0x20], @selector(view));
+    r2 = DYMsg(r1, @selector(setUserInteractionEnabled:), 0);
+    r3 = DYMsg(objc_getClass("UIView"), @selector(animateWithDuration:delay:options:animations:completion:), 0, &local_0x30, &local_0x0, v5, v6);
     return arg1;
     r4 = __Unwind_Resume(arg1, (arg0 + 0x40), 0, &local_0x30);
     return (DYVal)DYVal();
@@ -211,7 +211,7 @@ DYVal hook_or_fn_0x1d29d8(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1;
     DYVal local_0x0;
     DYVal v5, v6, v7;
-    r1 = [UIView animateWithDuration:arg2 delay:&local_0x0 usingSpringWithDamping:0 initialSpringVelocity:v5 options:v6 animations:v7 completion:0x5c0000];
+    r1 = DYMsg(objc_getClass("UIView"), @selector(animateWithDuration:delay:usingSpringWithDamping:initialSpringVelocity:options:animations:completion:), arg2, &local_0x0, 0, v5, v6, v7, 0x5c0000);
     return arg0[0x20];
 }
 
@@ -219,9 +219,9 @@ DYVal hook_or_fn_0x1d29d8(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
 DYVal hook_or_fn_0x1d2a5c(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3;
     DYVal local_0x0;
-    r1 = [arg0[0x20] setAlpha:1];
-    r2 = [arg0[0x28] setAlpha:1];
-    r3 = [arg0[0x28] setTransform:&local_0x0];
+    r1 = DYMsg(arg0[0x20], @selector(setAlpha:), 1);
+    r2 = DYMsg(arg0[0x28], @selector(setAlpha:), 1);
+    r3 = DYMsg(arg0[0x28], @selector(setTransform:), &local_0x0);
     return r3;
 }
 
@@ -229,10 +229,10 @@ DYVal hook_or_fn_0x1d2a5c(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
 DYVal hook_or_fn_0x1d2a88(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4;
     DYVal local_0x0;
-    r1 = [arg0[0x20] setAlpha:0.0];
-    r2 = [arg0[0x28] setAlpha:0.0];
-    r3 = DY_SDK_CALL(CGAffineTransformMakeScale, r2, arg1, arg2, arg3);
-    r4 = [arg0[0x28] setTransform:&local_0x0];
+    r1 = DYMsg(arg0[0x20], @selector(setAlpha:), 0.0);
+    r2 = DYMsg(arg0[0x28], @selector(setAlpha:), 0.0);
+    r3 = DYCallSDK(CGAffineTransformMakeScale, r2, arg1, arg2, arg3);
+    r4 = DYMsg(arg0[0x28], @selector(setTransform:), &local_0x0);
     return r4;
 }
 
@@ -240,7 +240,7 @@ DYVal hook_or_fn_0x1d2a88(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
 DYVal hook_or_fn_0x1d2abc(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1;
     DYVal local_0x8;
-    r1 = [(id)*(arg0 + 0x28) dismissViewControllerAnimated:0 completion:&local_0x8];
+    r1 = DYMsg(*(arg0 + 0x28), @selector(dismissViewControllerAnimated:completion:), 0, &local_0x8);
     return arg0[0x20];
 }
 
@@ -259,9 +259,9 @@ DYVal hook_or_fn_0x1d2b1c(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4;
     DYVal local_0x0, local_0x30;
     DYVal v5, v6;
-    r1 = [arg0[0x20] view];
-    r2 = [(id)r1 setUserInteractionEnabled:0];
-    r3 = [UIView animateWithDuration:0 delay:&local_0x30 options:&local_0x0 animations:v5 completion:v6];
+    r1 = DYMsg(arg0[0x20], @selector(view));
+    r2 = DYMsg(r1, @selector(setUserInteractionEnabled:), 0);
+    r3 = DYMsg(objc_getClass("UIView"), @selector(animateWithDuration:delay:options:animations:completion:), 0, &local_0x30, &local_0x0, v5, v6);
     return arg1;
     r4 = __Unwind_Resume(arg1, (arg0 + 0x40), 0, &local_0x30);
     return (DYVal)DYVal();
@@ -271,10 +271,10 @@ DYVal hook_or_fn_0x1d2b1c(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
 DYVal hook_or_fn_0x1d2bb4(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4;
     DYVal local_0x0;
-    r1 = [arg0[0x20] setAlpha:0.0];
-    r2 = [arg0[0x28] setAlpha:0.0];
-    r3 = DY_SDK_CALL(CGAffineTransformMakeScale, r2, arg1, arg2, arg3);
-    r4 = [arg0[0x28] setTransform:&local_0x0];
+    r1 = DYMsg(arg0[0x20], @selector(setAlpha:), 0.0);
+    r2 = DYMsg(arg0[0x28], @selector(setAlpha:), 0.0);
+    r3 = DYCallSDK(CGAffineTransformMakeScale, r2, arg1, arg2, arg3);
+    r4 = DYMsg(arg0[0x28], @selector(setTransform:), &local_0x0);
     return r4;
 }
 
@@ -282,7 +282,7 @@ DYVal hook_or_fn_0x1d2bb4(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
 DYVal hook_or_fn_0x1d2be8(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1;
     DYVal local_0x8;
-    r1 = [(id)*(arg0 + 0x28) dismissViewControllerAnimated:0 completion:&local_0x8];
+    r1 = DYMsg(*(arg0 + 0x28), @selector(dismissViewControllerAnimated:completion:), 0, &local_0x8);
     return arg0[0x20];
 }
 
@@ -300,8 +300,8 @@ label_0x1d2c44: ;
 DYVal hook_or_fn_0x1d2c48(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2;
     DYVal v4, v5;
-    r1 = [(id)arg1 userInterfaceStyle];
-    r2 = [UIColor colorWithRed:arg2 green:arg3 blue:v4 alpha:v5];
+    r1 = DYMsg(arg1, @selector(userInterfaceStyle));
+    r2 = DYMsg(objc_getClass("UIColor"), @selector(colorWithRed:green:blue:alpha:), arg2, arg3, v4, v5);
     return r2;
 }
 
@@ -325,60 +325,60 @@ DYVal hook_or_fn_0x1d2d50(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal v0, v2;
     if (arg0[0x28][0x8][0x18] != 1) goto label_0x1d2e14;
     if (arg0[0x50] != 1) goto label_0x1d2ed0;
-    r1 = [DAITheme primaryText];
-    r2 = [DAITheme amberSymbol:@"checkmark.circle.fill" tint:r1];
-    r3 = [(id)*(arg0 + 0x38) setImage:r2];
-    r4 = [DAITheme monoSoftBg];
-    r5 = [(id)*(arg0 + 0x40) setBackgroundColor:r4];
-    r6 = [DAITheme primaryText];
+    r1 = DYMsg(objc_getClass("DAITheme"), @selector(primaryText));
+    r2 = DYMsg(objc_getClass("DAITheme"), @selector(amberSymbol:tint:), @"checkmark.circle.fill", r1);
+    r3 = DYMsg(*(arg0 + 0x38), @selector(setImage:), r2);
+    r4 = DYMsg(objc_getClass("DAITheme"), @selector(monoSoftBg));
+    r5 = DYMsg(*(arg0 + 0x40), @selector(setBackgroundColor:), r4);
+    r6 = DYMsg(objc_getClass("DAITheme"), @selector(primaryText));
     goto label_0x1d2fac;
 
 label_0x1d2e14: ;
-    r7 = [DAITheme secondaryText];
-    r8 = [DAITheme amberSymbol:@"circle" tint:r7];
-    r9 = [(id)*(arg0 + 0x38) setImage:r8];
+    r7 = DYMsg(objc_getClass("DAITheme"), @selector(secondaryText));
+    r8 = DYMsg(objc_getClass("DAITheme"), @selector(amberSymbol:tint:), @"circle", r7);
+    r9 = DYMsg(*(arg0 + 0x38), @selector(setImage:), r8);
     if (arg0[0x50] != 1) goto label_0x1d2f58;
-    r10 = [DAITheme monoSoftBg];
-    r11 = [(id)*(arg0 + 0x40) setBackgroundColor:r10];
-    r12 = [DAITheme cardBorder];
-    r13 = [(id)r12 CGColor];
-    r14 = [(id)*(arg0 + 0x40) layer];
-    r15 = [(id)r14 setBorderColor:r13];
+    r10 = DYMsg(objc_getClass("DAITheme"), @selector(monoSoftBg));
+    r11 = DYMsg(*(arg0 + 0x40), @selector(setBackgroundColor:), r10);
+    r12 = DYMsg(objc_getClass("DAITheme"), @selector(cardBorder));
+    r13 = DYMsg(r12, @selector(CGColor));
+    r14 = DYMsg(*(arg0 + 0x40), @selector(layer));
+    r15 = DYMsg(r14, @selector(setBorderColor:), r13);
     goto label_0x1d2fe0;
 
 label_0x1d2ed0: ;
-    r16 = [(id)v0 amberAccent];
-    r17 = [(id)r12 amberSymbol:@"checkmark.circle.fill" tint:r16];
-    r18 = [(id)*(arg0 + 0x38) setImage:r17];
-    r19 = [r13[0xd08] amberSoftBg];
-    r20 = [(id)*(arg0 + 0x40) setBackgroundColor:r19];
-    r21 = [r13[0xd08] amberAccent];
+    r16 = DYMsg(v0, @selector(amberAccent));
+    r17 = DYMsg(r12, @selector(amberSymbol:tint:), @"checkmark.circle.fill", r16);
+    r18 = DYMsg(*(arg0 + 0x38), @selector(setImage:), r17);
+    r19 = DYMsg(r13[0xd08], @selector(amberSoftBg));
+    r20 = DYMsg(*(arg0 + 0x40), @selector(setBackgroundColor:), r19);
+    r21 = DYMsg(r13[0xd08], @selector(amberAccent));
     goto label_0x1d2fac;
 
 label_0x1d2f58: ;
-    r22 = [(id)v0 coralDanger];
-    r23 = [(id)r22 colorWithAlphaComponent:v2];
-    r24 = [(id)*(arg0 + 0x40) setBackgroundColor:r23];
-    r25 = [r13[0xd08] coralDanger];
+    r22 = DYMsg(v0, @selector(coralDanger));
+    r23 = DYMsg(r22, @selector(colorWithAlphaComponent:), v2);
+    r24 = DYMsg(*(arg0 + 0x40), @selector(setBackgroundColor:), r23);
+    r25 = DYMsg(r13[0xd08], @selector(coralDanger));
 
 label_0x1d2fac: ;
-    r26 = [(id)v0 colorWithAlphaComponent:v2];
-    r27 = [(id)r26 CGColor];
-    r28 = [(id)*(arg0 + 0x40) layer];
-    r29 = [(id)r28 setBorderColor:r27];
+    r26 = DYMsg(v0, @selector(colorWithAlphaComponent:), v2);
+    r27 = DYMsg(r26, @selector(CGColor));
+    r28 = DYMsg(*(arg0 + 0x40), @selector(layer));
+    r29 = DYMsg(r28, @selector(setBorderColor:), r27);
     if (arg0[0x30][0x8][0x18] <= 0) goto label_0x1d3004;
     goto label_0x1d300c;
-    r30 = [(id)*(arg0 + 0x48) setEnabled:r27];
-    r31 = [(id)*(arg0 + 0x48) setAlpha:0.38];
+    r30 = DYMsg(*(arg0 + 0x48), @selector(setEnabled:), r27);
+    r31 = DYMsg(*(arg0 + 0x48), @selector(setAlpha:), 0.38);
     if (arg0[0x30][0x8][0x18] < 1) goto label_0x1d308c;
-    r32 = [NSString stringWithFormat:@"请先仔细阅读 (%lds)"];
-    r33 = [(id)*(arg0 + 0x48) setTitle:r32 forState:0];
+    r32 = DYMsg(objc_getClass("NSString"), @selector(stringWithFormat:), @"请先仔细阅读 (%lds)");
+    r33 = DYMsg(*(arg0 + 0x48), @selector(setTitle:forState:), r32, 0);
     goto label_0x1d30c8;
     if (!(r32[0x28][0x8][0x18] & 1)) goto label_0x1d30a8;
     goto label_0x1d30c4;
 
 label_0x1d30a8: ;
-    r34 = [(id)*(r32 + 0x48) setTitle:((r32[0x50] != 0) ? @"请先勾选上方确认" : @"请先勾选上方免责承诺") forState:0];
+    r34 = DYMsg(*(r32 + 0x48), @selector(setTitle:forState:), ((r32[0x50] != 0) ? DYVal(@"请先勾选上方确认" ) : DYVal(@"请先勾选上方免责承诺")), 0);
 
 label_0x1d30c8: ;
     return *(r32 + 0x48);
@@ -428,19 +428,14 @@ label_0x1d30c4: ;
     return;
 }
 
-// [0x1d2cd4..0x1d2cf0]
-- (void).cxx_destruct {
-    // Compiler-synthesized ARC ivar destructor (.cxx_destruct)
-    return;
-}
 
 // [0x1d2cf0..0x1d2d48]
 + (id)actionWithTitle:(id)title style:(NSInteger)style handler:(id /* block */)handler {
     DYVal r1, r2, r3, r4;
-    r1 = [self new];
-    r2 = [(id)r1 setTitle:((title == 0) ? @"" : title)];
-    r3 = [(id)r1 setStyle:style];
-    r4 = [(id)r1 setHandler:handler];
+    r1 = DYMsg(self, @selector(new));
+    r2 = DYMsg(r1, @selector(setTitle:), ((title == 0) ? DYVal(@"" ) : DYVal(title)));
+    r3 = DYMsg(r1, @selector(setStyle:), style);
+    r4 = DYMsg(r1, @selector(setHandler:), handler);
     return r1;
 }
 

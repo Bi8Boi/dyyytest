@@ -29,10 +29,10 @@ label_0x4509dc: ;
 // [0x4509e8..0x450a44] // Refs: NSUserDefaults
 DYVal hook_or_fn_0x4509e8(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3;
-    r1 = NSUserDefaults.standardUserDefaults;
-    r2 = [(id)r1 objectForKey:arg0];
+    r1 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r2 = DYMsg(r1, @selector(objectForKey:), arg0);
     if (!r2) goto label_0x450a30;
-    r3 = [(id)r1 boolForKey:arg0];
+    r3 = DYMsg(r1, @selector(boolForKey:), arg0);
     return r3;
 
 label_0x450a30: ;
@@ -46,36 +46,36 @@ label_0x450a30: ;
 // [0x450a44..0x450aa0]
 - (void)touchesBegan:(id)touchesBegan withEvent:(id)withEvent {
     DYVal r1, r2, r3;
-    r1 = [super touchesBegan:touchesBegan withEvent:withEvent];
-    r2 = [self nextResponder];
-    r3 = [(id)r2 touchesBegan:touchesBegan withEvent:withEvent];
+    r1 = DYMsgSuper(self, class_getSuperclass(objc_getClass("DIInsTouchForwardingGlassView")), @selector(touchesBegan:withEvent:), touchesBegan, withEvent);
+    r2 = DYMsg(self, @selector(nextResponder));
+    r3 = DYMsg(r2, @selector(touchesBegan:withEvent:), touchesBegan, withEvent);
     return;
 }
 
 // [0x450aa0..0x450afc]
 - (void)touchesMoved:(id)touchesMoved withEvent:(id)withEvent {
     DYVal r1, r2, r3;
-    r1 = [super touchesMoved:touchesMoved withEvent:withEvent];
-    r2 = [self nextResponder];
-    r3 = [(id)r2 touchesMoved:touchesMoved withEvent:withEvent];
+    r1 = DYMsgSuper(self, class_getSuperclass(objc_getClass("DIInsTouchForwardingGlassView")), @selector(touchesMoved:withEvent:), touchesMoved, withEvent);
+    r2 = DYMsg(self, @selector(nextResponder));
+    r3 = DYMsg(r2, @selector(touchesMoved:withEvent:), touchesMoved, withEvent);
     return;
 }
 
 // [0x450afc..0x450b58]
 - (void)touchesEnded:(id)touchesEnded withEvent:(id)withEvent {
     DYVal r1, r2, r3;
-    r1 = [super touchesEnded:touchesEnded withEvent:withEvent];
-    r2 = [self nextResponder];
-    r3 = [(id)r2 touchesEnded:touchesEnded withEvent:withEvent];
+    r1 = DYMsgSuper(self, class_getSuperclass(objc_getClass("DIInsTouchForwardingGlassView")), @selector(touchesEnded:withEvent:), touchesEnded, withEvent);
+    r2 = DYMsg(self, @selector(nextResponder));
+    r3 = DYMsg(r2, @selector(touchesEnded:withEvent:), touchesEnded, withEvent);
     return;
 }
 
 // [0x450b58..0x450bb4]
 - (void)touchesCancelled:(id)touchesCancelled withEvent:(id)withEvent {
     DYVal r1, r2, r3;
-    r1 = [super touchesCancelled:touchesCancelled withEvent:withEvent];
-    r2 = [self nextResponder];
-    r3 = [(id)r2 touchesCancelled:touchesCancelled withEvent:withEvent];
+    r1 = DYMsgSuper(self, class_getSuperclass(objc_getClass("DIInsTouchForwardingGlassView")), @selector(touchesCancelled:withEvent:), touchesCancelled, withEvent);
+    r2 = DYMsg(self, @selector(nextResponder));
+    r3 = DYMsg(r2, @selector(touchesCancelled:withEvent:), touchesCancelled, withEvent);
     return;
 }
 

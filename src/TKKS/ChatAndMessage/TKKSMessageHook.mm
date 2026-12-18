@@ -15,7 +15,7 @@
 // [0x0a79e4..0x0a7a0c] // GlobalBlock struct @ 0x73c4d8 | Refs: TKKSMessageCoordinator
 DYVal __global_block_invoke_0x0a79e4(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1;
-    r1 = [[TKKSMessageCoordinator alloc] init];
+    r1 = DYMsg(DYMsg(objc_getClass("TKKSMessageCoordinator"), @selector(alloc)), @selector(init));
     g_data_0x88d008 = r1;
     return g_data_0x88d008;
 }
@@ -25,8 +25,8 @@ DYVal hook_or_fn_0x0a9900(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2;
     if (!arg0[0x20][0x8][0x18]) goto label_0x0a9920;
     return (arg0[0x20][0x8][0x18])(arg1, arg0[0x28], arg2, arg3);
-    r1 = [TKKSMessageCoordinator shared];
-    r2 = [(id)r1 setPlusButtonComponent:arg1];
+    r1 = DYMsg(objc_getClass("TKKSMessageCoordinator"), @selector(shared));
+    r2 = DYMsg(r1, @selector(setPlusButtonComponent:), arg1);
     return arg1;
 
 label_0x0a9920: ;
@@ -39,13 +39,13 @@ DYVal hook_or_fn_0x0a9948(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal v0, v2;
     if (!arg0[0x20][0x8][0x18]) goto label_0x0a996c;
     return (arg0[0x20][0x8][0x18])(arg1, arg0[0x28], arg2, arg3);
-    r1 = [TKKSMessageCoordinator shared];
+    r1 = DYMsg(objc_getClass("TKKSMessageCoordinator"), @selector(shared));
     if (arg0[0x30] != 1) goto label_0x0a9998;
-    r2 = [(id)r1 setSearchComponent:arg1];
+    r2 = DYMsg(r1, @selector(setSearchComponent:), arg1);
     goto label_0x0a999c;
 
 label_0x0a9998: ;
-    r3 = [(id)v0 setSearchButtonComponent:v2];
+    r3 = DYMsg(v0, @selector(setSearchButtonComponent:), v2);
     return arg1;
 
 label_0x0a996c: ;
@@ -58,8 +58,8 @@ DYVal hook_or_fn_0x0a99b0(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2;
     if (!arg0[0x20][0x8][0x18]) goto label_0x0a99cc;
     return (arg0[0x20][0x8][0x18])(arg1, arg0[0x28], arg2, arg3);
-    r1 = [TKKSMessageCoordinator shared];
-    r2 = [(id)r1 setSideBarComponent:arg1];
+    r1 = DYMsg(objc_getClass("TKKSMessageCoordinator"), @selector(shared));
+    r2 = DYMsg(r1, @selector(setSideBarComponent:), arg1);
     return arg1;
 
 label_0x0a99cc: ;
@@ -72,9 +72,9 @@ DYVal hook_or_fn_0x0a99f4(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal local_0x8;
     if (!arg0[0x20][0x8][0x18]) goto label_0x0a9a18;
     return (arg0[0x20][0x8][0x18])(arg1, arg0[0x28], arg2, arg3);
-    r1 = [TKKSMessageCoordinator shared];
-    r2 = [(id)r1 setInteractComponent:arg1];
-    r3 = DY_SDK_CALL(dispatch_async, dispatch_main_q, &local_0x8, arg1, arg3);
+    r1 = DYMsg(objc_getClass("TKKSMessageCoordinator"), @selector(shared));
+    r2 = DYMsg(r1, @selector(setInteractComponent:), arg1);
+    r3 = DYCallSDK(dispatch_async, dispatch_main_q, &local_0x8, arg1, arg3);
     return arg1;
 
 label_0x0a9a18: ;
@@ -83,7 +83,7 @@ label_0x0a9a18: ;
 
 // [0x0a9a60..0x0a9a6c]
 DYVal hook_or_fn_0x0a9a60(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
-    return [arg0[0x20] refreshInteractEntryBadgeFromChats:0];
+    return DYMsg(arg0[0x20], @selector(refreshInteractEntryBadgeFromChats:), 0);
 }
 
 // [0x0a9a6c..0x0a9acc] // Refs: TKKSMessageCoordinator
@@ -91,10 +91,10 @@ DYVal hook_or_fn_0x0a9a6c(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4;
     if (!arg0[0x20][0x8][0x18]) goto label_0x0a9a8c;
     return (arg0[0x20][0x8][0x18])(arg1, arg0[0x28], arg2, arg3);
-    r1 = [TKKSMessageCoordinator shared];
-    r2 = [(id)r1 setSkylightDataComponent:arg1];
-    r3 = [TKKSMessageCoordinator shared];
-    r4 = [(id)r3 scheduleSyncSkylight];
+    r1 = DYMsg(objc_getClass("TKKSMessageCoordinator"), @selector(shared));
+    r2 = DYMsg(r1, @selector(setSkylightDataComponent:), arg1);
+    r3 = DYMsg(objc_getClass("TKKSMessageCoordinator"), @selector(shared));
+    r4 = DYMsg(r3, @selector(scheduleSyncSkylight));
     return arg1;
 
 label_0x0a9a8c: ;
@@ -106,10 +106,10 @@ DYVal hook_or_fn_0x0a9acc(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4;
     if (!arg0[0x20][0x8][0x18]) goto label_0x0a9aec;
     return (arg0[0x20][0x8][0x18])(arg1, arg0[0x28], arg2, arg3);
-    r1 = [TKKSMessageCoordinator shared];
-    r2 = [(id)r1 setSkylightDataComponent:arg1];
-    r3 = [TKKSMessageCoordinator shared];
-    r4 = [(id)r3 scheduleSyncSkylight];
+    r1 = DYMsg(objc_getClass("TKKSMessageCoordinator"), @selector(shared));
+    r2 = DYMsg(r1, @selector(setSkylightDataComponent:), arg1);
+    r3 = DYMsg(objc_getClass("TKKSMessageCoordinator"), @selector(shared));
+    r4 = DYMsg(r3, @selector(scheduleSyncSkylight));
     return arg1;
 
 label_0x0a9aec: ;
@@ -121,10 +121,10 @@ DYVal hook_or_fn_0x0a9b2c(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4;
     if (!arg0[0x20][0x8][0x18]) goto label_0x0a9b4c;
     return (arg0[0x20][0x8][0x18])(arg1, arg0[0x28], arg2, arg3);
-    r1 = [TKKSMessageCoordinator shared];
-    r2 = [(id)r1 setSkylightDataComponent:arg1];
-    r3 = [TKKSMessageCoordinator shared];
-    r4 = [(id)r3 scheduleSyncSkylight];
+    r1 = DYMsg(objc_getClass("TKKSMessageCoordinator"), @selector(shared));
+    r2 = DYMsg(r1, @selector(setSkylightDataComponent:), arg1);
+    r3 = DYMsg(objc_getClass("TKKSMessageCoordinator"), @selector(shared));
+    r4 = DYMsg(r3, @selector(scheduleSyncSkylight));
     return arg1;
 
 label_0x0a9b4c: ;
@@ -136,8 +136,8 @@ DYVal hook_or_fn_0x0a9b8c(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3;
     if (!arg0[0x20][0x8][0x18]) goto label_0x0a9ba8;
     r1 = (arg0[0x20][0x8][0x18])(arg1, arg0[0x28], arg2, arg3);
-    r2 = [TKKSMessageCoordinator shared];
-    r3 = [(id)r2 scheduleSyncSkylight];
+    r2 = DYMsg(objc_getClass("TKKSMessageCoordinator"), @selector(shared));
+    r3 = DYMsg(r2, @selector(scheduleSyncSkylight));
     return r2;
 
 label_0x0a9ba8: ;
@@ -149,8 +149,8 @@ DYVal hook_or_fn_0x0a9bc8(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3;
     if (!arg0[0x20][0x8][0x18]) goto label_0x0a9be4;
     r1 = (arg0[0x20][0x8][0x18])(arg1, arg0[0x28], arg2, arg3);
-    r2 = [TKKSMessageCoordinator shared];
-    r3 = [(id)r2 scheduleSyncSkylight];
+    r2 = DYMsg(objc_getClass("TKKSMessageCoordinator"), @selector(shared));
+    r3 = DYMsg(r2, @selector(scheduleSyncSkylight));
     return r2;
 
 label_0x0a9be4: ;
@@ -162,8 +162,8 @@ DYVal hook_or_fn_0x0a9c04(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3;
     if (!arg0[0x20][0x8][0x18]) goto label_0x0a9c20;
     r1 = (arg0[0x20][0x8][0x18])(arg1, arg0[0x28], arg2, arg3);
-    r2 = [TKKSMessageCoordinator shared];
-    r3 = [(id)r2 scheduleSyncSkylight];
+    r2 = DYMsg(objc_getClass("TKKSMessageCoordinator"), @selector(shared));
+    r3 = DYMsg(r2, @selector(scheduleSyncSkylight));
     return r2;
 
 label_0x0a9c20: ;
@@ -178,8 +178,8 @@ DYVal hook_or_fn_0x0a9c40(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
 
 label_0x0a9c64: ;
     if (!arg2) goto label_0x0a9c84;
-    r1 = [TKKSMessageCoordinator shared];
-    r2 = [(id)r1 scheduleSyncSkylight];
+    r1 = DYMsg(objc_getClass("TKKSMessageCoordinator"), @selector(shared));
+    r2 = DYMsg(r1, @selector(scheduleSyncSkylight));
     return arg1;
 
 label_0x0a9c84: ;
@@ -191,8 +191,8 @@ DYVal hook_or_fn_0x0a9c94(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3;
     if (!arg0[0x20][0x8][0x18]) goto label_0x0a9cb0;
     r1 = (arg0[0x20][0x8][0x18])(arg1, arg0[0x28], arg2, arg3);
-    r2 = [TKKSMessageCoordinator shared];
-    r3 = [(id)r2 scheduleSyncSkylight];
+    r2 = DYMsg(objc_getClass("TKKSMessageCoordinator"), @selector(shared));
+    r3 = DYMsg(r2, @selector(scheduleSyncSkylight));
     return r2;
 
 label_0x0a9cb0: ;
@@ -205,9 +205,9 @@ DYVal hook_or_fn_0x0a9cd0(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal local_0x38, local_0x8;
     if (!arg0[0x20][0x8][0x18]) goto label_0x0a9d04;
     return (arg0[0x20][0x8][0x18])(arg1, arg0[0x28], arg2, arg3);
-    r1 = [TKKSMessageCoordinator shared];
+    r1 = DYMsg(objc_getClass("TKKSMessageCoordinator"), @selector(shared));
     *&local_0x38 = /* weak */ arg1;
-    r2 = DY_SDK_CALL(dispatch_async, dispatch_main_q, &local_0x8, arg2, arg3);
+    r2 = DYCallSDK(dispatch_async, dispatch_main_q, &local_0x8, arg2, arg3);
     return arg1;
 
 label_0x0a9d04: ;
@@ -219,10 +219,10 @@ DYVal hook_or_fn_0x0a9d6c(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4;
     if (!arg0[0x20][0x8][0x18]) goto label_0x0a9d8c;
     return (arg0[0x20][0x8][0x18])(arg1, arg0[0x28], arg2, arg3);
-    r1 = [TKKSMessageCoordinator shared];
-    r2 = [(id)r1 setSkylightViewComponent:arg1];
-    r3 = [TKKSMessageCoordinator shared];
-    r4 = [(id)r3 scheduleSyncSkylight];
+    r1 = DYMsg(objc_getClass("TKKSMessageCoordinator"), @selector(shared));
+    r2 = DYMsg(r1, @selector(setSkylightViewComponent:), arg1);
+    r3 = DYMsg(objc_getClass("TKKSMessageCoordinator"), @selector(shared));
+    r4 = DYMsg(r3, @selector(scheduleSyncSkylight));
     return arg1;
 
 label_0x0a9d8c: ;
@@ -234,8 +234,8 @@ DYVal hook_or_fn_0x0a9dcc(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2;
     if (!arg0[0x20][0x8][0x18]) goto label_0x0a9dec;
     return (arg0[0x20][0x8][0x18])(arg1, arg0[0x28], arg2, arg3);
-    r1 = [TKKSMessageCoordinator shared];
-    r2 = [(id)r1 setSkylightInteractComponent:arg1];
+    r1 = DYMsg(objc_getClass("TKKSMessageCoordinator"), @selector(shared));
+    r2 = DYMsg(r1, @selector(setSkylightInteractComponent:), arg1);
     return arg1;
 
 label_0x0a9dec: ;
@@ -247,10 +247,10 @@ DYVal hook_or_fn_0x0a9e14(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4;
     if (!arg0[0x20][0x8][0x18]) goto label_0x0a9e34;
     return (arg0[0x20][0x8][0x18])(arg1, arg0[0x28], arg2, arg3);
-    r1 = [TKKSMessageCoordinator shared];
-    r2 = [(id)r1 setSkylightMomentComponent:arg1];
-    r3 = [TKKSMessageCoordinator shared];
-    r4 = [(id)r3 scheduleSyncSkylight];
+    r1 = DYMsg(objc_getClass("TKKSMessageCoordinator"), @selector(shared));
+    r2 = DYMsg(r1, @selector(setSkylightMomentComponent:), arg1);
+    r3 = DYMsg(objc_getClass("TKKSMessageCoordinator"), @selector(shared));
+    r4 = DYMsg(r3, @selector(scheduleSyncSkylight));
     return arg1;
 
 label_0x0a9e34: ;
@@ -260,16 +260,16 @@ label_0x0a9e34: ;
 // [0x0a9e74..0x0a9eec] // Refs: TKKSMessageCoordinator
 DYVal hook_or_fn_0x0a9e74(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4, r5, r6;
-    r1 = [TKKSMessageCoordinator shared];
-    r2 = [(id)r1 shouldSuppressNativeSkylightAutoRefresh:arg1];
+    r1 = DYMsg(objc_getClass("TKKSMessageCoordinator"), @selector(shared));
+    r2 = DYMsg(r1, @selector(shouldSuppressNativeSkylightAutoRefresh:), arg1);
     if (!r2) goto label_0x0a9ec4;
-    r3 = DY_SDK_CALL(CACurrentMediaTime, r2, arg1, arg1, arg3);
-    r4 = [(id)r1 setNativeSkylightLockUntil:arg1];
-    r5 = [(id)r1 restoreNativeSkylightOffsetIfNeeded];
+    r3 = DYCallSDK(CACurrentMediaTime, r2, arg1, arg1, arg3);
+    r4 = DYMsg(r1, @selector(setNativeSkylightLockUntil:), arg1);
+    r5 = DYMsg(r1, @selector(restoreNativeSkylightOffsetIfNeeded));
     goto label_0x0a9edc;
     if (!arg0[0x20][0x8][0x18]) goto label_0x0a9ed4;
     return (arg0[0x20][0x8][0x18])(arg1, arg0[0x28], arg1, arg3);
-    r6 = [(id)r1 handleNativeSkylightView:arg1];
+    r6 = DYMsg(r1, @selector(handleNativeSkylightView:), arg1);
     return arg1;
 
 label_0x0a9ec4: ;
@@ -281,13 +281,13 @@ label_0x0a9edc: ;
 // [0x0a9eec..0x0a9f68] // Refs: TKKSMessageCoordinator
 DYVal hook_or_fn_0x0a9eec(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4, r5;
-    r1 = [TKKSMessageCoordinator shared];
+    r1 = DYMsg(objc_getClass("TKKSMessageCoordinator"), @selector(shared));
     if ((arg2 & 1)) goto label_0x0a9f48;
-    r2 = [(id)r1 shouldSuppressNativeSkylightAutoRefresh:arg1];
+    r2 = DYMsg(r1, @selector(shouldSuppressNativeSkylightAutoRefresh:), arg1);
     if (!r2) goto label_0x0a9f48;
-    r3 = DY_SDK_CALL(CACurrentMediaTime, r2, arg1, arg1, arg3);
-    r4 = [(id)r1 setNativeSkylightLockUntil:arg1];
-    r5 = [(id)r1 restoreNativeSkylightOffsetIfNeeded];
+    r3 = DYCallSDK(CACurrentMediaTime, r2, arg1, arg1, arg3);
+    r4 = DYMsg(r1, @selector(setNativeSkylightLockUntil:), arg1);
+    r5 = DYMsg(r1, @selector(restoreNativeSkylightOffsetIfNeeded));
     goto label_0x0a9f58;
     if (!arg0[0x20][0x8][0x18]) goto label_0x0a9f58;
     return (arg0[0x20][0x8][0x18])(arg1, arg0[0x28], arg2, arg3);
@@ -301,8 +301,8 @@ label_0x0a9f58: ;
 // [0x0a9f68..0x0a9fc8] // Refs: TKKSMessageCoordinator
 DYVal hook_or_fn_0x0a9f68(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3;
-    r1 = [TKKSMessageCoordinator shared];
-    r2 = [(id)r1 shouldBlockProgrammaticSkylightScroll:arg1 targetOffset:arg3];
+    r1 = DYMsg(objc_getClass("TKKSMessageCoordinator"), @selector(shared));
+    r2 = DYMsg(r1, @selector(shouldBlockProgrammaticSkylightScroll:targetOffset:), arg1, arg3);
     if ((r2 & 1)) goto label_0x0a9fb8;
     if (!arg0[0x20][0x8][0x18]) goto label_0x0a9fb8;
     r3 = (arg0[0x20][0x8][0x18])(arg1, arg0[0x28], arg1, arg3);
@@ -315,8 +315,8 @@ label_0x0a9fb8: ;
 // [0x0a9fc8..0x0aa030] // Refs: TKKSMessageCoordinator
 DYVal hook_or_fn_0x0a9fc8(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3;
-    r1 = [TKKSMessageCoordinator shared];
-    r2 = [(id)r1 shouldBlockProgrammaticSkylightScroll:arg1 targetOffset:arg3];
+    r1 = DYMsg(objc_getClass("TKKSMessageCoordinator"), @selector(shared));
+    r2 = DYMsg(r1, @selector(shouldBlockProgrammaticSkylightScroll:targetOffset:), arg1, arg3);
     if ((r2 & 1)) goto label_0x0aa020;
     if (!arg0[0x20][0x8][0x18]) goto label_0x0aa020;
     r3 = (arg0[0x20][0x8][0x18])(arg1, arg0[0x28], arg2, arg3);
@@ -329,12 +329,12 @@ label_0x0aa020: ;
 // [0x0aa030..0x0aa0b0] // Refs: TKKSMessageCoordinator
 DYVal hook_or_fn_0x0aa030(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4, r5;
-    r1 = [TKKSMessageCoordinator shared];
-    r2 = [(id)r1 isManagedNativeSkylightCollectionView:arg1];
+    r1 = DYMsg(objc_getClass("TKKSMessageCoordinator"), @selector(shared));
+    r2 = DYMsg(r1, @selector(isManagedNativeSkylightCollectionView:), arg1);
     if (!r2) goto label_0x0aa088;
-    r3 = [(id)r1 nativeSkylightRestoring];
+    r3 = DYMsg(r1, @selector(nativeSkylightRestoring));
     if ((r3 & 1)) goto label_0x0aa088;
-    r4 = [(id)r1 nativeSkylightAllowRefresh];
+    r4 = DYMsg(r1, @selector(nativeSkylightAllowRefresh));
     if (!r4) goto label_0x0aa09c;
     if (!arg0[0x20][0x8][0x18]) goto label_0x0aa09c;
     r5 = (arg0[0x20][0x8][0x18])(arg1, arg0[0x28], arg2, arg3);
@@ -352,10 +352,10 @@ DYVal hook_or_fn_0x0aa0b0(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     return (arg0[0x20][0x8][0x18])(arg1, arg0[0x28], arg2, arg3);
 
 label_0x0aa0cc: ;
-    r1 = [(id)arg1 window];
+    r1 = DYMsg(arg1, @selector(window));
     if (!r1) goto label_0x0aa100;
-    r2 = [TKKSMessageCoordinator shared];
-    r3 = [(id)r2 handleNativeSkylightView:arg1];
+    r2 = DYMsg(objc_getClass("TKKSMessageCoordinator"), @selector(shared));
+    r3 = DYMsg(r2, @selector(handleNativeSkylightView:), arg1);
 
 label_0x0aa100: ;
     return arg1;
@@ -366,8 +366,8 @@ DYVal hook_or_fn_0x0aa10c(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2;
     if (!arg0[0x20][0x8][0x18]) goto label_0x0aa128;
     return (arg0[0x20][0x8][0x18])(arg1, arg0[0x28], arg2, arg3);
-    r1 = [TKKSMessageCoordinator shared];
-    r2 = [(id)r1 nativeSkylightViewDidMoveToSuperview:arg1];
+    r1 = DYMsg(objc_getClass("TKKSMessageCoordinator"), @selector(shared));
+    r2 = DYMsg(r1, @selector(nativeSkylightViewDidMoveToSuperview:), arg1);
     return arg1;
 
 label_0x0aa128: ;
@@ -377,8 +377,8 @@ label_0x0aa128: ;
 // [0x0aa150..0x0aa1ac] // Refs: TKKSMessageCoordinator
 DYVal hook_or_fn_0x0aa150(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3;
-    r1 = [TKKSMessageCoordinator shared];
-    r2 = [(id)r1 adjustedFrameForNativeSkylightView:arg1 proposed:arg3];
+    r1 = DYMsg(objc_getClass("TKKSMessageCoordinator"), @selector(shared));
+    r2 = DYMsg(r1, @selector(adjustedFrameForNativeSkylightView:proposed:), arg1, arg3);
     if (!arg0[0x20][0x8][0x18]) goto label_0x0aa1a0;
     r3 = (arg0[0x20][0x8][0x18])(arg1, arg0[0x28], arg1, arg3);
 
@@ -391,8 +391,8 @@ DYVal hook_or_fn_0x0aa1ac(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3;
     DYVal v8;
     if (!arg2) goto label_0x0aa200;
-    r1 = [TKKSMessageCoordinator shared];
-    r2 = [(id)r1 shouldKeepNativeSkylightVisible:arg1];
+    r1 = DYMsg(objc_getClass("TKKSMessageCoordinator"), @selector(shared));
+    r2 = DYMsg(r1, @selector(shouldKeepNativeSkylightVisible:), arg1);
     if (!r2) goto label_0x0aa200;
     if (!arg0[0x20][0x8][0x18]) goto label_0x0aa214;
     goto label_0x0aa210;
@@ -413,8 +413,8 @@ DYVal hook_or_fn_0x0aa220(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2;
     if (!arg0[0x20][0x8][0x18]) goto label_0x0aa23c;
     return (arg0[0x20][0x8][0x18])(arg1, arg0[0x28], arg2, arg3);
-    r1 = [TKKSMessageCoordinator shared];
-    r2 = [(id)r1 layoutMountedNativeSkylightView:arg1];
+    r1 = DYMsg(objc_getClass("TKKSMessageCoordinator"), @selector(shared));
+    r2 = DYMsg(r1, @selector(layoutMountedNativeSkylightView:), arg1);
     return arg1;
 
 label_0x0aa23c: ;
@@ -428,11 +428,11 @@ DYVal hook_or_fn_0x0aa264(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     return (arg0[0x20][0x8][0x18])(arg1, arg0[0x28], arg2, arg3);
 
 label_0x0aa288: ;
-    r1 = DY_SDK_CALL(objc_setAssociatedObject, arg1, 0x88b973, arg2, 1);
-    r2 = [TKKSMessageCoordinator shared];
-    r3 = [(id)r2 styleHostedSkylightCell:arg1 force:1];
-    r4 = [TKKSMessageCoordinator shared];
-    r5 = [(id)r4 scheduleSyncSkylight];
+    r1 = DYCallSDK(objc_setAssociatedObject, arg1, 0x88b973, arg2, 1);
+    r2 = DYMsg(objc_getClass("TKKSMessageCoordinator"), @selector(shared));
+    r3 = DYMsg(r2, @selector(styleHostedSkylightCell:force:), arg1, 1);
+    r4 = DYMsg(objc_getClass("TKKSMessageCoordinator"), @selector(shared));
+    r5 = DYMsg(r4, @selector(scheduleSyncSkylight));
     return arg1;
 }
 
@@ -441,8 +441,8 @@ DYVal hook_or_fn_0x0aa2e0(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2;
     if (!arg0[0x20][0x8][0x18]) goto label_0x0aa2fc;
     return (arg0[0x20][0x8][0x18])(arg1, arg0[0x28], arg2, arg3);
-    r1 = [TKKSMessageCoordinator shared];
-    r2 = [(id)r1 styleHostedSkylightCell:arg1 force:0];
+    r1 = DYMsg(objc_getClass("TKKSMessageCoordinator"), @selector(shared));
+    r2 = DYMsg(r1, @selector(styleHostedSkylightCell:force:), arg1, 0);
     return arg1;
 
 label_0x0aa2fc: ;
@@ -453,18 +453,18 @@ label_0x0aa2fc: ;
 DYVal hook_or_fn_0x0aa328(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4, r5, r6, r7, r8;
     DYVal local_0x8;
-    r1 = [arg0[0x20] nativeSkylightView];
-    r2 = [TKKSRuntime safeObjectFrom:r1 selectors:@[@"skylightInterface"]];
+    r1 = DYMsg(arg0[0x20], @selector(nativeSkylightView));
+    r2 = DYMsg(objc_getClass("TKKSRuntime"), @selector(safeObjectFrom:selectors:), r1, @[@"skylightInterface"]);
     if (!*(arg0 + 0x28)) goto label_0x0aa418;
     if (!r2) goto label_0x0aa3a0;
     if (r2 == *(arg0 + 0x28)) goto label_0x0aa3a4;
     goto label_0x0aa418;
-    r3 = [arg0[0x20] setSkylightViewComponent:*(arg0 + 0x28)];
-    r4 = [arg0[0x20] scheduleSyncSkylight];
-    r5 = [arg0[0x20] dailySnapshotGeneration];
-    r6 = [arg0[0x20] setDailySnapshotGeneration:(r5 + 1)];
-    r7 = DY_SDK_CALL(dispatch_time, 0, 0x20c85580, (r5 + 1), @[@"skylightInterface"]);
-    r8 = DY_SDK_CALL(dispatch_after, r7, dispatch_main_q, &local_0x8, @[@"skylightInterface"]);
+    r3 = DYMsg(arg0[0x20], @selector(setSkylightViewComponent:), *(arg0 + 0x28));
+    r4 = DYMsg(arg0[0x20], @selector(scheduleSyncSkylight));
+    r5 = DYMsg(arg0[0x20], @selector(dailySnapshotGeneration));
+    r6 = DYMsg(arg0[0x20], @selector(setDailySnapshotGeneration:), (r5 + 1));
+    r7 = DYCallSDK(dispatch_time, 0, 0x20c85580, (r5 + 1), @[@"skylightInterface"]);
+    r8 = DYCallSDK(dispatch_after, r7, dispatch_main_q, &local_0x8, @[@"skylightInterface"]);
     return r2;
 
 label_0x0aa3a0: ;
@@ -477,17 +477,17 @@ label_0x0aa418: ;
 DYVal hook_or_fn_0x0aa424(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2;
     DYVal v0;
-    r1 = [arg0[0x20] dailySnapshotGeneration];
+    r1 = DYMsg(arg0[0x20], @selector(dailySnapshotGeneration));
     if (arg0[0x30] != r1) goto label_0x0aa47c;
     if (!*(arg0 + 0x28)) goto label_0x0aa47c;
-    r2 = [arg0[0x20] skylightViewComponent];
+    r2 = DYMsg(arg0[0x20], @selector(skylightViewComponent));
     if (r2 == *(arg0 + 0x28)) goto label_0x0aa484;
 
 label_0x0aa47c: ;
     return v0;
 
 label_0x0aa484: ;
-    return [arg0[0x20] scheduleSyncSkylight];
+    return DYMsg(arg0[0x20], @selector(scheduleSyncSkylight));
 }
 
 #pragma mark - @implementation TKKSMessageHook
@@ -497,11 +497,11 @@ label_0x0aa484: ;
 // [0x0a7a0c..0x0a7a64]
 + (void)didDisplayConversation:(id)didDisplayConversation {
     DYVal r1, r2, r3, r4;
-    r1 = [TKKSConfig shared];
-    r2 = [(id)r1 enabled];
+    r1 = DYMsg(objc_getClass("TKKSConfig"), @selector(shared));
+    r2 = DYMsg(r1, @selector(enabled));
     if (!r2) goto label_0x0a7a58;
-    r3 = [TKKSMessageCoordinator shared];
-    r4 = [(id)r3 recordDisplayedConversation:didDisplayConversation];
+    r3 = DYMsg(objc_getClass("TKKSMessageCoordinator"), @selector(shared));
+    r4 = DYMsg(r3, @selector(recordDisplayedConversation:), didDisplayConversation);
 
 label_0x0a7a58: ;
     return;
@@ -510,12 +510,12 @@ label_0x0a7a58: ;
 // [0x0a7a64..0x0a7aa8]
 + (void)installHooks {
     DYVal r1, r2, r3, r4, r5;
-    r1 = [self hookMessageTabVC];
-    r2 = [self hookChatListVC];
-    r3 = [self hookStreakComponents];
-    r4 = [self hookSkylightComponent];
-    r5 = [self hookNavComponents];
-    [self hookPopoverActionSheet];
+    r1 = DYMsg(self, @selector(hookMessageTabVC));
+    r2 = DYMsg(self, @selector(hookChatListVC));
+    r3 = DYMsg(self, @selector(hookStreakComponents));
+    r4 = DYMsg(self, @selector(hookSkylightComponent));
+    r5 = DYMsg(self, @selector(hookNavComponents));
+    DYMsg(self, @selector(hookPopoverActionSheet));
     return;
 }
 
@@ -530,166 +530,166 @@ label_0x0a7a58: ;
     DYVal local_0x130, local_0x1b0, local_0x230, local_0x30, local_0x70, local_0xb0, local_0xf0;
     DYVal stack_chk_guard, v29, v3, v8;
     double d0 = 0.0, d10 = 0.0, d11 = 0.0, d2 = 0.0, d3 = 0.0, d8 = 0.0, d9 = 0.0;
-    r1 = [TKKSConfig shared];
-    r2 = [(id)r1 messageLongPressGlassMode];
+    r1 = DYMsg(objc_getClass("TKKSConfig"), @selector(shared));
+    r2 = DYMsg(r1, @selector(messageLongPressGlassMode));
     if (!applyLongPressGlassToPopoverSheet) goto label_0x0a8108;
     if (r2 < 1) goto label_0x0a8108;
     r3 = applyLongPressGlassToPopoverSheet.subviews;
-    r4 = [(id)r3 countByEnumeratingWithState:&local_0xf0 objects:(v29 - 0x100) count:16];
+    r4 = DYMsg(r3, @selector(countByEnumeratingWithState:objects:count:), &local_0xf0, (v29 - 0x100), 16);
     if (!r4) goto label_0x0a7db8;
 
 label_0x0a7b4c: ;
 
 label_0x0a7b54: ;
-    if ((*v8) == @selector(iconOnlyMode)) goto label_0x0a7b64;
-    r5 = DY_SDK_CALL(objc_enumerationMutation, r3);
+    if ((*DYVal(v8)) == @selector(iconOnlyMode)) goto label_0x0a7b64;
+    r5 = DYCallSDK(objc_enumerationMutation, r3);
 
 label_0x0a7b64: ;
-    r6 = [v8[0] bounds];
-    r7 = DY_SDK_CALL(CGRectGetWidth, r6);
-    r8 = [v8[0] bounds];
-    r9 = DY_SDK_CALL(CGRectGetHeight, r8);
+    r6 = DYMsg(v8[0], @selector(bounds));
+    r7 = DYCallSDK(CGRectGetWidth, r6);
+    r8 = DYMsg(v8[0], @selector(bounds));
+    r9 = DYCallSDK(CGRectGetHeight, r8);
     if (d8 > d9) goto label_0x0a7c38;
     if (d8 > d10) goto label_0x0a7c38;
     if (d0 > d11) goto label_0x0a7c38;
-    r10 = [v8[0] subviews];
-    r11 = [(id)r10 countByEnumeratingWithState:&local_0xb0 objects:&local_0x230 count:16];
+    r10 = DYMsg(v8[0], @selector(subviews));
+    r11 = DYMsg(r10, @selector(countByEnumeratingWithState:objects:count:), &local_0xb0, &local_0x230, 16);
     if (!r11) goto label_0x0a7c34;
 
 label_0x0a7bd0: ;
 
 label_0x0a7bd4: ;
-    if ((*v8) == (*v8)) goto label_0x0a7be4;
-    r12 = DY_SDK_CALL(objc_enumerationMutation, r10);
+    if ((*DYVal(v8)) == (*DYVal(v8))) goto label_0x0a7be4;
+    r12 = DYCallSDK(objc_enumerationMutation, r10);
 
 label_0x0a7be4: ;
-    r13 = [UIButton class];
-    r14 = DY_SDK_CALL(objc_opt_isKindOfClass, v8[0], r13);
+    r13 = DYMsg(objc_getClass("UIButton"), @selector(class));
+    r14 = DYCallSDK(objc_opt_isKindOfClass, v8[0], r13);
     if ((0 + 1) < r11) goto label_0x0a7bd4;
-    r15 = [(id)r10 countByEnumeratingWithState:&local_0xb0 objects:&local_0x230 count:16];
+    r15 = DYMsg(r10, @selector(countByEnumeratingWithState:objects:count:), &local_0xb0, &local_0x230, 16);
     if (r15) goto label_0x0a7bd0;
     if ((0 + v8) > 0) goto label_0x0a7c5c;
     goto label_0x0a7c38;
     if ((0 + 1) < r3) goto label_0x0a7b54;
-    r16 = [(id)r3 countByEnumeratingWithState:&local_0xf0 objects:(v29 - 0x100) count:16];
+    r16 = DYMsg(r3, @selector(countByEnumeratingWithState:objects:count:), &local_0xf0, (v29 - 0x100), 16);
     if (r16) goto label_0x0a7b4c;
     goto label_0x0a8104;
     if (!r3) goto label_0x0a8108;
-    r17 = [(id)r3 layer];
+    r17 = DYMsg(r3, @selector(layer));
     r18 = hook_or_fn_0x0ab1ac(r17, r13, &local_0xf0, (v29 - 0x100));
     r19 = applyLongPressGlassToPopoverSheet.layer;
     r20 = hook_or_fn_0x0ab1ac(r19, r13, &local_0xf0, (v29 - 0x100));
     r21 = applyLongPressGlassToPopoverSheet.subviews;
-    r22 = [(id)r21 countByEnumeratingWithState:&local_0x70 objects:&local_0x1b0 count:16];
+    r22 = DYMsg(r21, @selector(countByEnumeratingWithState:objects:count:), &local_0x70, &local_0x1b0, 16);
     if (!r22) goto label_0x0a7d1c;
 
 label_0x0a7cd0: ;
-    if ((*v8) == (*v8)) goto label_0x0a7ce0;
-    r23 = DY_SDK_CALL(objc_enumerationMutation, r21);
-    if ((*v8)[0] == r3) goto label_0x0a7d04;
-    r24 = [(*v8)[0] layer];
+    if ((*DYVal(v8)) == (*DYVal(v8))) goto label_0x0a7ce0;
+    r23 = DYCallSDK(objc_enumerationMutation, r21);
+    if ((*DYVal(v8))[0] == r3) goto label_0x0a7d04;
+    r24 = DYMsg((*DYVal(v8))[0], @selector(layer));
     r25 = hook_or_fn_0x0ab1ac(r24);
     if ((0 + 1) < r22) goto label_0x0a7cd4;
-    r26 = [(id)r21 countByEnumeratingWithState:&local_0x70 objects:&local_0x1b0 count:16];
+    r26 = DYMsg(r21, @selector(countByEnumeratingWithState:objects:count:), &local_0x70, &local_0x1b0, 16);
     if (r26) goto label_0x0a7cd0;
-    r27 = [UIColor clearColor];
-    r28 = [(id)r3 setBackgroundColor:r27];
-    r29 = [(id)r3 viewWithTag:0x15b59];
+    r27 = DYMsg(objc_getClass("UIColor"), @selector(clearColor));
+    r28 = DYMsg(r3, @selector(setBackgroundColor:), r27);
+    r29 = DYMsg(r3, @selector(viewWithTag:), 0x15b59);
     if (!r29) goto label_0x0a7dc0;
-    r30 = [(id)r3 subviews];
-    r31 = [(id)r30 firstObject];
+    r30 = DYMsg(r3, @selector(subviews));
+    r31 = DYMsg(r30, @selector(firstObject));
     if (r31 == r29) goto label_0x0a7d90;
-    r32 = [(id)r3 sendSubviewToBack:r29];
+    r32 = DYMsg(r3, @selector(sendSubviewToBack:), r29);
 
 label_0x0a7d90: ;
-    r33 = [(id)r29 accessibilityLabel];
-    r34 = [(id)r33 integerValue];
+    r33 = DYMsg(r29, @selector(accessibilityLabel));
+    r34 = DYMsg(r33, @selector(integerValue));
     goto label_0x0a7e28;
 
 label_0x0a7db8: ;
     goto label_0x0a8104;
 
 label_0x0a7dc0: ;
-    r35 = [[UIVisualEffectView alloc] initWithEffect:0];
-    r36 = [(id)r35 setTag:0x15b59];
-    r37 = [(id)r35 setUserInteractionEnabled:0];
-    r38 = [(id)r35 setClipsToBounds:1];
-    r39 = [(id)r35 layer];
-    r40 = [(id)r39 setCornerRadius:18];
-    r41 = [(id)r35 layer];
-    r42 = [(id)r41 setCornerCurve:(*kCACornerCurveContinuous)];
-    r43 = [(0 + 1) insertSubview:r35 atIndex:0];
-    r44 = [(0 + 1) subviews];
-    r45 = [(id)r44 countByEnumeratingWithState:&local_0x30 objects:&local_0x130 count:16];
+    r35 = DYMsg(DYMsg(objc_getClass("UIVisualEffectView"), @selector(alloc)), @selector(initWithEffect:), 0);
+    r36 = DYMsg(r35, @selector(setTag:), 0x15b59);
+    r37 = DYMsg(r35, @selector(setUserInteractionEnabled:), 0);
+    r38 = DYMsg(r35, @selector(setClipsToBounds:), 1);
+    r39 = DYMsg(r35, @selector(layer));
+    r40 = DYMsg(r39, @selector(setCornerRadius:), 18);
+    r41 = DYMsg(r35, @selector(layer));
+    r42 = DYMsg(r41, @selector(setCornerCurve:), DYVal(kCACornerCurveContinuous));
+    r43 = DYMsg((0 + 1), @selector(insertSubview:atIndex:), r35, 0);
+    r44 = DYMsg((0 + 1), @selector(subviews));
+    r45 = DYMsg(r44, @selector(countByEnumeratingWithState:objects:count:), &local_0x30, &local_0x130, 16);
     if (!r45) goto label_0x0a7eac;
 
 label_0x0a7e58: ;
-    if ((*v8) == (*kCACornerCurveContinuous)) goto label_0x0a7e68;
-    r46 = DY_SDK_CALL(objc_enumerationMutation, r44);
+    if ((*DYVal(v8)) == DYVal(kCACornerCurveContinuous)) goto label_0x0a7e68;
+    r46 = DYCallSDK(objc_enumerationMutation, r44);
 
 label_0x0a7e68: ;
-    r47 = [UIButton class];
-    r48 = DY_SDK_CALL(objc_opt_isKindOfClass, v8[0], r47);
+    r47 = DYMsg(objc_getClass("UIButton"), @selector(class));
+    r48 = DYCallSDK(objc_opt_isKindOfClass, v8[0], r47);
     if (!(r48 & 1)) goto label_0x0a7e90;
-    r49 = [v8[0] frame];
-    r50 = DY_SDK_CALL(CGRectGetMinY, r49, r47);
+    r49 = DYMsg(v8[0], @selector(frame));
+    r50 = DYCallSDK(CGRectGetMinY, r49, r47);
     if ((0 + 1) < r45) goto label_0x0a7e5c;
-    r51 = [(id)r44 countByEnumeratingWithState:&local_0x30 objects:&local_0x130 count:16];
+    r51 = DYMsg(r44, @selector(countByEnumeratingWithState:objects:count:), &local_0x30, &local_0x130, 16);
     if (r51) goto label_0x0a7e58;
     goto label_0x0a7eb0;
-    r52 = [(0 + 1) bounds];
-    r53 = DY_SDK_CALL(CGRectGetWidth, r52, r47, &local_0x30, &local_0x130);
-    r54 = [(0 + 1) bounds];
-    r55 = DY_SDK_CALL(CGRectGetHeight, r54, r47, &local_0x30, &local_0x130);
-    r56 = [(id)r35 frame];
-    r57 = DY_SDK_CALL(CGRectEqualToRect, r56, r47, &local_0x30, &local_0x130);
+    r52 = DYMsg((0 + 1), @selector(bounds));
+    r53 = DYCallSDK(CGRectGetWidth, r52, r47, &local_0x30, &local_0x130);
+    r54 = DYMsg((0 + 1), @selector(bounds));
+    r55 = DYCallSDK(CGRectGetHeight, r54, r47, &local_0x30, &local_0x130);
+    r56 = DYMsg(r35, @selector(frame));
+    r57 = DYCallSDK(CGRectEqualToRect, r56, r47, &local_0x30, &local_0x130);
     if ((r57 & 1)) goto label_0x0a7f0c;
-    r58 = [(id)r35 setFrame:CGRectMake(0.0, 44, d2, d3)];
+    r58 = DYMsg(r35, @selector(setFrame:), CGRectMake(0.0, 44, d2, d3));
 
 label_0x0a7f0c: ;
     if (!1) goto label_0x0a8060;
-    r59 = [(id)r35 bounds];
-    r60 = DY_SDK_CALL(CGRectGetWidth, r59);
+    r59 = DYMsg(r35, @selector(bounds));
+    r60 = DYCallSDK(CGRectGetWidth, r59);
     if (d0 <= 10) goto label_0x0a8060;
-    r61 = DY_SDK_CALL(NSSelectorFromString, @"effectWithStyle:");
-    if (!DY_SDK_CALL(NSClassFromString, @"UIGlassEffect")) goto label_0x0a7f90;
-    r62 = DY_SDK_CALL(objc_opt_respondsToSelector, DY_SDK_CALL(NSClassFromString, @"UIGlassEffect"), r61);
+    r61 = DYCallSDK(NSSelectorFromString, @"effectWithStyle:");
+    if (!DYCallSDK(NSClassFromString, @"UIGlassEffect")) goto label_0x0a7f90;
+    r62 = DYCallSDK(objc_opt_respondsToSelector, DYCallSDK(NSClassFromString, @"UIGlassEffect"), r61);
     if (!(r62 & 1)) goto label_0x0a7f90;
-    r63 = objc_msgSend(DY_SDK_CALL(NSClassFromString, @"UIGlassEffect"), r61, (r2 == 2));
+    r63 = DYMsg(DYCallSDK(NSClassFromString, @"UIGlassEffect"), r61, (r2 == 2));
     if (!r63) goto label_0x0a7f90;
-    r64 = DY_SDK_CALL(NSSelectorFromString, @"setInteractive:", r61, (r2 == 2));
-    r65 = DY_SDK_CALL(objc_opt_respondsToSelector, r63, r64, (r2 == 2));
+    r64 = DYCallSDK(NSSelectorFromString, @"setInteractive:", r61, (r2 == 2));
+    r65 = DYCallSDK(objc_opt_respondsToSelector, r63, r64, (r2 == 2));
     if (!(r65 & 1)) goto label_0x0a7f88;
-    r66 = DY_SDK_CALL(NSSelectorFromString, @"setInteractive:", r64, (r2 == 2));
-    r67 = objc_msgSend(r63, r66, 1);
+    r66 = DYCallSDK(NSSelectorFromString, @"setInteractive:", r64, (r2 == 2));
+    r67 = DYMsg(r63, r66, 1);
 
 label_0x0a7f88: ;
     goto label_0x0a7fbc;
 
 label_0x0a7f90: ;
-    r68 = [UIBlurEffect effectWithStyle:((r2 == 2) ? 6 : 8)];
-    r69 = [(id)r35 setEffect:r68];
-    r70 = [(id)r35 layer];
-    r71 = [(id)r70 setBorderWidth:0.55];
-    r72 = [UIColor colorWithWhite:r68 alpha:v3];
-    r73 = [(id)r72 CGColor];
-    r74 = [(id)r35 layer];
-    r75 = [(id)r74 setBorderColor:r73];
-    r76 = [NSString stringWithFormat:@"%ld"];
-    r77 = [(id)r35 setAccessibilityLabel:r76];
+    r68 = DYMsg(objc_getClass("UIBlurEffect"), @selector(effectWithStyle:), ((r2 == 2) ? DYVal(6 ) : DYVal(8)));
+    r69 = DYMsg(r35, @selector(setEffect:), r68);
+    r70 = DYMsg(r35, @selector(layer));
+    r71 = DYMsg(r70, @selector(setBorderWidth:), 0.55);
+    r72 = DYMsg(objc_getClass("UIColor"), @selector(colorWithWhite:alpha:), r68, v3);
+    r73 = DYMsg(r72, @selector(CGColor));
+    r74 = DYMsg(r35, @selector(layer));
+    r75 = DYMsg(r74, @selector(setBorderColor:), r73);
+    r76 = DYMsg(objc_getClass("NSString"), @selector(stringWithFormat:), @"%ld");
+    r77 = DYMsg(r35, @selector(setAccessibilityLabel:), r76);
 
 label_0x0a8060: ;
-    r78 = [UIColor blackColor];
-    r79 = [(id)r78 CGColor];
-    r80 = [(0 + 1) layer];
-    r81 = [(id)r80 setShadowColor:r79];
-    r82 = [(0 + 1) layer];
-    r83 = [(id)r82 setShadowOpacity:r79];
-    r84 = [(0 + 1) layer];
-    r85 = [(id)r84 setShadowRadius:r79];
-    r86 = [(0 + 1) layer];
-    r87 = [(id)r86 setShadowOffset:r79];
-    if ((*stack_chk_guard) != ((r2 == 2) ? 4 : 0)) goto label_0x0a8120;
+    r78 = DYMsg(objc_getClass("UIColor"), @selector(blackColor));
+    r79 = DYMsg(r78, @selector(CGColor));
+    r80 = DYMsg((0 + 1), @selector(layer));
+    r81 = DYMsg(r80, @selector(setShadowColor:), r79);
+    r82 = DYMsg((0 + 1), @selector(layer));
+    r83 = DYMsg(r82, @selector(setShadowOpacity:), r79);
+    r84 = DYMsg((0 + 1), @selector(layer));
+    r85 = DYMsg(r84, @selector(setShadowRadius:), r79);
+    r86 = DYMsg((0 + 1), @selector(layer));
+    r87 = DYMsg(r86, @selector(setShadowOffset:), r79);
+    if (stack_chk_guard != ((r2 == 2) ? DYVal(4 ) : DYVal(0))) goto label_0x0a8120;
     return;
 
 label_0x0a8120: ;
@@ -716,13 +716,13 @@ label_0x0a8108: ;
 + (void)hookPopoverActionSheet {
     DYVal r1, r2, r3, r4, r5, r6, r7;
     DYVal local_0x0, local_0x30, local_0x50, local_0x80;
-    if (!DY_SDK_CALL(NSClassFromString, @"AWEPopoverActionSheet")) goto label_0x0a8200;
-    r1 = [TKKSRuntime hookInstanceMethod:NSClassFromString(@"AWEPopoverActionSheet") selector:@selector(layoutSubviews) withBlock:&local_0x50];
+    if (!DYCallSDK(NSClassFromString, @"AWEPopoverActionSheet")) goto label_0x0a8200;
+    r1 = DYMsg(objc_getClass("TKKSRuntime"), @selector(hookInstanceMethod:selector:withBlock:), NSClassFromString(@"AWEPopoverActionSheet"), @selector(layoutSubviews), &local_0x50);
     *(&local_0x80 + 0x18) = r1;
-    r2 = [TKKSRuntime hookInstanceMethod:NSClassFromString(@"AWEPopoverActionSheet") selector:@selector(didMoveToWindow) withBlock:&local_0x0];
+    r2 = DYMsg(objc_getClass("TKKSRuntime"), @selector(hookInstanceMethod:selector:withBlock:), NSClassFromString(@"AWEPopoverActionSheet"), @selector(didMoveToWindow), &local_0x0);
     *(&local_0x30 + 0x18) = r2;
-    r3 = __Block_object_dispose(&local_0x30, 8, DY_SDK_CALL(NSClassFromString, @"AWEPopoverActionSheet"), @selector(didMoveToWindow));
-    r4 = __Block_object_dispose(&local_0x80, 8, DY_SDK_CALL(NSClassFromString, @"AWEPopoverActionSheet"), @selector(didMoveToWindow));
+    r3 = __Block_object_dispose(&local_0x30, 8, DYCallSDK(NSClassFromString, @"AWEPopoverActionSheet"), @selector(didMoveToWindow));
+    r4 = __Block_object_dispose(&local_0x80, 8, DYCallSDK(NSClassFromString, @"AWEPopoverActionSheet"), @selector(didMoveToWindow));
 
 label_0x0a8200: ;
     return;
@@ -740,11 +740,11 @@ label_0x0a8214: ;
     DYVal r1, r2, r3, r4, r5;
     DYVal local_0x0, local_0x30;
     DYVal v0;
-    if (!DY_SDK_CALL(NSClassFromString, @"AWEIMChatCellConsecutiveChatTagComponent")) goto label_0x0a829c;
-    r1 = DY_SDK_CALL(NSSelectorFromString, @"asyncDidUpdateIMStreakViewWithViewConfig:manager:");
-    r2 = [TKKSRuntime hookInstanceMethod:NSClassFromString(@"AWEIMChatCellConsecutiveChatTagComponent") selector:r1 withBlock:&local_0x0];
+    if (!DYCallSDK(NSClassFromString, @"AWEIMChatCellConsecutiveChatTagComponent")) goto label_0x0a829c;
+    r1 = DYCallSDK(NSSelectorFromString, @"asyncDidUpdateIMStreakViewWithViewConfig:manager:");
+    r2 = DYMsg(objc_getClass("TKKSRuntime"), @selector(hookInstanceMethod:selector:withBlock:), NSClassFromString(@"AWEIMChatCellConsecutiveChatTagComponent"), r1, &local_0x0);
     *(&local_0x30 + 0x18) = r2;
-    r3 = __Block_object_dispose(&local_0x30, 8, DY_SDK_CALL(NSClassFromString, @"AWEIMChatCellConsecutiveChatTagComponent"), r1);
+    r3 = __Block_object_dispose(&local_0x30, 8, DYCallSDK(NSClassFromString, @"AWEIMChatCellConsecutiveChatTagComponent"), r1);
 
 label_0x0a829c: ;
     return;
@@ -759,17 +759,17 @@ label_0x0a829c: ;
     DYVal r17;
     DYVal local_0x30, local_0x50, local_0x78, local_0x8, local_0x98, local_0xc0, local_0xe0;
     DYVal v29;
-    r1 = [TKKSRuntime firstExistingClassFromNames:@[@"AWEIMMessageTabViewController", @"AWEIMMessageTabRootViewController"]];
+    r1 = DYMsg(objc_getClass("TKKSRuntime"), @selector(firstExistingClassFromNames:), @[@"AWEIMMessageTabViewController", @"AWEIMMessageTabRootViewController"]);
     if (!r1) goto label_0x0a847c;
-    r2 = [TKKSRuntime hookInstanceMethod:r1 selector:@selector(viewDidLoad) withBlock:(v29 - 0x98)];
+    r2 = DYMsg(objc_getClass("TKKSRuntime"), @selector(hookInstanceMethod:selector:withBlock:), r1, @selector(viewDidLoad), (v29 - 0x98));
     *((v29 - 0x70) + 0x18) = r2;
-    r3 = [TKKSRuntime hookInstanceMethod:r1 selector:@selector(viewWillAppear:) withBlock:&local_0xe0];
+    r3 = DYMsg(objc_getClass("TKKSRuntime"), @selector(hookInstanceMethod:selector:withBlock:), r1, @selector(viewWillAppear:), &local_0xe0);
     *((v29 - 0xb8) + 0x18) = r3;
-    r4 = [TKKSRuntime hookInstanceMethod:r1 selector:@selector(viewDidAppear:) withBlock:&local_0x98];
+    r4 = DYMsg(objc_getClass("TKKSRuntime"), @selector(hookInstanceMethod:selector:withBlock:), r1, @selector(viewDidAppear:), &local_0x98);
     *(&local_0xc0 + 0x18) = r4;
-    r5 = [TKKSRuntime hookInstanceMethod:r1 selector:@selector(viewDidDisappear:) withBlock:&local_0x50];
+    r5 = DYMsg(objc_getClass("TKKSRuntime"), @selector(hookInstanceMethod:selector:withBlock:), r1, @selector(viewDidDisappear:), &local_0x50);
     *(&local_0x78 + 0x18) = r5;
-    r6 = [TKKSRuntime hookInstanceMethod:r1 selector:@selector(preferredStatusBarStyle) withBlock:&local_0x8];
+    r6 = DYMsg(objc_getClass("TKKSRuntime"), @selector(hookInstanceMethod:selector:withBlock:), r1, @selector(preferredStatusBarStyle), &local_0x8);
     *(&local_0x30 + 0x18) = r6;
     r7 = __Block_object_dispose(&local_0x30, 8, r1, @selector(preferredStatusBarStyle));
     r8 = __Block_object_dispose(&local_0x78, 8, r1, @selector(preferredStatusBarStyle));
@@ -779,7 +779,7 @@ label_0x0a829c: ;
     return;
 
 label_0x0a847c: ;
-    [TKKSRuntime log:@"[Warn] MessageTabVC class not found"];
+    DYMsg(objc_getClass("TKKSRuntime"), @selector(log:), @"[Warn] MessageTabVC class not found");
     return;
     r12 = __Block_object_dispose(&local_0x30, 8, @"[Warn] MessageTabVC class not found");
     goto label_0x0a84b4;
@@ -808,95 +808,95 @@ label_0x0a84d8: ;
     DYVal local_0x10, local_0x120, local_0x150, local_0x170, local_0x1a0, local_0x1c0, local_0x1f0, local_0x210, local_0x240, local_0x270, local_0x290, local_0x2d8;
     DYVal local_0x300, local_0x320, local_0x348, local_0x368, local_0x390, local_0x3b0, local_0x40, local_0x60, local_0x90, local_0xc0, local_0xe0;
     DYVal stack_chk_guard, v29, v8;
-    r1 = [TKKSRuntime firstExistingClassFromNames:@[@"AWEIMChatListViewController"]];
+    r1 = DYMsg(objc_getClass("TKKSRuntime"), @selector(firstExistingClassFromNames:), @[@"AWEIMChatListViewController"]);
     if (!r1) goto label_0x0a8a94;
-    r2 = [TKKSRuntime hookInstanceMethod:r1 selector:@selector(viewDidLoad) withBlock:&local_0x368];
+    r2 = DYMsg(objc_getClass("TKKSRuntime"), @selector(hookInstanceMethod:selector:withBlock:), r1, @selector(viewDidLoad), &local_0x368);
     *(&local_0x390 + 0x18) = r2;
-    r3 = [TKKSRuntime hookInstanceMethod:r1 selector:@selector(viewDidAppear:) withBlock:&local_0x320];
+    r3 = DYMsg(objc_getClass("TKKSRuntime"), @selector(hookInstanceMethod:selector:withBlock:), r1, @selector(viewDidAppear:), &local_0x320);
     *(&local_0x348 + 0x18) = r3;
-    r4 = [UITableView class];
-    r5 = [TKKSRuntime hookInstanceMethod:r4 selector:@selector(reloadData) withBlock:&local_0x2d8];
+    r4 = DYMsg(objc_getClass("UITableView"), @selector(class));
+    r5 = DYMsg(objc_getClass("TKKSRuntime"), @selector(hookInstanceMethod:selector:withBlock:), r4, @selector(reloadData), &local_0x2d8);
     *(&local_0x300 + 0x18) = r5;
-    if (!DY_SDK_CALL(NSClassFromString, @"AWEIMChatListDataController")) goto label_0x0a874c;
-    r6 = [@[@"didUpdateChatList", @"p_didUpdateChatList", @"handleChatListChange"] countByEnumeratingWithState:&local_0x290 objects:(v29 - 0xf0) count:16];
+    if (!DYCallSDK(NSClassFromString, @"AWEIMChatListDataController")) goto label_0x0a874c;
+    r6 = DYMsg(@[@"didUpdateChatList", @"p_didUpdateChatList", @"handleChatListChange"], @selector(countByEnumeratingWithState:objects:count:), &local_0x290, (v29 - 0xf0), 16);
     if (!r6) goto label_0x0a874c;
 
 label_0x0a86a8: ;
 
 label_0x0a86ac: ;
-    if ((*v8) == (*&local_0x300)) goto label_0x0a86bc;
-    r7 = DY_SDK_CALL(objc_enumerationMutation, @[@"didUpdateChatList", @"p_didUpdateChatList", @"handleChatListChange"]);
+    if ((*DYVal(v8)) == (*&local_0x300)) goto label_0x0a86bc;
+    r7 = DYCallSDK(objc_enumerationMutation, @[@"didUpdateChatList", @"p_didUpdateChatList", @"handleChatListChange"]);
 
 label_0x0a86bc: ;
-    r8 = DY_SDK_CALL(NSSelectorFromString, v8[0]);
-    r9 = [DY_SDK_CALL(NSClassFromString, @"AWEIMChatListDataController") instancesRespondToSelector:r8];
+    r8 = DYCallSDK(NSSelectorFromString, v8[0]);
+    r9 = DYMsg(DYCallSDK(NSClassFromString, @"AWEIMChatListDataController"), @selector(instancesRespondToSelector:), r8);
     if (!r9) goto label_0x0a8734;
-    r10 = [TKKSRuntime hookInstanceMethod:NSClassFromString(@"AWEIMChatListDataController") selector:r8 withBlock:&local_0x240];
+    r10 = DYMsg(objc_getClass("TKKSRuntime"), @selector(hookInstanceMethod:selector:withBlock:), NSClassFromString(@"AWEIMChatListDataController"), r8, &local_0x240);
     *(&local_0x270 + 0x18) = r10;
-    r11 = __Block_object_dispose(&local_0x270, 8, DY_SDK_CALL(NSClassFromString, @"AWEIMChatListDataController"), r8);
+    r11 = __Block_object_dispose(&local_0x270, 8, DYCallSDK(NSClassFromString, @"AWEIMChatListDataController"), r8);
     if ((0 + 1) < r6) goto label_0x0a86ac;
-    r12 = [@[@"didUpdateChatList", @"p_didUpdateChatList", @"handleChatListChange"] countByEnumeratingWithState:&local_0x290 objects:(v29 - 0xf0) count:16];
+    r12 = DYMsg(@[@"didUpdateChatList", @"p_didUpdateChatList", @"handleChatListChange"], @selector(countByEnumeratingWithState:objects:count:), &local_0x290, (v29 - 0xf0), 16);
     if (r12) goto label_0x0a86a8;
 
 label_0x0a874c: ;
-    r13 = DY_SDK_CALL(NSSelectorFromString, @"reloadDataChatList:");
-    r14 = [TKKSRuntime hookInstanceMethod:r1 selector:r13 withBlock:&local_0x210];
+    r13 = DYCallSDK(NSSelectorFromString, @"reloadDataChatList:");
+    r14 = DYMsg(objc_getClass("TKKSRuntime"), @selector(hookInstanceMethod:selector:withBlock:), r1, r13, &local_0x210);
     *(&local_0x270 + 0x18) = r14;
-    r15 = DY_SDK_CALL(NSSelectorFromString, @"diffUpdateChatList:", r1, r13);
-    r16 = [TKKSRuntime hookInstanceMethod:r1 selector:r15 withBlock:&local_0x1c0];
+    r15 = DYCallSDK(NSSelectorFromString, @"diffUpdateChatList:", r1, r13);
+    r16 = DYMsg(objc_getClass("TKKSRuntime"), @selector(hookInstanceMethod:selector:withBlock:), r1, r15, &local_0x1c0);
     *(&local_0x1f0 + 0x18) = r16;
-    r17 = [TKKSRuntime hookInstanceMethod:r1 selector:@selector(tableView:didSelectRowAtIndexPath:) withBlock:&local_0x170];
+    r17 = DYMsg(objc_getClass("TKKSRuntime"), @selector(hookInstanceMethod:selector:withBlock:), r1, @selector(tableView:didSelectRowAtIndexPath:), &local_0x170);
     *(&local_0x1a0 + 0x18) = r17;
-    r18 = DY_SDK_CALL(NSSelectorFromString, @"p_finalUpdateChatList:forceReloadUI:", r1, @selector(tableView:didSelectRowAtIndexPath:));
-    r19 = [TKKSRuntime hookInstanceMethod:r1 selector:r18 withBlock:&local_0x120];
+    r18 = DYCallSDK(NSSelectorFromString, @"p_finalUpdateChatList:forceReloadUI:", r1, @selector(tableView:didSelectRowAtIndexPath:));
+    r19 = DYMsg(objc_getClass("TKKSRuntime"), @selector(hookInstanceMethod:selector:withBlock:), r1, r18, &local_0x120);
     *(&local_0x150 + 0x18) = r19;
-    if (!DY_SDK_CALL(NSClassFromString, @"AWEIMChatModel")) goto label_0x0a8a58;
-    r20 = [@[@"setUnreadCount:", @"setChatCellDisplayUnreadCount:", @"setChatCellDisplayDotUnreadCount:", @"setDotUnreadCount:", @"setRealUnreadCount:", @"setProcessedUnreadCount:"] countByEnumeratingWithState:&local_0xe0 objects:&local_0x3b0 count:16];
+    if (!DYCallSDK(NSClassFromString, @"AWEIMChatModel")) goto label_0x0a8a58;
+    r20 = DYMsg(@[@"setUnreadCount:", @"setChatCellDisplayUnreadCount:", @"setChatCellDisplayDotUnreadCount:", @"setDotUnreadCount:", @"setRealUnreadCount:", @"setProcessedUnreadCount:"], @selector(countByEnumeratingWithState:objects:count:), &local_0xe0, &local_0x3b0, 16);
     if (!r20) goto label_0x0a89b8;
 
 label_0x0a88e4: ;
 
 label_0x0a88e8: ;
-    if ((*v8) == (*&local_0x150)) goto label_0x0a88f8;
-    r21 = DY_SDK_CALL(objc_enumerationMutation, @[@"setUnreadCount:", @"setChatCellDisplayUnreadCount:", @"setChatCellDisplayDotUnreadCount:", @"setDotUnreadCount:", @"setRealUnreadCount:", @"setProcessedUnreadCount:"]);
+    if ((*DYVal(v8)) == (*&local_0x150)) goto label_0x0a88f8;
+    r21 = DYCallSDK(objc_enumerationMutation, @[@"setUnreadCount:", @"setChatCellDisplayUnreadCount:", @"setChatCellDisplayDotUnreadCount:", @"setDotUnreadCount:", @"setRealUnreadCount:", @"setProcessedUnreadCount:"]);
 
 label_0x0a88f8: ;
-    r22 = DY_SDK_CALL(NSSelectorFromString, v8[0]);
-    r23 = [DY_SDK_CALL(NSClassFromString, @"AWEIMChatModel") instanceMethodSignatureForSelector:r22];
-    r24 = [(id)r23 numberOfArguments];
+    r22 = DYCallSDK(NSSelectorFromString, v8[0]);
+    r23 = DYMsg(DYCallSDK(NSClassFromString, @"AWEIMChatModel"), @selector(instanceMethodSignatureForSelector:), r22);
+    r24 = DYMsg(r23, @selector(numberOfArguments));
     if (r24 != 3) goto label_0x0a8998;
-    r25 = [(id)r23 getArgumentTypeAtIndex:2];
-    r26 = DY_SDK_CALL(memchr, "qQiIlLsS", (*r25), 9);
+    r25 = DYMsg(r23, @selector(getArgumentTypeAtIndex:), 2);
+    r26 = DYCallSDK(memchr, "qQiIlLsS", (*DYVal(r25)), 9);
     if (!r26) goto label_0x0a8998;
-    r27 = [TKKSRuntime hookInstanceMethod:NSClassFromString(@"AWEIMChatModel") selector:r22 withBlock:&local_0x90];
+    r27 = DYMsg(objc_getClass("TKKSRuntime"), @selector(hookInstanceMethod:selector:withBlock:), NSClassFromString(@"AWEIMChatModel"), r22, &local_0x90);
     g_data_0x746028 = r27;
-    r28 = __Block_object_dispose(&local_0xc0, 8, DY_SDK_CALL(NSClassFromString, @"AWEIMChatModel"), r22);
+    r28 = __Block_object_dispose(&local_0xc0, 8, DYCallSDK(NSClassFromString, @"AWEIMChatModel"), r22);
     if ((0 + 1) < r20) goto label_0x0a88e8;
-    r29 = [@[@"setUnreadCount:", @"setChatCellDisplayUnreadCount:", @"setChatCellDisplayDotUnreadCount:", @"setDotUnreadCount:", @"setRealUnreadCount:", @"setProcessedUnreadCount:"] countByEnumeratingWithState:&local_0xe0 objects:&local_0x3b0 count:16];
+    r29 = DYMsg(@[@"setUnreadCount:", @"setChatCellDisplayUnreadCount:", @"setChatCellDisplayDotUnreadCount:", @"setDotUnreadCount:", @"setRealUnreadCount:", @"setProcessedUnreadCount:"], @selector(countByEnumeratingWithState:objects:count:), &local_0xe0, &local_0x3b0, 16);
     if (r29) goto label_0x0a88e4;
 
 label_0x0a89b8: ;
-    r30 = DY_SDK_CALL(NSSelectorFromString, @"setMute:");
-    r31 = [TKKSRuntime hookInstanceMethod:NSClassFromString(@"AWEIMChatModel") selector:r30 withBlock:&local_0x60];
+    r30 = DYCallSDK(NSSelectorFromString, @"setMute:");
+    r31 = DYMsg(objc_getClass("TKKSRuntime"), @selector(hookInstanceMethod:selector:withBlock:), NSClassFromString(@"AWEIMChatModel"), r30, &local_0x60);
     *(&local_0xc0 + 0x18) = r31;
-    r32 = DY_SDK_CALL(NSSelectorFromString, @"setIsMute:", DY_SDK_CALL(NSClassFromString, @"AWEIMChatModel"), r30);
-    r33 = [TKKSRuntime hookInstanceMethod:NSClassFromString(@"AWEIMChatModel") selector:r32 withBlock:&local_0x10];
+    r32 = DYCallSDK(NSSelectorFromString, @"setIsMute:", DYCallSDK(NSClassFromString, @"AWEIMChatModel"), r30);
+    r33 = DYMsg(objc_getClass("TKKSRuntime"), @selector(hookInstanceMethod:selector:withBlock:), NSClassFromString(@"AWEIMChatModel"), r32, &local_0x10);
     *(&local_0x40 + 0x18) = r33;
-    r34 = __Block_object_dispose(&local_0x40, 8, DY_SDK_CALL(NSClassFromString, @"AWEIMChatModel"), r32);
-    r35 = __Block_object_dispose(&local_0xc0, 8, DY_SDK_CALL(NSClassFromString, @"AWEIMChatModel"), r32);
-    r36 = __Block_object_dispose(&local_0x150, 8, DY_SDK_CALL(NSClassFromString, @"AWEIMChatModel"), r32);
-    r37 = __Block_object_dispose(&local_0x1a0, 8, DY_SDK_CALL(NSClassFromString, @"AWEIMChatModel"), r32);
-    r38 = __Block_object_dispose(&local_0x1f0, 8, DY_SDK_CALL(NSClassFromString, @"AWEIMChatModel"), r32);
-    r39 = __Block_object_dispose(&local_0x270, 8, DY_SDK_CALL(NSClassFromString, @"AWEIMChatModel"), r32);
-    r40 = __Block_object_dispose(&local_0x300, 8, DY_SDK_CALL(NSClassFromString, @"AWEIMChatModel"), r32);
-    r41 = __Block_object_dispose(&local_0x348, 8, DY_SDK_CALL(NSClassFromString, @"AWEIMChatModel"), r32);
-    r42 = __Block_object_dispose(&local_0x390, 8, DY_SDK_CALL(NSClassFromString, @"AWEIMChatModel"), r32);
-    if ((*stack_chk_guard) != &local_0x40) goto label_0x0a8ab4;
+    r34 = __Block_object_dispose(&local_0x40, 8, DYCallSDK(NSClassFromString, @"AWEIMChatModel"), r32);
+    r35 = __Block_object_dispose(&local_0xc0, 8, DYCallSDK(NSClassFromString, @"AWEIMChatModel"), r32);
+    r36 = __Block_object_dispose(&local_0x150, 8, DYCallSDK(NSClassFromString, @"AWEIMChatModel"), r32);
+    r37 = __Block_object_dispose(&local_0x1a0, 8, DYCallSDK(NSClassFromString, @"AWEIMChatModel"), r32);
+    r38 = __Block_object_dispose(&local_0x1f0, 8, DYCallSDK(NSClassFromString, @"AWEIMChatModel"), r32);
+    r39 = __Block_object_dispose(&local_0x270, 8, DYCallSDK(NSClassFromString, @"AWEIMChatModel"), r32);
+    r40 = __Block_object_dispose(&local_0x300, 8, DYCallSDK(NSClassFromString, @"AWEIMChatModel"), r32);
+    r41 = __Block_object_dispose(&local_0x348, 8, DYCallSDK(NSClassFromString, @"AWEIMChatModel"), r32);
+    r42 = __Block_object_dispose(&local_0x390, 8, DYCallSDK(NSClassFromString, @"AWEIMChatModel"), r32);
+    if (stack_chk_guard != &local_0x40) goto label_0x0a8ab4;
     return;
 
 label_0x0a8a94: ;
-    if ((*stack_chk_guard) != v8) goto label_0x0a8ab4;
-    [DY_SDK_CALL(NSClassFromString, @"AWEIMChatModel")[0xf60] log:@"[Warn] AWEIMChatListViewController not found"];
+    if (stack_chk_guard != v8) goto label_0x0a8ab4;
+    DYMsg(DYCallSDK(NSClassFromString, @"AWEIMChatModel")[0xf60], @selector(log:), @"[Warn] objc_getClass("AWEIMChatListViewController") not found");
     return;
 
 label_0x0a8ab4: ;
@@ -978,143 +978,143 @@ label_0x0a8b78: ;
     DYVal local_0x2f0, local_0x30, local_0x320, local_0x350, local_0x380, local_0x3b0, local_0x3d0, local_0x400, local_0x430, local_0x460, local_0x4a0, local_0x4d0;
     DYVal local_0x500, local_0x520, local_0x550, local_0x570, local_0x5a0, local_0x60, local_0x90, local_0xb0, local_0xe0;
     DYVal stack_chk_guard, v0, v29, v8;
-    r1 = [TKKSRuntime firstExistingClassFromNames:@[@"AWEIMSkylightDataComponent"]];
+    r1 = DYMsg(objc_getClass("TKKSRuntime"), @selector(firstExistingClassFromNames:), @[@"AWEIMSkylightDataComponent"]);
     if (!r1) goto label_0x0a8cd0;
-    r2 = DY_SDK_CALL(NSSelectorFromString, @"componentDidMounted:", @[@"AWEIMSkylightDataComponent"]);
-    r3 = [TKKSRuntime hookInstanceMethod:r1 selector:r2 withBlock:&local_0x570];
+    r2 = DYCallSDK(NSSelectorFromString, @"componentDidMounted:", @[@"AWEIMSkylightDataComponent"]);
+    r3 = DYMsg(objc_getClass("TKKSRuntime"), @selector(hookInstanceMethod:selector:withBlock:), r1, r2, &local_0x570);
     *(&local_0x5a0 + 0x18) = r3;
-    r4 = DY_SDK_CALL(NSSelectorFromString, @"refreshWithCompletion:", r1, r2);
-    r5 = [TKKSRuntime hookInstanceMethod:r1 selector:r4 withBlock:&local_0x520];
+    r4 = DYCallSDK(NSSelectorFromString, @"refreshWithCompletion:", r1, r2);
+    r5 = DYMsg(objc_getClass("TKKSRuntime"), @selector(hookInstanceMethod:selector:withBlock:), r1, r4, &local_0x520);
     *(&local_0x550 + 0x18) = r5;
-    r6 = DY_SDK_CALL(NSSelectorFromString, @"setCellVMDict:", r1, r4);
-    r7 = [TKKSRuntime hookInstanceMethod:r1 selector:r6 withBlock:&local_0x4d0];
+    r6 = DYCallSDK(NSSelectorFromString, @"setCellVMDict:", r1, r4);
+    r7 = DYMsg(objc_getClass("TKKSRuntime"), @selector(hookInstanceMethod:selector:withBlock:), r1, r6, &local_0x4d0);
     *(&local_0x500 + 0x18) = r7;
     r8 = __Block_object_dispose(&local_0x500, 8, r1, r6);
     r9 = __Block_object_dispose(&local_0x550, 8, r1, r6);
     r10 = __Block_object_dispose(&local_0x5a0, 8, r1, r6);
 
 label_0x0a8cd0: ;
-    if (!DY_SDK_CALL(NSClassFromString, @"AWEIMOnlineContactAvatarViewModel")) goto label_0x0a8f70;
-    r11 = DY_SDK_CALL(NSSelectorFromString, @"setFriendInfoModel:");
-    r12 = [TKKSRuntime hookInstanceMethod:NSClassFromString(@"AWEIMOnlineContactAvatarViewModel") selector:r11 withBlock:&local_0x4a0];
+    if (!DYCallSDK(NSClassFromString, @"AWEIMOnlineContactAvatarViewModel")) goto label_0x0a8f70;
+    r11 = DYCallSDK(NSSelectorFromString, @"setFriendInfoModel:");
+    r12 = DYMsg(objc_getClass("TKKSRuntime"), @selector(hookInstanceMethod:selector:withBlock:), NSClassFromString(@"AWEIMOnlineContactAvatarViewModel"), r11, &local_0x4a0);
     *(&local_0x5a0 + 0x18) = r12;
-    r13 = [@[@"setOnline:", @"setIsOnline:", @"setHasUnreadStory:", @"setHasStory:", @"setIsLiving:"] countByEnumeratingWithState:&local_0x460 objects:(v29 - 0xf0) count:16];
+    r13 = DYMsg(@[@"setOnline:", @"setIsOnline:", @"setHasUnreadStory:", @"setHasStory:", @"setIsLiving:"], @selector(countByEnumeratingWithState:objects:count:), &local_0x460, (v29 - 0xf0), 16);
     if (!r13) goto label_0x0a8e5c;
 
 label_0x0a8d88: ;
 
 label_0x0a8d8c: ;
-    if ((*v8) == (*&local_0x5a0)) goto label_0x0a8d9c;
-    r14 = DY_SDK_CALL(objc_enumerationMutation, @[@"setOnline:", @"setIsOnline:", @"setHasUnreadStory:", @"setHasStory:", @"setIsLiving:"]);
+    if ((*DYVal(v8)) == (*&local_0x5a0)) goto label_0x0a8d9c;
+    r14 = DYCallSDK(objc_enumerationMutation, @[@"setOnline:", @"setIsOnline:", @"setHasUnreadStory:", @"setHasStory:", @"setIsLiving:"]);
 
 label_0x0a8d9c: ;
-    r15 = DY_SDK_CALL(NSSelectorFromString, v8[0]);
-    r16 = [DY_SDK_CALL(NSClassFromString, @"AWEIMOnlineContactAvatarViewModel") instanceMethodSignatureForSelector:r15];
-    r17 = [(id)r16 numberOfArguments];
+    r15 = DYCallSDK(NSSelectorFromString, v8[0]);
+    r16 = DYMsg(DYCallSDK(NSClassFromString, @"AWEIMOnlineContactAvatarViewModel"), @selector(instanceMethodSignatureForSelector:), r15);
+    r17 = DYMsg(r16, @selector(numberOfArguments));
     if (r17 != 3) goto label_0x0a8e40;
-    r18 = [(id)r16 getArgumentTypeAtIndex:2];
-    r19 = DY_SDK_CALL(memchr, "BcC", (*r18), 4);
+    r18 = DYMsg(r16, @selector(getArgumentTypeAtIndex:), 2);
+    r19 = DYCallSDK(memchr, "BcC", (*DYVal(r18)), 4);
     if (!r19) goto label_0x0a8e40;
-    r20 = [TKKSRuntime hookInstanceMethod:NSClassFromString(@"AWEIMOnlineContactAvatarViewModel") selector:r15 withBlock:&local_0x430];
+    r20 = DYMsg(objc_getClass("TKKSRuntime"), @selector(hookInstanceMethod:selector:withBlock:), NSClassFromString(@"AWEIMOnlineContactAvatarViewModel"), r15, &local_0x430);
     *(&local_0x550 + 0x18) = r20;
-    r21 = __Block_object_dispose(&local_0x550, 8, DY_SDK_CALL(NSClassFromString, @"AWEIMOnlineContactAvatarViewModel"), r15);
+    r21 = __Block_object_dispose(&local_0x550, 8, DYCallSDK(NSClassFromString, @"AWEIMOnlineContactAvatarViewModel"), r15);
     if ((0 + 1) < r13) goto label_0x0a8d8c;
-    r22 = [@[@"setOnline:", @"setIsOnline:", @"setHasUnreadStory:", @"setHasStory:", @"setIsLiving:"] countByEnumeratingWithState:&local_0x460 objects:(v29 - 0xf0) count:16];
+    r22 = DYMsg(@[@"setOnline:", @"setIsOnline:", @"setHasUnreadStory:", @"setHasStory:", @"setIsLiving:"], @selector(countByEnumeratingWithState:objects:count:), &local_0x460, (v29 - 0xf0), 16);
     if (r22) goto label_0x0a8d88;
 
 label_0x0a8e5c: ;
-    r23 = DY_SDK_CALL(NSSelectorFromString, @"setStoryCoverInfos:");
-    r24 = [TKKSRuntime hookInstanceMethod:NSClassFromString(@"AWEIMOnlineContactAvatarViewModel") selector:r23 withBlock:&local_0x400];
+    r23 = DYCallSDK(NSSelectorFromString, @"setStoryCoverInfos:");
+    r24 = DYMsg(objc_getClass("TKKSRuntime"), @selector(hookInstanceMethod:selector:withBlock:), NSClassFromString(@"AWEIMOnlineContactAvatarViewModel"), r23, &local_0x400);
     *(&local_0x550 + 0x18) = r24;
-    r25 = DY_SDK_CALL(NSSelectorFromString, @"setStory25ColorRingParamsBlock:", DY_SDK_CALL(NSClassFromString, @"AWEIMOnlineContactAvatarViewModel"), r23);
-    r26 = [TKKSRuntime hookInstanceMethod:NSClassFromString(@"AWEIMOnlineContactAvatarViewModel") selector:r25 withBlock:&local_0x3d0];
+    r25 = DYCallSDK(NSSelectorFromString, @"setStory25ColorRingParamsBlock:", DYCallSDK(NSClassFromString, @"AWEIMOnlineContactAvatarViewModel"), r23);
+    r26 = DYMsg(objc_getClass("TKKSRuntime"), @selector(hookInstanceMethod:selector:withBlock:), NSClassFromString(@"AWEIMOnlineContactAvatarViewModel"), r25, &local_0x3d0);
     *(&local_0x500 + 0x18) = r26;
-    r27 = DY_SDK_CALL(NSSelectorFromString, @"setMomentColorRingInfo:", DY_SDK_CALL(NSClassFromString, @"AWEIMOnlineContactAvatarViewModel"), r25);
-    r28 = [TKKSRuntime hookInstanceMethod:NSClassFromString(@"AWEIMOnlineContactAvatarViewModel") selector:r27 withBlock:&local_0x380];
+    r27 = DYCallSDK(NSSelectorFromString, @"setMomentColorRingInfo:", DYCallSDK(NSClassFromString, @"AWEIMOnlineContactAvatarViewModel"), r25);
+    r28 = DYMsg(objc_getClass("TKKSRuntime"), @selector(hookInstanceMethod:selector:withBlock:), NSClassFromString(@"AWEIMOnlineContactAvatarViewModel"), r27, &local_0x380);
     *(&local_0x3b0 + 0x18) = r28;
-    r29 = __Block_object_dispose(&local_0x3b0, 8, DY_SDK_CALL(NSClassFromString, @"AWEIMOnlineContactAvatarViewModel"), r27);
-    r30 = __Block_object_dispose(&local_0x500, 8, DY_SDK_CALL(NSClassFromString, @"AWEIMOnlineContactAvatarViewModel"), r27);
-    r31 = __Block_object_dispose(&local_0x550, 8, DY_SDK_CALL(NSClassFromString, @"AWEIMOnlineContactAvatarViewModel"), r27);
-    r32 = __Block_object_dispose(&local_0x5a0, 8, DY_SDK_CALL(NSClassFromString, @"AWEIMOnlineContactAvatarViewModel"), r27);
-    r33 = DY_SDK_CALL(NSSelectorFromString, @"componentDidMounted:", 8, DY_SDK_CALL(NSClassFromString, @"AWEIMOnlineContactAvatarViewModel"), r27);
-    if (!DY_SDK_CALL(NSClassFromString, @"AWEIMSkylightViewComponent")) goto label_0x0a9054;
-    r34 = DY_SDK_CALL(NSSelectorFromString, @"applySnapshot:animatingDifferences:completion:", 8, DY_SDK_CALL(NSClassFromString, @"AWEIMOnlineContactAvatarViewModel"), r27);
-    r35 = [DY_SDK_CALL(NSClassFromString, @"AWEIMSkylightViewComponent") instancesRespondToSelector:r34];
+    r29 = __Block_object_dispose(&local_0x3b0, 8, DYCallSDK(NSClassFromString, @"AWEIMOnlineContactAvatarViewModel"), r27);
+    r30 = __Block_object_dispose(&local_0x500, 8, DYCallSDK(NSClassFromString, @"AWEIMOnlineContactAvatarViewModel"), r27);
+    r31 = __Block_object_dispose(&local_0x550, 8, DYCallSDK(NSClassFromString, @"AWEIMOnlineContactAvatarViewModel"), r27);
+    r32 = __Block_object_dispose(&local_0x5a0, 8, DYCallSDK(NSClassFromString, @"AWEIMOnlineContactAvatarViewModel"), r27);
+    r33 = DYCallSDK(NSSelectorFromString, @"componentDidMounted:", 8, DYCallSDK(NSClassFromString, @"AWEIMOnlineContactAvatarViewModel"), r27);
+    if (!DYCallSDK(NSClassFromString, @"AWEIMSkylightViewComponent")) goto label_0x0a9054;
+    r34 = DYCallSDK(NSSelectorFromString, @"applySnapshot:animatingDifferences:completion:", 8, DYCallSDK(NSClassFromString, @"AWEIMOnlineContactAvatarViewModel"), r27);
+    r35 = DYMsg(DYCallSDK(NSClassFromString, @"AWEIMSkylightViewComponent"), @selector(instancesRespondToSelector:), r34);
     if (!r35) goto label_0x0a8ffc;
-    r36 = [TKKSRuntime hookInstanceMethod:NSClassFromString(@"AWEIMSkylightViewComponent") selector:r34 withBlock:&local_0x350];
+    r36 = DYMsg(objc_getClass("TKKSRuntime"), @selector(hookInstanceMethod:selector:withBlock:), NSClassFromString(@"AWEIMSkylightViewComponent"), r34, &local_0x350);
     *(&local_0x5a0 + 0x18) = r36;
-    r37 = __Block_object_dispose(&local_0x5a0, 8, DY_SDK_CALL(NSClassFromString, @"AWEIMSkylightViewComponent"), r34);
-    r38 = [TKKSRuntime hookInstanceMethod:NSClassFromString(@"AWEIMSkylightViewComponent") selector:r33 withBlock:&local_0x320];
+    r37 = __Block_object_dispose(&local_0x5a0, 8, DYCallSDK(NSClassFromString, @"AWEIMSkylightViewComponent"), r34);
+    r38 = DYMsg(objc_getClass("TKKSRuntime"), @selector(hookInstanceMethod:selector:withBlock:), NSClassFromString(@"AWEIMSkylightViewComponent"), r33, &local_0x320);
     *(&local_0x5a0 + 0x18) = r38;
-    r39 = __Block_object_dispose(&local_0x5a0, 8, DY_SDK_CALL(NSClassFromString, @"AWEIMSkylightViewComponent"), r33);
+    r39 = __Block_object_dispose(&local_0x5a0, 8, DYCallSDK(NSClassFromString, @"AWEIMSkylightViewComponent"), r33);
 
 label_0x0a9054: ;
-    if (!DY_SDK_CALL(NSClassFromString, @"AWEIMSkylightInteractComponent")) goto label_0x0a90c0;
-    r40 = [TKKSRuntime hookInstanceMethod:NSClassFromString(@"AWEIMSkylightInteractComponent") selector:r33 withBlock:&local_0x2f0];
+    if (!DYCallSDK(NSClassFromString, @"AWEIMSkylightInteractComponent")) goto label_0x0a90c0;
+    r40 = DYMsg(objc_getClass("TKKSRuntime"), @selector(hookInstanceMethod:selector:withBlock:), NSClassFromString(@"AWEIMSkylightInteractComponent"), r33, &local_0x2f0);
     *(&local_0x5a0 + 0x18) = r40;
-    r41 = __Block_object_dispose(&local_0x5a0, 8, DY_SDK_CALL(NSClassFromString, @"AWEIMSkylightInteractComponent"), r33);
+    r41 = __Block_object_dispose(&local_0x5a0, 8, DYCallSDK(NSClassFromString, @"AWEIMSkylightInteractComponent"), r33);
 
 label_0x0a90c0: ;
-    if (!DY_SDK_CALL(NSClassFromString, @"AWEIMSkylightMomentComponent")) goto label_0x0a912c;
-    r42 = [TKKSRuntime hookInstanceMethod:NSClassFromString(@"AWEIMSkylightMomentComponent") selector:r33 withBlock:&local_0x2c0];
+    if (!DYCallSDK(NSClassFromString, @"AWEIMSkylightMomentComponent")) goto label_0x0a912c;
+    r42 = DYMsg(objc_getClass("TKKSRuntime"), @selector(hookInstanceMethod:selector:withBlock:), NSClassFromString(@"AWEIMSkylightMomentComponent"), r33, &local_0x2c0);
     *(&local_0x5a0 + 0x18) = r42;
-    r43 = __Block_object_dispose(&local_0x5a0, 8, DY_SDK_CALL(NSClassFromString, @"AWEIMSkylightMomentComponent"), r33);
-    if (!DY_SDK_CALL(NSClassFromString, @"AWEIMSkylightListView")) goto label_0x0a9488;
-    r44 = DY_SDK_CALL(NSSelectorFromString, @"viewWillAppear", 8, DY_SDK_CALL(NSClassFromString, @"AWEIMSkylightMomentComponent"), r33);
-    r45 = [DY_SDK_CALL(NSClassFromString, @"AWEIMSkylightListView") instancesRespondToSelector:r44];
+    r43 = __Block_object_dispose(&local_0x5a0, 8, DYCallSDK(NSClassFromString, @"AWEIMSkylightMomentComponent"), r33);
+    if (!DYCallSDK(NSClassFromString, @"AWEIMSkylightListView")) goto label_0x0a9488;
+    r44 = DYCallSDK(NSSelectorFromString, @"viewWillAppear", 8, DYCallSDK(NSClassFromString, @"AWEIMSkylightMomentComponent"), r33);
+    r45 = DYMsg(DYCallSDK(NSClassFromString, @"AWEIMSkylightListView"), @selector(instancesRespondToSelector:), r44);
     if (!r45) goto label_0x0a91ac;
-    r46 = [TKKSRuntime hookInstanceMethod:NSClassFromString(@"AWEIMSkylightListView") selector:r44 withBlock:&local_0x290];
+    r46 = DYMsg(objc_getClass("TKKSRuntime"), @selector(hookInstanceMethod:selector:withBlock:), NSClassFromString(@"AWEIMSkylightListView"), r44, &local_0x290);
     *(&local_0x5a0 + 0x18) = r46;
-    r47 = __Block_object_dispose(&local_0x5a0, 8, DY_SDK_CALL(NSClassFromString, @"AWEIMSkylightListView"), r44);
-    r48 = DY_SDK_CALL(NSSelectorFromString, @"refreshWithIgnoreFrequency:", 8, DY_SDK_CALL(NSClassFromString, @"AWEIMSkylightListView"), r44);
-    r49 = [DY_SDK_CALL(NSClassFromString, @"AWEIMSkylightListView") instancesRespondToSelector:r48];
+    r47 = __Block_object_dispose(&local_0x5a0, 8, DYCallSDK(NSClassFromString, @"AWEIMSkylightListView"), r44);
+    r48 = DYCallSDK(NSSelectorFromString, @"refreshWithIgnoreFrequency:", 8, DYCallSDK(NSClassFromString, @"AWEIMSkylightListView"), r44);
+    r49 = DYMsg(DYCallSDK(NSClassFromString, @"AWEIMSkylightListView"), @selector(instancesRespondToSelector:), r48);
     if (!r49) goto label_0x0a9214;
-    r50 = [TKKSRuntime hookInstanceMethod:NSClassFromString(@"AWEIMSkylightListView") selector:r48 withBlock:&local_0x260];
+    r50 = DYMsg(objc_getClass("TKKSRuntime"), @selector(hookInstanceMethod:selector:withBlock:), NSClassFromString(@"AWEIMSkylightListView"), r48, &local_0x260);
     *(&local_0x5a0 + 0x18) = r50;
-    r51 = __Block_object_dispose(&local_0x5a0, 8, DY_SDK_CALL(NSClassFromString, @"AWEIMSkylightListView"), r48);
+    r51 = __Block_object_dispose(&local_0x5a0, 8, DYCallSDK(NSClassFromString, @"AWEIMSkylightListView"), r48);
 
 label_0x0a9214: ;
-    r52 = [UIScrollView class];
-    r53 = [TKKSRuntime hookInstanceMethod:r52 selector:@selector(setContentOffset:) withBlock:&local_0x230];
+    r52 = DYMsg(objc_getClass("UIScrollView"), @selector(class));
+    r53 = DYMsg(objc_getClass("TKKSRuntime"), @selector(hookInstanceMethod:selector:withBlock:), r52, @selector(setContentOffset:), &local_0x230);
     *(&local_0x5a0 + 0x18) = r53;
-    r54 = [TKKSRuntime hookInstanceMethod:r52 selector:@selector(setContentOffset:animated:) withBlock:&local_0x200];
+    r54 = DYMsg(objc_getClass("TKKSRuntime"), @selector(hookInstanceMethod:selector:withBlock:), r52, @selector(setContentOffset:animated:), &local_0x200);
     *(&local_0x550 + 0x18) = r54;
-    r55 = [UICollectionView class];
-    r56 = [TKKSRuntime hookInstanceMethod:r55 selector:@selector(scrollToItemAtIndexPath:atScrollPosition:animated:) withBlock:&local_0x1d0];
+    r55 = DYMsg(objc_getClass("UICollectionView"), @selector(class));
+    r56 = DYMsg(objc_getClass("TKKSRuntime"), @selector(hookInstanceMethod:selector:withBlock:), r55, @selector(scrollToItemAtIndexPath:atScrollPosition:animated:), &local_0x1d0);
     *(&local_0x500 + 0x18) = r56;
-    r57 = [TKKSRuntime hookInstanceMethod:NSClassFromString(@"AWEIMSkylightListView") selector:@selector(didMoveToWindow) withBlock:&local_0x1a0];
+    r57 = DYMsg(objc_getClass("TKKSRuntime"), @selector(hookInstanceMethod:selector:withBlock:), NSClassFromString(@"AWEIMSkylightListView"), @selector(didMoveToWindow), &local_0x1a0);
     *(&local_0x3b0 + 0x18) = r57;
-    r58 = [TKKSRuntime hookInstanceMethod:NSClassFromString(@"AWEIMSkylightListView") selector:@selector(didMoveToSuperview) withBlock:&local_0x150];
+    r58 = DYMsg(objc_getClass("TKKSRuntime"), @selector(hookInstanceMethod:selector:withBlock:), NSClassFromString(@"AWEIMSkylightListView"), @selector(didMoveToSuperview), &local_0x150);
     *(&local_0x180 + 0x18) = r58;
-    r59 = [TKKSRuntime hookInstanceMethod:NSClassFromString(@"AWEIMSkylightListView") selector:@selector(setFrame:) withBlock:&local_0x100];
+    r59 = DYMsg(objc_getClass("TKKSRuntime"), @selector(hookInstanceMethod:selector:withBlock:), NSClassFromString(@"AWEIMSkylightListView"), @selector(setFrame:), &local_0x100);
     *(&local_0x130 + 0x18) = r59;
-    r60 = [TKKSRuntime hookInstanceMethod:NSClassFromString(@"AWEIMSkylightListView") selector:@selector(setHidden:) withBlock:&local_0xb0];
+    r60 = DYMsg(objc_getClass("TKKSRuntime"), @selector(hookInstanceMethod:selector:withBlock:), NSClassFromString(@"AWEIMSkylightListView"), @selector(setHidden:), &local_0xb0);
     *(&local_0xe0 + 0x18) = r60;
-    r61 = [TKKSRuntime hookInstanceMethod:NSClassFromString(@"AWEIMSkylightListView") selector:@selector(layoutSubviews) withBlock:&local_0x60];
+    r61 = DYMsg(objc_getClass("TKKSRuntime"), @selector(hookInstanceMethod:selector:withBlock:), NSClassFromString(@"AWEIMSkylightListView"), @selector(layoutSubviews), &local_0x60);
     *(&local_0x90 + 0x18) = r61;
-    r62 = __Block_object_dispose(&local_0x90, 8, DY_SDK_CALL(NSClassFromString, @"AWEIMSkylightListView"), @selector(layoutSubviews));
-    r63 = __Block_object_dispose(&local_0xe0, 8, DY_SDK_CALL(NSClassFromString, @"AWEIMSkylightListView"), @selector(layoutSubviews));
-    r64 = __Block_object_dispose(&local_0x130, 8, DY_SDK_CALL(NSClassFromString, @"AWEIMSkylightListView"), @selector(layoutSubviews));
-    r65 = __Block_object_dispose(&local_0x180, 8, DY_SDK_CALL(NSClassFromString, @"AWEIMSkylightListView"), @selector(layoutSubviews));
-    r66 = __Block_object_dispose(&local_0x3b0, 8, DY_SDK_CALL(NSClassFromString, @"AWEIMSkylightListView"), @selector(layoutSubviews));
-    r67 = __Block_object_dispose(&local_0x500, 8, DY_SDK_CALL(NSClassFromString, @"AWEIMSkylightListView"), @selector(layoutSubviews));
-    r68 = __Block_object_dispose(&local_0x550, 8, DY_SDK_CALL(NSClassFromString, @"AWEIMSkylightListView"), @selector(layoutSubviews));
-    r69 = __Block_object_dispose(&local_0x5a0, 8, DY_SDK_CALL(NSClassFromString, @"AWEIMSkylightListView"), @selector(layoutSubviews));
+    r62 = __Block_object_dispose(&local_0x90, 8, DYCallSDK(NSClassFromString, @"AWEIMSkylightListView"), @selector(layoutSubviews));
+    r63 = __Block_object_dispose(&local_0xe0, 8, DYCallSDK(NSClassFromString, @"AWEIMSkylightListView"), @selector(layoutSubviews));
+    r64 = __Block_object_dispose(&local_0x130, 8, DYCallSDK(NSClassFromString, @"AWEIMSkylightListView"), @selector(layoutSubviews));
+    r65 = __Block_object_dispose(&local_0x180, 8, DYCallSDK(NSClassFromString, @"AWEIMSkylightListView"), @selector(layoutSubviews));
+    r66 = __Block_object_dispose(&local_0x3b0, 8, DYCallSDK(NSClassFromString, @"AWEIMSkylightListView"), @selector(layoutSubviews));
+    r67 = __Block_object_dispose(&local_0x500, 8, DYCallSDK(NSClassFromString, @"AWEIMSkylightListView"), @selector(layoutSubviews));
+    r68 = __Block_object_dispose(&local_0x550, 8, DYCallSDK(NSClassFromString, @"AWEIMSkylightListView"), @selector(layoutSubviews));
+    r69 = __Block_object_dispose(&local_0x5a0, 8, DYCallSDK(NSClassFromString, @"AWEIMSkylightListView"), @selector(layoutSubviews));
 
 label_0x0a9488: ;
-    if (!DY_SDK_CALL(NSClassFromString, @"AWEIMSkylightCommonCell")) goto label_0x0a955c;
-    r70 = DY_SDK_CALL(NSSelectorFromString, @"renderWithViewModel:");
-    r71 = [DY_SDK_CALL(NSClassFromString, @"AWEIMSkylightCommonCell") instancesRespondToSelector:r70];
+    if (!DYCallSDK(NSClassFromString, @"AWEIMSkylightCommonCell")) goto label_0x0a955c;
+    r70 = DYCallSDK(NSSelectorFromString, @"renderWithViewModel:");
+    r71 = DYMsg(DYCallSDK(NSClassFromString, @"AWEIMSkylightCommonCell"), @selector(instancesRespondToSelector:), r70);
     if (!r71) goto label_0x0a9504;
-    r72 = [TKKSRuntime hookInstanceMethod:NSClassFromString(@"AWEIMSkylightCommonCell") selector:r70 withBlock:&local_0x30];
+    r72 = DYMsg(objc_getClass("TKKSRuntime"), @selector(hookInstanceMethod:selector:withBlock:), NSClassFromString(@"AWEIMSkylightCommonCell"), r70, &local_0x30);
     *(&local_0x5a0 + 0x18) = r72;
-    r73 = __Block_object_dispose(&local_0x5a0, 8, DY_SDK_CALL(NSClassFromString, @"AWEIMSkylightCommonCell"), r70);
+    r73 = __Block_object_dispose(&local_0x5a0, 8, DYCallSDK(NSClassFromString, @"AWEIMSkylightCommonCell"), r70);
 
 label_0x0a9504: ;
-    r74 = [TKKSRuntime hookInstanceMethod:NSClassFromString(@"AWEIMSkylightCommonCell") selector:@selector(layoutSubviews) withBlock:&local_0x0];
+    r74 = DYMsg(objc_getClass("TKKSRuntime"), @selector(hookInstanceMethod:selector:withBlock:), NSClassFromString(@"AWEIMSkylightCommonCell"), @selector(layoutSubviews), &local_0x0);
     *(&local_0x5a0 + 0x18) = r74;
-    r75 = __Block_object_dispose(&local_0x5a0, 8, DY_SDK_CALL(NSClassFromString, @"AWEIMSkylightCommonCell"), @selector(layoutSubviews));
-    if ((*stack_chk_guard) != &local_0x5a0) goto label_0x0a9570;
+    r75 = __Block_object_dispose(&local_0x5a0, 8, DYCallSDK(NSClassFromString, @"AWEIMSkylightCommonCell"), @selector(layoutSubviews));
+    if (stack_chk_guard != &local_0x5a0) goto label_0x0a9570;
     return;
 
 label_0x0a9570: ;
@@ -1195,45 +1195,45 @@ label_0x0a9648: ;
     DYVal r17, r18, r19, r20;
     DYVal local_0x118, local_0x138, local_0x38, local_0x68, local_0x8, local_0xa0, local_0xe8;
     DYVal stack_chk_guard, v29, v8;
-    r1 = DY_SDK_CALL(NSSelectorFromString, @"componentDidMounted:");
-    r2 = [TKKSRuntime firstExistingClassFromNames:@[@"AWEIMMessageTabPlusButtonComponent"]];
+    r1 = DYCallSDK(NSSelectorFromString, @"componentDidMounted:");
+    r2 = DYMsg(objc_getClass("TKKSRuntime"), @selector(firstExistingClassFromNames:), @[@"AWEIMMessageTabPlusButtonComponent"]);
     if (!r2) goto label_0x0a96d8;
-    r3 = [TKKSRuntime hookInstanceMethod:r2 selector:r1 withBlock:&local_0xe8];
+    r3 = DYMsg(objc_getClass("TKKSRuntime"), @selector(hookInstanceMethod:selector:withBlock:), r2, r1, &local_0xe8);
     *(&local_0x118 + 0x18) = r3;
     r4 = __Block_object_dispose(&local_0x118, 8, r2, r1);
 
 label_0x0a96d8: ;
-    r5 = [NSArray arrayWithObjects:&local_0x138 count:2];
-    r6 = [(id)r5 countByEnumeratingWithState:&local_0xa0 objects:(v29 - 0xf8) count:16];
+    r5 = DYMsg(objc_getClass("NSArray"), @selector(arrayWithObjects:count:), &local_0x138, 2);
+    r6 = DYMsg(r5, @selector(countByEnumeratingWithState:objects:count:), &local_0xa0, (v29 - 0xf8), 16);
     if (!r6) goto label_0x0a97e0;
 
 label_0x0a9740: ;
 
 label_0x0a9744: ;
-    if ((*v8) == @selector(iconOnlyMode)) goto label_0x0a9754;
-    r7 = DY_SDK_CALL(objc_enumerationMutation, r5);
+    if ((*DYVal(v8)) == @selector(iconOnlyMode)) goto label_0x0a9754;
+    r7 = DYCallSDK(objc_enumerationMutation, r5);
 
 label_0x0a9754: ;
-    if (!DY_SDK_CALL(NSClassFromString, v8[0])) goto label_0x0a97c4;
-    r8 = [v8[0] isEqualToString:@"AWEIMMessageTabNaviBarSearchComponent"];
-    r9 = [TKKSRuntime hookInstanceMethod:NSClassFromString(v8[0]) selector:r1 withBlock:&local_0x68];
+    if (!DYCallSDK(NSClassFromString, v8[0])) goto label_0x0a97c4;
+    r8 = DYMsg(v8[0], @selector(isEqualToString:), @"AWEIMMessageTabNaviBarSearchComponent");
+    r9 = DYMsg(objc_getClass("TKKSRuntime"), @selector(hookInstanceMethod:selector:withBlock:), NSClassFromString(v8[0]), r1, &local_0x68);
     g_data_0x0a9960 = r9;
-    r10 = __Block_object_dispose(&local_0x118, 8, DY_SDK_CALL(NSClassFromString, v8[0]), r1);
+    r10 = __Block_object_dispose(&local_0x118, 8, DYCallSDK(NSClassFromString, v8[0]), r1);
     if ((0 + 1) < r6) goto label_0x0a9744;
-    r11 = [(id)r5 countByEnumeratingWithState:&local_0xa0 objects:(v29 - 0xf8) count:16];
+    r11 = DYMsg(r5, @selector(countByEnumeratingWithState:objects:count:), &local_0xa0, (v29 - 0xf8), 16);
     if (r11) goto label_0x0a9740;
-    r12 = [TKKSRuntime firstExistingClassFromNames:@[@"AWEIMMessageTabSideBarButtonComponent"]];
+    r12 = DYMsg(objc_getClass("TKKSRuntime"), @selector(firstExistingClassFromNames:), @[@"AWEIMMessageTabSideBarButtonComponent"]);
     if (!r12) goto label_0x0a9860;
-    r13 = DY_SDK_CALL(NSSelectorFromString, @"hostVC_viewDidAppear", 8, @[@"AWEIMMessageTabSideBarButtonComponent"], (v29 - 0xf8));
-    r14 = [TKKSRuntime hookInstanceMethod:r12 selector:r13 withBlock:&local_0x38];
+    r13 = DYCallSDK(NSSelectorFromString, @"hostVC_viewDidAppear", 8, @[@"AWEIMMessageTabSideBarButtonComponent"], (v29 - 0xf8));
+    r14 = DYMsg(objc_getClass("TKKSRuntime"), @selector(hookInstanceMethod:selector:withBlock:), r12, r13, &local_0x38);
     *(&local_0x118 + 0x18) = r14;
     r15 = __Block_object_dispose(&local_0x118, 8, r12, r13);
-    r16 = [TKKSRuntime firstExistingClassFromNames:@[@"AWEIMMessageTabInteractComponent"]];
+    r16 = DYMsg(objc_getClass("TKKSRuntime"), @selector(firstExistingClassFromNames:), @[@"AWEIMMessageTabInteractComponent"]);
     if (!r16) goto label_0x0a98c8;
-    r17 = [TKKSRuntime hookInstanceMethod:r16 selector:r1 withBlock:&local_0x8];
+    r17 = DYMsg(objc_getClass("TKKSRuntime"), @selector(hookInstanceMethod:selector:withBlock:), r16, r1, &local_0x8);
     *(&local_0x118 + 0x18) = r17;
     r18 = __Block_object_dispose(&local_0x118, 8, r16, r1);
-    if ((*stack_chk_guard) != &local_0x118) goto label_0x0a98dc;
+    if (stack_chk_guard != &local_0x118) goto label_0x0a98dc;
     return;
 
 label_0x0a98dc: ;

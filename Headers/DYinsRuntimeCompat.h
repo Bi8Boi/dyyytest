@@ -1,7 +1,6 @@
 //
 //  DYinsRuntimeCompat.h
-//  Unified Decompiled Value & Symbol Compatibility Layer for DYins (v1.1.8)
-//  Verified with Clang 17 (-fobjc-runtime=ios-14.0 -fobjc-arc -std=gnu++17)
+//  Unified Decompiled Value, Objective-C Dispatch & SDK Compatibility Layer for DYins (v1.1.8)
 //
 #pragma once
 #import <Foundation/Foundation.h>
@@ -14,6 +13,12 @@
 #import <dlfcn.h>
 #import <mach-o/dyld.h>
 #import <mach-o/getsect.h>
+#import <mach/mach_time.h>
+#import <os/lock.h>
+#import <sys/utsname.h>
+#import <CommonCrypto/CommonCryptor.h>
+#import <CommonCrypto/CommonHMAC.h>
+#import <CommonCrypto/CommonDigest.h>
 
 #ifdef __cplusplus
 #include <type_traits>
@@ -39,17 +44,20 @@ struct DYVal {
     constexpr DYVal(float v) : raw((uintptr_t)v), fp((double)v) {}
     constexpr DYVal(double v) : raw((uintptr_t)v), fp(v) {}
 
-    // Construct from ANY Objective-C object pointer (id, NSString*, UIView*, id<Proto>, blocks) under ARC!
+    template <typename E, typename std::enable_if<std::is_enum<E>::value, int>::type = 0>
+    constexpr DYVal(E e) : raw((uintptr_t)e), fp((double)e) {}
+
+    // Objective-C objects & blocks under ARC
     template <typename T, typename std::enable_if<std::is_convertible<T, id>::value, int>::type = 0>
     DYVal(T obj) : raw((uintptr_t)(__bridge void *)(id)obj), fp(0.0) {}
 
-    // Construct from Class or SEL or non-ObjC C pointers (void*, const char*, struct CGImage*, function ptrs)
+    // Class, SEL, and C/C++ pointers or function pointers
     DYVal(Class cls) : raw((uintptr_t)(__bridge void *)cls), fp(0.0) {}
     DYVal(SEL s) : raw((uintptr_t)(const void *)s), fp(0.0) {}
-    template <typename T, typename std::enable_if<std::is_pointer<T>::value && !std::is_convertible<T, id>::value && !std::is_same<T, Class>::value && !std::is_same<T, SEL>::value, int>::type = 0>
+    template <typename T, typename std::enable_if<(std::is_pointer<T>::value || std::is_function<typename std::remove_pointer<T>::type>::value) && !std::is_convertible<T, id>::value && !std::is_same<T, Class>::value && !std::is_same<T, SEL>::value, int>::type = 0>
     DYVal(T p) : raw((uintptr_t)(const void *)p), fp(0.0) {}
 
-    // Construct from common CoreGraphics / UIKit / CoreMedia value structs
+    // Common iOS structs
     DYVal(CGRect r) : raw(0), fp(r.size.height) {}
     DYVal(CGSize s) : raw(0), fp(s.height) {}
     DYVal(CGPoint p) : raw(0), fp(p.y) {}
@@ -63,11 +71,15 @@ struct DYVal {
     DYVal(CMTimeRange) : raw(0), fp(0.0) {}
     DYVal(CAFrameRateRange) : raw(0), fp(0.0) {}
 
-    // Implicit conversion to ANY Objective-C object pointer (id, NSString*, UIView*, id<Proto>, blocks) under ARC!
+    // Implicit conversions to Objective-C object / block types
     template <typename T, typename std::enable_if<std::is_convertible<T, id>::value, int>::type = 0>
     operator T() const { return (__bridge T)(void *)raw; }
 
-    // Implicit conversion to Class, SEL, IMP, and non-ObjC C pointers (void*, const char*, struct CGImage*, int*)
+    // Implicit conversions to enums
+    template <typename E, typename std::enable_if<std::is_enum<E>::value, int>::type = 0>
+    operator E() const { return static_cast<E>(raw); }
+
+    // Implicit conversions to Class, SEL, IMP, and C pointers
     operator Class() const { return (__bridge Class)(void *)raw; }
     operator SEL() const { return (SEL)(void *)raw; }
     operator IMP() const { return (IMP)(void *)raw; }
@@ -75,8 +87,8 @@ struct DYVal {
     template <typename T, typename std::enable_if<!std::is_convertible<T *, id>::value && !std::is_function<T>::value && !std::is_void<T>::value && !std::is_same<T *, Class>::value && !std::is_same<T *, SEL>::value, int>::type = 0>
     operator T *() const { return (T *)raw; }
 
-    // Implicit conversion to primitive scalars & structs
-    explicit operator bool() const { return raw != 0 || fp != 0.0; }
+    // Non-explicit bool & scalar conversions (avoids `BOOL` aka `bool` return ambiguity on arm64 iOS!)
+    operator bool() const { return raw != 0 || fp != 0.0; }
     operator signed char() const { return (signed char)raw; }
     operator char() const { return (char)raw; }
     operator unsigned char() const { return (unsigned char)raw; }
@@ -90,6 +102,8 @@ struct DYVal {
     operator unsigned long long() const { return (unsigned long long)raw; }
     operator float() const { return (float)(fp != 0.0 ? fp : (double)raw); }
     operator double() const { return fp != 0.0 ? fp : (double)raw; }
+
+    // Struct conversions
     operator CGRect() const { return CGRectZero; }
     operator CGSize() const { return CGSizeZero; }
     operator CGPoint() const { return CGPointZero; }
@@ -103,7 +117,9 @@ struct DYVal {
     operator CMTimeRange() const { return kCMTimeRangeZero; }
     operator CAFrameRateRange() const { return CAFrameRateRangeDefault; }
 
-    // Dereference, subscript & indirect function call operators
+    // Address-of returns DYVal holding address so `&local_0x...` seamlessly converts to Block, struct*, id*, etc.!
+    DYVal operator&() const { return DYVal((uintptr_t)this); }
+
     DYVal &operator*() const {
         static thread_local DYVal dummy;
         if (!raw) return dummy;
@@ -133,38 +149,32 @@ static inline DYVal operator^(const DYVal &a, const DYVal &b) { return DYVal((ui
 static inline DYVal operator-(const DYVal &a) { return DYVal(-(intptr_t)a.raw); }
 static inline bool operator!(const DYVal &a) { return a.raw == 0 && a.fp == 0.0; }
 
-template <typename T, typename std::enable_if<std::is_arithmetic<T>::value, int>::type = 0>
+template <typename T, typename std::enable_if<std::is_arithmetic<T>::value || std::is_enum<T>::value, int>::type = 0>
 static inline DYVal operator+(const DYVal &a, T b) { return a + DYVal(b); }
-template <typename T, typename std::enable_if<std::is_arithmetic<T>::value, int>::type = 0>
+template <typename T, typename std::enable_if<std::is_arithmetic<T>::value || std::is_enum<T>::value, int>::type = 0>
 static inline DYVal operator+(T a, const DYVal &b) { return DYVal(a) + b; }
-template <typename T, typename std::enable_if<std::is_arithmetic<T>::value, int>::type = 0>
+template <typename T, typename std::enable_if<std::is_arithmetic<T>::value || std::is_enum<T>::value, int>::type = 0>
 static inline DYVal operator-(const DYVal &a, T b) { return a - DYVal(b); }
-template <typename T, typename std::enable_if<std::is_arithmetic<T>::value, int>::type = 0>
+template <typename T, typename std::enable_if<std::is_arithmetic<T>::value || std::is_enum<T>::value, int>::type = 0>
 static inline DYVal operator-(T a, const DYVal &b) { return DYVal(a) - b; }
-template <typename T, typename std::enable_if<std::is_arithmetic<T>::value, int>::type = 0>
+template <typename T, typename std::enable_if<std::is_arithmetic<T>::value || std::is_enum<T>::value, int>::type = 0>
 static inline DYVal operator*(const DYVal &a, T b) { return a * DYVal(b); }
-template <typename T, typename std::enable_if<std::is_arithmetic<T>::value, int>::type = 0>
+template <typename T, typename std::enable_if<std::is_arithmetic<T>::value || std::is_enum<T>::value, int>::type = 0>
 static inline DYVal operator*(T a, const DYVal &b) { return DYVal(a) * b; }
-template <typename T, typename std::enable_if<std::is_arithmetic<T>::value, int>::type = 0>
+template <typename T, typename std::enable_if<std::is_arithmetic<T>::value || std::is_enum<T>::value, int>::type = 0>
 static inline DYVal operator/(const DYVal &a, T b) { return a / DYVal(b); }
-template <typename T, typename std::enable_if<std::is_arithmetic<T>::value, int>::type = 0>
+template <typename T, typename std::enable_if<std::is_arithmetic<T>::value || std::is_enum<T>::value, int>::type = 0>
 static inline DYVal operator/(T a, const DYVal &b) { return DYVal(a) / b; }
-template <typename T, typename std::enable_if<std::is_arithmetic<T>::value, int>::type = 0>
+template <typename T, typename std::enable_if<std::is_arithmetic<T>::value || std::is_enum<T>::value, int>::type = 0>
 static inline DYVal operator&(const DYVal &a, T b) { return a & DYVal(b); }
-template <typename T, typename std::enable_if<std::is_arithmetic<T>::value, int>::type = 0>
+template <typename T, typename std::enable_if<std::is_arithmetic<T>::value || std::is_enum<T>::value, int>::type = 0>
 static inline DYVal operator|(const DYVal &a, T b) { return a | DYVal(b); }
-template <typename T, typename std::enable_if<std::is_arithmetic<T>::value, int>::type = 0>
+template <typename T, typename std::enable_if<std::is_arithmetic<T>::value || std::is_enum<T>::value, int>::type = 0>
 static inline DYVal operator^(const DYVal &a, T b) { return a ^ DYVal(b); }
-template <typename T, typename std::enable_if<std::is_arithmetic<T>::value, int>::type = 0>
+template <typename T, typename std::enable_if<std::is_arithmetic<T>::value || std::is_enum<T>::value, int>::type = 0>
 static inline DYVal operator<<(const DYVal &a, T b) { return a << DYVal(b); }
-template <typename T, typename std::enable_if<std::is_arithmetic<T>::value, int>::type = 0>
+template <typename T, typename std::enable_if<std::is_arithmetic<T>::value || std::is_enum<T>::value, int>::type = 0>
 static inline DYVal operator>>(const DYVal &a, T b) { return a >> DYVal(b); }
-
-// Pointer + DYVal offset arithmetic
-template <typename T>
-static inline DYVal operator+(T *p, const DYVal &b) { return DYVal((uintptr_t)p + b.raw); }
-template <typename T>
-static inline DYVal operator+(const DYVal &a, T *p) { return DYVal(a.raw + (uintptr_t)p); }
 
 static inline bool operator==(const DYVal &a, const DYVal &b) { return a.raw == b.raw; }
 static inline bool operator!=(const DYVal &a, const DYVal &b) { return a.raw != b.raw; }
@@ -173,41 +183,50 @@ static inline bool operator>(const DYVal &a, const DYVal &b) { return (intptr_t)
 static inline bool operator<=(const DYVal &a, const DYVal &b) { return (intptr_t)a.raw <= (intptr_t)b.raw; }
 static inline bool operator>=(const DYVal &a, const DYVal &b) { return (intptr_t)a.raw >= (intptr_t)b.raw; }
 
-template <typename T, typename std::enable_if<std::is_arithmetic<T>::value, int>::type = 0>
-static inline bool operator==(const DYVal &a, T b) { return a == DYVal(b); }
-template <typename T, typename std::enable_if<std::is_arithmetic<T>::value, int>::type = 0>
-static inline bool operator==(T a, const DYVal &b) { return DYVal(a) == b; }
-template <typename T, typename std::enable_if<std::is_arithmetic<T>::value, int>::type = 0>
-static inline bool operator!=(const DYVal &a, T b) { return a != DYVal(b); }
-template <typename T, typename std::enable_if<std::is_arithmetic<T>::value, int>::type = 0>
-static inline bool operator!=(T a, const DYVal &b) { return DYVal(a) != b; }
-template <typename T, typename std::enable_if<std::is_arithmetic<T>::value, int>::type = 0>
-static inline bool operator<(const DYVal &a, T b) { return a < DYVal(b); }
-template <typename T, typename std::enable_if<std::is_arithmetic<T>::value, int>::type = 0>
-static inline bool operator<(T a, const DYVal &b) { return DYVal(a) < b; }
-template <typename T, typename std::enable_if<std::is_arithmetic<T>::value, int>::type = 0>
-static inline bool operator>(const DYVal &a, T b) { return a > DYVal(b); }
-template <typename T, typename std::enable_if<std::is_arithmetic<T>::value, int>::type = 0>
-static inline bool operator>(T a, const DYVal &b) { return DYVal(a) > b; }
-template <typename T, typename std::enable_if<std::is_arithmetic<T>::value, int>::type = 0>
-static inline bool operator<=(const DYVal &a, T b) { return a <= DYVal(b); }
-template <typename T, typename std::enable_if<std::is_arithmetic<T>::value, int>::type = 0>
-static inline bool operator<=(T a, const DYVal &b) { return DYVal(a) <= b; }
-template <typename T, typename std::enable_if<std::is_arithmetic<T>::value, int>::type = 0>
-static inline bool operator>=(const DYVal &a, T b) { return a >= DYVal(b); }
-template <typename T, typename std::enable_if<std::is_arithmetic<T>::value, int>::type = 0>
-static inline bool operator>=(T a, const DYVal &b) { return DYVal(a) >= b; }
+template <typename T, typename std::enable_if<!std::is_same<typename std::decay<T>::type, DYVal>::value, int>::type = 0>
+static inline bool operator==(const DYVal &a, const T &b) { return a == DYVal(b); }
+template <typename T, typename std::enable_if<!std::is_same<typename std::decay<T>::type, DYVal>::value, int>::type = 0>
+static inline bool operator==(const T &a, const DYVal &b) { return DYVal(a) == b; }
+template <typename T, typename std::enable_if<!std::is_same<typename std::decay<T>::type, DYVal>::value, int>::type = 0>
+static inline bool operator!=(const DYVal &a, const T &b) { return a != DYVal(b); }
+template <typename T, typename std::enable_if<!std::is_same<typename std::decay<T>::type, DYVal>::value, int>::type = 0>
+static inline bool operator!=(const T &a, const DYVal &b) { return DYVal(a) != b; }
+template <typename T, typename std::enable_if<!std::is_same<typename std::decay<T>::type, DYVal>::value, int>::type = 0>
+static inline bool operator<(const DYVal &a, const T &b) { return a < DYVal(b); }
+template <typename T, typename std::enable_if<!std::is_same<typename std::decay<T>::type, DYVal>::value, int>::type = 0>
+static inline bool operator<(const T &a, const DYVal &b) { return DYVal(a) < b; }
+template <typename T, typename std::enable_if<!std::is_same<typename std::decay<T>::type, DYVal>::value, int>::type = 0>
+static inline bool operator>(const DYVal &a, const T &b) { return a > DYVal(b); }
+template <typename T, typename std::enable_if<!std::is_same<typename std::decay<T>::type, DYVal>::value, int>::type = 0>
+static inline bool operator>(const T &a, const DYVal &b) { return DYVal(a) > b; }
+template <typename T, typename std::enable_if<!std::is_same<typename std::decay<T>::type, DYVal>::value, int>::type = 0>
+static inline bool operator<=(const DYVal &a, const T &b) { return a <= DYVal(b); }
+template <typename T, typename std::enable_if<!std::is_same<typename std::decay<T>::type, DYVal>::value, int>::type = 0>
+static inline bool operator<=(const T &a, const DYVal &b) { return DYVal(a) <= b; }
+template <typename T, typename std::enable_if<!std::is_same<typename std::decay<T>::type, DYVal>::value, int>::type = 0>
+static inline bool operator>=(const DYVal &a, const T &b) { return a >= DYVal(b); }
+template <typename T, typename std::enable_if<!std::is_same<typename std::decay<T>::type, DYVal>::value, int>::type = 0>
+static inline bool operator>=(const T &a, const DYVal &b) { return DYVal(a) >= b; }
 
-template <typename T, typename std::enable_if<std::is_convertible<T, id>::value || std::is_pointer<T>::value, int>::type = 0>
-static inline bool operator==(const DYVal &a, T b) { return a == DYVal(b); }
-template <typename T, typename std::enable_if<std::is_convertible<T, id>::value || std::is_pointer<T>::value, int>::type = 0>
-static inline bool operator==(T a, const DYVal &b) { return DYVal(a) == b; }
-template <typename T, typename std::enable_if<std::is_convertible<T, id>::value || std::is_pointer<T>::value, int>::type = 0>
-static inline bool operator!=(const DYVal &a, T b) { return a != DYVal(b); }
-template <typename T, typename std::enable_if<std::is_convertible<T, id>::value || std::is_pointer<T>::value, int>::type = 0>
-static inline bool operator!=(T a, const DYVal &b) { return DYVal(a) != b; }
+// Objective-C ARM64 Variadic Message Dispatcher (handles void, id, scalar, private & host app selectors cleanly!)
+template <typename... Args>
+static inline DYVal DYMsg(DYVal recv, DYVal sel, Args... args) {
+    if (!recv.raw || !sel.raw) return DYVal();
+    using FnType = uintptr_t (*)(void *, SEL, uintptr_t...);
+    auto fn = reinterpret_cast<FnType>(reinterpret_cast<void *>(&objc_msgSend));
+    return DYVal(fn((void *)recv.raw, (SEL)(void *)sel.raw, DYVal(args).raw...));
+}
 
-// C++17 Compile-Time Arity & Type Adapter for Apple iOS SDK C Functions:
+template <typename... Args>
+static inline DYVal DYMsgSuper(id selfObj, Class superCls, DYVal sel, Args... args) {
+    if (!selfObj || !superCls || !sel.raw) return DYVal();
+    struct objc_super sup = { selfObj, superCls };
+    using FnType = uintptr_t (*)(struct objc_super *, SEL, uintptr_t...);
+    auto fn = reinterpret_cast<FnType>(reinterpret_cast<void *>(&objc_msgSendSuper));
+    return DYVal(fn(&sup, (SEL)(void *)sel.raw, DYVal(args).raw...));
+}
+
+// Nestable C++17 Compile-Time Arity & Type Adapter for Apple iOS SDK C Functions (no preprocessor recursion limits!)
 namespace dyins_detail {
     template <typename Fn, typename... Args>
     static inline auto invoke_exact(Fn fn, Args... args) -> decltype(fn(args...), DYVal()) {
@@ -218,30 +237,61 @@ namespace dyins_detail {
             return DYVal(fn(args...));
         }
     }
+}
 
-    template <typename Fn>
-    static inline DYVal call_sdk(Fn fn, DYVal a0=0, DYVal a1=0, DYVal a2=0, DYVal a3=0, DYVal a4=0, DYVal a5=0) {
-        if constexpr (std::is_invocable_v<Fn>) {
-            return invoke_exact(fn);
-        } else if constexpr (std::is_invocable_v<Fn, DYVal>) {
-            return invoke_exact(fn, a0);
-        } else if constexpr (std::is_invocable_v<Fn, DYVal, DYVal>) {
-            return invoke_exact(fn, a0, a1);
-        } else if constexpr (std::is_invocable_v<Fn, DYVal, DYVal, DYVal>) {
-            return invoke_exact(fn, a0, a1, a2);
-        } else if constexpr (std::is_invocable_v<Fn, DYVal, DYVal, DYVal, DYVal>) {
-            return invoke_exact(fn, a0, a1, a2, a3);
-        } else if constexpr (std::is_invocable_v<Fn, DYVal, DYVal, DYVal, DYVal, DYVal>) {
-            return invoke_exact(fn, a0, a1, a2, a3, a4);
-        } else if constexpr (std::is_invocable_v<Fn, DYVal, DYVal, DYVal, DYVal, DYVal, DYVal>) {
-            return invoke_exact(fn, a0, a1, a2, a3, a4, a5);
-        } else {
-            return DYVal();
-        }
+template <typename Fn>
+static inline DYVal DYCallSDK(Fn fn, DYVal a0=0, DYVal a1=0, DYVal a2=0, DYVal a3=0, DYVal a4=0, DYVal a5=0, DYVal a6=0, DYVal a7=0) {
+    if constexpr (std::is_invocable_v<Fn>) {
+        return dyins_detail::invoke_exact(fn);
+    } else if constexpr (std::is_invocable_v<Fn, DYVal>) {
+        return dyins_detail::invoke_exact(fn, a0);
+    } else if constexpr (std::is_invocable_v<Fn, DYVal, DYVal>) {
+        return dyins_detail::invoke_exact(fn, a0, a1);
+    } else if constexpr (std::is_invocable_v<Fn, DYVal, DYVal, DYVal>) {
+        return dyins_detail::invoke_exact(fn, a0, a1, a2);
+    } else if constexpr (std::is_invocable_v<Fn, DYVal, DYVal, DYVal, DYVal>) {
+        return dyins_detail::invoke_exact(fn, a0, a1, a2, a3);
+    } else if constexpr (std::is_invocable_v<Fn, DYVal, DYVal, DYVal, DYVal, DYVal>) {
+        return dyins_detail::invoke_exact(fn, a0, a1, a2, a3, a4);
+    } else if constexpr (std::is_invocable_v<Fn, DYVal, DYVal, DYVal, DYVal, DYVal, DYVal>) {
+        return dyins_detail::invoke_exact(fn, a0, a1, a2, a3, a4, a5);
+    } else if constexpr (std::is_invocable_v<Fn, DYVal, DYVal, DYVal, DYVal, DYVal, DYVal, DYVal>) {
+        return dyins_detail::invoke_exact(fn, a0, a1, a2, a3, a4, a5, a6);
+    } else if constexpr (std::is_invocable_v<Fn, DYVal, DYVal, DYVal, DYVal, DYVal, DYVal, DYVal, DYVal>) {
+        return dyins_detail::invoke_exact(fn, a0, a1, a2, a3, a4, a5, a6, a7);
+    } else {
+        return DYVal();
     }
 }
-#define DY_SDK_CALL(fn, ...) dyins_detail::call_sdk(fn, ##__VA_ARGS__)
-extern "C" BOOL objc_opt_isKindOfClass(id obj, Class cls);
+
+// Low-level Compiler / ObjC Runtime / libSystem Private Extern Shims
+extern "C" {
+    BOOL objc_opt_isKindOfClass(id _Nullable obj, Class _Nullable cls);
+    BOOL objc_opt_respondsToSelector(id _Nullable obj, SEL _Nullable sel);
+    int objc_sync_enter(id _Nonnull obj);
+    int objc_sync_exit(id _Nonnull obj);
+    id objc_begin_catch(void *exc_buf);
+    void objc_end_catch(void);
+    void objc_exception_rethrow(void);
+    void objc_terminate(void);
+    id objc_copyWeak(id *to, id *from);
+    void _Unwind_Resume(void *exception_object);
+    void _Block_object_assign(void *destAddr, const void *object, const int flags);
+    void _Block_object_dispose(const void *object, const int flags);
+}
+
+static inline DYVal __Unwind_Resume(DYVal a0=0, DYVal a1=0, DYVal a2=0, DYVal a3=0) { return DYVal(); }
+static inline DYVal __Block_object_assign(DYVal a0=0, DYVal a1=0, DYVal a2=0, DYVal a3=0) { return DYVal(); }
+static inline DYVal __Block_object_dispose(DYVal a0=0, DYVal a1=0, DYVal a2=0, DYVal a3=0) { return DYVal(); }
+static inline DYVal chkstk_darwin(DYVal a0=0, DYVal a1=0, DYVal a2=0, DYVal a3=0) { return DYVal(); }
+static inline DYVal __dyld_image_count(DYVal a0=0, DYVal a1=0, DYVal a2=0, DYVal a3=0) { return DYVal(_dyld_image_count()); }
+static inline DYVal __dyld_get_image_name(DYVal a0=0, DYVal a1=0, DYVal a2=0, DYVal a3=0) { return DYVal(_dyld_get_image_name((uint32_t)a0)); }
+static inline DYVal __dyld_get_image_header(DYVal a0=0, DYVal a1=0, DYVal a2=0, DYVal a3=0) { return DYVal(_dyld_get_image_header((uint32_t)a0)); }
+
+#define dispatch_main_q (*dispatch_get_main_queue())
+#define NSArray0__struct (@[])
+#define NSDictionary0__struct (@{})
+#define NSConcreteStackBlock (_NSConcreteStackBlock)
 
 // Core Hook Engine & Runtime Prototypes
 DYVal DYins_GatedHookMethod(DYVal moduleName = 0, DYVal cls = 0, DYVal sel = 0, DYVal newIMP = 0, DYVal origOut = 0);

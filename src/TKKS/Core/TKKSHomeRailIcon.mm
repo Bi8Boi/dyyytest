@@ -15,20 +15,20 @@
 // [0x0836f4..0x083734]
 DYVal hook_or_fn_0x0836f4(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2;
-    r1 = [(id)arg1 objectForKeyedSubscript:@"id"];
-    r2 = [arg0[0x20] containsObject:r1];
+    r1 = DYMsg(arg1, @selector(objectForKeyedSubscript:), @"id");
+    r2 = DYMsg(arg0[0x20], @selector(containsObject:), r1);
     return r1;
 }
 
 // [0x083734..0x08378c] // Refs: TKKSGlassCardView
 DYVal hook_or_fn_0x083734(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4, r5, r6;
-    r1 = [[TKKSGlassCardView alloc] initWithCornerRadius:arg2 tintAlpha:arg3];
-    r2 = [(id)r1 setCapsuleShape:1];
-    r3 = [(id)r1 setPrefersClearGlass:1];
-    r4 = [(id)r1 setUserInteractionEnabled:0];
-    r5 = [(id)r1 setAccessibilityElementsHidden:1];
-    r6 = [(id)r1 setOverrideUserInterfaceStyle:0];
+    r1 = DYMsg(DYMsg(objc_getClass("TKKSGlassCardView"), @selector(alloc)), @selector(initWithCornerRadius:tintAlpha:), arg2, arg3);
+    r2 = DYMsg(r1, @selector(setCapsuleShape:), 1);
+    r3 = DYMsg(r1, @selector(setPrefersClearGlass:), 1);
+    r4 = DYMsg(r1, @selector(setUserInteractionEnabled:), 0);
+    r5 = DYMsg(r1, @selector(setAccessibilityElementsHidden:), 1);
+    r6 = DYMsg(r1, @selector(setOverrideUserInterfaceStyle:), 0);
     return r1;
 }
 
@@ -36,18 +36,18 @@ DYVal hook_or_fn_0x083734(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
 DYVal hook_or_fn_0x08378c(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4;
     DYVal local_0x30;
-    r1 = [arg0[0x20] setTransform:&local_0x30];
-    r2 = DY_SDK_CALL(CGAffineTransformMakeRotation, r1, arg1, &local_0x30, arg3);
-    r3 = [arg0[0x28] channelArrow];
-    r4 = [(id)r3 setTransform:&local_0x30];
+    r1 = DYMsg(arg0[0x20], @selector(setTransform:), &local_0x30);
+    r2 = DYCallSDK(CGAffineTransformMakeRotation, r1, arg1, &local_0x30, arg3);
+    r3 = DYMsg(arg0[0x28], @selector(channelArrow));
+    r4 = DYMsg(r3, @selector(setTransform:), &local_0x30);
     return r3;
 }
 
 // [0x0837e0..0x08380c]
 DYVal hook_or_fn_0x0837e0(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2;
-    r1 = [(id)*(arg0 + 0x20) setUpdatePending:0];
-    r2 = [(id)*(arg0 + 0x20) syncTop];
+    r1 = DYMsg(*(arg0 + 0x20), @selector(setUpdatePending:), 0);
+    r2 = DYMsg(*(arg0 + 0x20), @selector(syncTop));
     return *(arg0 + 0x20);
 }
 
@@ -56,12 +56,12 @@ DYVal hook_or_fn_0x08380c(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4;
     DYVal local_0x0;
     DYVal cond, stack_chk_guard;
-    r1 = [NSArray arrayWithObjects:&local_0x0 count:1];
-    r2 = [TKKSRuntime safeObjectFrom:arg0 selectors:r1];
-    r3 = [UIView class];
-    r4 = DY_SDK_CALL(objc_opt_isKindOfClass, r2, r3, arg0, r1);
-    if ((*stack_chk_guard) != (*stack_chk_guard)) goto label_0x0838ac;
-    return ((cond != 0) ? r2 : 0);
+    r1 = DYMsg(objc_getClass("NSArray"), @selector(arrayWithObjects:count:), &local_0x0, 1);
+    r2 = DYMsg(objc_getClass("TKKSRuntime"), @selector(safeObjectFrom:selectors:), arg0, r1);
+    r3 = DYMsg(objc_getClass("UIView"), @selector(class));
+    r4 = DYCallSDK(objc_opt_isKindOfClass, r2, r3, arg0, r1);
+    if (stack_chk_guard != stack_chk_guard) goto label_0x0838ac;
+    return ((cond != 0) ? DYVal(r2 ) : DYVal(0));
 
 label_0x0838ac: ;
     return (DYVal)DYVal();
@@ -74,9 +74,9 @@ DYVal hook_or_fn_0x0838b0(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
 label_0x0838d0: ;
     if (!arg0) goto label_0x083920;
     if (arg0 == arg1) goto label_0x083920;
-    r1 = [(id)arg0 superview];
+    r1 = DYMsg(arg0, @selector(superview));
     if (r1 == arg1) goto label_0x083918;
-    r2 = [(id)arg0 superview];
+    r2 = DYMsg(arg0, @selector(superview));
     goto label_0x0838d0;
 
 label_0x083918: ;
@@ -92,8 +92,8 @@ DYVal hook_or_fn_0x083ee8(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal v30;
     double d0 = 0.0, d8 = 0.0;
     if (!arg0) goto label_0x083f14;
-    r1 = [(id)arg0 bounds];
-    r2 = DY_SDK_CALL(CGRectIsEmpty, r1, arg1, v30, arg3);
+    r1 = DYMsg(arg0, @selector(bounds));
+    r2 = DYCallSDK(CGRectIsEmpty, r1, arg1, v30, arg3);
     if (!(r2 & 1)) goto label_0x083f1c;
 
 label_0x083f14: ;
@@ -101,13 +101,13 @@ label_0x083f14: ;
 
 label_0x083f2c: ;
     if (arg0 == 0) goto label_0x083f94;
-    r3 = [(id)arg0 isHidden];
+    r3 = DYMsg(arg0, @selector(isHidden));
     if ((r3 & 1)) goto label_0x083f88;
-    r4 = [(id)arg0 alpha];
+    r4 = DYMsg(arg0, @selector(alpha));
     if (d0 > d8) goto label_0x083f88;
-    r5 = [(id)arg0 superview];
+    r5 = DYMsg(arg0, @selector(superview));
     if (r5 == arg1) goto label_0x083f90;
-    r6 = [(id)arg0 superview];
+    r6 = DYMsg(arg0, @selector(superview));
     goto label_0x083f2c;
 
 label_0x083f88: ;
@@ -132,72 +132,72 @@ DYVal hook_or_fn_0x083fb0(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     double d0 = 0.0, d12 = 0.0, d13 = 0.0;
     if (!arg0) goto label_0x084004;
     if (((arg2 >> 63) & 1)) goto label_0x084004;
-    r1 = [(id)arg0 isHidden];
+    r1 = DYMsg(arg0, @selector(isHidden));
     if ((r1 & 1)) goto label_0x084004;
-    r2 = [(id)arg0 alpha];
+    r2 = DYMsg(arg0, @selector(alpha));
     if (d0 > 0.05) goto label_0x084004;
-    r3 = [(id)arg0 bounds];
-    r4 = DY_SDK_CALL(CGRectIsEmpty, r3, arg1, arg2, v30);
+    r3 = DYMsg(arg0, @selector(bounds));
+    r4 = DYCallSDK(CGRectIsEmpty, r3, arg1, arg2, v30);
     if (!r4) goto label_0x084034;
-    if ((*stack_chk_guard) != CGRectNull) goto label_0x084214;
+    if (stack_chk_guard != CGRectNull) goto label_0x084214;
     return v30;
-    r5 = [(id)arg0 bounds];
-    r6 = [UILabel class];
-    r7 = DY_SDK_CALL(objc_opt_isKindOfClass, arg0, r6, arg2, v30);
+    r5 = DYMsg(arg0, @selector(bounds));
+    r6 = DYMsg(objc_getClass("UILabel"), @selector(class));
+    r7 = DYCallSDK(objc_opt_isKindOfClass, arg0, r6, arg2, v30);
     if (!(r7 & 1)) goto label_0x084074;
-    r8 = [(id)arg0 text];
-    r9 = [(id)r8 length];
+    r8 = DYMsg(arg0, @selector(text));
+    r9 = DYMsg(r8, @selector(length));
     if (!r9) goto label_0x0841b4;
     goto label_0x0841d4;
-    r10 = [UIImageView class];
-    r11 = DY_SDK_CALL(objc_opt_isKindOfClass, arg0, r10, arg2, v30);
+    r10 = DYMsg(objc_getClass("UIImageView"), @selector(class));
+    r11 = DYCallSDK(objc_opt_isKindOfClass, arg0, r10, arg2, v30);
     if (!(r11 & 1)) goto label_0x08413c;
-    r12 = [(id)arg0 image];
-    r13 = [(id)r12 size];
-    if (d12 ls 0.0) goto label_0x0841f0;
-    if (d13 ls 0.0) goto label_0x0841f0;
-    r14 = [(id)arg0 contentMode];
+    r12 = DYMsg(arg0, @selector(image));
+    r13 = DYMsg(r12, @selector(size));
+    if (d12 <= 0.0) goto label_0x0841f0;
+    if (d13 <= 0.0) goto label_0x0841f0;
+    r14 = DYMsg(arg0, @selector(contentMode));
     if (r14 == 1) goto label_0x0840cc;
-    r15 = [(id)arg0 contentMode];
+    r15 = DYMsg(arg0, @selector(contentMode));
     if (r15 != 4) goto label_0x084130;
-    r16 = DY_SDK_CALL(CGRectGetWidth, r15, r10, arg2, v30);
-    r17 = DY_SDK_CALL(CGRectGetHeight, r16, r10, arg2, v30);
-    r18 = [(id)arg0 contentMode];
-    r19 = DY_SDK_CALL(CGRectGetMidX, r18, r10, arg2, v30);
-    r20 = DY_SDK_CALL(CGRectGetMidY, r19, r10, arg2, v30);
+    r16 = DYCallSDK(CGRectGetWidth, r15, r10, arg2, v30);
+    r17 = DYCallSDK(CGRectGetHeight, r16, r10, arg2, v30);
+    r18 = DYMsg(arg0, @selector(contentMode));
+    r19 = DYCallSDK(CGRectGetMidX, r18, r10, arg2, v30);
+    r20 = DYCallSDK(CGRectGetMidY, r19, r10, arg2, v30);
 
 label_0x084130: ;
     goto label_0x084200;
-    r21 = [(id)arg0 subviews];
-    r22 = [(id)r21 countByEnumeratingWithState:&local_0x0 objects:&local_0x48 count:16];
+    r21 = DYMsg(arg0, @selector(subviews));
+    r22 = DYMsg(r21, @selector(countByEnumeratingWithState:objects:count:), &local_0x0, &local_0x48, 16);
     if (!r22) goto label_0x0841ac;
 
 label_0x084160: ;
-    if ((*v8) == (*CGRectNull)) goto label_0x084170;
-    r23 = DY_SDK_CALL(objc_enumerationMutation, r21);
-    r24 = hook_or_fn_0x083fb0((*v8)[0], arg1, (arg2 - 1));
-    r25 = DY_SDK_CALL(CGRectIsNull, r24, arg1, (arg2 - 1));
+    if ((*DYVal(v8)) == DYVal(CGRectNull)) goto label_0x084170;
+    r23 = DYCallSDK(objc_enumerationMutation, r21);
+    r24 = hook_or_fn_0x083fb0((*DYVal(v8))[0], arg1, (arg2 - 1));
+    r25 = DYCallSDK(CGRectIsNull, r24, arg1, (arg2 - 1));
     if ((r25 & 1)) goto label_0x084198;
-    r26 = DY_SDK_CALL(CGRectUnion, r25, arg1, (arg2 - 1));
+    r26 = DYCallSDK(CGRectUnion, r25, arg1, (arg2 - 1));
     if ((0 + 1) < r22) goto label_0x084164;
-    r27 = [(id)r21 countByEnumeratingWithState:&local_0x0 objects:&local_0x48 count:16];
+    r27 = DYMsg(r21, @selector(countByEnumeratingWithState:objects:count:), &local_0x0, &local_0x48, 16);
     if (r27) goto label_0x084160;
 
 label_0x0841ac: ;
     goto label_0x08420c;
 
 label_0x0841b4: ;
-    r28 = [(id)arg0 attributedText];
-    r29 = [(id)r28 length];
+    r28 = DYMsg(arg0, @selector(attributedText));
+    r29 = DYMsg(r28, @selector(length));
     if (!r29) goto label_0x0841f0;
-    r30 = [(id)arg0 numberOfLines];
-    r31 = [(id)arg0 textRectForBounds:r30 limitedToNumberOfLines:v3];
-    r32 = DY_SDK_CALL(CGRectIsEmpty, r31, r30);
+    r30 = DYMsg(arg0, @selector(numberOfLines));
+    r31 = DYMsg(arg0, @selector(textRectForBounds:limitedToNumberOfLines:), r30, v3);
+    r32 = DYCallSDK(CGRectIsEmpty, r31, r30);
     if (!r32) goto label_0x0841f8;
     goto label_0x084208;
 
 label_0x0841f8: ;
-    r33 = [(id)arg0 convertRect:arg1 toView:v3];
+    r33 = DYMsg(arg0, @selector(convertRect:toView:), arg1, v3);
 
 label_0x084208: ;
 
@@ -228,20 +228,20 @@ label_0x084200: ;
 // [0x083938..0x083a28]
 - (void)restoreGlyph {
     DYVal r1, r2, r3, r4, r5, r6, r7, r8, r9, r10, r11;
-    r1 = [self cover];
+    r1 = DYMsg(self, @selector(cover));
     if (!r1) goto label_0x083a00;
-    r2 = [self maskedImage];
-    r3 = [(id)r2 layer];
-    r4 = [(id)r3 mask];
-    r5 = [self cover];
+    r2 = DYMsg(self, @selector(maskedImage));
+    r3 = DYMsg(r2, @selector(layer));
+    r4 = DYMsg(r3, @selector(mask));
+    r5 = DYMsg(self, @selector(cover));
     if (r4 != r5) goto label_0x083a00;
-    r6 = [self sourceMask];
-    r7 = [self maskedImage];
-    r8 = [(id)r7 layer];
-    r9 = [(id)r8 setMask:r6];
-    r10 = [self setMaskedImage:0];
-    r11 = [self setSourceMask:0];
-    [self setCover:0];
+    r6 = DYMsg(self, @selector(sourceMask));
+    r7 = DYMsg(self, @selector(maskedImage));
+    r8 = DYMsg(r7, @selector(layer));
+    r9 = DYMsg(r8, @selector(setMask:), r6);
+    r10 = DYMsg(self, @selector(setMaskedImage:), 0);
+    r11 = DYMsg(self, @selector(setSourceMask:), 0);
+    DYMsg(self, @selector(setCover:), 0);
     return;
 
 label_0x083a00: ;
@@ -251,9 +251,9 @@ label_0x083a00: ;
 // [0x083a28..0x083a5c]
 - (void)clearIcon {
     DYVal r1, r2, r3;
-    r1 = [self restoreGlyph];
-    r2 = [self replacement];
-    r3 = [(id)r2 setHidden:1];
+    r1 = DYMsg(self, @selector(restoreGlyph));
+    r2 = DYMsg(self, @selector(replacement));
+    r3 = DYMsg(r2, @selector(setHidden:), 1);
     return;
 }
 
@@ -271,96 +271,96 @@ label_0x083a00: ;
     if (!(r2 & 1)) goto label_0x083ae4;
     r3 = hook_or_fn_0x083fb0(replaceGlyph, r1, 0, inRail);
     r4 = hook_or_fn_0x084218(r3, r1, 0, inRail);
-    r5 = DY_SDK_CALL(CGRectIsEmpty, r4, r1, 0, inRail);
+    r5 = DYCallSDK(CGRectIsEmpty, r4, r1, 0, inRail);
     if (!r5) goto label_0x083ad8;
     r6 = replaceGlyph.bounds;
-    r7 = [replaceGlyph convertRect:r1 toView:inRail];
+    r7 = DYMsg(replaceGlyph, @selector(convertRect:toView:), r1, inRail);
     r8 = hook_or_fn_0x084218(r7, r1, r1, inRail);
-    r9 = DY_SDK_CALL(CGRectIsEmpty, r8, r1, r1, inRail);
+    r9 = DYCallSDK(CGRectIsEmpty, r8, r1, r1, inRail);
     if (!r9) goto label_0x083b08;
 
 label_0x083ae4: ;
-    r10 = [self clearIcon];
+    r10 = DYMsg(self, @selector(clearIcon));
     return;
 
 label_0x083b08: ;
-    r11 = [self maskedImage];
+    r11 = DYMsg(self, @selector(maskedImage));
     if (r11 == replaceGlyph) goto label_0x083b2c;
-    r12 = [self restoreGlyph];
+    r12 = DYMsg(self, @selector(restoreGlyph));
 
 label_0x083b2c: ;
-    r13 = [self cover];
+    r13 = DYMsg(self, @selector(cover));
     if (r13) goto label_0x083b64;
-    r14 = CALayer.layer;
-    r15 = [self setCover:r14];
+    r14 = objc_getClass("CALayer").layer;
+    r15 = DYMsg(self, @selector(setCover:), r14);
 
 label_0x083b64: ;
     r16 = replaceGlyph.layer;
-    r17 = [(id)r16 mask];
-    r18 = [self cover];
+    r17 = DYMsg(r16, @selector(mask));
+    r18 = DYMsg(self, @selector(cover));
     if (r17 == r18) goto label_0x083c10;
     r19 = replaceGlyph.layer;
-    r20 = [(id)r19 mask];
-    r21 = [self setSourceMask:r20];
-    r22 = [self setMaskedImage:replaceGlyph];
-    r23 = [self cover];
+    r20 = DYMsg(r19, @selector(mask));
+    r21 = DYMsg(self, @selector(setSourceMask:), r20);
+    r22 = DYMsg(self, @selector(setMaskedImage:), replaceGlyph);
+    r23 = DYMsg(self, @selector(cover));
     r24 = replaceGlyph.layer;
-    r25 = [(id)r24 setMask:r23];
+    r25 = DYMsg(r24, @selector(setMask:), r23);
 
 label_0x083c10: ;
-    r26 = [self replacement];
+    r26 = DYMsg(self, @selector(replacement));
     if (r26) goto label_0x083c98;
-    r27 = [[TKKSHomeRailGlyphView alloc] initWithFrame:CGRectMake(d0, d1, d2, d3)];
-    r28 = [self setReplacement:r27];
-    r29 = [self replacement];
-    r30 = [(id)r29 setContentMode:1];
-    r31 = [self replacement];
-    r32 = [(id)r31 setUserInteractionEnabled:0];
-    r33 = [self replacement];
-    r34 = [(id)r33 setAccessibilityElementsHidden:1];
+    r27 = DYMsg(DYMsg(objc_getClass("TKKSHomeRailGlyphView"), @selector(alloc)), @selector(initWithFrame:), CGRectMake(d0, d1, d2, d3));
+    r28 = DYMsg(self, @selector(setReplacement:), r27);
+    r29 = DYMsg(self, @selector(replacement));
+    r30 = DYMsg(r29, @selector(setContentMode:), 1);
+    r31 = DYMsg(self, @selector(replacement));
+    r32 = DYMsg(r31, @selector(setUserInteractionEnabled:), 0);
+    r33 = DYMsg(self, @selector(replacement));
+    r34 = DYMsg(r33, @selector(setAccessibilityElementsHidden:), 1);
 
 label_0x083c98: ;
-    r35 = [self replacement];
-    r36 = [(id)r35 superview];
+    r35 = DYMsg(self, @selector(replacement));
+    r36 = DYMsg(r35, @selector(superview));
     if (r36 == r1) goto label_0x083ce4;
-    r37 = [self replacement];
-    r38 = [(id)r1 insertSubview:r37 aboveSubview:replaceGlyph];
+    r37 = DYMsg(self, @selector(replacement));
+    r38 = DYMsg(r1, @selector(insertSubview:aboveSubview:), r37, replaceGlyph);
 
 label_0x083ce4: ;
-    r39 = [self replacement];
-    r40 = [(id)r39 image];
+    r39 = DYMsg(self, @selector(replacement));
+    r40 = DYMsg(r39, @selector(image));
     if (r40 == withImage) goto label_0x083d30;
-    r41 = [self replacement];
-    r42 = [(id)r41 setImage:withImage];
+    r41 = DYMsg(self, @selector(replacement));
+    r42 = DYMsg(r41, @selector(setImage:), withImage);
 
 label_0x083d30: ;
     if (!tint) goto label_0x083d84;
-    r43 = [self replacement];
-    r44 = [(id)r43 tintColor];
-    r45 = [(id)r44 isEqual:tint];
+    r43 = DYMsg(self, @selector(replacement));
+    r44 = DYMsg(r43, @selector(tintColor));
+    r45 = DYMsg(r44, @selector(isEqual:), tint);
     if ((r45 & 1)) goto label_0x083d84;
-    r46 = [self replacement];
-    r47 = [(id)r46 setTintColor:tint];
+    r46 = DYMsg(self, @selector(replacement));
+    r47 = DYMsg(r46, @selector(setTintColor:), tint);
 
 label_0x083d84: ;
-    r48 = [self replacement];
-    r49 = [(id)r48 frame];
-    r50 = DY_SDK_CALL(CGRectEqualToRect, r49);
+    r48 = DYMsg(self, @selector(replacement));
+    r49 = DYMsg(r48, @selector(frame));
+    r50 = DYCallSDK(CGRectEqualToRect, r49);
     if ((r50 & 1)) goto label_0x083dc4;
-    r51 = [self replacement];
-    r52 = [(id)r51 setFrame:CGRectMake(d0, d1, d2, d3)];
+    r51 = DYMsg(self, @selector(replacement));
+    r52 = DYMsg(r51, @selector(setFrame:), CGRectMake(d0, d1, d2, d3));
 
 label_0x083dc4: ;
     r53 = replaceGlyph.layer;
-    r54 = [(id)r53 cornerRadius];
-    r55 = [self replacement];
-    r56 = [(id)r55 layer];
-    r57 = [(id)r56 setCornerRadius:d0];
-    r58 = [replaceGlyph clipsToBounds];
-    r59 = [self replacement];
-    r60 = [(id)r59 setClipsToBounds:r58];
-    r61 = [self replacement];
-    r62 = [(id)r61 setHidden:0];
+    r54 = DYMsg(r53, @selector(cornerRadius));
+    r55 = DYMsg(self, @selector(replacement));
+    r56 = DYMsg(r55, @selector(layer));
+    r57 = DYMsg(r56, @selector(setCornerRadius:), d0);
+    r58 = DYMsg(replaceGlyph, @selector(clipsToBounds));
+    r59 = DYMsg(self, @selector(replacement));
+    r60 = DYMsg(r59, @selector(setClipsToBounds:), r58);
+    r61 = DYMsg(self, @selector(replacement));
+    r62 = DYMsg(r61, @selector(setHidden:), 0);
     goto label_0x083aec;
 
 label_0x083ad8: ;
@@ -412,10 +412,5 @@ label_0x083aec: ;
     return;
 }
 
-// [0x083ec4..0x083ee8]
-- (void).cxx_destruct {
-    // Compiler-synthesized ARC ivar destructor (.cxx_destruct)
-    return;
-}
 
 @end

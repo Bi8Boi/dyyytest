@@ -17,10 +17,10 @@ DYVal hook_or_fn_0x45fdc0(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4;
     DYVal local_0x0;
     double d0 = 0.0;
-    r1 = [arg0[0x20] pillView];
-    r2 = [(id)r1 setAlpha:d0];
-    r3 = [arg0[0x20] pillView];
-    r4 = [(id)r3 setTransform:&local_0x0];
+    r1 = DYMsg(arg0[0x20], @selector(pillView));
+    r2 = DYMsg(r1, @selector(setAlpha:), d0);
+    r3 = DYMsg(arg0[0x20], @selector(pillView));
+    r4 = DYMsg(r3, @selector(setTransform:), &local_0x0);
     return r3;
 }
 
@@ -29,22 +29,22 @@ DYVal hook_or_fn_0x45fe18(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4, r5, r6, r7, r8, r9;
     DYVal w1;
     if (!arg0) goto label_0x45fe98;
-    r1 = DY_SDK_CALL(NSSelectorFromString, @"capsuleConfiguration", arg1, arg2, arg3);
-    r2 = DY_SDK_CALL(NSSelectorFromString, @"setCornerConfiguration:", arg1, arg2, arg3);
-    if (!DY_SDK_CALL(NSClassFromString, @"UICornerConfiguration")) goto label_0x45fe98;
-    r3 = DY_SDK_CALL(objc_opt_respondsToSelector, DY_SDK_CALL(NSClassFromString, @"UICornerConfiguration"), r1, arg2, arg3);
+    r1 = DYCallSDK(NSSelectorFromString, @"capsuleConfiguration", arg1, arg2, arg3);
+    r2 = DYCallSDK(NSSelectorFromString, @"setCornerConfiguration:", arg1, arg2, arg3);
+    if (!DYCallSDK(NSClassFromString, @"UICornerConfiguration")) goto label_0x45fe98;
+    r3 = DYCallSDK(objc_opt_respondsToSelector, DYCallSDK(NSClassFromString, @"UICornerConfiguration"), r1, arg2, arg3);
     if (!(r3 & 1)) goto label_0x45fe98;
-    r4 = DY_SDK_CALL(objc_opt_respondsToSelector, arg0, r2, arg2, arg3);
+    r4 = DYCallSDK(objc_opt_respondsToSelector, arg0, r2, arg2, arg3);
     if (!(r4 & 1)) goto label_0x45fe98;
-    r5 = objc_msgSend(DY_SDK_CALL(NSClassFromString, @"UICornerConfiguration"), r1, arg2);
+    r5 = DYMsg(DYCallSDK(NSClassFromString, @"UICornerConfiguration"), r1, arg2);
     if (!r5) goto label_0x45fe94;
-    r6 = objc_msgSend(arg0, r2, r5);
+    r6 = DYMsg(arg0, r2, r5);
 
 label_0x45fe98: ;
     return arg0;
     if (w1 != 1) goto label_0x45feb8;
-    r7 = DY_SDK_CALL(objc_begin_catch, arg0);
-    r8 = DY_SDK_CALL(objc_end_catch, r7);
+    r7 = DYCallSDK(objc_begin_catch, arg0);
+    r8 = DYCallSDK(objc_end_catch, r7);
     goto label_0x45fe98;
 
 label_0x45feb8: ;
@@ -63,26 +63,26 @@ label_0x45fe94: ;
     DYVal r1, r2, r3, r4, r5, r6, r7, r8, r9, r10, r11, r12, r13, r14, r15, r16;
     DYVal r17;
     double d1 = 0.0, d2 = 0.0, d3 = 0.0;
-    r1 = [super initWithFrame:CGRectMake(frame, d1, d2, d3)];
+    r1 = DYMsgSuper(self, class_getSuperclass(objc_getClass("DIInsLiquidGlassIndicatorView")), @selector(initWithFrame:), CGRectMake(frame, d1, d2, d3));
     if (!r1) goto label_0x45f890;
-    r2 = [(id)r1 setUserInteractionEnabled:0];
-    r3 = [UIColor clearColor];
-    r4 = [(id)r1 setBackgroundColor:r3];
-    r1->_darkAppearance = 1;
-    r5 = [UIBlurEffect effectWithStyle:11];
-    r6 = [[UIVisualEffectView alloc] initWithEffect:r5];
-    r1->_pillView = r6;
-    r7 = [r1->_pillView setUserInteractionEnabled:0];
-    r8 = [r1->_pillView setClipsToBounds:1];
-    r9 = [r1->_pillView layer];
-    r10 = [(id)r9 setCornerRadius:25];
-    r11 = [r1->_pillView layer];
-    r12 = [(id)r11 setBorderWidth:0.0];
-    r13 = [r1->_pillView layer];
-    r14 = [(id)r13 setCornerCurve:(*kCACornerCurveContinuous)];
-    r15 = hook_or_fn_0x45fe18(r1->_pillView, @selector(initWithFrame:), (*kCACornerCurveContinuous));
-    r16 = [r1->_pillView setAlpha:0.6];
-    r17 = [(id)r1 addSubview:r1->_pillView];
+    r2 = DYMsg(r1, @selector(setUserInteractionEnabled:), 0);
+    r3 = DYMsg(objc_getClass("UIColor"), @selector(clearColor));
+    r4 = DYMsg(r1, @selector(setBackgroundColor:), r3);
+    ((DIInsLiquidGlassIndicatorView *)(id)DYVal(r1))->_darkAppearance = 1;
+    r5 = DYMsg(objc_getClass("UIBlurEffect"), @selector(effectWithStyle:), 11);
+    r6 = DYMsg(DYMsg(objc_getClass("UIVisualEffectView"), @selector(alloc)), @selector(initWithEffect:), r5);
+    ((DIInsLiquidGlassIndicatorView *)(id)DYVal(r1))->_pillView = r6;
+    r7 = DYMsg(((DIInsLiquidGlassIndicatorView *)(id)DYVal(r1))->_pillView, @selector(setUserInteractionEnabled:), 0);
+    r8 = DYMsg(((DIInsLiquidGlassIndicatorView *)(id)DYVal(r1))->_pillView, @selector(setClipsToBounds:), 1);
+    r9 = DYMsg(((DIInsLiquidGlassIndicatorView *)(id)DYVal(r1))->_pillView, @selector(layer));
+    r10 = DYMsg(r9, @selector(setCornerRadius:), 25);
+    r11 = DYMsg(((DIInsLiquidGlassIndicatorView *)(id)DYVal(r1))->_pillView, @selector(layer));
+    r12 = DYMsg(r11, @selector(setBorderWidth:), 0.0);
+    r13 = DYMsg(((DIInsLiquidGlassIndicatorView *)(id)DYVal(r1))->_pillView, @selector(layer));
+    r14 = DYMsg(r13, @selector(setCornerCurve:), DYVal(kCACornerCurveContinuous));
+    r15 = hook_or_fn_0x45fe18(((DIInsLiquidGlassIndicatorView *)(id)DYVal(r1))->_pillView, @selector(initWithFrame:), DYVal(kCACornerCurveContinuous));
+    r16 = DYMsg(((DIInsLiquidGlassIndicatorView *)(id)DYVal(r1))->_pillView, @selector(setAlpha:), 0.6);
+    r17 = DYMsg(r1, @selector(addSubview:), ((DIInsLiquidGlassIndicatorView *)(id)DYVal(r1))->_pillView);
 
 label_0x45f890: ;
     return r1;
@@ -95,43 +95,43 @@ label_0x45f890: ;
     DYVal v0, v2, v3;
     double d0 = 0.0;
     self->_darkAppearance = applyAppearanceDark;
-    r1 = [self pillView];
-    r2 = [(id)r1 setOverrideUserInterfaceStyle:((applyAppearanceDark == 0) ? 1 : (1 + 1))];
+    r1 = DYMsg(self, @selector(pillView));
+    r2 = DYMsg(r1, @selector(setOverrideUserInterfaceStyle:), ((applyAppearanceDark == 0) ? 1 : (1 + 1)));
     r3 = hook_or_fn_0x45c78c(r1, ((applyAppearanceDark == 0) ? 1 : (1 + 1)));
     if (!(r3 & 1)) goto label_0x45f93c;
-    r4 = [self pillView];
-    r5 = [(id)r4 setEffect:0];
+    r4 = DYMsg(self, @selector(pillView));
+    r5 = DYMsg(r4, @selector(setEffect:), 0);
     if (!applyAppearanceDark) goto label_0x45fa10;
-    r6 = [UIColor colorWithWhite:0 alpha:v3];
+    r6 = DYMsg(objc_getClass("UIColor"), @selector(colorWithWhite:alpha:), 0, v3);
     goto label_0x45fa3c;
 
 label_0x45f93c: ;
-    r7 = [UIBlurEffect effectWithStyle:((r6 != 0) ? 11 : 16)];
-    r8 = [self pillView];
-    r9 = [(id)r8 setEffect:r7];
-    r10 = [UIColor clearColor];
-    r11 = [self pillView];
-    r12 = [(id)r11 setBackgroundColor:r10];
-    r13 = [self pillView];
-    r14 = [(id)r13 layer];
-    r15 = [(id)r14 setBorderWidth:0.0];
-    r16 = [self dragging];
+    r7 = DYMsg(objc_getClass("UIBlurEffect"), @selector(effectWithStyle:), ((r6 != 0) ? DYVal(11 ) : DYVal(16)));
+    r8 = DYMsg(self, @selector(pillView));
+    r9 = DYMsg(r8, @selector(setEffect:), r7);
+    r10 = DYMsg(objc_getClass("UIColor"), @selector(clearColor));
+    r11 = DYMsg(self, @selector(pillView));
+    r12 = DYMsg(r11, @selector(setBackgroundColor:), r10);
+    r13 = DYMsg(self, @selector(pillView));
+    r14 = DYMsg(r13, @selector(layer));
+    r15 = DYMsg(r14, @selector(setBorderWidth:), 0.0);
+    r16 = DYMsg(self, @selector(dragging));
     goto label_0x45fa90;
 
 label_0x45fa10: ;
-    r17 = [(id)v0 colorWithWhite:v2 alpha:v3];
+    r17 = DYMsg(v0, @selector(colorWithWhite:alpha:), v2, v3);
 
 label_0x45fa3c: ;
-    r18 = [self pillView];
-    r19 = [(id)r18 setBackgroundColor:r17];
-    r20 = [self pillView];
-    r21 = [(id)r20 layer];
-    r22 = [(id)r21 setBorderWidth:0.0];
-    r23 = [self dragging];
+    r18 = DYMsg(self, @selector(pillView));
+    r19 = DYMsg(r18, @selector(setBackgroundColor:), r17);
+    r20 = DYMsg(self, @selector(pillView));
+    r21 = DYMsg(r20, @selector(layer));
+    r22 = DYMsg(r21, @selector(setBorderWidth:), 0.0);
+    r23 = DYMsg(self, @selector(dragging));
 
 label_0x45fa90: ;
-    r24 = [self pillView];
-    r25 = [(id)r24 setAlpha:d0];
+    r24 = DYMsg(self, @selector(pillView));
+    r25 = DYMsg(r24, @selector(setAlpha:), d0);
     return;
 }
 
@@ -144,7 +144,7 @@ label_0x45fa90: ;
     if (self->_dragging == dragging) goto label_0x45fc4c;
     self->_dragging = dragging;
     r1 = hook_or_fn_0x45c78c(self, dragging, animated);
-    r2 = [self darkAppearance];
+    r2 = DYMsg(self, @selector(darkAppearance));
     if (!(r1 & 1)) goto label_0x45fb18;
     if (!dragging) goto label_0x45fb40;
     goto label_0x45fb2c;
@@ -153,7 +153,7 @@ label_0x45fb18: ;
     if (!dragging) goto label_0x45fb54;
 
 label_0x45fb2c: ;
-    r3 = DY_SDK_CALL(CGAffineTransformMakeScale);
+    r3 = DYCallSDK(CGAffineTransformMakeScale);
     goto label_0x45fb78;
 
 label_0x45fb40: ;
@@ -164,17 +164,17 @@ label_0x45fb54: ;
 label_0x45fb64: ;
 
 label_0x45fb78: ;
-    r4 = [self pillView];
+    r4 = DYMsg(self, @selector(pillView));
     r5 = hook_or_fn_0x45f6c0(r4, dragging);
     if (!animated) goto label_0x45fbf4;
-    r6 = [UIView animateWithDuration:6 delay:&local_0x30 usingSpringWithDamping:0 initialSpringVelocity:v5 options:v6 animations:v7 completion:0x5c0000];
+    r6 = DYMsg(objc_getClass("UIView"), @selector(animateWithDuration:delay:usingSpringWithDamping:initialSpringVelocity:options:animations:completion:), 6, &local_0x30, 0, v5, v6, v7, 0x5c0000);
     goto label_0x45fc34;
 
 label_0x45fbf4: ;
-    r7 = [self pillView];
-    r8 = [(id)r7 setAlpha:d0];
-    r9 = [self pillView];
-    r10 = [(id)r9 setTransform:&local_0x0];
+    r7 = DYMsg(self, @selector(pillView));
+    r8 = DYMsg(r7, @selector(setAlpha:), d0);
+    r9 = DYMsg(self, @selector(pillView));
+    r10 = DYMsg(r9, @selector(setTransform:), &local_0x0);
 
 label_0x45fc34: ;
 
@@ -187,24 +187,24 @@ label_0x45fc4c: ;
     DYVal r1, r2, r3, r4, r5, r6, r7, r8, r9, r10, r11, r12, r13, r14, r15, r16;
     DYVal r17, r18, r19;
     DYVal v2;
-    r1 = [super layoutSubviews];
-    r2 = [self bounds];
-    r3 = DY_SDK_CALL(CGRectInset, r2, @selector(layoutSubviews));
-    r4 = DY_SDK_CALL(CGRectGetHeight, r3, @selector(layoutSubviews));
-    r5 = DY_SDK_CALL(CGRectGetWidth, r4, @selector(layoutSubviews));
-    r6 = DY_SDK_CALL(CGRectGetHeight, r5, @selector(layoutSubviews));
-    r7 = [self pillView];
-    r8 = [(id)r7 setBounds:v2];
-    r9 = [self bounds];
-    r10 = DY_SDK_CALL(CGRectGetMidX, r9, @selector(layoutSubviews));
-    r11 = [self bounds];
-    r12 = DY_SDK_CALL(CGRectGetMidY, r11, @selector(layoutSubviews));
-    r13 = [self pillView];
-    r14 = [(id)r13 setCenter:v2];
-    r15 = [self pillView];
-    r16 = [(id)r15 layer];
-    r17 = [(id)r16 setCornerRadius:0.0];
-    r18 = [self pillView];
+    r1 = DYMsgSuper(self, class_getSuperclass(objc_getClass("DIInsLiquidGlassIndicatorView")), @selector(layoutSubviews));
+    r2 = DYMsg(self, @selector(bounds));
+    r3 = DYCallSDK(CGRectInset, r2, @selector(layoutSubviews));
+    r4 = DYCallSDK(CGRectGetHeight, r3, @selector(layoutSubviews));
+    r5 = DYCallSDK(CGRectGetWidth, r4, @selector(layoutSubviews));
+    r6 = DYCallSDK(CGRectGetHeight, r5, @selector(layoutSubviews));
+    r7 = DYMsg(self, @selector(pillView));
+    r8 = DYMsg(r7, @selector(setBounds:), v2);
+    r9 = DYMsg(self, @selector(bounds));
+    r10 = DYCallSDK(CGRectGetMidX, r9, @selector(layoutSubviews));
+    r11 = DYMsg(self, @selector(bounds));
+    r12 = DYCallSDK(CGRectGetMidY, r11, @selector(layoutSubviews));
+    r13 = DYMsg(self, @selector(pillView));
+    r14 = DYMsg(r13, @selector(setCenter:), v2);
+    r15 = DYMsg(self, @selector(pillView));
+    r16 = DYMsg(r15, @selector(layer));
+    r17 = DYMsg(r16, @selector(setCornerRadius:), 0.0);
+    r18 = DYMsg(self, @selector(pillView));
     r19 = hook_or_fn_0x45f670(r18, @selector(layoutSubviews));
     return;
 }
@@ -242,10 +242,5 @@ label_0x45fc4c: ;
     return;
 }
 
-// [0x45fdb4..0x45fdc0]
-- (void).cxx_destruct {
-    // Compiler-synthesized ARC ivar destructor (.cxx_destruct)
-    return;
-}
 
 @end

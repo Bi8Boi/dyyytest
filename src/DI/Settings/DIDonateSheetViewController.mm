@@ -16,14 +16,14 @@
 // [0x362e68..0x362f00]
 DYVal hook_or_fn_0x362e68(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4, r5, r6;
-    r1 = [(id)*(arg0 + 0x20) account];
+    r1 = DYMsg(*(arg0 + 0x20), @selector(account));
     r2 = hook_or_fn_0x191df0(r1, arg1, arg2, arg3);
-    r3 = [(id)r1 isEqual:((r2 == 0) ? @"" : r2)];
+    r3 = DYMsg(r1, @selector(isEqual:), ((r2 == 0) ? DYVal(@"" ) : DYVal(r2)));
     if (!(r3 & 1)) goto label_0x362ec8;
     return *(arg0 + 0x20);
-    r4 = [(id)*(arg0 + 0x20) presentedViewController];
-    r5 = [(id)r4 dismissViewControllerAnimated:0 completion:0];
-    r6 = [(id)*(arg0 + 0x20) reload];
+    r4 = DYMsg(*(arg0 + 0x20), @selector(presentedViewController));
+    r5 = DYMsg(r4, @selector(dismissViewControllerAnimated:completion:), 0, 0);
+    r6 = DYMsg(*(arg0 + 0x20), @selector(reload));
     return *(arg0 + 0x20);
 
 label_0x362ec8: ;
@@ -34,37 +34,37 @@ label_0x362ec8: ;
 DYVal hook_or_fn_0x364250(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4, r5, r6, r7;
     DYVal local_0x0;
-    r1 = [arg0[0x20] dimView];
-    r2 = [(id)r1 setAlpha:0.0];
-    r3 = [arg0[0x20] cardView];
-    r4 = [(id)r3 setAlpha:0.0];
-    r5 = DY_SDK_CALL(CGAffineTransformMakeScale, r3, arg1, arg2, arg3);
-    r6 = [arg0[0x20] cardView];
-    r7 = [(id)r6 setTransform:&local_0x0];
+    r1 = DYMsg(arg0[0x20], @selector(dimView));
+    r2 = DYMsg(r1, @selector(setAlpha:), 0.0);
+    r3 = DYMsg(arg0[0x20], @selector(cardView));
+    r4 = DYMsg(r3, @selector(setAlpha:), 0.0);
+    r5 = DYCallSDK(CGAffineTransformMakeScale, r3, arg1, arg2, arg3);
+    r6 = DYMsg(arg0[0x20], @selector(cardView));
+    r7 = DYMsg(r6, @selector(setTransform:), &local_0x0);
     return r6;
 }
 
 // [0x3642bc..0x3642c0]
 DYVal hook_or_fn_0x3642bc(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
-    return [arg0[0x20] dismissViewControllerAnimated:0 completion:0];
+    return DYMsg(arg0[0x20], @selector(dismissViewControllerAnimated:completion:), 0, 0);
 }
 
 // [0x3642c0..0x364390] // Refs: NSMutableData
 DYVal hook_or_fn_0x3642c0(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4, r5, r6, r7, r8;
-    r1 = [(id)arg0 dataUsingEncoding:4];
-    r2 = [(id)r1 length];
+    r1 = DYMsg(arg0, @selector(dataUsingEncoding:), 4);
+    r2 = DYMsg(r1, @selector(length));
     if (!r2) goto label_0x36437c;
-    r3 = [(id)r1 length];
-    r4 = [NSMutableData dataWithLength:r3];
-    r5 = [(id)r1 bytes];
-    r6 = [(id)r4 mutableBytes];
-    r7 = [(id)r1 length];
+    r3 = DYMsg(r1, @selector(length));
+    r4 = DYMsg(objc_getClass("NSMutableData"), @selector(dataWithLength:), r3);
+    r5 = DYMsg(r1, @selector(bytes));
+    r6 = DYMsg(r4, @selector(mutableBytes));
+    r7 = DYMsg(r1, @selector(length));
     if (0 >= r7) goto label_0x36435c;
     r6[0] = r5[0];
     goto label_0x364338;
-    r8 = [(id)r4 base64EncodedStringWithOptions:0];
-    return ((r8 == 0) ? @"" : r8);
+    r8 = DYMsg(r4, @selector(base64EncodedStringWithOptions:), 0);
+    return ((r8 == 0) ? DYVal(@"" ) : DYVal(r8));
 
 label_0x364338: ;
 label_0x36435c: ;
@@ -86,12 +86,12 @@ label_0x3643c4: ;
 
 label_0x3643ec: ;
     (&local_0x7)[arg1] = 0;
-    r1 = [[NSString alloc] initWithBytes:&local_0x7 length:arg1 encoding:4];
-    r2 = DY_SDK_CALL(bzero, &local_0x7, 129, &local_0x7, arg1);
+    r1 = DYMsg(DYMsg(objc_getClass("NSString"), @selector(alloc)), @selector(initWithBytes:length:encoding:), &local_0x7, arg1, 4);
+    r2 = DYCallSDK(bzero, &local_0x7, 129, &local_0x7, arg1);
 
 label_0x364428: ;
-    if ((*stack_chk_guard) != v8) goto label_0x364444;
-    return ((r1 == 0) ? @"" : r1);
+    if (stack_chk_guard != v8) goto label_0x364444;
+    return ((r1 == 0) ? DYVal(@"" ) : DYVal(r1));
 
 label_0x364444: ;
     return (DYVal)DYVal();
@@ -100,22 +100,22 @@ label_0x364444: ;
 // [0x364448..0x364560]
 DYVal hook_or_fn_0x364448(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4, r5, r6, r7, r8, r9, r10, r11, r12, r13, r14;
-    r1 = [arg0[0x20] submitBtn];
-    r2 = [(id)r1 setEnabled:1];
-    r3 = [arg0[0x20] submitBtn];
-    r4 = [(id)r3 setTitle:@"提交支付宝口令" forState:0];
+    r1 = DYMsg(arg0[0x20], @selector(submitBtn));
+    r2 = DYMsg(r1, @selector(setEnabled:), 1);
+    r3 = DYMsg(arg0[0x20], @selector(submitBtn));
+    r4 = DYMsg(r3, @selector(setTitle:forState:), @"提交支付宝口令", 0);
     if (arg2) goto label_0x364548;
-    r5 = [(id)arg1 objectForKeyedSubscript:@"ok"];
-    r6 = DY_SDK_CALL(objc_opt_respondsToSelector, r5, @selector(boolValue), @"ok", 0);
+    r5 = DYMsg(arg1, @selector(objectForKeyedSubscript:), @"ok");
+    r6 = DYCallSDK(objc_opt_respondsToSelector, r5, @selector(boolValue), @"ok", 0);
     if (!(r6 & 1)) goto label_0x364544;
-    r7 = [(id)arg1 objectForKeyedSubscript:@"ok"];
-    r8 = [(id)r7 boolValue];
+    r7 = DYMsg(arg1, @selector(objectForKeyedSubscript:), @"ok");
+    r8 = DYMsg(r7, @selector(boolValue));
     if (!r8) goto label_0x364548;
-    r9 = [arg0[0x20] codeField];
-    r10 = [(id)r9 setText:@""];
-    r11 = [arg0[0x20] noteField];
-    r12 = [(id)r11 setText:@""];
-    r13 = [arg0[0x20] dismissSheet];
+    r9 = DYMsg(arg0[0x20], @selector(codeField));
+    r10 = DYMsg(r9, @selector(setText:), @"");
+    r11 = DYMsg(arg0[0x20], @selector(noteField));
+    r12 = DYMsg(r11, @selector(setText:), @"");
+    r13 = DYMsg(arg0[0x20], @selector(dismissSheet));
     goto label_0x364550;
 
 label_0x364548: ;
@@ -136,63 +136,63 @@ DYVal hook_or_fn_0x364560(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal local_0x20, local_0x58, local_0x90;
     DYVal stack_chk_guard, v30, v8;
     r1 = hook_or_fn_0x364958(arg0, arg1, arg2, v30);
-    r2 = [(id)r1 stringByAppendingString:arg0];
-    r3 = [NSURL URLWithString:r2];
-    r4 = [(id)r3 scheme];
-    r5 = [(id)r4 lowercaseString];
-    r6 = [(id)r5 isEqualToString:@"https"];
+    r2 = DYMsg(r1, @selector(stringByAppendingString:), arg0);
+    r3 = DYMsg(objc_getClass("NSURL"), @selector(URLWithString:), r2);
+    r4 = DYMsg(r3, @selector(scheme));
+    r5 = DYMsg(r4, @selector(lowercaseString));
+    r6 = DYMsg(r5, @selector(isEqualToString:), @"https");
     if (!(r6 & 1)) goto label_0x36477c;
-    r7 = [NSBundle mainBundle];
-    r8 = [(id)r7 objectForInfoDictionaryKey:@"CFBundleShortVersionString"];
-    r9 = UIDevice.currentDevice;
-    r10 = [(id)r9 systemVersion];
-    r11 = DY_SDK_CALL(uname, &local_0x90, arg1, @"CFBundleShortVersionString", v30);
+    r7 = DYMsg(objc_getClass("NSBundle"), @selector(mainBundle));
+    r8 = DYMsg(r7, @selector(objectForInfoDictionaryKey:), @"CFBundleShortVersionString");
+    r9 = objc_getClass("UIDevice").currentDevice;
+    r10 = DYMsg(r9, @selector(systemVersion));
+    r11 = DYCallSDK(uname, &local_0x90, arg1, @"CFBundleShortVersionString", v30);
     if (r11) goto label_0x364718;
     if (!@"device_model") goto label_0x364718;
-    r12 = [NSString stringWithUTF8String:(&local_0x90 + 0x400)];
+    r12 = DYMsg(objc_getClass("NSString"), @selector(stringWithUTF8String:), (&local_0x90 + 0x400));
 
 label_0x364718: ;
-    r13 = NSUserDefaults.standardUserDefaults;
-    r14 = [(id)r13 stringForKey:@"DYInsFeedbackDeviceID"];
-    r15 = [NSString class];
-    r16 = DY_SDK_CALL(objc_opt_isKindOfClass, r14, r15, @"DYInsFeedbackDeviceID");
+    r13 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r14 = DYMsg(r13, @selector(stringForKey:), @"DYInsFeedbackDeviceID");
+    r15 = DYMsg(objc_getClass("NSString"), @selector(class));
+    r16 = DYCallSDK(objc_opt_isKindOfClass, r14, r15, @"DYInsFeedbackDeviceID");
     if (!(r16 & 1)) goto label_0x3647b4;
-    r17 = [(id)r14 length];
+    r17 = DYMsg(r14, @selector(length));
     if (r17 < 12) goto label_0x3647b4;
     goto label_0x364884;
 
 label_0x36477c: ;
-    r18 = [NSError errorWithDomain:(*NSURLErrorDomain) code:-1000 userInfo:0];
+    r18 = DYMsg(objc_getClass("NSError"), @selector(errorWithDomain:code:userInfo:), DYVal(NSURLErrorDomain), -1000, 0);
     return (arg2[0x10])(arg2, 0, r18, -1000);
     goto label_0x364934;
 
 label_0x3647b4: ;
-    r19 = [r18[0xbe8] currentDevice];
-    r20 = [(id)r19 identifierForVendor];
-    r21 = [(id)r20 UUIDString];
-    r22 = [(id)r21 length];
-    if (r22 hi 11) goto label_0x36484c;
-    r23 = [NSUUID UUID];
-    r24 = [(id)r23 UUIDString];
-    r25 = [NSString stringWithFormat:@"fb_%@"];
+    r19 = DYMsg(r18[0xbe8], @selector(currentDevice));
+    r20 = DYMsg(r19, @selector(identifierForVendor));
+    r21 = DYMsg(r20, @selector(UUIDString));
+    r22 = DYMsg(r21, @selector(length));
+    if (r22 > 11) goto label_0x36484c;
+    r23 = DYMsg(objc_getClass("NSUUID"), @selector(UUID));
+    r24 = DYMsg(r23, @selector(UUIDString));
+    r25 = DYMsg(objc_getClass("NSString"), @selector(stringWithFormat:), @"fb_%@");
     goto label_0x36486c;
 
 label_0x36484c: ;
-    r26 = [(id)r25 stringWithFormat:@"fb_%@"];
+    r26 = DYMsg(r25, @selector(stringWithFormat:), @"fb_%@");
 
 label_0x36486c: ;
-    r27 = [(id)r13 setObject:r26 forKey:@"DYInsFeedbackDeviceID"];
+    r27 = DYMsg(r13, @selector(setObject:forKey:), r26, @"DYInsFeedbackDeviceID");
     r28 = hook_or_fn_0x36496c(r13, r26, @"DYInsFeedbackDeviceID");
-    r29 = [NSNumber numberWithInt:r28];
-    r30 = [NSDictionary dictionaryWithObjects:&local_0x58 forKeys:&local_0x20 count:7];
-    r31 = [(id)r30 mutableCopy];
+    r29 = DYMsg(objc_getClass("NSNumber"), @selector(numberWithInt:), r28);
+    r30 = DYMsg(objc_getClass("NSDictionary"), @selector(dictionaryWithObjects:forKeys:count:), &local_0x58, &local_0x20, 7);
+    r31 = DYMsg(r30, @selector(mutableCopy));
     if (!arg1) goto label_0x3648fc;
-    r32 = [(id)r31 addEntriesFromDictionary:arg1];
-    r33 = [NSJSONSerialization dataWithJSONObject:r31 options:0 error:0];
+    r32 = DYMsg(r31, @selector(addEntriesFromDictionary:), arg1);
+    r33 = DYMsg(objc_getClass("NSJSONSerialization"), @selector(dataWithJSONObject:options:error:), r31, 0, 0);
     r34 = hook_or_fn_0x3649a8(r3, r33, 1, arg2);
 
 label_0x364934: ;
-    if ((*stack_chk_guard) != v8) goto label_0x364954;
+    if (stack_chk_guard != v8) goto label_0x364954;
     return arg1;
 
 label_0x364954: ;
@@ -210,8 +210,8 @@ DYVal hook_or_fn_0x364958(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
 // [0x36496c..0x3649a8] // Keys: DYInsMutePluginUpdate | Refs: NSUserDefaults
 DYVal hook_or_fn_0x36496c(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2;
-    r1 = NSUserDefaults.standardUserDefaults;
-    r2 = [(id)r1 boolForKey:@"DYInsMutePluginUpdate"];
+    r1 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r2 = DYMsg(r1, @selector(boolForKey:), @"DYInsMutePluginUpdate");
     return r2;
 }
 
@@ -220,20 +220,20 @@ DYVal hook_or_fn_0x3649a8(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4, r5, r6, r7, r8;
     DYVal local_0x0;
     DYVal v30;
-    r1 = [NSMutableURLRequest requestWithURL:arg0 cachePolicy:1 timeoutInterval:v30];
-    r2 = [(id)r1 setHTTPMethod:@"POST"];
-    r3 = [(id)r1 setHTTPShouldHandleCookies:0];
-    r4 = [(id)r1 setHTTPBody:arg1];
-    r5 = [(id)r1 setValue:@"application/json; charset=utf-8" forHTTPHeaderField:@"Content-Type"];
+    r1 = DYMsg(objc_getClass("NSMutableURLRequest"), @selector(requestWithURL:cachePolicy:timeoutInterval:), arg0, 1, v30);
+    r2 = DYMsg(r1, @selector(setHTTPMethod:), @"POST");
+    r3 = DYMsg(r1, @selector(setHTTPShouldHandleCookies:), 0);
+    r4 = DYMsg(r1, @selector(setHTTPBody:), arg1);
+    r5 = DYMsg(r1, @selector(setValue:forHTTPHeaderField:), @"application/json; charset=utf-8", @"Content-Type");
     if (g_data_0x88ee90 != -1) goto label_0x364aa8;
 
 label_0x364a2c: ;
-    r6 = [(id)g_data_0x88ee88 dataTaskWithRequest:r1 completionHandler:&local_0x0];
-    r7 = [(id)r6 resume];
+    r6 = DYMsg(g_data_0x88ee88, @selector(dataTaskWithRequest:completionHandler:), r1, &local_0x0);
+    r7 = DYMsg(r6, @selector(resume));
     return r1;
 
 label_0x364aa8: ;
-    r8 = DY_SDK_CALL(dispatch_once, 0x88ee90, __global_block_0x364c70);
+    r8 = DYCallSDK(dispatch_once, 0x88ee90, __global_block_0x364c70);
     goto label_0x364a2c;
     return (DYVal)DYVal();
 }
@@ -258,241 +258,241 @@ label_0x364aa8: ;
     DYVal local_0x30;
     DYVal v0, v2, v3, v4, v5;
     double d0 = 0.0, d1 = 0.0, d2 = 0.0, d3 = 0.0, d9 = 0.0;
-    r1 = [super viewDidLoad];
-    r2 = [UIColor clearColor];
-    r3 = [self view];
-    r4 = [(id)r3 setBackgroundColor:r2];
-    r5 = [self view];
+    r1 = DYMsgSuper(self, class_getSuperclass(objc_getClass("DIDonateSheetViewController")), @selector(viewDidLoad));
+    r2 = DYMsg(objc_getClass("UIColor"), @selector(clearColor));
+    r3 = DYMsg(self, @selector(view));
+    r4 = DYMsg(r3, @selector(setBackgroundColor:), r2);
+    r5 = DYMsg(self, @selector(view));
     r6 = hook_or_fn_0x457224(r5, @selector(viewDidLoad), r2);
-    r7 = [self view];
-    r8 = [(id)r7 bounds];
-    r9 = [[UIView alloc] initWithFrame:CGRectMake(d0, d1, d2, d3)];
+    r7 = DYMsg(self, @selector(view));
+    r8 = DYMsg(r7, @selector(bounds));
+    r9 = DYMsg(DYMsg(objc_getClass("UIView"), @selector(alloc)), @selector(initWithFrame:), CGRectMake(d0, d1, d2, d3));
     self->_dimView = r9;
-    r10 = [self->_dimView setAutoresizingMask:18];
-    r11 = [UIColor colorWithWhite:18 alpha:v3];
-    r12 = [self->_dimView setBackgroundColor:r11];
-    r13 = [self->_dimView setAlpha:0.0];
-    r14 = [[UITapGestureRecognizer alloc] initWithTarget:self action:@selector(dismissSheet)];
-    r15 = [self->_dimView addGestureRecognizer:r14];
-    r16 = [self view];
-    r17 = [(id)r16 addSubview:self->_dimView];
-    r18 = [self view];
-    r19 = [(id)r18 bounds];
-    r20 = DY_SDK_CALL(CGRectGetWidth, r19, @selector(viewDidLoad), self->_dimView, @selector(dismissSheet));
-    r21 = [self view];
-    r22 = [(id)r21 bounds];
-    r23 = DY_SDK_CALL(CGRectGetWidth, r22, @selector(viewDidLoad), self->_dimView, @selector(dismissSheet));
-    r24 = [self view];
-    r25 = [(id)r24 bounds];
-    r26 = DY_SDK_CALL(CGRectGetHeight, r25, @selector(viewDidLoad), self->_dimView, @selector(dismissSheet));
-    r27 = [[UIView alloc] initWithFrame:CGRectMake(((340 - d9) + -442), (((340 - d9) + -442) * 0.5), d2, 442)];
+    r10 = DYMsg(self->_dimView, @selector(setAutoresizingMask:), 18);
+    r11 = DYMsg(objc_getClass("UIColor"), @selector(colorWithWhite:alpha:), 18, v3);
+    r12 = DYMsg(self->_dimView, @selector(setBackgroundColor:), r11);
+    r13 = DYMsg(self->_dimView, @selector(setAlpha:), 0.0);
+    r14 = DYMsg(DYMsg(objc_getClass("UITapGestureRecognizer"), @selector(alloc)), @selector(initWithTarget:action:), self, @selector(dismissSheet));
+    r15 = DYMsg(self->_dimView, @selector(addGestureRecognizer:), r14);
+    r16 = DYMsg(self, @selector(view));
+    r17 = DYMsg(r16, @selector(addSubview:), self->_dimView);
+    r18 = DYMsg(self, @selector(view));
+    r19 = DYMsg(r18, @selector(bounds));
+    r20 = DYCallSDK(CGRectGetWidth, r19, @selector(viewDidLoad), self->_dimView, @selector(dismissSheet));
+    r21 = DYMsg(self, @selector(view));
+    r22 = DYMsg(r21, @selector(bounds));
+    r23 = DYCallSDK(CGRectGetWidth, r22, @selector(viewDidLoad), self->_dimView, @selector(dismissSheet));
+    r24 = DYMsg(self, @selector(view));
+    r25 = DYMsg(r24, @selector(bounds));
+    r26 = DYCallSDK(CGRectGetHeight, r25, @selector(viewDidLoad), self->_dimView, @selector(dismissSheet));
+    r27 = DYMsg(DYMsg(objc_getClass("UIView"), @selector(alloc)), @selector(initWithFrame:), CGRectMake(((340 - d9) + -442), (((340 - d9) + -442) * 0.5), d2, 442));
     self->_cardView = r27;
     if (!r6) goto label_0x363114;
-    r28 = [UIColor colorWithRed:self->_dimView green:@selector(dismissSheet) blue:v4 alpha:v5];
+    r28 = DYMsg(objc_getClass("UIColor"), @selector(colorWithRed:green:blue:alpha:), self->_dimView, @selector(dismissSheet), v4, v5);
     goto label_0x363120;
 
 label_0x363114: ;
-    r29 = [(id)v0 whiteColor];
-    r30 = [self->_cardView setBackgroundColor:r29];
-    r31 = [self->_cardView layer];
-    r32 = [(id)r31 setCornerRadius:22];
-    r33 = [self->_cardView layer];
-    r34 = [(id)r33 setCornerCurve:(*kCACornerCurveContinuous)];
-    r35 = [self->_cardView layer];
-    r36 = [(id)r35 setBorderWidth:0.5];
+    r29 = DYMsg(v0, @selector(whiteColor));
+    r30 = DYMsg(self->_cardView, @selector(setBackgroundColor:), r29);
+    r31 = DYMsg(self->_cardView, @selector(layer));
+    r32 = DYMsg(r31, @selector(setCornerRadius:), 22);
+    r33 = DYMsg(self->_cardView, @selector(layer));
+    r34 = DYMsg(r33, @selector(setCornerCurve:), DYVal(kCACornerCurveContinuous));
+    r35 = DYMsg(self->_cardView, @selector(layer));
+    r36 = DYMsg(r35, @selector(setBorderWidth:), 0.5);
     if (!r6) goto label_0x363190;
     goto label_0x363198;
 
 label_0x363190: ;
 
 label_0x363198: ;
-    r37 = [(id)v0 colorWithWhite:v2 alpha:v3];
-    r38 = [(id)r37 CGColor];
-    r39 = [self->_cardView layer];
-    r40 = [(id)r39 setBorderColor:r38];
-    r41 = DY_SDK_CALL(CGAffineTransformMakeScale, r37, r38);
-    r42 = [self->_cardView setTransform:&local_0x30];
-    r43 = [self->_cardView setAlpha:0.0];
-    r44 = [self view];
-    r45 = [(id)r44 addSubview:self->_cardView];
-    r46 = [[UILabel alloc] initWithFrame:CGRectMake(20, 18, (d9 + -72), 24)];
-    r47 = [(id)r46 setText:@"自愿赞助"];
-    r48 = [UIFont systemFontOfSize:@"自愿赞助" weight:v3];
-    r49 = [(id)r46 setFont:r48];
+    r37 = DYMsg(v0, @selector(colorWithWhite:alpha:), v2, v3);
+    r38 = DYMsg(r37, @selector(CGColor));
+    r39 = DYMsg(self->_cardView, @selector(layer));
+    r40 = DYMsg(r39, @selector(setBorderColor:), r38);
+    r41 = DYCallSDK(CGAffineTransformMakeScale, r37, r38);
+    r42 = DYMsg(self->_cardView, @selector(setTransform:), &local_0x30);
+    r43 = DYMsg(self->_cardView, @selector(setAlpha:), 0.0);
+    r44 = DYMsg(self, @selector(view));
+    r45 = DYMsg(r44, @selector(addSubview:), self->_cardView);
+    r46 = DYMsg(DYMsg(objc_getClass("UILabel"), @selector(alloc)), @selector(initWithFrame:), CGRectMake(20, 18, (d9 + -72), 24));
+    r47 = DYMsg(r46, @selector(setText:), @"自愿赞助");
+    r48 = DYMsg(objc_getClass("UIFont"), @selector(systemFontOfSize:weight:), @"自愿赞助", v3);
+    r49 = DYMsg(r46, @selector(setFont:), r48);
     if (!r6) goto label_0x363298;
-    r50 = [UIColor whiteColor];
+    r50 = DYMsg(objc_getClass("UIColor"), @selector(whiteColor));
     goto label_0x3632c0;
 
 label_0x363298: ;
-    r51 = [(id)v0 colorWithRed:v2 green:v3 blue:v4 alpha:v5];
+    r51 = DYMsg(v0, @selector(colorWithRed:green:blue:alpha:), v2, v3, v4, v5);
 
 label_0x3632c0: ;
-    r52 = [(id)r46 setTextColor:r51];
-    r53 = [self->_cardView addSubview:r46];
-    r54 = [UIButton buttonWithType:1];
-    r55 = [(id)r54 setFrame:CGRectMake((d9 + -46), 14, 32, d3)];
-    r56 = [(id)r54 setTitle:@"✕" forState:0];
-    r57 = [UIColor colorWithWhite:@"✕" alpha:0];
-    r58 = [(id)r54 setTitleColor:r57 forState:0];
-    r59 = [UIFont systemFontOfSize:r57 weight:0];
-    r60 = [(id)r54 titleLabel];
-    r61 = [(id)r60 setFont:r59];
-    r62 = [(id)r54 addTarget:self action:@selector(dismissSheet) forControlEvents:64];
-    r63 = [self->_cardView addSubview:r54];
-    r64 = [[UILabel alloc] initWithFrame:CGRectMake(20, 1, 32, 18)];
-    r65 = [(id)r64 setText:@"插件免费使用，仅接受自愿赞助"];
-    r66 = [UIFont systemFontOfSize:12.5];
-    r67 = [(id)r64 setFont:r66];
-    r68 = [UIColor colorWithWhite:r66 alpha:@selector(dismissSheet)];
-    r69 = [(id)r64 setTextColor:r68];
-    r70 = [self->_cardView addSubview:r64];
-    r71 = [[UISegmentedControl alloc] initWithItems:@[@"微信", @"支付宝"]];
+    r52 = DYMsg(r46, @selector(setTextColor:), r51);
+    r53 = DYMsg(self->_cardView, @selector(addSubview:), r46);
+    r54 = DYMsg(objc_getClass("UIButton"), @selector(buttonWithType:), 1);
+    r55 = DYMsg(r54, @selector(setFrame:), CGRectMake((d9 + -46), 14, 32, d3));
+    r56 = DYMsg(r54, @selector(setTitle:forState:), @"✕", 0);
+    r57 = DYMsg(objc_getClass("UIColor"), @selector(colorWithWhite:alpha:), @"✕", 0);
+    r58 = DYMsg(r54, @selector(setTitleColor:forState:), r57, 0);
+    r59 = DYMsg(objc_getClass("UIFont"), @selector(systemFontOfSize:weight:), r57, 0);
+    r60 = DYMsg(r54, @selector(titleLabel));
+    r61 = DYMsg(r60, @selector(setFont:), r59);
+    r62 = DYMsg(r54, @selector(addTarget:action:forControlEvents:), self, @selector(dismissSheet), 64);
+    r63 = DYMsg(self->_cardView, @selector(addSubview:), r54);
+    r64 = DYMsg(DYMsg(objc_getClass("UILabel"), @selector(alloc)), @selector(initWithFrame:), CGRectMake(20, 1, 32, 18));
+    r65 = DYMsg(r64, @selector(setText:), @"插件免费使用，仅接受自愿赞助");
+    r66 = DYMsg(objc_getClass("UIFont"), @selector(systemFontOfSize:), 12.5);
+    r67 = DYMsg(r64, @selector(setFont:), r66);
+    r68 = DYMsg(objc_getClass("UIColor"), @selector(colorWithWhite:alpha:), r66, @selector(dismissSheet));
+    r69 = DYMsg(r64, @selector(setTextColor:), r68);
+    r70 = DYMsg(self->_cardView, @selector(addSubview:), r64);
+    r71 = DYMsg(DYMsg(objc_getClass("UISegmentedControl"), @selector(alloc)), @selector(initWithItems:), @[@"微信", @"支付宝"]);
     self->_segCtrl = r71;
-    r72 = [self->_segCtrl setFrame:CGRectMake(20, 74, 32, 34)];
-    r73 = [self->_segCtrl setSelectedSegmentIndex:0];
-    r74 = [self->_segCtrl addTarget:self action:@selector(segChanged:) forControlEvents:0x1000];
-    r75 = [self->_cardView addSubview:self->_segCtrl];
-    r76 = [[UIView alloc] initWithFrame:CGRectMake(20, 74, 32, 34)];
+    r72 = DYMsg(self->_segCtrl, @selector(setFrame:), CGRectMake(20, 74, 32, 34));
+    r73 = DYMsg(self->_segCtrl, @selector(setSelectedSegmentIndex:), 0);
+    r74 = DYMsg(self->_segCtrl, @selector(addTarget:action:forControlEvents:), self, @selector(segChanged:), 0x1000);
+    r75 = DYMsg(self->_cardView, @selector(addSubview:), self->_segCtrl);
+    r76 = DYMsg(DYMsg(objc_getClass("UIView"), @selector(alloc)), @selector(initWithFrame:), CGRectMake(20, 74, 32, 34));
     self->_wxContainer = r76;
-    r77 = [self->_cardView addSubview:self->_wxContainer];
-    r78 = [self->_wxContainer bounds];
-    r79 = DY_SDK_CALL(CGRectGetWidth, r78, self->_wxContainer, @selector(segChanged:));
-    r80 = [[UIView alloc] initWithFrame:CGRectMake(((d9 + -226) * 0.5), 4, 226, 34)];
-    r81 = [UIColor whiteColor];
-    r82 = [(id)r80 setBackgroundColor:r81];
-    r83 = [(id)r80 layer];
-    r84 = [(id)r83 setCornerRadius:16];
-    r85 = [(id)r80 layer];
-    r86 = [(id)r85 setBorderWidth:0.5];
-    r87 = [UIColor colorWithWhite:r81 alpha:@selector(segChanged:)];
-    r88 = [(id)r87 CGColor];
-    r89 = [(id)r80 layer];
-    r90 = [(id)r89 setBorderColor:r88];
-    r91 = [(id)r80 setClipsToBounds:1];
-    r92 = [self->_wxContainer addSubview:r80];
-    r93 = [NSData dataWithBytesNoCopy:/* Embedded Asset: Resources/asset_jpg_00_0x5cbcc0.jpg */ &kAsset_0x5cbcc0 length:0x7bd9 freeWhenDone:0];
-    r94 = [(id)r80 bounds];
-    r95 = DY_SDK_CALL(CGRectInset, r94, /* Embedded Asset: Resources/asset_jpg_00_0x5cbcc0.jpg */ &kAsset_0x5cbcc0, 0x7bd9);
-    r96 = [[UIImageView alloc] initWithFrame:CGRectMake(0.0, 4, 226, 34)];
+    r77 = DYMsg(self->_cardView, @selector(addSubview:), self->_wxContainer);
+    r78 = DYMsg(self->_wxContainer, @selector(bounds));
+    r79 = DYCallSDK(CGRectGetWidth, r78, self->_wxContainer, @selector(segChanged:));
+    r80 = DYMsg(DYMsg(objc_getClass("UIView"), @selector(alloc)), @selector(initWithFrame:), CGRectMake(((d9 + -226) * 0.5), 4, 226, 34));
+    r81 = DYMsg(objc_getClass("UIColor"), @selector(whiteColor));
+    r82 = DYMsg(r80, @selector(setBackgroundColor:), r81);
+    r83 = DYMsg(r80, @selector(layer));
+    r84 = DYMsg(r83, @selector(setCornerRadius:), 16);
+    r85 = DYMsg(r80, @selector(layer));
+    r86 = DYMsg(r85, @selector(setBorderWidth:), 0.5);
+    r87 = DYMsg(objc_getClass("UIColor"), @selector(colorWithWhite:alpha:), r81, @selector(segChanged:));
+    r88 = DYMsg(r87, @selector(CGColor));
+    r89 = DYMsg(r80, @selector(layer));
+    r90 = DYMsg(r89, @selector(setBorderColor:), r88);
+    r91 = DYMsg(r80, @selector(setClipsToBounds:), 1);
+    r92 = DYMsg(self->_wxContainer, @selector(addSubview:), r80);
+    r93 = DYMsg(objc_getClass("NSData"), @selector(dataWithBytesNoCopy:Asset:length:freeWhenDone:), /* Embedded, Resources/asset_jpg_00_0x5cbcc0.jpg */ &kAsset_0x5cbcc0, 0x7bd9, 0);
+    r94 = DYMsg(r80, @selector(bounds));
+    r95 = DYCallSDK(CGRectInset, r94, /* Embedded Asset: Resources/asset_jpg_00_0x5cbcc0.jpg */ &kAsset_0x5cbcc0, 0x7bd9);
+    r96 = DYMsg(DYMsg(objc_getClass("UIImageView"), @selector(alloc)), @selector(initWithFrame:), CGRectMake(0.0, 4, 226, 34));
     self->_qrImageView = r96;
-    r97 = [UIImage imageWithData:r93];
-    r98 = [self->_qrImageView setImage:r97];
-    r99 = [self->_qrImageView setContentMode:1];
-    r100 = [self->_qrImageView setUserInteractionEnabled:1];
-    r101 = [[UILongPressGestureRecognizer alloc] initWithTarget:self action:@selector(handleSaveQR:)];
-    r102 = [self->_qrImageView addGestureRecognizer:r101];
-    r103 = [(id)r80 addSubview:self->_qrImageView];
-    r104 = [UIButton buttonWithType:1];
-    r105 = [(id)r104 setFrame:CGRectMake(0.0, 246, 226, 34)];
+    r97 = DYMsg(objc_getClass("UIImage"), @selector(imageWithData:), r93);
+    r98 = DYMsg(self->_qrImageView, @selector(setImage:), r97);
+    r99 = DYMsg(self->_qrImageView, @selector(setContentMode:), 1);
+    r100 = DYMsg(self->_qrImageView, @selector(setUserInteractionEnabled:), 1);
+    r101 = DYMsg(DYMsg(objc_getClass("UILongPressGestureRecognizer"), @selector(alloc)), @selector(initWithTarget:action:), self, @selector(handleSaveQR:));
+    r102 = DYMsg(self->_qrImageView, @selector(addGestureRecognizer:), r101);
+    r103 = DYMsg(r80, @selector(addSubview:), self->_qrImageView);
+    r104 = DYMsg(objc_getClass("UIButton"), @selector(buttonWithType:), 1);
+    r105 = DYMsg(r104, @selector(setFrame:), CGRectMake(0.0, 246, 226, 34));
     if (!r6) goto label_0x36365c;
-    r106 = [UIColor whiteColor];
+    r106 = DYMsg(objc_getClass("UIColor"), @selector(whiteColor));
     goto label_0x36367c;
 
 label_0x36365c: ;
-    r107 = [(id)v0 colorWithRed:v2 green:v3 blue:v4 alpha:v5];
-    r108 = [(id)r104 setBackgroundColor:r107];
+    r107 = DYMsg(v0, @selector(colorWithRed:green:blue:alpha:), v2, v3, v4, v5);
+    r108 = DYMsg(r104, @selector(setBackgroundColor:), r107);
     if (!(r6 & 1)) goto label_0x3636b0;
-    r109 = [(id)r104 setTitle:@"保存微信赞赏码" forState:0];
-    r110 = [UIColor blackColor];
+    r109 = DYMsg(r104, @selector(setTitle:forState:), @"保存微信赞赏码", 0);
+    r110 = DYMsg(objc_getClass("UIColor"), @selector(blackColor));
     goto label_0x3636d0;
 
 label_0x3636b0: ;
-    r111 = [(id)r104 setTitle:@"保存微信赞赏码" forState:0];
-    r112 = [UIColor whiteColor];
-    r113 = [(id)r104 setTitleColor:r112 forState:0];
-    r114 = [UIFont systemFontOfSize:r112 weight:0];
-    r115 = [(id)r104 titleLabel];
-    r116 = [(id)r115 setFont:r114];
-    r117 = [(id)r104 layer];
-    r118 = [(id)r117 setCornerRadius:12];
-    r119 = [(id)r104 addTarget:self action:@selector(saveQRToAlbum) forControlEvents:64];
-    r120 = [self->_wxContainer addSubview:r104];
-    r121 = [[UIView alloc] initWithFrame:CGRectMake(20, d1, d2, d3)];
+    r111 = DYMsg(r104, @selector(setTitle:forState:), @"保存微信赞赏码", 0);
+    r112 = DYMsg(objc_getClass("UIColor"), @selector(whiteColor));
+    r113 = DYMsg(r104, @selector(setTitleColor:forState:), r112, 0);
+    r114 = DYMsg(objc_getClass("UIFont"), @selector(systemFontOfSize:weight:), r112, 0);
+    r115 = DYMsg(r104, @selector(titleLabel));
+    r116 = DYMsg(r115, @selector(setFont:), r114);
+    r117 = DYMsg(r104, @selector(layer));
+    r118 = DYMsg(r117, @selector(setCornerRadius:), 12);
+    r119 = DYMsg(r104, @selector(addTarget:action:forControlEvents:), self, @selector(saveQRToAlbum), 64);
+    r120 = DYMsg(self->_wxContainer, @selector(addSubview:), r104);
+    r121 = DYMsg(DYMsg(objc_getClass("UIView"), @selector(alloc)), @selector(initWithFrame:), CGRectMake(20, d1, d2, d3));
     self->_aliContainer = r121;
-    r122 = [self->_aliContainer setHidden:1];
-    r123 = [self->_cardView addSubview:self->_aliContainer];
-    r124 = [[UITextField alloc] initWithFrame:CGRectMake(0.0, 18, d2, 46)];
+    r122 = DYMsg(self->_aliContainer, @selector(setHidden:), 1);
+    r123 = DYMsg(self->_cardView, @selector(addSubview:), self->_aliContainer);
+    r124 = DYMsg(DYMsg(objc_getClass("UITextField"), @selector(alloc)), @selector(initWithFrame:), CGRectMake(0.0, 18, d2, 46));
     self->_codeField = r124;
-    r125 = [self->_codeField setPlaceholder:@"输入支付宝红包口令"];
-    r126 = [UIFont systemFontOfSize:14.5];
-    r127 = [self->_codeField setFont:r126];
+    r125 = DYMsg(self->_codeField, @selector(setPlaceholder:), @"输入支付宝红包口令");
+    r126 = DYMsg(objc_getClass("UIFont"), @selector(systemFontOfSize:), 14.5);
+    r127 = DYMsg(self->_codeField, @selector(setFont:), r126);
     if (!r6) goto label_0x3637dc;
-    r128 = [UIColor whiteColor];
+    r128 = DYMsg(objc_getClass("UIColor"), @selector(whiteColor));
     goto label_0x3637e8;
 
 label_0x3637dc: ;
-    r129 = [(id)v0 blackColor];
-    r130 = [self->_codeField setTextColor:r129];
+    r129 = DYMsg(v0, @selector(blackColor));
+    r130 = DYMsg(self->_codeField, @selector(setTextColor:), r129);
     if (!(r6 & 1)) goto label_0x363810;
     goto label_0x363824;
 
 label_0x363810: ;
 
 label_0x363824: ;
-    r131 = [(id)v0 colorWithWhite:v2 alpha:v3];
-    r132 = [self->_codeField setBackgroundColor:r131];
-    r133 = [self->_codeField layer];
-    r134 = [(id)r133 setCornerRadius:11];
-    r135 = [[UIView alloc] initWithFrame:CGRectMake(0.0, 0.0, 12, 1)];
-    r136 = [self->_codeField setLeftView:r135];
-    r137 = [self->_codeField setLeftViewMode:3];
-    r138 = [self->_codeField setClearButtonMode:1];
-    r139 = [self->_codeField setDelegate:self];
-    r140 = [self->_aliContainer addSubview:self->_codeField];
-    r141 = [[UITextField alloc] initWithFrame:CGRectMake(0.0, 78, 12, 46)];
+    r131 = DYMsg(v0, @selector(colorWithWhite:alpha:), v2, v3);
+    r132 = DYMsg(self->_codeField, @selector(setBackgroundColor:), r131);
+    r133 = DYMsg(self->_codeField, @selector(layer));
+    r134 = DYMsg(r133, @selector(setCornerRadius:), 11);
+    r135 = DYMsg(DYMsg(objc_getClass("UIView"), @selector(alloc)), @selector(initWithFrame:), CGRectMake(0.0, 0.0, 12, 1));
+    r136 = DYMsg(self->_codeField, @selector(setLeftView:), r135);
+    r137 = DYMsg(self->_codeField, @selector(setLeftViewMode:), 3);
+    r138 = DYMsg(self->_codeField, @selector(setClearButtonMode:), 1);
+    r139 = DYMsg(self->_codeField, @selector(setDelegate:), self);
+    r140 = DYMsg(self->_aliContainer, @selector(addSubview:), self->_codeField);
+    r141 = DYMsg(DYMsg(objc_getClass("UITextField"), @selector(alloc)), @selector(initWithFrame:), CGRectMake(0.0, 78, 12, 46));
     self->_noteField = r141;
-    r142 = [self->_noteField setPlaceholder:@"备注（可选）"];
-    r143 = [UIFont systemFontOfSize:14];
-    r144 = [self->_noteField setFont:r143];
+    r142 = DYMsg(self->_noteField, @selector(setPlaceholder:), @"备注（可选）");
+    r143 = DYMsg(objc_getClass("UIFont"), @selector(systemFontOfSize:), 14);
+    r144 = DYMsg(self->_noteField, @selector(setFont:), r143);
     if (!r6) goto label_0x363904;
-    r145 = [UIColor whiteColor];
+    r145 = DYMsg(objc_getClass("UIColor"), @selector(whiteColor));
     goto label_0x363910;
 
 label_0x363904: ;
-    r146 = [(id)v0 blackColor];
-    r147 = [self->_noteField setTextColor:r146];
+    r146 = DYMsg(v0, @selector(blackColor));
+    r147 = DYMsg(self->_noteField, @selector(setTextColor:), r146);
     if (!(r6 & 1)) goto label_0x363930;
     goto label_0x363940;
 
 label_0x363930: ;
 
 label_0x363940: ;
-    r148 = [(id)v0 colorWithWhite:v2 alpha:v3];
-    r149 = [self->_noteField setBackgroundColor:r148];
-    r150 = [self->_noteField layer];
-    r151 = [(id)r150 setCornerRadius:11];
-    r152 = [[UIView alloc] initWithFrame:CGRectMake(0.0, 0.0, 12, 1)];
-    r153 = [self->_noteField setLeftView:r152];
-    r154 = [self->_noteField setLeftViewMode:3];
-    r155 = [self->_noteField setDelegate:self];
-    r156 = [self->_aliContainer addSubview:self->_noteField];
-    r157 = [UIButton buttonWithType:1];
+    r148 = DYMsg(v0, @selector(colorWithWhite:alpha:), v2, v3);
+    r149 = DYMsg(self->_noteField, @selector(setBackgroundColor:), r148);
+    r150 = DYMsg(self->_noteField, @selector(layer));
+    r151 = DYMsg(r150, @selector(setCornerRadius:), 11);
+    r152 = DYMsg(DYMsg(objc_getClass("UIView"), @selector(alloc)), @selector(initWithFrame:), CGRectMake(0.0, 0.0, 12, 1));
+    r153 = DYMsg(self->_noteField, @selector(setLeftView:), r152);
+    r154 = DYMsg(self->_noteField, @selector(setLeftViewMode:), 3);
+    r155 = DYMsg(self->_noteField, @selector(setDelegate:), self);
+    r156 = DYMsg(self->_aliContainer, @selector(addSubview:), self->_noteField);
+    r157 = DYMsg(objc_getClass("UIButton"), @selector(buttonWithType:), 1);
     self->_submitBtn = r157;
-    r158 = [self->_submitBtn setFrame:CGRectMake(0.0, 148, 12, 46)];
+    r158 = DYMsg(self->_submitBtn, @selector(setFrame:), CGRectMake(0.0, 148, 12, 46));
     if (!r6) goto label_0x3639f4;
-    r159 = [UIColor whiteColor];
+    r159 = DYMsg(objc_getClass("UIColor"), @selector(whiteColor));
     goto label_0x363a14;
 
 label_0x3639f4: ;
-    r160 = [(id)v0 colorWithRed:v2 green:v3 blue:v4 alpha:v5];
+    r160 = DYMsg(v0, @selector(colorWithRed:green:blue:alpha:), v2, v3, v4, v5);
 
 label_0x363a14: ;
-    r161 = [self->_submitBtn setBackgroundColor:v0];
-    r162 = [self->_submitBtn setTitle:@"提交支付宝口令" forState:0];
+    r161 = DYMsg(self->_submitBtn, @selector(setBackgroundColor:), v0);
+    r162 = DYMsg(self->_submitBtn, @selector(setTitle:forState:), @"提交支付宝口令", 0);
     if (!r6) goto label_0x363a50;
-    r163 = [UIColor blackColor];
+    r163 = DYMsg(objc_getClass("UIColor"), @selector(blackColor));
     goto label_0x363a5c;
 
 label_0x363a50: ;
-    r164 = [(id)v0 whiteColor];
-    r165 = [self->_submitBtn setTitleColor:r164 forState:0];
-    r166 = [UIFont systemFontOfSize:r164 weight:0];
-    r167 = [self->_submitBtn titleLabel];
-    r168 = [(id)r167 setFont:r166];
-    r169 = [self->_submitBtn layer];
-    r170 = [(id)r169 setCornerRadius:12];
-    r171 = [self->_submitBtn addTarget:self action:@selector(handleSubmitAlipay) forControlEvents:64];
-    r172 = [self->_aliContainer addSubview:self->_submitBtn];
+    r164 = DYMsg(v0, @selector(whiteColor));
+    r165 = DYMsg(self->_submitBtn, @selector(setTitleColor:forState:), r164, 0);
+    r166 = DYMsg(objc_getClass("UIFont"), @selector(systemFontOfSize:weight:), r164, 0);
+    r167 = DYMsg(self->_submitBtn, @selector(titleLabel));
+    r168 = DYMsg(r167, @selector(setFont:), r166);
+    r169 = DYMsg(self->_submitBtn, @selector(layer));
+    r170 = DYMsg(r169, @selector(setCornerRadius:), 12);
+    r171 = DYMsg(self->_submitBtn, @selector(addTarget:action:forControlEvents:), self, @selector(handleSubmitAlipay), 64);
+    r172 = DYMsg(self->_aliContainer, @selector(addSubview:), self->_submitBtn);
     return;
 
 label_0x363120: ;
@@ -509,37 +509,37 @@ label_0x363a5c: ;
     DYVal r1, r2;
     DYVal local_0x8;
     DYVal v5, v6, v7;
-    r1 = [super viewDidAppear:viewDidAppear];
-    r2 = [UIView animateWithDuration:0 delay:&local_0x8 usingSpringWithDamping:0 initialSpringVelocity:v5 options:v6 animations:v7 completion:0x5c0000];
+    r1 = DYMsgSuper(self, class_getSuperclass(objc_getClass("DIDonateSheetViewController")), @selector(viewDidAppear:), viewDidAppear);
+    r2 = DYMsg(objc_getClass("UIView"), @selector(animateWithDuration:delay:usingSpringWithDamping:initialSpringVelocity:options:animations:completion:), 0, &local_0x8, 0, v5, v6, v7, 0x5c0000);
     return;
 }
 
 // [0x363b6c..0x363be8]
 - (void)segChanged:(id)segChanged {
     DYVal r1, r2, r3, r4, r5, r6, r7;
-    r1 = [self view];
-    r2 = [(id)r1 endEditing:1];
-    r3 = [segChanged selectedSegmentIndex];
-    r4 = [self wxContainer];
-    r5 = [(id)r4 setHidden:(r3 != 0)];
-    r6 = [self aliContainer];
-    r7 = [(id)r6 setHidden:(r3 == 0)];
+    r1 = DYMsg(self, @selector(view));
+    r2 = DYMsg(r1, @selector(endEditing:), 1);
+    r3 = DYMsg(segChanged, @selector(selectedSegmentIndex));
+    r4 = DYMsg(self, @selector(wxContainer));
+    r5 = DYMsg(r4, @selector(setHidden:), (r3 != 0));
+    r6 = DYMsg(self, @selector(aliContainer));
+    r7 = DYMsg(r6, @selector(setHidden:), (r3 == 0));
     return;
 }
 
 // [0x363be8..0x363c00]
 - (BOOL)textFieldShouldReturn:(id)textFieldShouldReturn {
     DYVal r1;
-    r1 = [textFieldShouldReturn resignFirstResponder];
+    r1 = DYMsg(textFieldShouldReturn, @selector(resignFirstResponder));
     return 1;
 }
 
 // [0x363c00..0x363c30]
 - (void)handleSaveQR:(id)handleSaveQR {
     DYVal r1;
-    r1 = [handleSaveQR state];
+    r1 = DYMsg(handleSaveQR, @selector(state));
     if (r1 != 1) goto label_0x363c28;
-    [self saveQRToAlbum];
+    DYMsg(self, @selector(saveQRToAlbum));
     return;
 
 label_0x363c28: ;
@@ -549,10 +549,10 @@ label_0x363c28: ;
 // [0x363c30..0x363c84]
 - (void)saveQRToAlbum {
     DYVal r1, r2, r3, r4;
-    r1 = [self qrImageView];
-    r2 = [(id)r1 image];
+    r1 = DYMsg(self, @selector(qrImageView));
+    r2 = DYMsg(r1, @selector(image));
     if (!r2) goto label_0x363c78;
-    r3 = DY_SDK_CALL(UIImageWriteToSavedPhotosAlbum, r2, 0, 0, 0);
+    r3 = DYCallSDK(UIImageWriteToSavedPhotosAlbum, r2, 0, 0, 0);
     r4 = hook_or_fn_0x364ce0(@"已保存到相册", 0, 0, 0);
 
 label_0x363c78: ;
@@ -563,24 +563,24 @@ label_0x363c78: ;
 - (void)handleSubmitAlipay {
     DYVal r1, r2, r3, r4, r5, r6, r7, r8, r9, r10, r11, r12, r13, r14;
     DYVal v29, v30;
-    r1 = [self view];
-    r2 = [(id)r1 endEditing:1];
-    r3 = [self codeField];
-    r4 = [(id)r3 text];
-    r5 = [NSCharacterSet whitespaceAndNewlineCharacterSet];
-    r6 = [(id)r4 stringByTrimmingCharactersInSet:r5];
-    r7 = [self noteField];
-    r8 = [(id)r7 text];
-    r9 = [NSCharacterSet whitespaceAndNewlineCharacterSet];
-    r10 = [(id)r8 stringByTrimmingCharactersInSet:r9];
-    r11 = [(id)r6 length];
-    if (r11 hi 3) goto label_0x363d70;
+    r1 = DYMsg(self, @selector(view));
+    r2 = DYMsg(r1, @selector(endEditing:), 1);
+    r3 = DYMsg(self, @selector(codeField));
+    r4 = DYMsg(r3, @selector(text));
+    r5 = DYMsg(objc_getClass("NSCharacterSet"), @selector(whitespaceAndNewlineCharacterSet));
+    r6 = DYMsg(r4, @selector(stringByTrimmingCharactersInSet:), r5);
+    r7 = DYMsg(self, @selector(noteField));
+    r8 = DYMsg(r7, @selector(text));
+    r9 = DYMsg(objc_getClass("NSCharacterSet"), @selector(whitespaceAndNewlineCharacterSet));
+    r10 = DYMsg(r8, @selector(stringByTrimmingCharactersInSet:), r9);
+    r11 = DYMsg(r6, @selector(length));
+    if (r11 > 3) goto label_0x363d70;
     r12 = hook_or_fn_0x364ce0(@"请输入有效的支付宝口令", v30, r9);
     goto label_0x363e04;
 
 label_0x363d70: ;
     *(v29 - 0x38) = /* weak */ self;
-    r13 = [DAITheme presentInsDialogFromViewController:self symbolName:@"heart" title:@"确认赞助？" message:@"将向赞助服务发送你填写的红包口令及备注。请勿填写登录或支付密码。" primaryButtonTitle:@"确认发送" secondaryButtonTitle:@"取消" onPrimary:&hook_or_fn_0x365104 onSecondary:0x750998];
+    r13 = DYMsg(objc_getClass("DAITheme"), @selector(presentInsDialogFromViewController:symbolName:title:message:primaryButtonTitle:secondaryButtonTitle:onPrimary:onSecondary:), self, @"heart", @"确认赞助？", @"将向赞助服务发送你填写的红包口令及备注。请勿填写登录或支付密码。", @"确认发送", @"取消", &hook_or_fn_0x365104, 0x750998);
     return;
     r14 = __Unwind_Resume(r6, (v29 - 0x38), self, @"heart");
 
@@ -593,11 +593,11 @@ label_0x363e04: ;
     DYVal r1, r2, r3, r4, r5, r6, r7, r8, r9, r10, r11, r12;
     DYVal local_0x0, local_0x28, local_0x40;
     DYVal stack_chk_guard, v30;
-    r1 = [self submitBtn];
-    r2 = [(id)r1 setEnabled:0];
-    r3 = [self submitBtn];
-    r4 = [(id)r3 setTitle:@"提交中…" forState:0];
-    r5 = DY_SDK_CALL(arc4random_uniform, 251, v30, @"提交中…", 0);
+    r1 = DYMsg(self, @selector(submitBtn));
+    r2 = DYMsg(r1, @selector(setEnabled:), 0);
+    r3 = DYMsg(self, @selector(submitBtn));
+    r4 = DYMsg(r3, @selector(setTitle:forState:), @"提交中…", 0);
+    r5 = DYCallSDK(arc4random_uniform, 251, v30, @"提交中…", 0);
     r6 = hook_or_fn_0x3642c0(submitDonationCode, v30, @"提交中…", 0);
     r7 = note.length;
     if (!r7) goto label_0x363ecc;
@@ -606,10 +606,10 @@ label_0x363e04: ;
 
 label_0x363ed0: ;
     r9 = hook_or_fn_0x364390(0x5d3955, 18, 126);
-    r10 = [NSNumber numberWithUnsignedChar:126];
-    r11 = [NSDictionary dictionaryWithObjects:&local_0x40 forKeys:&local_0x28 count:3];
+    r10 = DYMsg(objc_getClass("NSNumber"), @selector(numberWithUnsignedChar:), 126);
+    r11 = DYMsg(objc_getClass("NSDictionary"), @selector(dictionaryWithObjects:forKeys:count:), &local_0x40, &local_0x28, 3);
     r12 = hook_or_fn_0x364560(r9, r11, &local_0x0, &local_0x28);
-    if ((*stack_chk_guard) != &hook_or_fn_0x364448) goto label_0x363fa0;
+    if (stack_chk_guard != &hook_or_fn_0x364448) goto label_0x363fa0;
     return;
 
 label_0x363fa0: ;
@@ -623,9 +623,9 @@ label_0x363ecc: ;
     DYVal r1, r2, r3;
     DYVal local_0x0, local_0x28;
     DYVal v4;
-    r1 = [self view];
-    r2 = [(id)r1 endEditing:1];
-    r3 = [UIView animateWithDuration:&local_0x28 animations:&local_0x0 completion:v4];
+    r1 = DYMsg(self, @selector(view));
+    r2 = DYMsg(r1, @selector(endEditing:), 1);
+    r3 = DYMsg(objc_getClass("UIView"), @selector(animateWithDuration:animations:completion:), &local_0x28, &local_0x0, v4);
     return;
 }
 
@@ -728,10 +728,5 @@ label_0x363ecc: ;
     return;
 }
 
-// [0x364208..0x364250]
-- (void).cxx_destruct {
-    // Compiler-synthesized ARC ivar destructor (.cxx_destruct)
-    return;
-}
 
 @end

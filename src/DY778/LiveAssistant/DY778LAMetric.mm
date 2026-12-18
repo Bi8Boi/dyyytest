@@ -15,9 +15,9 @@
 // [0x2c3f64..0x2c3fcc]
 DYVal hook_or_fn_0x2c3f64(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3;
-    r1 = [arg0[0x20] resolvedColorWithTraitCollection:arg1];
-    r2 = [(id)arg1 userInterfaceStyle];
-    r3 = [(id)r1 colorWithAlphaComponent:arg1];
+    r1 = DYMsg(arg0[0x20], @selector(resolvedColorWithTraitCollection:), arg1);
+    r2 = DYMsg(arg1, @selector(userInterfaceStyle));
+    r3 = DYMsg(r1, @selector(colorWithAlphaComponent:), arg1);
     return r3;
 }
 
@@ -33,52 +33,52 @@ DYVal hook_or_fn_0x2c3f64(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal local_0x40, local_0xa8;
     DYVal stack_chk_guard, v29;
     double d2 = 0.0, d3 = 0.0;
-    r1 = [super initWithFrame:CGRectMake(title, tint, d2, d3)];
+    r1 = DYMsgSuper(self, class_getSuperclass(objc_getClass("DY778LAMetric")), @selector(initWithFrame:), CGRectMake(title, tint, d2, d3));
     if (!r1) goto label_0x2c3bc8;
-    r2 = [(id)r1 setAxis:1];
-    r3 = [(id)r1 setSpacing:1];
-    r4 = [(id)r1 setLayoutMarginsRelativeArrangement:1];
-    r5 = [(id)r1 setInsetsLayoutMarginsFromSafeArea:0];
-    r6 = [(id)r1 setLayoutMargins:0];
-    r7 = [UIColor colorWithDynamicProvider:&local_0xa8];
-    r8 = [(id)r1 setBackgroundColor:r7];
-    r9 = [UIColor secondaryLabelColor];
+    r2 = DYMsg(r1, @selector(setAxis:), 1);
+    r3 = DYMsg(r1, @selector(setSpacing:), 1);
+    r4 = DYMsg(r1, @selector(setLayoutMarginsRelativeArrangement:), 1);
+    r5 = DYMsg(r1, @selector(setInsetsLayoutMarginsFromSafeArea:), 0);
+    r6 = DYMsg(r1, @selector(setLayoutMargins:), 0);
+    r7 = DYMsg(objc_getClass("UIColor"), @selector(colorWithDynamicProvider:), &local_0xa8);
+    r8 = DYMsg(r1, @selector(setBackgroundColor:), r7);
+    r9 = DYMsg(objc_getClass("UIColor"), @selector(secondaryLabelColor));
     r10 = hook_or_fn_0x2bf874(r9, 0, r7, tint);
-    r1->_caption = r10;
-    r11 = [r1->_caption setText:title];
-    r12 = [[UIActivityIndicatorView alloc] initWithActivityIndicatorStyle:100];
-    r1->_spinner = r12;
-    r13 = [r1->_spinner setColor:tint];
-    r14 = [r1->_spinner setHidesWhenStopped:1];
-    r15 = DY_SDK_CALL(CGAffineTransformMakeScale, r14, 0, 1, tint);
-    r16 = [r1->_spinner setTransform:&local_0x40];
-    r17 = [r1->_spinner setTranslatesAutoresizingMaskIntoConstraints:0];
-    r18 = [UIView new];
-    r19 = [(id)r18 addSubview:r1->_spinner];
-    r20 = [(id)r18 widthAnchor];
-    r21 = [(id)r20 constraintEqualToConstant:r1->_spinner];
-    r22 = [(id)r18 heightAnchor];
-    r23 = [(id)r22 constraintEqualToConstant:r1->_spinner];
-    r24 = [r1->_spinner centerXAnchor];
-    r25 = [(id)r18 centerXAnchor];
-    r26 = [(id)r24 constraintEqualToAnchor:r25];
-    r27 = [r1->_spinner centerYAnchor];
-    r28 = [(id)r18 centerYAnchor];
-    r29 = [(id)r27 constraintEqualToAnchor:r28];
-    r30 = [NSArray arrayWithObjects:(v29 - 0x90) count:4];
-    r31 = [NSLayoutConstraint activateConstraints:r30];
-    r32 = [UIColor labelColor];
+    ((DY778LAMetric *)(id)DYVal(r1))->_caption = r10;
+    r11 = DYMsg(((DY778LAMetric *)(id)DYVal(r1))->_caption, @selector(setText:), title);
+    r12 = DYMsg(DYMsg(objc_getClass("UIActivityIndicatorView"), @selector(alloc)), @selector(initWithActivityIndicatorStyle:), 100);
+    ((DY778LAMetric *)(id)DYVal(r1))->_spinner = r12;
+    r13 = DYMsg(((DY778LAMetric *)(id)DYVal(r1))->_spinner, @selector(setColor:), tint);
+    r14 = DYMsg(((DY778LAMetric *)(id)DYVal(r1))->_spinner, @selector(setHidesWhenStopped:), 1);
+    r15 = DYCallSDK(CGAffineTransformMakeScale, r14, 0, 1, tint);
+    r16 = DYMsg(((DY778LAMetric *)(id)DYVal(r1))->_spinner, @selector(setTransform:), &local_0x40);
+    r17 = DYMsg(((DY778LAMetric *)(id)DYVal(r1))->_spinner, @selector(setTranslatesAutoresizingMaskIntoConstraints:), 0);
+    r18 = DYMsg(objc_getClass("UIView"), @selector(new));
+    r19 = DYMsg(r18, @selector(addSubview:), ((DY778LAMetric *)(id)DYVal(r1))->_spinner);
+    r20 = DYMsg(r18, @selector(widthAnchor));
+    r21 = DYMsg(r20, @selector(constraintEqualToConstant:), ((DY778LAMetric *)(id)DYVal(r1))->_spinner);
+    r22 = DYMsg(r18, @selector(heightAnchor));
+    r23 = DYMsg(r22, @selector(constraintEqualToConstant:), ((DY778LAMetric *)(id)DYVal(r1))->_spinner);
+    r24 = DYMsg(((DY778LAMetric *)(id)DYVal(r1))->_spinner, @selector(centerXAnchor));
+    r25 = DYMsg(r18, @selector(centerXAnchor));
+    r26 = DYMsg(r24, @selector(constraintEqualToAnchor:), r25);
+    r27 = DYMsg(((DY778LAMetric *)(id)DYVal(r1))->_spinner, @selector(centerYAnchor));
+    r28 = DYMsg(r18, @selector(centerYAnchor));
+    r29 = DYMsg(r27, @selector(constraintEqualToAnchor:), r28);
+    r30 = DYMsg(objc_getClass("NSArray"), @selector(arrayWithObjects:count:), (v29 - 0x90), 4);
+    r31 = DYMsg(objc_getClass("NSLayoutConstraint"), @selector(activateConstraints:), r30);
+    r32 = DYMsg(objc_getClass("UIColor"), @selector(labelColor));
     r33 = hook_or_fn_0x2bf874(r32, 1, r30, 4);
-    r1->_value = r33;
-    r34 = [r1->_value setAdjustsFontSizeToFitWidth:1];
-    r35 = [r1->_value setMinimumScaleFactor:1];
-    r36 = [r1->_value setContentCompressionResistancePriority:0 forAxis:4];
-    r37 = [NSArray arrayWithObjects:(v29 - 0xa0) count:2];
+    ((DY778LAMetric *)(id)DYVal(r1))->_value = r33;
+    r34 = DYMsg(((DY778LAMetric *)(id)DYVal(r1))->_value, @selector(setAdjustsFontSizeToFitWidth:), 1);
+    r35 = DYMsg(((DY778LAMetric *)(id)DYVal(r1))->_value, @selector(setMinimumScaleFactor:), 1);
+    r36 = DYMsg(((DY778LAMetric *)(id)DYVal(r1))->_value, @selector(setContentCompressionResistancePriority:forAxis:), 0, 4);
+    r37 = DYMsg(objc_getClass("NSArray"), @selector(arrayWithObjects:count:), (v29 - 0xa0), 2);
     r38 = hook_or_fn_0x2bf950(r37, 0, (v29 - 0xa0), 2);
-    r39 = [(id)r1 addArrangedSubview:r38];
-    r40 = [(id)r1 addArrangedSubview:r1->_value];
-    r41 = [(id)r1 setIsAccessibilityElement:0];
-    if ((*stack_chk_guard) != @selector(iconOnlyMode)) goto label_0x2c3bf0;
+    r39 = DYMsg(r1, @selector(addArrangedSubview:), r38);
+    r40 = DYMsg(r1, @selector(addArrangedSubview:), ((DY778LAMetric *)(id)DYVal(r1))->_value);
+    r41 = DYMsg(r1, @selector(setIsAccessibilityElement:), 0);
+    if (stack_chk_guard != @selector(iconOnlyMode)) goto label_0x2c3bf0;
     return r1;
 
 label_0x2c3bf0: ;
@@ -91,11 +91,11 @@ label_0x2c3bc8: ;
 - (void)layoutSubviews {
     DYVal r1, r2, r3, r4, r5;
     double d0 = 0.0;
-    r1 = [super layoutSubviews];
-    r2 = [self bounds];
-    r3 = DY_SDK_CALL(CGRectGetHeight, r2, @selector(layoutSubviews));
-    r4 = [self layer];
-    r5 = [(id)r4 setCornerRadius:(d0 * 0.5)];
+    r1 = DYMsgSuper(self, class_getSuperclass(objc_getClass("DY778LAMetric")), @selector(layoutSubviews));
+    r2 = DYMsg(self, @selector(bounds));
+    r3 = DYCallSDK(CGRectGetHeight, r2, @selector(layoutSubviews));
+    r4 = DYMsg(self, @selector(layer));
+    r5 = DYMsg(r4, @selector(setCornerRadius:), (d0 * 0.5));
     return;
 }
 
@@ -104,30 +104,30 @@ label_0x2c3bc8: ;
     DYVal r1, r2, r3, r4, r5, r6, r7, r8, r9, r10, r11, r12, r13, r14, r15, r16;
     DYVal r17;
     DYVal v0;
-    r1 = [self setLoading:loading];
-    r2 = [self value];
+    r1 = DYMsg(self, @selector(setLoading:), loading);
+    r2 = DYMsg(self, @selector(value));
     r3 = display.length;
-    r4 = hook_or_fn_0x2bf78c(r2, ((r3 == 0) ? ((loading != 0) ? @"获取中" : @"—") : display), loading, loading);
+    r4 = hook_or_fn_0x2bf78c(r2, ((r3 == 0) ? ((loading != 0) ? DYVal(@"获取中" ) : DYVal(@"—")) : display), loading, loading);
     r5 = display.length;
     if (!r5) goto label_0x2c3cc8;
-    r6 = [UIColor labelColor];
+    r6 = DYMsg(objc_getClass("UIColor"), @selector(labelColor));
     goto label_0x2c3cd4;
 
 label_0x2c3cc8: ;
-    r7 = [(id)v0 tertiaryLabelColor];
-    r8 = [self value];
-    r9 = [(id)r8 setTextColor:r7];
+    r7 = DYMsg(v0, @selector(tertiaryLabelColor));
+    r8 = DYMsg(self, @selector(value));
+    r9 = DYMsg(r8, @selector(setTextColor:), r7);
     if (!loading) goto label_0x2c3d28;
-    r10 = [self window];
+    r10 = DYMsg(self, @selector(window));
     if (!r10) goto label_0x2c3d28;
-    r11 = [self spinner];
-    r12 = [(id)r11 startAnimating];
+    r11 = DYMsg(self, @selector(spinner));
+    r12 = DYMsg(r11, @selector(startAnimating));
     goto label_0x2c3d3c;
 
 label_0x2c3d28: ;
-    r13 = [self spinner];
-    r14 = [(id)r13 stopAnimating];
-    r15 = [self value];
+    r13 = DYMsg(self, @selector(spinner));
+    r14 = DYMsg(r13, @selector(stopAnimating));
+    r15 = DYMsg(self, @selector(value));
     if (!loading) goto label_0x2c3d68;
     r16 = display.length;
     goto label_0x2c3d6c;
@@ -146,24 +146,24 @@ label_0x2c3d3c: ;
 // [0x2c3d84..0x2c3e78]
 - (void)didMoveToWindow {
     DYVal r1, r2, r3, r4, r5, r6, r7, r8, r9, r10, r11, r12, r13;
-    r1 = [super didMoveToWindow];
-    r2 = [self window];
+    r1 = DYMsgSuper(self, class_getSuperclass(objc_getClass("DY778LAMetric")), @selector(didMoveToWindow));
+    r2 = DYMsg(self, @selector(window));
     if (!r2) goto label_0x2c3de4;
-    r3 = [self loading];
+    r3 = DYMsg(self, @selector(loading));
     if (!r3) goto label_0x2c3de4;
-    r4 = [self spinner];
-    r5 = [(id)r4 startAnimating];
+    r4 = DYMsg(self, @selector(spinner));
+    r5 = DYMsg(r4, @selector(startAnimating));
     goto label_0x2c3df8;
 
 label_0x2c3de4: ;
-    r6 = [self spinner];
-    r7 = [(id)r6 stopAnimating];
-    r8 = [self value];
-    r9 = [self loading];
+    r6 = DYMsg(self, @selector(spinner));
+    r7 = DYMsg(r6, @selector(stopAnimating));
+    r8 = DYMsg(self, @selector(value));
+    r9 = DYMsg(self, @selector(loading));
     if (!r9) goto label_0x2c3e54;
-    r10 = [self value];
-    r11 = [(id)r10 text];
-    r12 = [(id)r11 isEqual:@"获取中"];
+    r10 = DYMsg(self, @selector(value));
+    r11 = DYMsg(r10, @selector(text));
+    r12 = DYMsg(r11, @selector(isEqual:), @"获取中");
     goto label_0x2c3e58;
 
 label_0x2c3e54: ;
@@ -222,10 +222,5 @@ label_0x2c3e6c: ;
     return;
 }
 
-// [0x2c3f38..0x2c3f64]
-- (void).cxx_destruct {
-    // Compiler-synthesized ARC ivar destructor (.cxx_destruct)
-    return;
-}
 
 @end

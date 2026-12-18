@@ -16,11 +16,11 @@
 DYVal hook_or_fn_0x4b0800(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4, r5;
     DYVal v2, v3, v4, v5, v8;
-    r1 = [(id)arg1 userInterfaceStyle];
+    r1 = DYMsg(arg1, @selector(userInterfaceStyle));
     if (r1 != 2) goto label_0x4b0828;
     goto label_0x4b0830;
     r2 = hook_or_fn_0x457224(0, arg1, arg2, arg3);
-    r3 = [(id)arg1 userInterfaceStyle];
+    r3 = DYMsg(arg1, @selector(userInterfaceStyle));
     if (r3 != 1) goto label_0x4b0854;
     r4 = hook_or_fn_0x457224(0, arg1, arg2, arg3);
     if ((v8 & 1)) goto label_0x4b0858;
@@ -34,7 +34,7 @@ label_0x4b0854: ;
 label_0x4b0858: ;
 
 label_0x4b0860: ;
-    r5 = [UIColor colorWithRed:v2 green:v3 blue:v4 alpha:v5];
+    r5 = DYMsg(objc_getClass("UIColor"), @selector(colorWithRed:green:blue:alpha:), v2, v3, v4, v5);
     return r5;
 
 label_0x4b0828: ;
@@ -90,10 +90,5 @@ label_0x4b0830: ;
     return;
 }
 
-// [0x4b08d4..0x4b08f4]
-- (void).cxx_destruct {
-    // Compiler-synthesized ARC ivar destructor (.cxx_destruct)
-    return;
-}
 
 @end

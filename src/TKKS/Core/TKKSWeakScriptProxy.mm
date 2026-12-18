@@ -15,7 +15,7 @@
 // [0x0fc86c..0x0fc898] // GlobalBlock struct @ 0x73dd88 | Refs: TKKSCardRepository
 DYVal __global_block_invoke_0x0fc86c(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1;
-    r1 = [[TKKSCardRepository alloc] init];
+    r1 = DYMsg(DYMsg(objc_getClass("TKKSCardRepository"), @selector(alloc)), @selector(init));
     g_data_0x88d1b8 = r1;
     return g_data_0x88d1b8;
 }
@@ -27,8 +27,8 @@ DYVal __global_block_invoke_0x0fc86c(DYVal arg0, DYVal arg1, DYVal arg2, DYVal a
 // [0x0fc898..0x0fc8dc]
 - (void)userContentController:(id)userContentController didReceiveScriptMessage:(id)didReceiveScriptMessage {
     DYVal r1, r2;
-    r1 = [self target];
-    r2 = [(id)r1 userContentController:userContentController didReceiveScriptMessage:didReceiveScriptMessage];
+    r1 = DYMsg(self, @selector(target));
+    r2 = DYMsg(r1, @selector(userContentController:didReceiveScriptMessage:), userContentController, didReceiveScriptMessage);
     return;
 }
 
@@ -43,10 +43,5 @@ DYVal __global_block_invoke_0x0fc86c(DYVal arg0, DYVal arg1, DYVal arg2, DYVal a
     return;
 }
 
-// [0x0fc8f4..0x0fc8f8]
-- (void).cxx_destruct {
-    // Compiler-synthesized ARC ivar destructor (.cxx_destruct)
-    return;
-}
 
 @end

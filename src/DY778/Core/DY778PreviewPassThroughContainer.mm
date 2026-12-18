@@ -16,9 +16,9 @@
 // [0x2ebaa0..0x2ebb10]
 - (id)hitTest:(CGPoint)hitTest withEvent:(id)withEvent {
     DYVal r1, r2;
-    r1 = [super hitTest:hitTest withEvent:withEvent];
+    r1 = DYMsgSuper(self, class_getSuperclass(objc_getClass("DY778PreviewPassThroughContainer")), @selector(hitTest:withEvent:), hitTest, withEvent);
     if (r1 != self) goto label_0x2ebaf8;
-    r2 = [self passesBackgroundTouches];
+    r2 = DYMsg(self, @selector(passesBackgroundTouches));
     if (!(r2 & 1)) goto label_0x2ebaf8;
     goto label_0x2ebafc;
 

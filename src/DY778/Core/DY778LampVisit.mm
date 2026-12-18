@@ -15,16 +15,16 @@
 // [0x25c08c..0x25c0c0]
 DYVal hook_or_fn_0x25c08c(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2;
-    r1 = [(id)*(arg0 + 0x20) job];
-    r2 = [(id)r1 stop];
+    r1 = DYMsg(*(arg0 + 0x20), @selector(job));
+    r2 = DYMsg(r1, @selector(stop));
     return *(arg0 + 0x20);
 }
 
 // [0x25c0c0..0x25c0f4]
 DYVal hook_or_fn_0x25c0c0(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2;
-    r1 = [(id)*(arg0 + 0x20) job];
-    r2 = [(id)r1 resume];
+    r1 = DYMsg(*(arg0 + 0x20), @selector(job));
+    r2 = DYMsg(r1, @selector(resume));
     return *(arg0 + 0x20);
 }
 
@@ -42,12 +42,12 @@ label_0x25c144: ;
 // [0x25c150..0x25c1b4]
 DYVal hook_or_fn_0x25c150(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4, r5;
-    r1 = [arg0[0x20] job];
-    r2 = [(id)r1 uncertain];
-    r3 = [(id)r2 removeAllObjects];
-    r4 = [arg0[0x20] job];
-    r5 = [(id)r4 saveUncertain];
-    return [arg0[0x20] render];
+    r1 = DYMsg(arg0[0x20], @selector(job));
+    r2 = DYMsg(r1, @selector(uncertain));
+    r3 = DYMsg(r2, @selector(removeAllObjects));
+    r4 = DYMsg(arg0[0x20], @selector(job));
+    r5 = DYMsg(r4, @selector(saveUncertain));
+    return DYMsg(arg0[0x20], @selector(render));
 }
 
 // [0x25c1b4..0x25c2e4]
@@ -55,29 +55,29 @@ DYVal hook_or_fn_0x25c1b4(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4, r5, r6, r7, r8, r9, r10, r11, r12, r13, r14, r15;
     DYVal v0, v2;
     if (!*(arg0 + 0x28)) goto label_0x25c2d0;
-    r1 = [(id)*(arg0 + 0x28) job];
-    r2 = [(id)r1 removing];
+    r1 = DYMsg(*(arg0 + 0x28), @selector(job));
+    r2 = DYMsg(r1, @selector(removing));
     if (!r2) goto label_0x25c1fc;
     goto label_0x25c2d0;
 
 label_0x25c1fc: ;
-    r3 = [(id)*(arg0 + 0x28) job];
-    r4 = [(id)r3 account];
+    r3 = DYMsg(*(arg0 + 0x28), @selector(job));
+    r4 = DYMsg(r3, @selector(account));
     r5 = hook_or_fn_0x191df0(r4);
-    r6 = [(id)r4 isEqual:r5];
+    r6 = DYMsg(r4, @selector(isEqual:), r5);
     if (!r6) goto label_0x25c2d0;
-    r7 = [(id)*(arg0 + 0x28) job];
-    r8 = [(id)r7 excluded];
+    r7 = DYMsg(*(arg0 + 0x28), @selector(job));
+    r8 = DYMsg(r7, @selector(excluded));
     if (arg0[0x30] == 1) goto label_0x25c2a4;
-    r9 = [(id)r8 addObject:arg0[0x20]];
-    r10 = [(id)*(arg0 + 0x28) job];
-    r11 = [(id)r10 selected];
+    r9 = DYMsg(r8, @selector(addObject:), arg0[0x20]);
+    r10 = DYMsg(*(arg0 + 0x28), @selector(job));
+    r11 = DYMsg(r10, @selector(selected));
 
 label_0x25c2a4: ;
-    r12 = [(id)v0 removeObject:v2];
-    r13 = [(id)*(arg0 + 0x28) job];
-    r14 = [(id)r13 saveExcluded];
-    r15 = [(id)*(arg0 + 0x28) render];
+    r12 = DYMsg(v0, @selector(removeObject:), v2);
+    r13 = DYMsg(*(arg0 + 0x28), @selector(job));
+    r14 = DYMsg(r13, @selector(saveExcluded));
+    r15 = DYMsg(*(arg0 + 0x28), @selector(render));
     return (arg3[0x10])(arg3, 1);
     return arg3;
 
@@ -88,22 +88,22 @@ label_0x25c2d0: ;
 // [0x25c2e4..0x25c304]
 DYVal hook_or_fn_0x25c2e4(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1;
-    r1 = [(id)*(arg0 + 0x20) render];
+    r1 = DYMsg(*(arg0 + 0x20), @selector(render));
     return *(arg0 + 0x20);
 }
 
 // [0x25c304..0x25c320] // Refs: DY778FollowViewController
 DYVal hook_or_fn_0x25c304(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1;
-    r1 = [DY778FollowViewController new];
+    r1 = DYMsg(objc_getClass("DY778FollowViewController"), @selector(new));
     return r1;
 }
 
 // [0x25c320..0x25c354] // Refs: DY778FollowJob
 DYVal hook_or_fn_0x25c320(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2;
-    r1 = [DY778FollowJob shared];
-    r2 = [(id)r1 removing];
+    r1 = DYMsg(objc_getClass("DY778FollowJob"), @selector(shared));
+    r2 = DYMsg(r1, @selector(removing));
     return r2;
 }
 
@@ -177,10 +177,5 @@ DYVal hook_or_fn_0x25c320(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     return;
 }
 
-// [0x25c39c..0x25c3c0]
-- (void).cxx_destruct {
-    // Compiler-synthesized ARC ivar destructor (.cxx_destruct)
-    return;
-}
 
 @end

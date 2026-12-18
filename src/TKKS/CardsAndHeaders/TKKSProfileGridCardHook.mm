@@ -17,10 +17,10 @@ DYVal hook_or_fn_0x0aa498(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4;
     if (!arg0[0x20][0x8][0x18]) goto label_0x0aa4c0;
     return (arg0[0x20][0x8][0x18])(arg1, @selector(viewDidLoad), arg2, arg3);
-    r1 = [TKKSMessageCoordinator shared];
-    r2 = [(id)r1 setChatListVC:arg1];
-    r3 = [TKKSMessageCoordinator shared];
-    r4 = [(id)r3 attachOverlayIfPossible];
+    r1 = DYMsg(objc_getClass("TKKSMessageCoordinator"), @selector(shared));
+    r2 = DYMsg(r1, @selector(setChatListVC:), arg1);
+    r3 = DYMsg(objc_getClass("TKKSMessageCoordinator"), @selector(shared));
+    r4 = DYMsg(r3, @selector(attachOverlayIfPossible));
     return arg1;
 
 label_0x0aa4c0: ;
@@ -32,13 +32,13 @@ DYVal hook_or_fn_0x0aa500(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4, r5, r6, r7;
     if (!arg0[0x20][0x8][0x18]) goto label_0x0aa528;
     return (arg0[0x20][0x8][0x18])(arg1, @selector(viewDidAppear:), arg2, arg3);
-    r1 = [TKKSMessageCoordinator shared];
-    r2 = [(id)r1 scheduleSyncChatListFromVC:arg1];
-    r3 = [TKKSMessageCoordinator shared];
-    r4 = [(id)r3 resumePrefetchOnAppearIfNeeded:arg1];
-    r5 = [TKKSMessageCoordinator shared];
-    r6 = [(id)r5 overlayView];
-    r7 = [(id)r6 syncExternalThemeBackgroundIfNeeded];
+    r1 = DYMsg(objc_getClass("TKKSMessageCoordinator"), @selector(shared));
+    r2 = DYMsg(r1, @selector(scheduleSyncChatListFromVC:), arg1);
+    r3 = DYMsg(objc_getClass("TKKSMessageCoordinator"), @selector(shared));
+    r4 = DYMsg(r3, @selector(resumePrefetchOnAppearIfNeeded:), arg1);
+    r5 = DYMsg(objc_getClass("TKKSMessageCoordinator"), @selector(shared));
+    r6 = DYMsg(r5, @selector(overlayView));
+    r7 = DYMsg(r6, @selector(syncExternalThemeBackgroundIfNeeded));
     return arg1;
 
 label_0x0aa528: ;
@@ -50,12 +50,12 @@ DYVal hook_or_fn_0x0aa59c(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4;
     if (!arg0[0x20][0x8][0x18]) goto label_0x0aa5c4;
     return (arg0[0x20][0x8][0x18])(arg1, @selector(reloadData), arg2, arg3);
-    r1 = [TKKSMessageCoordinator shared];
-    r2 = [(id)r1 chatListVC];
+    r1 = DYMsg(objc_getClass("TKKSMessageCoordinator"), @selector(shared));
+    r2 = DYMsg(r1, @selector(chatListVC));
     if (!r2) goto label_0x0aa610;
-    r3 = [(id)r1 nativeTableViewForVC:r2];
+    r3 = DYMsg(r1, @selector(nativeTableViewForVC:), r2);
     if (arg1 != r3) goto label_0x0aa610;
-    r4 = [(id)r1 scheduleSyncChatListFromVC:r2];
+    r4 = DYMsg(r1, @selector(scheduleSyncChatListFromVC:), r2);
     return arg1;
 
 label_0x0aa5c4: ;
@@ -68,11 +68,11 @@ DYVal hook_or_fn_0x0aa624(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4;
     if (!arg0[0x20][0x8][0x18]) goto label_0x0aa644;
     return (arg0[0x20][0x8][0x18])(arg1, arg0[0x28], arg2, arg3);
-    r1 = [TKKSMessageCoordinator shared];
-    r2 = [(id)r1 chatListVC];
+    r1 = DYMsg(objc_getClass("TKKSMessageCoordinator"), @selector(shared));
+    r2 = DYMsg(r1, @selector(chatListVC));
     if (!r2) goto label_0x0aa688;
-    r3 = [(id)r1 chatListVC];
-    r4 = [(id)r1 scheduleSyncChatListFromVC:r3];
+    r3 = DYMsg(r1, @selector(chatListVC));
+    r4 = DYMsg(r1, @selector(scheduleSyncChatListFromVC:), r3);
     return arg1;
 
 label_0x0aa644: ;
@@ -85,8 +85,8 @@ DYVal hook_or_fn_0x0aa698(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2;
     if (!arg0[0x20][0x8][0x18]) goto label_0x0aa6b8;
     return (arg0[0x20][0x8][0x18])(arg1, arg0[0x28], arg2, arg3);
-    r1 = [TKKSMessageCoordinator shared];
-    r2 = [(id)r1 scheduleSyncChatListFromVC:arg1];
+    r1 = DYMsg(objc_getClass("TKKSMessageCoordinator"), @selector(shared));
+    r2 = DYMsg(r1, @selector(scheduleSyncChatListFromVC:), arg1);
     return arg1;
 
 label_0x0aa6b8: ;
@@ -98,8 +98,8 @@ DYVal hook_or_fn_0x0aa6e0(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2;
     if (!arg0[0x20][0x8][0x18]) goto label_0x0aa700;
     return (arg0[0x20][0x8][0x18])(arg1, arg0[0x28], arg2, arg3);
-    r1 = [TKKSMessageCoordinator shared];
-    r2 = [(id)r1 scheduleSyncChatListFromVC:arg1];
+    r1 = DYMsg(objc_getClass("TKKSMessageCoordinator"), @selector(shared));
+    r2 = DYMsg(r1, @selector(scheduleSyncChatListFromVC:), arg1);
     return arg1;
 
 label_0x0aa700: ;
@@ -111,37 +111,37 @@ DYVal hook_or_fn_0x0aa728(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4, r5, r6, r7, r8, r9, r10, r11, r12, r13, r14, r15, r16;
     DYVal r17, r18, r19, r20, r21, r22, r23;
     DYVal w1;
-    r1 = [TKKSMessageCoordinator shared];
-    r2 = [TKKSRuntime safeObjectFrom:arg1 selectors:@[@"chatList"]];
-    r3 = [NSArray class];
-    r4 = DY_SDK_CALL(objc_opt_isKindOfClass, r2, r3, arg1, @[@"chatList"]);
+    r1 = DYMsg(objc_getClass("TKKSMessageCoordinator"), @selector(shared));
+    r2 = DYMsg(objc_getClass("TKKSRuntime"), @selector(safeObjectFrom:selectors:), arg1, @[@"chatList"]);
+    r3 = DYMsg(objc_getClass("NSArray"), @selector(class));
+    r4 = DYCallSDK(objc_opt_isKindOfClass, r2, r3, arg1, @[@"chatList"]);
     if (!(r4 & 1)) goto label_0x0aa7a0;
-    r5 = [(id)r2 count];
+    r5 = DYMsg(r2, @selector(count));
     if (r5) goto label_0x0aa7e8;
 
 label_0x0aa7a0: ;
-    r6 = [TKKSRuntime safeObjectFrom:arg1 selectors:@[@"chatListDataController", @"viewModel"]];
-    r7 = [TKKSRuntime safeObjectFrom:r6 selectors:@[@"chatArray", @"chatList"]];
+    r6 = DYMsg(objc_getClass("TKKSRuntime"), @selector(safeObjectFrom:selectors:), arg1, @[@"chatListDataController", @"viewModel"]);
+    r7 = DYMsg(objc_getClass("TKKSRuntime"), @selector(safeObjectFrom:selectors:), r6, @[@"chatArray", @"chatList"]);
 
 label_0x0aa7e8: ;
-    r8 = [NSArray class];
-    r9 = DY_SDK_CALL(objc_opt_isKindOfClass, r7, r8);
+    r8 = DYMsg(objc_getClass("NSArray"), @selector(class));
+    r9 = DYCallSDK(objc_opt_isKindOfClass, r7, r8);
     if (!(r9 & 1)) goto label_0x0aa8d0;
-    r10 = [(id)arg3 row];
+    r10 = DYMsg(arg3, @selector(row));
     if (((r10 >> 63) & 1)) goto label_0x0aa8d0;
-    r11 = [(id)arg3 row];
-    r12 = [(id)r7 count];
+    r11 = DYMsg(arg3, @selector(row));
+    r12 = DYMsg(r7, @selector(count));
     if (r11 >= r12) goto label_0x0aa8d0;
-    r13 = [(id)arg3 row];
-    r14 = [(id)r7 objectAtIndex:r13];
-    r15 = [TKKSRuntime safeObjectFrom:r14 selectors:@[@"chat"]];
-    r16 = [TKKSRuntime safeStringFrom:((r15 == 0) ? r14 : r15) selectors:@[@"sessionId", @"trackSameChatIdentifier", @"groupID"]];
-    r17 = [(id)r16 length];
+    r13 = DYMsg(arg3, @selector(row));
+    r14 = DYMsg(r7, @selector(objectAtIndex:), r13);
+    r15 = DYMsg(objc_getClass("TKKSRuntime"), @selector(safeObjectFrom:selectors:), r14, @[@"chat"]);
+    r16 = DYMsg(objc_getClass("TKKSRuntime"), @selector(safeStringFrom:selectors:), ((r15 == 0) ? DYVal(r14 ) : DYVal(r15)), @[@"sessionId", @"trackSameChatIdentifier", @"groupID"]);
+    r17 = DYMsg(r16, @selector(length));
     if (!r17) goto label_0x0aa8bc;
-    r18 = [(id)r1 accumulatedChatsById];
-    r19 = [(id)r18 objectForKeyedSubscript:r16];
+    r18 = DYMsg(r1, @selector(accumulatedChatsById));
+    r19 = DYMsg(r18, @selector(objectForKeyedSubscript:), r16);
     if (!r19) goto label_0x0aa8c0;
-    r20 = [(id)r1 recordReadMarkerForItem:r19];
+    r20 = DYMsg(r1, @selector(recordReadMarkerForItem:), r19);
     goto label_0x0aa8c0;
 
 label_0x0aa8bc: ;
@@ -156,8 +156,8 @@ label_0x0aa8bc: ;
 
 label_0x0aa90c: ;
     if (w1 != 1) goto label_0x0aa920;
-    r21 = DY_SDK_CALL(objc_begin_catch);
-    r22 = DY_SDK_CALL(objc_end_catch, r21);
+    r21 = DYCallSDK(objc_begin_catch);
+    r22 = DYCallSDK(objc_end_catch, r21);
     goto label_0x0aa8d4;
 
 label_0x0aa920: ;
@@ -175,8 +175,8 @@ DYVal hook_or_fn_0x0aa924(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2;
     if (!arg0[0x20][0x8][0x18]) goto label_0x0aa950;
     return (arg0[0x20][0x8][0x18])(arg1, arg0[0x28], arg2, arg3);
-    r1 = [TKKSMessageCoordinator shared];
-    r2 = [(id)r1 scheduleSyncChatListFromVC:arg1];
+    r1 = DYMsg(objc_getClass("TKKSMessageCoordinator"), @selector(shared));
+    r2 = DYMsg(r1, @selector(scheduleSyncChatListFromVC:), arg1);
     return arg1;
 
 label_0x0aa950: ;
@@ -189,7 +189,7 @@ DYVal hook_or_fn_0x0aa978(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal local_0x8;
     if (!arg0[0x20][0x8][0x18]) goto label_0x0aa99c;
     return (arg0[0x20][0x8][0x18])(arg1, arg0[0x28], arg2, arg3);
-    r1 = DY_SDK_CALL(dispatch_async, dispatch_main_q, &local_0x8, arg2, arg3);
+    r1 = DYCallSDK(dispatch_async, dispatch_main_q, &local_0x8, arg2, arg3);
     return arg1;
 
 label_0x0aa99c: ;
@@ -201,13 +201,13 @@ DYVal hook_or_fn_0x0aa9c8(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4, r5;
     if (!arg0[0x20][0x8][0x18]) goto label_0x0aa9e8;
     return (arg0[0x20][0x8][0x18])(arg1, arg0[0x28], arg2, arg3);
-    r1 = [TKKSMessageCoordinator shared];
-    r2 = [(id)r1 chatListVC];
+    r1 = DYMsg(objc_getClass("TKKSMessageCoordinator"), @selector(shared));
+    r2 = DYMsg(r1, @selector(chatListVC));
     if (!r2) goto label_0x0aaa44;
-    r3 = [(id)r1 overlayView];
+    r3 = DYMsg(r1, @selector(overlayView));
     if (!r3) goto label_0x0aaa44;
-    r4 = [(id)r1 chatListVC];
-    r5 = [(id)r1 scheduleSyncChatListFromVC:r4];
+    r4 = DYMsg(r1, @selector(chatListVC));
+    r5 = DYMsg(r1, @selector(scheduleSyncChatListFromVC:), r4);
     return arg1;
 
 label_0x0aa9e8: ;
@@ -220,13 +220,13 @@ DYVal hook_or_fn_0x0aaa54(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4, r5;
     if (!arg0[0x20][0x8][0x18]) goto label_0x0aaa74;
     return (arg0[0x20][0x8][0x18])(arg1, arg0[0x28], arg2, arg3);
-    r1 = [TKKSMessageCoordinator shared];
-    r2 = [(id)r1 chatListVC];
+    r1 = DYMsg(objc_getClass("TKKSMessageCoordinator"), @selector(shared));
+    r2 = DYMsg(r1, @selector(chatListVC));
     if (!r2) goto label_0x0aaad0;
-    r3 = [(id)r1 overlayView];
+    r3 = DYMsg(r1, @selector(overlayView));
     if (!r3) goto label_0x0aaad0;
-    r4 = [(id)r1 chatListVC];
-    r5 = [(id)r1 scheduleSyncChatListFromVC:r4];
+    r4 = DYMsg(r1, @selector(chatListVC));
+    r5 = DYMsg(r1, @selector(scheduleSyncChatListFromVC:), r4);
     return arg1;
 
 label_0x0aaa74: ;
@@ -237,15 +237,15 @@ label_0x0aaad0: ;
 // [0x0aaae0..0x0aab78] // Refs: TKKSMessageCoordinator
 DYVal hook_or_fn_0x0aaae0(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4, r5, r6, r7;
-    r1 = [TKKSMessageCoordinator shared];
-    r2 = [(id)r1 chatListVC];
+    r1 = DYMsg(objc_getClass("TKKSMessageCoordinator"), @selector(shared));
+    r2 = DYMsg(r1, @selector(chatListVC));
     if (!r2) goto label_0x0aab6c;
-    r3 = [(id)r1 overlayView];
+    r3 = DYMsg(r1, @selector(overlayView));
     if (!r3) goto label_0x0aab6c;
-    r4 = [(id)r1 changedUnreadModels];
-    r5 = [(id)r4 addObject:arg0[0x20]];
-    r6 = [(id)r1 chatListVC];
-    r7 = [(id)r1 scheduleSyncChatListFromVC:r6];
+    r4 = DYMsg(r1, @selector(changedUnreadModels));
+    r5 = DYMsg(r4, @selector(addObject:), arg0[0x20]);
+    r6 = DYMsg(r1, @selector(chatListVC));
+    r7 = DYMsg(r1, @selector(scheduleSyncChatListFromVC:), r6);
 
 label_0x0aab6c: ;
     return r1;
@@ -256,10 +256,10 @@ DYVal hook_or_fn_0x0aab78(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4;
     if (!arg0[0x20][0x8][0x18]) goto label_0x0aaba0;
     return (arg0[0x20][0x8][0x18])(arg1, @selector(viewDidLoad), arg2, arg3);
-    r1 = [TKKSMessageCoordinator shared];
-    r2 = [(id)r1 setMessageTabVC:arg1];
-    r3 = [TKKSMessageCoordinator shared];
-    r4 = [(id)r3 attachOverlayIfPossible];
+    r1 = DYMsg(objc_getClass("TKKSMessageCoordinator"), @selector(shared));
+    r2 = DYMsg(r1, @selector(setMessageTabVC:), arg1);
+    r3 = DYMsg(objc_getClass("TKKSMessageCoordinator"), @selector(shared));
+    r4 = DYMsg(r3, @selector(attachOverlayIfPossible));
     return arg1;
 
 label_0x0aaba0: ;
@@ -271,13 +271,13 @@ DYVal hook_or_fn_0x0aabe0(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4, r5, r6, r7;
     if (!arg0[0x20][0x8][0x18]) goto label_0x0aac08;
     return (arg0[0x20][0x8][0x18])(arg1, @selector(viewWillAppear:), arg2, arg3);
-    r1 = [TKKSMessageCoordinator shared];
-    r2 = [(id)r1 setMessageTabVC:arg1];
-    r3 = [TKKSMessageCoordinator shared];
-    r4 = [(id)r3 attachOverlayIfPossible];
-    r5 = [TKKSMessageCoordinator shared];
-    r6 = [(id)r5 overlayView];
-    r7 = [(id)r6 setOverlayVisibleOnScreen:1];
+    r1 = DYMsg(objc_getClass("TKKSMessageCoordinator"), @selector(shared));
+    r2 = DYMsg(r1, @selector(setMessageTabVC:), arg1);
+    r3 = DYMsg(objc_getClass("TKKSMessageCoordinator"), @selector(shared));
+    r4 = DYMsg(r3, @selector(attachOverlayIfPossible));
+    r5 = DYMsg(objc_getClass("TKKSMessageCoordinator"), @selector(shared));
+    r6 = DYMsg(r5, @selector(overlayView));
+    r7 = DYMsg(r6, @selector(setOverlayVisibleOnScreen:), 1);
     return arg1;
 
 label_0x0aac08: ;
@@ -292,38 +292,38 @@ DYVal hook_or_fn_0x0aac78(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     return (arg0[0x20][0x8][0x18])(arg1, @selector(viewDidAppear:), arg2, arg3);
 
 label_0x0aaca4: ;
-    r1 = [TKKSMessageCoordinator shared];
-    r2 = [(id)r1 setMessageTabVC:arg1];
-    r3 = [TKKSMessageCoordinator shared];
-    r4 = [(id)r3 attachOverlayIfPossible];
-    r5 = [TKKSMessageCoordinator shared];
-    r6 = [(id)r5 overlayView];
-    r7 = [(id)r6 setOverlayVisibleOnScreen:1];
-    r8 = [TKKSMessageCoordinator shared];
-    r9 = [(id)r8 chatListVC];
+    r1 = DYMsg(objc_getClass("TKKSMessageCoordinator"), @selector(shared));
+    r2 = DYMsg(r1, @selector(setMessageTabVC:), arg1);
+    r3 = DYMsg(objc_getClass("TKKSMessageCoordinator"), @selector(shared));
+    r4 = DYMsg(r3, @selector(attachOverlayIfPossible));
+    r5 = DYMsg(objc_getClass("TKKSMessageCoordinator"), @selector(shared));
+    r6 = DYMsg(r5, @selector(overlayView));
+    r7 = DYMsg(r6, @selector(setOverlayVisibleOnScreen:), 1);
+    r8 = DYMsg(objc_getClass("TKKSMessageCoordinator"), @selector(shared));
+    r9 = DYMsg(r8, @selector(chatListVC));
     if (!r9) goto label_0x0aadfc;
-    r10 = [TKKSMessageCoordinator shared];
-    r11 = [(id)r10 setLastChatSnapshotSignature:@""];
-    r12 = [TKKSMessageCoordinator shared];
-    r13 = [TKKSMessageCoordinator shared];
-    r14 = [(id)r13 chatListVC];
-    r15 = [(id)r12 syncChatListFromVC:r14];
-    r16 = [TKKSMessageCoordinator shared];
-    r17 = [TKKSMessageCoordinator shared];
-    r18 = [(id)r17 chatListVC];
-    r19 = [(id)r16 resumePrefetchOnAppearIfNeeded:r18];
-    r20 = DY_SDK_CALL(dispatch_time, 0, 0x11e1a300, r18);
-    r21 = DY_SDK_CALL(dispatch_after, r20, dispatch_main_q, __global_block_0x0ab030);
+    r10 = DYMsg(objc_getClass("TKKSMessageCoordinator"), @selector(shared));
+    r11 = DYMsg(r10, @selector(setLastChatSnapshotSignature:), @"");
+    r12 = DYMsg(objc_getClass("TKKSMessageCoordinator"), @selector(shared));
+    r13 = DYMsg(objc_getClass("TKKSMessageCoordinator"), @selector(shared));
+    r14 = DYMsg(r13, @selector(chatListVC));
+    r15 = DYMsg(r12, @selector(syncChatListFromVC:), r14);
+    r16 = DYMsg(objc_getClass("TKKSMessageCoordinator"), @selector(shared));
+    r17 = DYMsg(objc_getClass("TKKSMessageCoordinator"), @selector(shared));
+    r18 = DYMsg(r17, @selector(chatListVC));
+    r19 = DYMsg(r16, @selector(resumePrefetchOnAppearIfNeeded:), r18);
+    r20 = DYCallSDK(dispatch_time, 0, 0x11e1a300, r18);
+    r21 = DYCallSDK(dispatch_after, r20, dispatch_main_q, __global_block_0x0ab030);
 
 label_0x0aadfc: ;
-    r22 = [TKKSMessageCoordinator shared];
-    r23 = [(id)r22 refreshInteractEntryBadgeFromChats:0];
-    r24 = [TKKSMessageCoordinator shared];
-    r25 = [(id)r24 resetDailyRecovery];
-    r26 = [TKKSMessageCoordinator shared];
-    r27 = [(id)r26 scheduleSyncSkylight];
-    r28 = DY_SDK_CALL(dispatch_time, 0, 0xee6b280, 0);
-    r29 = DY_SDK_CALL(dispatch_after, r28, dispatch_main_q, __global_block_0x0aafcc);
+    r22 = DYMsg(objc_getClass("TKKSMessageCoordinator"), @selector(shared));
+    r23 = DYMsg(r22, @selector(refreshInteractEntryBadgeFromChats:), 0);
+    r24 = DYMsg(objc_getClass("TKKSMessageCoordinator"), @selector(shared));
+    r25 = DYMsg(r24, @selector(resetDailyRecovery));
+    r26 = DYMsg(objc_getClass("TKKSMessageCoordinator"), @selector(shared));
+    r27 = DYMsg(r26, @selector(scheduleSyncSkylight));
+    r28 = DYCallSDK(dispatch_time, 0, 0xee6b280, 0);
+    r29 = DYCallSDK(dispatch_after, r28, dispatch_main_q, __global_block_0x0aafcc);
     return arg1;
 }
 
@@ -332,9 +332,9 @@ DYVal hook_or_fn_0x0aae6c(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4;
     if (!arg0[0x20][0x8][0x18]) goto label_0x0aae94;
     r1 = (arg0[0x20][0x8][0x18])(arg1, @selector(viewDidDisappear:), arg2, arg3);
-    r2 = [TKKSMessageCoordinator shared];
-    r3 = [(id)r2 overlayView];
-    r4 = [(id)r3 setOverlayVisibleOnScreen:0];
+    r2 = DYMsg(objc_getClass("TKKSMessageCoordinator"), @selector(shared));
+    r3 = DYMsg(r2, @selector(overlayView));
+    r4 = DYMsg(r3, @selector(setOverlayVisibleOnScreen:), 0);
     return r2;
 
 label_0x0aae94: ;
@@ -345,14 +345,14 @@ label_0x0aae94: ;
 DYVal hook_or_fn_0x0aaecc(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4, r5, r6, r7, r8, r9;
     DYVal v30;
-    r1 = [TKKSMessageCoordinator shared];
-    r2 = [TKKSConfig shared];
-    r3 = [(id)r2 enabled];
+    r1 = DYMsg(objc_getClass("TKKSMessageCoordinator"), @selector(shared));
+    r2 = DYMsg(objc_getClass("TKKSConfig"), @selector(shared));
+    r3 = DYMsg(r2, @selector(enabled));
     if (!r3) goto label_0x0aaf44;
-    r4 = [(id)r1 overlayView];
+    r4 = DYMsg(r1, @selector(overlayView));
     if (!r4) goto label_0x0aaf44;
-    r5 = [(id)r1 overlayView];
-    r6 = [(id)r5 isHidden];
+    r5 = DYMsg(r1, @selector(overlayView));
+    r6 = DYMsg(r5, @selector(isHidden));
     if (!(r6 & 1)) goto label_0x0aaf7c;
     if (!arg0[0x20][0x8][0x18]) goto label_0x0aaf64;
     return (arg0[0x20][0x8][0x18])(arg1, @selector(preferredStatusBarStyle), v30, arg3);
@@ -362,10 +362,10 @@ label_0x0aaf64: ;
     return 0;
 
 label_0x0aaf7c: ;
-    r7 = [(id)r1 messageTabVC];
+    r7 = DYMsg(r1, @selector(messageTabVC));
     if (arg1 != r7) goto label_0x0aaf48;
-    r8 = [(id)r1 overlayView];
-    r9 = [(id)r8 prefersDarkStatusBar];
+    r8 = DYMsg(r1, @selector(overlayView));
+    r9 = DYMsg(r8, @selector(prefersDarkStatusBar));
     goto label_0x0aaf68;
 
 label_0x0aaf44: ;
@@ -377,11 +377,11 @@ label_0x0aaf68: ;
 // [0x0aafcc..0x0ab030] // GlobalBlock struct @ 0x73c668 | Refs: TKKSMessageCoordinator
 DYVal __global_block_invoke_0x0aafcc(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4, r5;
-    r1 = [TKKSMessageCoordinator shared];
-    r2 = [(id)r1 overlayView];
-    r3 = [(id)r2 syncExternalThemeBackgroundIfNeeded];
-    r4 = [TKKSMessageCoordinator shared];
-    r5 = [(id)r4 syncNativeSkylightMountState];
+    r1 = DYMsg(objc_getClass("TKKSMessageCoordinator"), @selector(shared));
+    r2 = DYMsg(r1, @selector(overlayView));
+    r3 = DYMsg(r2, @selector(syncExternalThemeBackgroundIfNeeded));
+    r4 = DYMsg(objc_getClass("TKKSMessageCoordinator"), @selector(shared));
+    r5 = DYMsg(r4, @selector(syncNativeSkylightMountState));
     return r4;
 }
 
@@ -389,13 +389,13 @@ DYVal __global_block_invoke_0x0aafcc(DYVal arg0, DYVal arg1, DYVal arg2, DYVal a
 DYVal __global_block_invoke_0x0ab030(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4, r5, r6;
     DYVal v0;
-    r1 = [TKKSMessageCoordinator shared];
-    r2 = [(id)r1 chatListVC];
+    r1 = DYMsg(objc_getClass("TKKSMessageCoordinator"), @selector(shared));
+    r2 = DYMsg(r1, @selector(chatListVC));
     if (!r2) goto label_0x0ab0bc;
-    r3 = [TKKSMessageCoordinator shared];
-    r4 = [TKKSMessageCoordinator shared];
-    r5 = [(id)r4 chatListVC];
-    r6 = [(id)r3 scheduleSyncChatListFromVC:r5];
+    r3 = DYMsg(objc_getClass("TKKSMessageCoordinator"), @selector(shared));
+    r4 = DYMsg(objc_getClass("TKKSMessageCoordinator"), @selector(shared));
+    r5 = DYMsg(r4, @selector(chatListVC));
+    r6 = DYMsg(r3, @selector(scheduleSyncChatListFromVC:), r5);
     return r3;
 
 label_0x0ab0bc: ;
@@ -407,8 +407,8 @@ DYVal hook_or_fn_0x0ab0c4(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2;
     if (!arg0[0x20][0x8][0x18]) goto label_0x0ab0ec;
     return (arg0[0x20][0x8][0x18])(arg1, arg0[0x28], arg2, arg3);
-    r1 = [TKKSMessageCoordinator shared];
-    r2 = [(id)r1 recordStreakFromTagComponent:arg1 viewConfig:arg2 manager:arg3];
+    r1 = DYMsg(objc_getClass("TKKSMessageCoordinator"), @selector(shared));
+    r2 = DYMsg(r1, @selector(recordStreakFromTagComponent:viewConfig:manager:), arg1, arg2, arg3);
     return arg1;
 
 label_0x0ab0ec: ;
@@ -420,7 +420,7 @@ DYVal hook_or_fn_0x0ab120(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1;
     if (!arg0[0x20][0x8][0x18]) goto label_0x0ab144;
     return (arg0[0x20][0x8][0x18])(arg1, @selector(layoutSubviews), arg2, arg3);
-    r1 = [arg0[0x28] applyLongPressGlassToPopoverSheet:arg1];
+    r1 = DYMsg(arg0[0x28], @selector(applyLongPressGlassToPopoverSheet:), arg1);
     return arg1;
 
 label_0x0ab144: ;
@@ -434,9 +434,9 @@ DYVal hook_or_fn_0x0ab158(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     return (arg0[0x20][0x8][0x18])(arg1, @selector(didMoveToWindow), arg2, arg3);
 
 label_0x0ab180: ;
-    r1 = [(id)arg1 window];
+    r1 = DYMsg(arg1, @selector(window));
     if (!r1) goto label_0x0ab1a0;
-    r2 = [arg0[0x28] applyLongPressGlassToPopoverSheet:arg1];
+    r2 = DYMsg(arg0[0x28], @selector(applyLongPressGlassToPopoverSheet:), arg1);
 
 label_0x0ab1a0: ;
     return arg1;
@@ -447,27 +447,27 @@ DYVal hook_or_fn_0x0ab1ac(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4, r5, r6, r7, r8, r9, r10, r11, r12, r13;
     DYVal local_0x0, local_0x48;
     DYVal stack_chk_guard, v8;
-    r1 = [(id)arg0 sublayers];
-    r2 = [(id)r1 countByEnumeratingWithState:&local_0x0 objects:&local_0x48 count:16];
+    r1 = DYMsg(arg0, @selector(sublayers));
+    r2 = DYMsg(r1, @selector(countByEnumeratingWithState:objects:count:), &local_0x0, &local_0x48, 16);
     if (!r2) goto label_0x0ab27c;
 
 label_0x0ab1e4: ;
-    if ((*v8) == (*(*stack_chk_guard))) goto label_0x0ab1f4;
-    r3 = DY_SDK_CALL(objc_enumerationMutation, r1);
-    r4 = [CAShapeLayer class];
-    r5 = DY_SDK_CALL(objc_opt_isKindOfClass, (*v8)[0], r4);
+    if ((*DYVal(v8)) == (*stack_chk_guard)) goto label_0x0ab1f4;
+    r3 = DYCallSDK(objc_enumerationMutation, r1);
+    r4 = DYMsg(objc_getClass("CAShapeLayer"), @selector(class));
+    r5 = DYCallSDK(objc_opt_isKindOfClass, (*DYVal(v8))[0], r4);
     if (!(r5 & 1)) goto label_0x0ab268;
-    r6 = [UIColor clearColor];
-    r7 = [(id)r6 CGColor];
-    r8 = [(*v8)[0] setFillColor:r7];
-    r9 = [UIColor clearColor];
-    r10 = [(id)r9 CGColor];
-    r11 = [(*v8)[0] setStrokeColor:r10];
-    r12 = [(*v8)[0] setShadowOpacity:r10];
+    r6 = DYMsg(objc_getClass("UIColor"), @selector(clearColor));
+    r7 = DYMsg(r6, @selector(CGColor));
+    r8 = DYMsg((*DYVal(v8))[0], @selector(setFillColor:), r7);
+    r9 = DYMsg(objc_getClass("UIColor"), @selector(clearColor));
+    r10 = DYMsg(r9, @selector(CGColor));
+    r11 = DYMsg((*DYVal(v8))[0], @selector(setStrokeColor:), r10);
+    r12 = DYMsg((*DYVal(v8))[0], @selector(setShadowOpacity:), r10);
     if ((0 + 1) < r2) goto label_0x0ab1e8;
-    r13 = [(id)r1 countByEnumeratingWithState:&local_0x0 objects:&local_0x48 count:16];
+    r13 = DYMsg(r1, @selector(countByEnumeratingWithState:objects:count:), &local_0x0, &local_0x48, 16);
     if (r13) goto label_0x0ab1e4;
-    if ((*stack_chk_guard) != (*v8)) goto label_0x0ab290;
+    if (stack_chk_guard != (*DYVal(v8))) goto label_0x0ab290;
     return r1;
 
 label_0x0ab290: ;
@@ -487,68 +487,68 @@ DYVal hook_or_fn_0x0ab54c(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal local_0x10, local_0x120, local_0x150, local_0x170, local_0x1a0, local_0x1c0, local_0x1f0, local_0x210, local_0x240, local_0x280, local_0x38, local_0x80;
     DYVal local_0xb0, local_0xe0;
     DYVal stack_chk_guard, v29, v8;
-    r1 = [NSHashTable weakObjectsHashTable];
+    r1 = DYMsg(objc_getClass("NSHashTable"), @selector(weakObjectsHashTable));
     g_data_0x88d038 = r1;
-    r2 = [@[@"UICollectionViewCell", @"AWEUserWorkCollectionViewComponentCell", @"AWEPostWorkCustomLiveStreamCollectionViewCell"] countByEnumeratingWithState:&local_0x240 objects:(v29 - 0xf0) count:16];
+    r2 = DYMsg(@[@"UICollectionViewCell", @"AWEUserWorkCollectionViewComponentCell", @"AWEPostWorkCustomLiveStreamCollectionViewCell"], @selector(countByEnumeratingWithState:objects:count:), &local_0x240, (v29 - 0xf0), 16);
     if (!r2) goto label_0x0ab798;
 
 label_0x0ab5c8: ;
 
 label_0x0ab5ec: ;
-    if ((*v8) == (*g_data_0x88d038)) goto label_0x0ab604;
-    r3 = DY_SDK_CALL(objc_enumerationMutation, @[@"UICollectionViewCell", @"AWEUserWorkCollectionViewComponentCell", @"AWEPostWorkCustomLiveStreamCollectionViewCell"]);
+    if ((*DYVal(v8)) == (*DYVal(g_data_0x88d038))) goto label_0x0ab604;
+    r3 = DYCallSDK(objc_enumerationMutation, @[@"UICollectionViewCell", @"AWEUserWorkCollectionViewComponentCell", @"AWEPostWorkCustomLiveStreamCollectionViewCell"]);
 
 label_0x0ab604: ;
-    if (!DY_SDK_CALL(NSClassFromString, v8[0])) goto label_0x0ab774;
-    r4 = [TKKSRuntime hookInstanceMethod:NSClassFromString(v8[0]) selector:@selector(layoutSubviews) withBlock:&local_0x210];
+    if (!DYCallSDK(NSClassFromString, v8[0])) goto label_0x0ab774;
+    r4 = DYMsg(objc_getClass("TKKSRuntime"), @selector(hookInstanceMethod:selector:withBlock:), NSClassFromString(v8[0]), @selector(layoutSubviews), &local_0x210);
     g_data_0x73c800 = r4;
-    r5 = [TKKSRuntime hookInstanceMethod:NSClassFromString(v8[0]) selector:@selector(applyLayoutAttributes:) withBlock:&local_0x1c0];
+    r5 = DYMsg(objc_getClass("TKKSRuntime"), @selector(hookInstanceMethod:selector:withBlock:), NSClassFromString(v8[0]), @selector(applyLayoutAttributes:), &local_0x1c0);
     g_data_0x73c830 = r5;
-    r6 = [TKKSRuntime hookInstanceMethod:NSClassFromString(v8[0]) selector:@selector(didMoveToWindow) withBlock:&local_0x170];
+    r6 = DYMsg(objc_getClass("TKKSRuntime"), @selector(hookInstanceMethod:selector:withBlock:), NSClassFromString(v8[0]), @selector(didMoveToWindow), &local_0x170);
     g_data_0x73c800 = r6;
-    r7 = [TKKSRuntime hookInstanceMethod:NSClassFromString(v8[0]) selector:@selector(prepareForReuse) withBlock:&local_0x120];
+    r7 = DYMsg(objc_getClass("TKKSRuntime"), @selector(hookInstanceMethod:selector:withBlock:), NSClassFromString(v8[0]), @selector(prepareForReuse), &local_0x120);
     g_data_0x73c800 = r7;
-    r8 = __Block_object_dispose(&local_0x150, 8, DY_SDK_CALL(NSClassFromString, v8[0]), @selector(prepareForReuse));
-    r9 = __Block_object_dispose(&local_0x1a0, 8, DY_SDK_CALL(NSClassFromString, v8[0]), @selector(prepareForReuse));
-    r10 = __Block_object_dispose(&local_0x1f0, 8, DY_SDK_CALL(NSClassFromString, v8[0]), @selector(prepareForReuse));
-    r11 = __Block_object_dispose(&local_0x80, 8, DY_SDK_CALL(NSClassFromString, v8[0]), @selector(prepareForReuse));
+    r8 = __Block_object_dispose(&local_0x150, 8, DYCallSDK(NSClassFromString, v8[0]), @selector(prepareForReuse));
+    r9 = __Block_object_dispose(&local_0x1a0, 8, DYCallSDK(NSClassFromString, v8[0]), @selector(prepareForReuse));
+    r10 = __Block_object_dispose(&local_0x1f0, 8, DYCallSDK(NSClassFromString, v8[0]), @selector(prepareForReuse));
+    r11 = __Block_object_dispose(&local_0x80, 8, DYCallSDK(NSClassFromString, v8[0]), @selector(prepareForReuse));
     if ((0 + 1) < r2) goto label_0x0ab5ec;
-    r12 = [@[@"UICollectionViewCell", @"AWEUserWorkCollectionViewComponentCell", @"AWEPostWorkCustomLiveStreamCollectionViewCell"] countByEnumeratingWithState:&local_0x240 objects:(v29 - 0xf0) count:16];
+    r12 = DYMsg(@[@"UICollectionViewCell", @"AWEUserWorkCollectionViewComponentCell", @"AWEPostWorkCustomLiveStreamCollectionViewCell"], @selector(countByEnumeratingWithState:objects:count:), &local_0x240, (v29 - 0xf0), 16);
     if (r12) goto label_0x0ab5c8;
-    r13 = [@[@"AWEUserHomeViewController", @"AWEUserDetailViewController", @"AWEProfileTabListViewController"] countByEnumeratingWithState:&local_0xe0 objects:&local_0x280 count:16];
+    r13 = DYMsg(@[@"AWEUserHomeViewController", @"AWEUserDetailViewController", @"AWEProfileTabListViewController"], @selector(countByEnumeratingWithState:objects:count:), &local_0xe0, &local_0x280, 16);
     if (!r13) goto label_0x0ab878;
 
 label_0x0ab7dc: ;
 
 label_0x0ab7e0: ;
-    if ((*v8) == g_data_0x85e000) goto label_0x0ab7f8;
-    r14 = DY_SDK_CALL(objc_enumerationMutation, @[@"AWEUserHomeViewController", @"AWEUserDetailViewController", @"AWEProfileTabListViewController"]);
+    if ((*DYVal(v8)) == g_data_0x85e000) goto label_0x0ab7f8;
+    r14 = DYCallSDK(objc_enumerationMutation, @[@"AWEUserHomeViewController", @"AWEUserDetailViewController", @"AWEProfileTabListViewController"]);
 
 label_0x0ab7f8: ;
-    if (!DY_SDK_CALL(NSClassFromString, v8[0])) goto label_0x0ab854;
-    r15 = [TKKSRuntime hookInstanceMethod:NSClassFromString(v8[0]) selector:@selector(viewDidAppear:) withBlock:&local_0xb0];
+    if (!DYCallSDK(NSClassFromString, v8[0])) goto label_0x0ab854;
+    r15 = DYMsg(objc_getClass("TKKSRuntime"), @selector(hookInstanceMethod:selector:withBlock:), NSClassFromString(v8[0]), @selector(viewDidAppear:), &local_0xb0);
     g_data_0x0abc70 = r15;
-    r16 = __Block_object_dispose(&local_0x80, 8, DY_SDK_CALL(NSClassFromString, v8[0]), @selector(viewDidAppear:));
+    r16 = __Block_object_dispose(&local_0x80, 8, DYCallSDK(NSClassFromString, v8[0]), @selector(viewDidAppear:));
     if ((0 + 1) < r13) goto label_0x0ab7e0;
-    r17 = [@[@"AWEUserHomeViewController", @"AWEUserDetailViewController", @"AWEProfileTabListViewController"] countByEnumeratingWithState:&local_0xe0 objects:&local_0x280 count:16];
+    r17 = DYMsg(@[@"AWEUserHomeViewController", @"AWEUserDetailViewController", @"AWEProfileTabListViewController"], @selector(countByEnumeratingWithState:objects:count:), &local_0xe0, &local_0x280, 16);
     if (r17) goto label_0x0ab7dc;
-    r18 = [TKKSConfig shared];
-    r19 = [(id)r18 profileGridGlassEnabled];
-    r20 = [(id)r18 profileGridGlowEnabled];
-    r21 = [(id)r18 profileGridCornerRadius];
-    r22 = [(id)r18 customTextColorHex];
-    r23 = NSNotificationCenter.defaultCenter;
-    r24 = [NSOperationQueue mainQueue];
-    r25 = [(id)r23 addObserverForName:@"TKKSConfigDidChangeNotification" object:0 queue:r24 usingBlock:&local_0x38];
-    r26 = NSNotificationCenter.defaultCenter;
-    r27 = [NSOperationQueue mainQueue];
-    r28 = [(id)r26 addObserverForName:(*UIApplicationDidBecomeActiveNotification) object:0 queue:r27 usingBlock:&local_0x10];
-    r29 = [arg0[0x20] refreshVisibleCells];
-    r30 = __Block_object_dispose(&local_0x80, 8, (*UIApplicationDidBecomeActiveNotification), 0);
-    r31 = __Block_object_dispose(&local_0x150, 8, (*UIApplicationDidBecomeActiveNotification), 0);
-    r32 = __Block_object_dispose(&local_0x1a0, 8, (*UIApplicationDidBecomeActiveNotification), 0);
-    r33 = __Block_object_dispose(&local_0x1f0, 8, (*UIApplicationDidBecomeActiveNotification), 0);
-    if ((*stack_chk_guard) != arg0) goto label_0x0aba58;
+    r18 = DYMsg(objc_getClass("TKKSConfig"), @selector(shared));
+    r19 = DYMsg(r18, @selector(profileGridGlassEnabled));
+    r20 = DYMsg(r18, @selector(profileGridGlowEnabled));
+    r21 = DYMsg(r18, @selector(profileGridCornerRadius));
+    r22 = DYMsg(r18, @selector(customTextColorHex));
+    r23 = objc_getClass("NSNotificationCenter").defaultCenter;
+    r24 = DYMsg(objc_getClass("NSOperationQueue"), @selector(mainQueue));
+    r25 = DYMsg(r23, @selector(addObserverForName:object:queue:usingBlock:), @"TKKSConfigDidChangeNotification", 0, r24, &local_0x38);
+    r26 = objc_getClass("NSNotificationCenter").defaultCenter;
+    r27 = DYMsg(objc_getClass("NSOperationQueue"), @selector(mainQueue));
+    r28 = DYMsg(r26, @selector(addObserverForName:object:queue:usingBlock:), DYVal(UIApplicationDidBecomeActiveNotification), 0, r27, &local_0x10);
+    r29 = DYMsg(arg0[0x20], @selector(refreshVisibleCells));
+    r30 = __Block_object_dispose(&local_0x80, 8, DYVal(UIApplicationDidBecomeActiveNotification), 0);
+    r31 = __Block_object_dispose(&local_0x150, 8, DYVal(UIApplicationDidBecomeActiveNotification), 0);
+    r32 = __Block_object_dispose(&local_0x1a0, 8, DYVal(UIApplicationDidBecomeActiveNotification), 0);
+    r33 = __Block_object_dispose(&local_0x1f0, 8, DYVal(UIApplicationDidBecomeActiveNotification), 0);
+    if (stack_chk_guard != arg0) goto label_0x0aba58;
     return r18;
 
 label_0x0aba58: ;
@@ -596,7 +596,7 @@ DYVal hook_or_fn_0x0abacc(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     return (arg0[0x20][0x8][0x18])(arg1, arg0[0x28], arg2, arg3);
 
 label_0x0abae8: ;
-    r1 = [(id)arg1 window];
+    r1 = DYMsg(arg1, @selector(window));
     if (!r1) goto label_0x0abb08;
     r2 = hook_or_fn_0x0ac2e8(arg1, 1);
 
@@ -612,13 +612,13 @@ DYVal hook_or_fn_0x0abb14(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     return (arg0[0x20][0x8][0x18])(arg1, arg0[0x28], arg2, v30);
 
 label_0x0abb3c: ;
-    r1 = [(id)arg1 window];
+    r1 = DYMsg(arg1, @selector(window));
     if (!r1) goto label_0x0abbc0;
-    r2 = [TKKSConfig shared];
-    r3 = [(id)r2 profileGridGlassEnabled];
+    r2 = DYMsg(objc_getClass("TKKSConfig"), @selector(shared));
+    r3 = DYMsg(r2, @selector(profileGridGlassEnabled));
     if ((r3 & 1)) goto label_0x0abb94;
-    r4 = [TKKSConfig shared];
-    r5 = [(id)r4 profileGridGlowEnabled];
+    r4 = DYMsg(objc_getClass("TKKSConfig"), @selector(shared));
+    r5 = DYMsg(r4, @selector(profileGridGlowEnabled));
     if (!r5) goto label_0x0abba8;
 
 label_0x0abb94: ;
@@ -644,7 +644,7 @@ DYVal hook_or_fn_0x0abbd0(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     return (arg0[0x20][0x8][0x18])(arg1, arg0[0x28], arg2, arg3);
 
 label_0x0abbec: ;
-    r1 = [(id)arg1 window];
+    r1 = DYMsg(arg1, @selector(window));
     if (!r1) goto label_0x0abc14;
     r2 = hook_or_fn_0x0ac2e8(arg1, 1);
     goto label_0x0abc18;
@@ -675,13 +675,13 @@ DYVal hook_or_fn_0x0abc58(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     if (!arg0[0x20][0x8][0x18]) goto label_0x0abc7c;
     return (arg0[0x20][0x8][0x18])(arg1, arg0[0x28], arg2, arg3);
     if (!arg1) goto label_0x0abcd4;
-    r1 = [TKKSConfig shared];
-    r2 = [(id)r1 profileGridGlassEnabled];
+    r1 = DYMsg(objc_getClass("TKKSConfig"), @selector(shared));
+    r2 = DYMsg(r1, @selector(profileGridGlassEnabled));
     if ((r2 & 1)) goto label_0x0abca8;
-    r3 = [(id)r1 profileGridGlowEnabled];
+    r3 = DYMsg(r1, @selector(profileGridGlowEnabled));
     if (!r3) goto label_0x0abcd0;
     *&local_0x28 = /* weak */ arg1;
-    r4 = DY_SDK_CALL(dispatch_async, dispatch_main_q, &local_0x0, arg2, arg3);
+    r4 = DYCallSDK(dispatch_async, dispatch_main_q, &local_0x0, arg2, arg3);
     return arg1;
 
 label_0x0abc7c: ;
@@ -708,26 +708,26 @@ DYVal hook_or_fn_0x0abcec(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4, r5, r6, r7, r8, r9;
     DYVal v0, v8;
     double d0 = 0.0;
-    r1 = [(id)arg0 customTextColorHex];
-    r2 = [v8[0x8][0x28] isEqualToString:r1];
+    r1 = DYMsg(arg0, @selector(customTextColorHex));
+    r2 = DYMsg(v8[0x8][0x28], @selector(isEqualToString:), r1);
     if (!r2) goto label_0x0abd78;
-    r3 = [arg0[0x20] profileGridGlassEnabled];
+    r3 = DYMsg(arg0[0x20], @selector(profileGridGlassEnabled));
     if (arg0[0x30][0x8][0x18] != r3) goto label_0x0abd78;
-    r4 = [arg0[0x20] profileGridGlowEnabled];
+    r4 = DYMsg(arg0[0x20], @selector(profileGridGlowEnabled));
     if (arg0[0x38][0x8][0x18] != r4) goto label_0x0abd78;
-    r5 = [arg0[0x20] profileGridCornerRadius];
+    r5 = DYMsg(arg0[0x20], @selector(profileGridCornerRadius));
     if (arg0[0x40][0x8][0x18] == d0) goto label_0x0abde4;
 
 label_0x0abd78: ;
-    r6 = [arg0[0x20] profileGridGlassEnabled];
+    r6 = DYMsg(arg0[0x20], @selector(profileGridGlassEnabled));
     *(arg0[0x30][0x8] + 0x18) = r6;
-    r7 = [arg0[0x20] profileGridGlowEnabled];
+    r7 = DYMsg(arg0[0x20], @selector(profileGridGlowEnabled));
     *(arg0[0x38][0x8] + 0x18) = r7;
-    r8 = [arg0[0x20] profileGridCornerRadius];
+    r8 = DYMsg(arg0[0x20], @selector(profileGridCornerRadius));
     *(arg0[0x40][0x8] + 0x18) = d0;
-    r9 = [arg0[0x20] customTextColorHex];
+    r9 = DYMsg(arg0[0x20], @selector(customTextColorHex));
     *(arg0[0x28][0x8] + 0x28) = r9;
-    return [TKKSProfileGridCardHook refreshVisibleCells];
+    return DYMsg(objc_getClass("TKKSProfileGridCardHook"), @selector(refreshVisibleCells));
 
 label_0x0abde4: ;
     return v0;
@@ -735,7 +735,7 @@ label_0x0abde4: ;
 
 // [0x0abdec..0x0abdf4]
 DYVal hook_or_fn_0x0abdec(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
-    return [arg0[0x20] refreshVisibleCells];
+    return DYMsg(arg0[0x20], @selector(refreshVisibleCells));
 }
 
 // [0x0abdf4..0x0abe1c]
@@ -761,10 +761,10 @@ DYVal hook_or_fn_0x0abe1c(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
 DYVal hook_or_fn_0x0abe48(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4;
     DYVal v0;
-    r1 = [(id)*(arg0 + 0x20) viewIfLoaded];
-    r2 = [(id)r1 window];
+    r1 = DYMsg(*(arg0 + 0x20), @selector(viewIfLoaded));
+    r2 = DYMsg(r1, @selector(window));
     if (!r2) goto label_0x0abeb8;
-    r3 = [(id)*(arg0 + 0x20) view];
+    r3 = DYMsg(*(arg0 + 0x20), @selector(view));
     r4 = hook_or_fn_0x0abec0(r3, 0, arg2, arg3);
     return *(arg0 + 0x20);
 
@@ -779,38 +779,38 @@ DYVal hook_or_fn_0x0abec0(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal stack_chk_guard, v29, v30, v8;
     if (!arg0) goto label_0x0abfbc;
     if (arg1 > 24) goto label_0x0abfbc;
-    r1 = [(id)arg0 isHidden];
+    r1 = DYMsg(arg0, @selector(isHidden));
     if ((r1 & 1)) goto label_0x0abfbc;
-    r2 = [UICollectionView class];
-    r3 = DY_SDK_CALL(objc_opt_isKindOfClass, arg0, r2, v30, arg3);
+    r2 = DYMsg(objc_getClass("UICollectionView"), @selector(class));
+    r3 = DYCallSDK(objc_opt_isKindOfClass, arg0, r2, v30, arg3);
     if (!(r3 & 1)) goto label_0x0abf68;
-    r4 = [(id)arg0 visibleCells];
-    r5 = [(id)r4 countByEnumeratingWithState:&local_0x40 objects:(v29 - 0xc8) count:16];
+    r4 = DYMsg(arg0, @selector(visibleCells));
+    r5 = DYMsg(r4, @selector(countByEnumeratingWithState:objects:count:), &local_0x40, (v29 - 0xc8), 16);
     if (!r5) goto label_0x0abf64;
 
 label_0x0abf24: ;
-    if ((*v8) == @selector(iconOnlyMode)) goto label_0x0abf34;
-    r6 = DY_SDK_CALL(objc_enumerationMutation, r4);
+    if ((*DYVal(v8)) == @selector(iconOnlyMode)) goto label_0x0abf34;
+    r6 = DYCallSDK(objc_enumerationMutation, r4);
 
 label_0x0abf34: ;
     r7 = hook_or_fn_0x0abfd4(v8[0]);
     if (!r7) goto label_0x0abf4c;
     r8 = hook_or_fn_0x0ac2e8(v8[0], 0);
     if ((0 + 1) < r5) goto label_0x0abf28;
-    r9 = [(id)r4 countByEnumeratingWithState:&local_0x40 objects:(v29 - 0xc8) count:16];
+    r9 = DYMsg(r4, @selector(countByEnumeratingWithState:objects:count:), &local_0x40, (v29 - 0xc8), 16);
     if (r9) goto label_0x0abf24;
-    r10 = [(id)arg0 subviews];
-    r11 = [(id)r10 countByEnumeratingWithState:&local_0x0 objects:&local_0x88 count:16];
+    r10 = DYMsg(arg0, @selector(subviews));
+    r11 = DYMsg(r10, @selector(countByEnumeratingWithState:objects:count:), &local_0x0, &local_0x88, 16);
     if (!r11) goto label_0x0abfb8;
 
 label_0x0abf88: ;
-    if ((*v8) == (*v8)) goto label_0x0abf98;
-    r12 = DY_SDK_CALL(objc_enumerationMutation, r10);
-    r13 = hook_or_fn_0x0abec0((*v8)[0], (arg1 + 1));
+    if ((*DYVal(v8)) == (*DYVal(v8))) goto label_0x0abf98;
+    r12 = DYCallSDK(objc_enumerationMutation, r10);
+    r13 = hook_or_fn_0x0abec0((*DYVal(v8))[0], (arg1 + 1));
     if ((0 + 1) < r11) goto label_0x0abf8c;
-    r14 = [(id)r10 countByEnumeratingWithState:&local_0x0 objects:&local_0x88 count:16];
+    r14 = DYMsg(r10, @selector(countByEnumeratingWithState:objects:count:), &local_0x0, &local_0x88, 16);
     if (r14) goto label_0x0abf88;
-    if ((*stack_chk_guard) != (*v8)) goto label_0x0abfd0;
+    if (stack_chk_guard != (*DYVal(v8))) goto label_0x0abfd0;
     return arg0;
 
 label_0x0abfd0: ;
@@ -832,93 +832,93 @@ DYVal hook_or_fn_0x0abfd4(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r17, r18, r19, r20, r21, r22, r23, r24, r25, r26, r27, r28, r29, r30, r31, r32;
     DYVal r33, r34, r35, r36, r37, r38;
     if (!arg0) goto label_0x0ac01c;
-    r1 = DY_SDK_CALL(objc_getAssociatedObject, arg0, 0x88b930, arg2, arg3);
-    r2 = [(id)r1 boolValue];
+    r1 = DYCallSDK(objc_getAssociatedObject, arg0, 0x88b930, arg2, arg3);
+    r2 = DYMsg(r1, @selector(boolValue));
     if (!(r2 & 1)) goto label_0x0ac024;
     goto label_0x0ac130;
 
 label_0x0ac01c: ;
     goto label_0x0ac130;
-    r3 = [(id)arg0 class];
-    r4 = DY_SDK_CALL(NSStringFromClass, r3);
-    r5 = [(id)r4 containsString:@"Mix"];
+    r3 = DYMsg(arg0, @selector(class));
+    r4 = DYCallSDK(NSStringFromClass, r3);
+    r5 = DYMsg(r4, @selector(containsString:), @"Mix");
     if ((r5 & 1)) goto label_0x0ac128;
-    r6 = [(id)r4 containsString:@"Header"];
+    r6 = DYMsg(r4, @selector(containsString:), @"Header");
     if ((r6 & 1)) goto label_0x0ac128;
-    r7 = [(id)r4 containsString:@"Footer"];
+    r7 = DYMsg(r4, @selector(containsString:), @"Footer");
     if ((r7 & 1)) goto label_0x0ac128;
-    r8 = [(id)r4 containsString:@"Empty"];
+    r8 = DYMsg(r4, @selector(containsString:), @"Empty");
     if ((r8 & 1)) goto label_0x0ac128;
-    r9 = [(id)r4 containsString:@"NoContent"];
+    r9 = DYMsg(r4, @selector(containsString:), @"NoContent");
     if ((r9 & 1)) goto label_0x0ac128;
-    r10 = [(id)r4 containsString:@"TabContainer"];
+    r10 = DYMsg(r4, @selector(containsString:), @"TabContainer");
     if ((r10 & 1)) goto label_0x0ac128;
-    r11 = [(id)r4 containsString:@"MonthCell"];
+    r11 = DYMsg(r4, @selector(containsString:), @"MonthCell");
     if ((r11 & 1)) goto label_0x0ac128;
-    r12 = [(id)r4 containsString:@"PrivateEntrance"];
+    r12 = DYMsg(r4, @selector(containsString:), @"PrivateEntrance");
     if ((r12 & 1)) goto label_0x0ac128;
-    r13 = [(id)r4 containsString:@"SwitchLoading"];
+    r13 = DYMsg(r4, @selector(containsString:), @"SwitchLoading");
     if ((r13 & 1)) goto label_0x0ac128;
-    r14 = [(id)r4 containsString:@"TabContentItemContainer"];
+    r14 = DYMsg(r4, @selector(containsString:), @"TabContentItemContainer");
     if ((r14 & 1)) goto label_0x0ac128;
-    r15 = [(id)r4 containsString:@"Filter"];
+    r15 = DYMsg(r4, @selector(containsString:), @"Filter");
     if ((r15 & 1)) goto label_0x0ac128;
-    r16 = [(id)r4 containsString:@"Category"];
+    r16 = DYMsg(r4, @selector(containsString:), @"Category");
     if ((r16 & 1)) goto label_0x0ac128;
-    r17 = [(id)r4 containsString:@"DCFeed"];
+    r17 = DYMsg(r4, @selector(containsString:), @"DCFeed");
     if ((r17 & 1)) goto label_0x0ac128;
-    r18 = [(id)r4 containsString:@"Search"];
+    r18 = DYMsg(r4, @selector(containsString:), @"Search");
     if ((r18 & 1)) goto label_0x0ac128;
-    r19 = [(id)r4 containsString:@"Cachalot"];
+    r19 = DYMsg(r4, @selector(containsString:), @"Cachalot");
     if (!(r19 & 1)) goto label_0x0ac140;
 
 label_0x0ac128: ;
     return 0;
 
 label_0x0ac140: ;
-    r20 = [(id)r4 containsString:@"AWEUserWorkCollectionViewComponentCell"];
+    r20 = DYMsg(r4, @selector(containsString:), @"AWEUserWorkCollectionViewComponentCell");
     if ((r20 & 1)) goto label_0x0ac160;
-    r21 = [(id)r4 containsString:@"AWEPostWorkAweme"];
+    r21 = DYMsg(r4, @selector(containsString:), @"AWEPostWorkAweme");
     if (!(r21 & 1)) goto label_0x0ac168;
 
 label_0x0ac160: ;
     goto label_0x0ac12c;
 
 label_0x0ac168: ;
-    r22 = [(id)arg0 nextResponder];
+    r22 = DYMsg(arg0, @selector(nextResponder));
 
 label_0x0ac1a0: ;
     if (!r22) goto label_0x0ac2d8;
-    if (0 hi 23) goto label_0x0ac2d8;
-    r23 = [(id)r22 class];
-    r24 = DY_SDK_CALL(NSStringFromClass, r23);
-    r25 = [(id)r24 containsString:@"AWEProfileHeader"];
+    if (0 > 23) goto label_0x0ac2d8;
+    r23 = DYMsg(r22, @selector(class));
+    r24 = DYCallSDK(NSStringFromClass, r23);
+    r25 = DYMsg(r24, @selector(containsString:), @"AWEProfileHeader");
     if ((r25 & 1)) goto label_0x0ac2d0;
-    r26 = [(id)r24 containsString:@"AWERLTabListTopView"];
+    r26 = DYMsg(r24, @selector(containsString:), @"AWERLTabListTopView");
     if ((r26 & 1)) goto label_0x0ac2d0;
-    r27 = [(id)r24 containsString:@"DCFeed"];
+    r27 = DYMsg(r24, @selector(containsString:), @"DCFeed");
     if ((r27 & 1)) goto label_0x0ac2d0;
-    r28 = [(id)r24 containsString:@"Search"];
+    r28 = DYMsg(r24, @selector(containsString:), @"Search");
     if ((r28 & 1)) goto label_0x0ac2d0;
-    r29 = [(id)r24 containsString:@"Cachalot"];
+    r29 = DYMsg(r24, @selector(containsString:), @"Cachalot");
     if ((r29 & 1)) goto label_0x0ac2d0;
-    r30 = [(id)r24 containsString:@"AWERLPageScrollView"];
+    r30 = DYMsg(r24, @selector(containsString:), @"AWERLPageScrollView");
     if ((r30 & 1)) goto label_0x0ac2c8;
-    r31 = [(id)r24 containsString:@"Story25"];
+    r31 = DYMsg(r24, @selector(containsString:), @"Story25");
     if ((r31 & 1)) goto label_0x0ac2c8;
-    r32 = [(id)r24 containsString:@"AWEUserWork"];
+    r32 = DYMsg(r24, @selector(containsString:), @"AWEUserWork");
     if ((r32 & 1)) goto label_0x0ac2c8;
-    r33 = [(id)r24 containsString:@"AWEProfile"];
+    r33 = DYMsg(r24, @selector(containsString:), @"AWEProfile");
     if ((r33 & 1)) goto label_0x0ac2c8;
-    r34 = [(id)r24 containsString:@"AWEFavorite"];
+    r34 = DYMsg(r24, @selector(containsString:), @"AWEFavorite");
     if ((r34 & 1)) goto label_0x0ac2c8;
-    r35 = [(id)r24 containsString:@"AWEPostWork"];
+    r35 = DYMsg(r24, @selector(containsString:), @"AWEPostWork");
     if ((r35 & 1)) goto label_0x0ac2c8;
-    r36 = [(id)r24 containsString:@"AWEUserHomeViewController"];
+    r36 = DYMsg(r24, @selector(containsString:), @"AWEUserHomeViewController");
     if (r36) goto label_0x0ac2c8;
-    r37 = [(id)r24 containsString:@"AWEUserDetailViewController"];
+    r37 = DYMsg(r24, @selector(containsString:), @"AWEUserDetailViewController");
     if ((r37 & 1)) goto label_0x0ac2e0;
-    r38 = [(id)r22 nextResponder];
+    r38 = DYMsg(r22, @selector(nextResponder));
     goto label_0x0ac1a0;
 
 label_0x0ac2c8: ;
@@ -954,30 +954,30 @@ DYVal hook_or_fn_0x0ac2e8(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal local_0x110, local_0x150, local_0x190, local_0x1d0, local_0x210, local_0x290, local_0x310, local_0x390, local_0x410, local_0x490, local_0x90, local_0xd0;
     DYVal stack_chk_guard, v0, v2, v3, v30, v4, v5, v8, w9;
     double d0 = 0.0, d1 = 0.0, d10 = 0.0, d11 = 0.0, d12 = 0.0, d13 = 0.0, d14 = 0.0, d15 = 0.0, d2 = 0.0, d3 = 0.0, d8 = 0.0, d9 = 0.0;
-    r1 = [TKKSConfig shared];
-    r2 = [(id)r1 profileGridGlassEnabled];
-    r3 = [(id)r1 profileGridGlowEnabled];
-    r4 = DY_SDK_CALL(objc_getAssociatedObject, arg0, 0x88bde3, v30, arg3);
-    r5 = [(id)arg0 window];
+    r1 = DYMsg(objc_getClass("TKKSConfig"), @selector(shared));
+    r2 = DYMsg(r1, @selector(profileGridGlassEnabled));
+    r3 = DYMsg(r1, @selector(profileGridGlowEnabled));
+    r4 = DYCallSDK(objc_getAssociatedObject, arg0, 0x88bde3, v30, arg3);
+    r5 = DYMsg(arg0, @selector(window));
     if (!r5) goto label_0x0ac418;
     if (!(@selector(iconOnlyMode) & 1)) goto label_0x0ac418;
     r6 = hook_or_fn_0x0abfd4(arg0, 0x88bde3, v30, arg3);
     if (!(r6 & 1)) goto label_0x0ac41c;
-    r7 = [(id)arg0 contentView];
-    r8 = [(id)r7 bounds];
-    r9 = [(id)arg0 superview];
+    r7 = DYMsg(arg0, @selector(contentView));
+    r8 = DYMsg(r7, @selector(bounds));
+    r9 = DYMsg(arg0, @selector(superview));
     if (!r9) goto label_0x0ac3ec;
 
 label_0x0ac3c0: ;
-    r10 = [UICollectionView class];
-    r11 = DY_SDK_CALL(objc_opt_isKindOfClass, r9, r10);
+    r10 = DYMsg(objc_getClass("UICollectionView"), @selector(class));
+    r11 = DYCallSDK(objc_opt_isKindOfClass, r9, r10);
     if ((r11 & 1)) goto label_0x0ac3ec;
-    r12 = [(id)r9 superview];
+    r12 = DYMsg(r9, @selector(superview));
     if (r12) goto label_0x0ac3c0;
-    r13 = [(id)r12 bounds];
+    r13 = DYMsg(r12, @selector(bounds));
     if (d2 != 0.0) goto label_0x0ac428;
-    r14 = [(id)arg0 window];
-    r15 = [(id)r14 bounds];
+    r14 = DYMsg(arg0, @selector(window));
+    r15 = DYMsg(r14, @selector(bounds));
     goto label_0x0ac42c;
 
 label_0x0ac41c: ;
@@ -990,57 +990,57 @@ label_0x0ac428: ;
 label_0x0ac42c: ;
     if (d10 > 70) goto label_0x0ac67c;
     if (d9 > 85) goto label_0x0ac67c;
-    if (d8 ls 0.0) goto label_0x0ac67c;
-    if (((((d10 / d8) hi 0.36) ? 0 : ((d10 / d8) >= 0.27)) & 1)) goto label_0x0ac490;
+    if (d8 <= 0.0) goto label_0x0ac67c;
+    if (((((d10 / d8) > 0.36) ? 0 : ((d10 / d8) >= 0.27)) & 1)) goto label_0x0ac490;
     if ((d10 / d8) <= 0.36) goto label_0x0ac67c;
-    if ((d10 / d8) hi 0.54) goto label_0x0ac67c;
+    if ((d10 / d8) > 0.54) goto label_0x0ac67c;
 
 label_0x0ac490: ;
-    r17 = [NSMutableArray arrayWithObject:r7];
-    r18 = [(id)r17 count];
+    r17 = DYMsg(objc_getClass("NSMutableArray"), @selector(arrayWithObject:), r7);
+    r18 = DYMsg(r17, @selector(count));
     if ((r18 < 0) != 1) goto label_0x0ac6c0;
-    r19 = [(id)r17 firstObject];
-    r20 = [(id)r17 removeObjectAtIndex:0];
-    r21 = [(id)r19 class];
-    r22 = DY_SDK_CALL(NSStringFromClass, r21, 0);
-    r23 = [(id)r22 containsString:@"LiveCard"];
+    r19 = DYMsg(r17, @selector(firstObject));
+    r20 = DYMsg(r17, @selector(removeObjectAtIndex:), 0);
+    r21 = DYMsg(r19, @selector(class));
+    r22 = DYCallSDK(NSStringFromClass, r21, 0);
+    r23 = DYMsg(r22, @selector(containsString:), @"LiveCard");
     if ((r23 & 1)) goto label_0x0ac6b4;
-    r24 = [(id)r22 containsString:@"LivePreview"];
+    r24 = DYMsg(r22, @selector(containsString:), @"LivePreview");
     if ((r24 & 1)) goto label_0x0ac6b4;
-    r25 = [(id)r22 containsString:@"LiveWork"];
+    r25 = DYMsg(r22, @selector(containsString:), @"LiveWork");
     if ((r25 & 1)) goto label_0x0ac6b4;
-    r26 = [UILabel class];
-    r27 = DY_SDK_CALL(objc_opt_isKindOfClass, r19, r26, @"LiveWork");
+    r26 = DYMsg(objc_getClass("UILabel"), @selector(class));
+    r27 = DYCallSDK(objc_opt_isKindOfClass, r19, r26, @"LiveWork");
     if (!(r27 & 1)) goto label_0x0ac5ec;
-    r28 = [(id)r19 text];
+    r28 = DYMsg(r19, @selector(text));
     if (!r28) goto label_0x0ac584;
     goto label_0x0ac5a8;
 
 label_0x0ac584: ;
-    r29 = [(id)r19 attributedText];
-    r30 = [(id)r29 string];
-    r31 = [(id)r30 isEqualToString:@"直播中"];
+    r29 = DYMsg(r19, @selector(attributedText));
+    r30 = DYMsg(r29, @selector(string));
+    r31 = DYMsg(r30, @selector(isEqualToString:), @"直播中");
     if ((r31 & 1)) goto label_0x0ac6ac;
-    r32 = [(id)r30 isEqualToString:@"LIVE"];
+    r32 = DYMsg(r30, @selector(isEqualToString:), @"LIVE");
     if ((r32 & 1)) goto label_0x0ac6ac;
-    r33 = [(id)r30 isEqualToString:@"正在直播"];
+    r33 = DYMsg(r30, @selector(isEqualToString:), @"正在直播");
     if ((r33 & 1)) goto label_0x0ac6ac;
 
 label_0x0ac5ec: ;
-    r34 = [(id)r19 subviews];
-    r35 = [(id)r34 countByEnumeratingWithState:&local_0x410 objects:&local_0x490 count:16];
+    r34 = DYMsg(r19, @selector(subviews));
+    r35 = DYMsg(r34, @selector(countByEnumeratingWithState:objects:count:), &local_0x410, &local_0x490, 16);
     if (!r35) goto label_0x0ac660;
 
 label_0x0ac624: ;
 
 label_0x0ac628: ;
-    if ((*v8) == (*v8)) goto label_0x0ac638;
-    r36 = DY_SDK_CALL(objc_enumerationMutation, r34);
+    if ((*DYVal(v8)) == (*DYVal(v8))) goto label_0x0ac638;
+    r36 = DYCallSDK(objc_enumerationMutation, r34);
 
 label_0x0ac638: ;
-    r37 = [(id)r17 addObject:v8[0]];
+    r37 = DYMsg(r17, @selector(addObject:), v8[0]);
     if ((0 + 1) < r35) goto label_0x0ac628;
-    r38 = [(id)r34 countByEnumeratingWithState:&local_0x410 objects:&local_0x490 count:16];
+    r38 = DYMsg(r34, @selector(countByEnumeratingWithState:objects:count:), &local_0x410, &local_0x490, 16);
     if (r38) goto label_0x0ac624;
 
 label_0x0ac660: ;
@@ -1052,64 +1052,64 @@ label_0x0ac67c: ;
 
 label_0x0ac684: ;
     if (!r17) goto label_0x0ac6a4;
-    r40 = DY_SDK_CALL(CGRectIsEmpty);
+    r40 = DYCallSDK(CGRectIsEmpty);
     if ((r40 & 1)) goto label_0x0ac6a0;
-    r41 = [(id)r12 bounds];
-    if (d2 hi 0.0) goto label_0x0ac6a4;
+    r41 = DYMsg(r12, @selector(bounds));
+    if (d2 > 0.0) goto label_0x0ac6a4;
     r42 = hook_or_fn_0x0ad2e8((0 + 1));
 
 label_0x0ac6a4: ;
     goto label_0x0ad0f8;
     if (!w9) goto label_0x0ac894;
-    r43 = [(id)r7 bounds];
-    r44 = [(id)r7 subviews];
-    r45 = [(id)r44 countByEnumeratingWithState:&local_0x1d0 objects:&local_0x490 count:16];
+    r43 = DYMsg(r7, @selector(bounds));
+    r44 = DYMsg(r7, @selector(subviews));
+    r45 = DYMsg(r44, @selector(countByEnumeratingWithState:objects:count:), &local_0x1d0, &local_0x490, 16);
     if (!r45) goto label_0x0ac7d4;
 
 label_0x0ac740: ;
 
 label_0x0ac744: ;
-    if ((*v8) == (*w9)) goto label_0x0ac754;
-    r46 = DY_SDK_CALL(objc_enumerationMutation, r44);
+    if ((*DYVal(v8)) == (*DYVal(w9))) goto label_0x0ac754;
+    r46 = DYCallSDK(objc_enumerationMutation, r44);
 
 label_0x0ac754: ;
-    r47 = [TKKSGlassCardView class];
-    r48 = DY_SDK_CALL(objc_opt_isKindOfClass, v8[0], r47);
+    r47 = DYMsg(objc_getClass("TKKSGlassCardView"), @selector(class));
+    r48 = DYCallSDK(objc_opt_isKindOfClass, v8[0], r47);
     if ((r48 & 1)) goto label_0x0ac7b8;
-    r49 = [v8[0] class];
-    r50 = DY_SDK_CALL(NSStringFromClass, r49, r47);
-    r51 = [(id)r50 containsString:@"BDImageView"];
+    r49 = DYMsg(v8[0], @selector(class));
+    r50 = DYCallSDK(NSStringFromClass, r49, r47);
+    r51 = DYMsg(r50, @selector(containsString:), @"BDImageView");
     if ((r51 & 1)) goto label_0x0ac79c;
-    r52 = [UIImageView class];
-    r53 = DY_SDK_CALL(objc_opt_isKindOfClass, v8[0], r52, @"BDImageView");
+    r52 = DYMsg(objc_getClass("UIImageView"), @selector(class));
+    r53 = DYCallSDK(objc_opt_isKindOfClass, v8[0], r52, @"BDImageView");
     if (!(r53 & 1)) goto label_0x0ac7b4;
-    r54 = [v8[0] bounds];
+    r54 = DYMsg(v8[0], @selector(bounds));
     if (d2 < d14) goto label_0x0ac7b4;
-    r55 = [v8[0] bounds];
+    r55 = DYMsg(v8[0], @selector(bounds));
     if (d3 >= d15) goto label_0x0ac8a8;
     if ((0 + 1) < r45) goto label_0x0ac744;
-    r56 = [(id)r44 countByEnumeratingWithState:&local_0x1d0 objects:&local_0x490 count:16];
+    r56 = DYMsg(r44, @selector(countByEnumeratingWithState:objects:count:), &local_0x1d0, &local_0x490, 16);
     if (r56) goto label_0x0ac740;
-    r57 = [(id)r7 subviews];
-    r58 = [(id)r57 countByEnumeratingWithState:&local_0x190 objects:&local_0x410 count:16];
+    r57 = DYMsg(r7, @selector(subviews));
+    r58 = DYMsg(r57, @selector(countByEnumeratingWithState:objects:count:), &local_0x190, &local_0x410, 16);
     if (!r58) goto label_0x0ac8c8;
 
 label_0x0ac834: ;
 
 label_0x0ac838: ;
-    if ((*v8) == @selector(iconOnlyMode)) goto label_0x0ac848;
-    r59 = DY_SDK_CALL(objc_enumerationMutation, r57);
+    if ((*DYVal(v8)) == @selector(iconOnlyMode)) goto label_0x0ac848;
+    r59 = DYCallSDK(objc_enumerationMutation, r57);
 
 label_0x0ac848: ;
-    r60 = [TKKSGlassCardView class];
-    r61 = DY_SDK_CALL(objc_opt_isKindOfClass, v8[0], r60);
+    r60 = DYMsg(objc_getClass("TKKSGlassCardView"), @selector(class));
+    r61 = DYCallSDK(objc_opt_isKindOfClass, v8[0], r60);
     if ((r61 & 1)) goto label_0x0ac874;
-    r62 = [v8[0] bounds];
+    r62 = DYMsg(v8[0], @selector(bounds));
     if (d2 < d13) goto label_0x0ac874;
-    r63 = [v8[0] bounds];
+    r63 = DYMsg(v8[0], @selector(bounds));
     if (d3 >= d8) goto label_0x0ac8c0;
     if ((0 + 1) < r58) goto label_0x0ac838;
-    r64 = [(id)r57 countByEnumeratingWithState:&local_0x190 objects:&local_0x410 count:16];
+    r64 = DYMsg(r57, @selector(countByEnumeratingWithState:objects:count:), &local_0x190, &local_0x410, 16);
     if (r64) goto label_0x0ac834;
     goto label_0x0ac8e0;
 
@@ -1124,130 +1124,130 @@ label_0x0ac8d4: ;
 
 label_0x0ac8f0: ;
     if (!r4) goto label_0x0ac948;
-    r65 = DY_SDK_CALL(objc_getAssociatedObject, arg0, 0x88bde4);
-    r66 = [(id)r65 integerValue];
+    r65 = DYCallSDK(objc_getAssociatedObject, arg0, 0x88bde4);
+    r66 = DYMsg(r65, @selector(integerValue));
     if (r66 != ((0x88bde3 != 0) ? 4 : ((0 == 0) ? 2 : (2 + 1)))) goto label_0x0ac93c;
     goto label_0x0ac9a4;
     r67 = hook_or_fn_0x0ad124(arg0, 0x88bde4);
 
 label_0x0ac948: ;
-    r68 = [TKPureCardLayout claimCardView:r7];
+    r68 = DYMsg(objc_getClass("TKPureCardLayout"), @selector(claimCardView:), r7);
     if (!r68) goto label_0x0ad0f4;
-    r69 = DY_SDK_CALL(objc_setAssociatedObject, arg0, 0x88bde3, r68, 1);
-    r70 = [NSNumber numberWithInteger:((0x88bde3 != 0) ? 4 : ((0 == 0) ? 2 : (2 + 1)))];
-    r71 = DY_SDK_CALL(objc_setAssociatedObject, arg0, 0x88bde4, r70, 1);
-    r72 = [(id)g_data_0x88d038 addObject:arg0];
+    r69 = DYCallSDK(objc_setAssociatedObject, arg0, 0x88bde3, r68, 1);
+    r70 = DYMsg(objc_getClass("NSNumber"), @selector(numberWithInteger:), ((0x88bde3 != 0) ? 4 : ((0 == 0) ? 2 : (2 + 1))));
+    r71 = DYCallSDK(objc_setAssociatedObject, arg0, 0x88bde4, r70, 1);
+    r72 = DYMsg(g_data_0x88d038, @selector(addObject:), arg0);
 
 label_0x0ac9a4: ;
-    r73 = [(id)r1 profileGridCornerRadius];
+    r73 = DYMsg(r1, @selector(profileGridCornerRadius));
     if (((0 == 0) ? 0x88bde3 : (0 + 1)) != 1) goto label_0x0ac9f4;
-    r74 = DY_SDK_CALL(CGRectInset, r73);
+    r74 = DYCallSDK(CGRectInset, r73);
 
 label_0x0ac9f4: ;
-    r75 = [(id)r68 beginLayout];
-    r76 = [UIColor clearColor];
-    r77 = [(id)r68 setBackground:r76 forView:arg0];
-    r78 = [UIColor clearColor];
-    r79 = [(id)r68 setBackground:r78 forView:r7];
-    r80 = [(id)r68 roundView:arg0 radius:r7];
-    r81 = [(id)r68 roundView:r7 radius:r7];
+    r75 = DYMsg(r68, @selector(beginLayout));
+    r76 = DYMsg(objc_getClass("UIColor"), @selector(clearColor));
+    r77 = DYMsg(r68, @selector(setBackground:forView:), r76, arg0);
+    r78 = DYMsg(objc_getClass("UIColor"), @selector(clearColor));
+    r79 = DYMsg(r68, @selector(setBackground:forView:), r78, r7);
+    r80 = DYMsg(r68, @selector(roundView:radius:), arg0, r7);
+    r81 = DYMsg(r68, @selector(roundView:radius:), r7, r7);
     if (!0x88bde3) goto label_0x0acc30;
-    r82 = DY_SDK_CALL(CGRectInset, r81, r7, r7);
-    r83 = [(id)r7 subviews];
-    r84 = [(id)r83 countByEnumeratingWithState:&local_0x150 objects:&local_0x390 count:16];
+    r82 = DYCallSDK(CGRectInset, r81, r7, r7);
+    r83 = DYMsg(r7, @selector(subviews));
+    r84 = DYMsg(r83, @selector(countByEnumeratingWithState:objects:count:), &local_0x150, &local_0x390, 16);
     if (!r84) goto label_0x0acd84;
 
 label_0x0acadc: ;
 
 label_0x0acae0: ;
-    if ((*v8) == (*((0 == 0) ? 0x88bde3 : (0 + 1)))) goto label_0x0acaf0;
-    r85 = DY_SDK_CALL(objc_enumerationMutation, r83);
+    if ((*DYVal(v8)) == (*((0 == 0) ? 0x88bde3 : (0 + 1)))) goto label_0x0acaf0;
+    r85 = DYCallSDK(objc_enumerationMutation, r83);
 
 label_0x0acaf0: ;
-    r86 = [TKKSGlassCardView class];
-    r87 = DY_SDK_CALL(objc_opt_isKindOfClass, v8[0], r86);
+    r86 = DYMsg(objc_getClass("TKKSGlassCardView"), @selector(class));
+    r87 = DYCallSDK(objc_opt_isKindOfClass, v8[0], r86);
     if ((r87 & 1)) goto label_0x0acc08;
-    r88 = [v8[0] bounds];
+    r88 = DYMsg(v8[0], @selector(bounds));
     if (d2 < d10) goto label_0x0acc08;
-    r89 = [v8[0] bounds];
+    r89 = DYMsg(v8[0], @selector(bounds));
     if (d3 < d12) goto label_0x0acc08;
-    r90 = [(id)r68 setFrame:v8[0] forView:v3];
-    r91 = [(id)r68 roundView:v8[0] radius:v3];
+    r90 = DYMsg(r68, @selector(setFrame:forView:), v8[0], v3);
+    r91 = DYMsg(r68, @selector(roundView:radius:), v8[0], v3);
     r92 = hook_or_fn_0x0ad378(v8[0], r86, v8[0]);
-    r93 = [v8[0] setClipsToBounds:1];
-    r94 = [v8[0] subviews];
-    r95 = [(id)r94 countByEnumeratingWithState:&local_0x110 objects:&local_0x310 count:16];
+    r93 = DYMsg(v8[0], @selector(setClipsToBounds:), 1);
+    r94 = DYMsg(v8[0], @selector(subviews));
+    r95 = DYMsg(r94, @selector(countByEnumeratingWithState:objects:count:), &local_0x110, &local_0x310, 16);
     if (!r95) goto label_0x0acbf8;
 
 label_0x0acb74: ;
 
 label_0x0acb78: ;
-    if ((*v8) == (*v8)) goto label_0x0acb88;
-    r96 = DY_SDK_CALL(objc_enumerationMutation, r94);
+    if ((*DYVal(v8)) == (*DYVal(v8))) goto label_0x0acb88;
+    r96 = DYCallSDK(objc_enumerationMutation, r94);
 
 label_0x0acb88: ;
-    r97 = [v8[0] bounds];
-    r98 = [v8[0] bounds];
+    r97 = DYMsg(v8[0], @selector(bounds));
+    r98 = DYMsg(v8[0], @selector(bounds));
     if (d9 < (d2 * d8)) goto label_0x0acbe0;
-    r99 = [v8[0] bounds];
-    r100 = [v8[0] bounds];
+    r99 = DYMsg(v8[0], @selector(bounds));
+    r100 = DYMsg(v8[0], @selector(bounds));
     if (d9 < (d3 * d11)) goto label_0x0acbe0;
-    r101 = [v8[0] bounds];
-    r102 = [(id)r68 setFrame:v8[0] forView:v3];
-    r103 = [(id)r68 roundView:v8[0] radius:v3];
+    r101 = DYMsg(v8[0], @selector(bounds));
+    r102 = DYMsg(r68, @selector(setFrame:forView:), v8[0], v3);
+    r103 = DYMsg(r68, @selector(roundView:radius:), v8[0], v3);
     r104 = hook_or_fn_0x0ad378(v8[0], v8[0]);
-    r105 = [v8[0] setClipsToBounds:1];
+    r105 = DYMsg(v8[0], @selector(setClipsToBounds:), 1);
     if ((0 + 1) < r95) goto label_0x0acb78;
-    r106 = [(id)r94 countByEnumeratingWithState:&local_0x110 objects:&local_0x310 count:16];
+    r106 = DYMsg(r94, @selector(countByEnumeratingWithState:objects:count:), &local_0x110, &local_0x310, 16);
     if (r106) goto label_0x0acb74;
     if ((0 + 1) < r84) goto label_0x0acae0;
-    r107 = [(id)r106 countByEnumeratingWithState:&local_0x150 objects:&local_0x390 count:16];
+    r107 = DYMsg(r106, @selector(countByEnumeratingWithState:objects:count:), &local_0x150, &local_0x390, 16);
     if (r107) goto label_0x0acadc;
     goto label_0x0acd7c;
 
 label_0x0acc30: ;
-    if (!(*v8)) goto label_0x0acd94;
-    r108 = DY_SDK_CALL(CGRectInset);
-    r109 = [(id)r68 setFrame:(*v8) forView:v3];
-    r110 = [(id)r68 roundView:(*v8) radius:v3];
-    r111 = [(id)r107 subviews];
-    r112 = [(id)r111 countByEnumeratingWithState:&local_0xd0 objects:&local_0x290 count:16];
+    if (!(*DYVal(v8))) goto label_0x0acd94;
+    r108 = DYCallSDK(CGRectInset);
+    r109 = DYMsg(r68, @selector(setFrame:forView:), (*DYVal(v8)), v3);
+    r110 = DYMsg(r68, @selector(roundView:radius:), (*DYVal(v8)), v3);
+    r111 = DYMsg(r107, @selector(subviews));
+    r112 = DYMsg(r111, @selector(countByEnumeratingWithState:objects:count:), &local_0xd0, &local_0x290, 16);
     if (!r112) goto label_0x0ace4c;
 
 label_0x0acc9c: ;
-    if ((*v8) == (*v8)) goto label_0x0accb0;
-    r113 = DY_SDK_CALL(objc_enumerationMutation, r111);
+    if ((*DYVal(v8)) == (*DYVal(v8))) goto label_0x0accb0;
+    r113 = DYCallSDK(objc_enumerationMutation, r111);
 
 label_0x0accb0: ;
-    if (v8[0] == (*v8)) goto label_0x0acd54;
-    r114 = [TKKSGlassCardView class];
-    r115 = DY_SDK_CALL(objc_opt_isKindOfClass, v8[0], r114);
+    if (v8[0] == (*DYVal(v8))) goto label_0x0acd54;
+    r114 = DYMsg(objc_getClass("TKKSGlassCardView"), @selector(class));
+    r115 = DYCallSDK(objc_opt_isKindOfClass, v8[0], r114);
     if ((r115 & 1)) goto label_0x0acd54;
-    r116 = [v8[0] isHidden];
+    r116 = DYMsg(v8[0], @selector(isHidden));
     if ((r116 & 1)) goto label_0x0acd54;
-    r117 = [v8[0] tag];
+    r117 = DYMsg(v8[0], @selector(tag));
     if (r117 == 0xe0301) goto label_0x0acd54;
-    r118 = [v8[0] tag];
+    r118 = DYMsg(v8[0], @selector(tag));
     if (r118 == 0xe22ca) goto label_0x0acd54;
-    r119 = [UIStackView class];
-    r120 = DY_SDK_CALL(objc_opt_isKindOfClass, v8[0], r119);
+    r119 = DYMsg(objc_getClass("UIStackView"), @selector(class));
+    r120 = DYCallSDK(objc_opt_isKindOfClass, v8[0], r119);
     if (!(r120 & 1)) goto label_0x0acd14;
 
 label_0x0acd00: ;
-    r121 = [(id)r68 insetOverlayView:v8[0] insideBounds:v3 by:v4];
+    r121 = DYMsg(r68, @selector(insetOverlayView:insideBounds:by:), v8[0], v3, v4);
     goto label_0x0acd54;
-    r122 = [v8[0] bounds];
-    r123 = DY_SDK_CALL(CGRectGetWidth, r122, v8[0]);
+    r122 = DYMsg(v8[0], @selector(bounds));
+    r123 = DYCallSDK(CGRectGetWidth, r122, v8[0]);
     if (d0 <= d8) goto label_0x0acd54;
-    r124 = [v8[0] bounds];
-    r125 = DY_SDK_CALL(CGRectGetHeight, r124, v8[0]);
+    r124 = DYMsg(v8[0], @selector(bounds));
+    r125 = DYCallSDK(CGRectGetHeight, r124, v8[0]);
     if (d0 <= d8) goto label_0x0acd54;
-    r126 = [v8[0] bounds];
-    r127 = DY_SDK_CALL(CGRectGetHeight, r126, v8[0]);
-    r128 = DY_SDK_CALL(CGRectGetHeight, r127, v8[0]);
+    r126 = DYMsg(v8[0], @selector(bounds));
+    r127 = DYCallSDK(CGRectGetHeight, r126, v8[0]);
+    r128 = DYCallSDK(CGRectGetHeight, r127, v8[0]);
     if (d13 > (d0 * d14)) goto label_0x0acd00;
     if ((0 + 1) < r112) goto label_0x0acca4;
-    r129 = [(id)r111 countByEnumeratingWithState:&local_0xd0 objects:&local_0x290 count:16];
+    r129 = DYMsg(r111, @selector(countByEnumeratingWithState:objects:count:), &local_0xd0, &local_0x290, 16);
     if (r129) goto label_0x0acc9c;
 
 label_0x0acd7c: ;
@@ -1257,91 +1257,91 @@ label_0x0acd84: ;
 
 label_0x0acd8c: ;
     goto label_0x0ace50;
-    r130 = [(id)r129 subviews];
-    r131 = [(id)r130 countByEnumeratingWithState:&local_0x90 objects:&local_0x210 count:16];
+    r130 = DYMsg(r129, @selector(subviews));
+    r131 = DYMsg(r130, @selector(countByEnumeratingWithState:objects:count:), &local_0x90, &local_0x210, 16);
     if (!r131) goto label_0x0ace4c;
 
 label_0x0acde0: ;
-    if ((*v8) == (*v8)) goto label_0x0acdf0;
-    r132 = DY_SDK_CALL(objc_enumerationMutation, r130);
+    if ((*DYVal(v8)) == (*DYVal(v8))) goto label_0x0acdf0;
+    r132 = DYCallSDK(objc_enumerationMutation, r130);
 
 label_0x0acdf0: ;
-    r133 = [TKKSGlassCardView class];
-    r134 = DY_SDK_CALL(objc_opt_isKindOfClass, v8[0], r133);
+    r133 = DYMsg(objc_getClass("TKKSGlassCardView"), @selector(class));
+    r134 = DYCallSDK(objc_opt_isKindOfClass, v8[0], r133);
     if ((r134 & 1)) goto label_0x0ace24;
-    r135 = [v8[0] bounds];
+    r135 = DYMsg(v8[0], @selector(bounds));
     if (d2 < d8) goto label_0x0ace24;
-    r136 = [v8[0] bounds];
+    r136 = DYMsg(v8[0], @selector(bounds));
     if (d3 < d9) goto label_0x0ace24;
-    r137 = [(id)r68 roundView:v8[0] radius:v3];
+    r137 = DYMsg(r68, @selector(roundView:radius:), v8[0], v3);
     if ((0 + 1) < r131) goto label_0x0acde4;
-    r138 = [(id)r130 countByEnumeratingWithState:&local_0x90 objects:&local_0x210 count:16];
+    r138 = DYMsg(r130, @selector(countByEnumeratingWithState:objects:count:), &local_0x90, &local_0x210, 16);
     if (r138) goto label_0x0acde0;
     goto label_0x0ace54;
 
 label_0x0ace4c: ;
 
 label_0x0ace50: ;
-    r139 = [(id)r68 finishLayout];
-    r140 = DY_SDK_CALL(objc_getAssociatedObject, arg0, 0x88bde5);
+    r139 = DYMsg(r68, @selector(finishLayout));
+    r140 = DYCallSDK(objc_getAssociatedObject, arg0, 0x88bde5);
     if (!r2) goto label_0x0acf04;
     if (r140) goto label_0x0aced4;
-    r141 = [[TKKSGlassCardView alloc] initWithCornerRadius:v2 tintAlpha:v3];
-    r142 = [(id)r141 setUserInteractionEnabled:0];
-    r143 = DY_SDK_CALL(objc_setAssociatedObject, arg0, 0x88bde5, r141, 1);
+    r141 = DYMsg(DYMsg(objc_getClass("TKKSGlassCardView"), @selector(alloc)), @selector(initWithCornerRadius:tintAlpha:), v2, v3);
+    r142 = DYMsg(r141, @selector(setUserInteractionEnabled:), 0);
+    r143 = DYCallSDK(objc_setAssociatedObject, arg0, 0x88bde5, r141, 1);
 
 label_0x0aced4: ;
-    r144 = [(id)r141 superview];
+    r144 = DYMsg(r141, @selector(superview));
     if (r144 == r7) goto label_0x0acf20;
-    r145 = [(id)r7 insertSubview:r141 atIndex:0];
+    r145 = DYMsg(r7, @selector(insertSubview:atIndex:), r141, 0);
     goto label_0x0acf60;
 
 label_0x0acf04: ;
     if (!r141) goto label_0x0acf18;
-    r146 = [(id)r141 removeFromSuperview];
-    r147 = DY_SDK_CALL(objc_setAssociatedObject, 0x88bde3, 0x88bde5, 0, 1);
+    r146 = DYMsg(r141, @selector(removeFromSuperview));
+    r147 = DYCallSDK(objc_setAssociatedObject, 0x88bde3, 0x88bde5, 0, 1);
 
 label_0x0acf18: ;
     goto label_0x0acfa4;
 
 label_0x0acf20: ;
-    r148 = [(id)v0 subviews];
-    r149 = [(id)r148 firstObject];
+    r148 = DYMsg(v0, @selector(subviews));
+    r149 = DYMsg(r148, @selector(firstObject));
     if (r149 == r141) goto label_0x0acf60;
-    r150 = [(id)r7 sendSubviewToBack:r141];
-    r151 = [(id)r141 frame];
-    r152 = DY_SDK_CALL(CGRectEqualToRect, r151, r141);
+    r150 = DYMsg(r7, @selector(sendSubviewToBack:), r141);
+    r151 = DYMsg(r141, @selector(frame));
+    r152 = DYCallSDK(CGRectEqualToRect, r151, r141);
     if ((r152 & 1)) goto label_0x0acf88;
-    r153 = [(id)r141 setFrame:CGRectMake(d0, d1, d2, d3)];
+    r153 = DYMsg(r141, @selector(setFrame:), CGRectMake(d0, d1, d2, d3));
 
 label_0x0acf88: ;
-    r154 = [(id)r141 cornerRadius];
+    r154 = DYMsg(r141, @selector(cornerRadius));
     if (d0 == d9) goto label_0x0acfa4;
-    r155 = [(id)r141 setCornerRadius:d0];
+    r155 = DYMsg(r141, @selector(setCornerRadius:), d0);
 
 label_0x0acfa4: ;
     if (!(0x88bde3 & 1)) goto label_0x0acfb8;
     goto label_0x0ad0bc;
-    r156 = [TKKSConfig shared];
-    r157 = [(id)r156 customTextColor];
+    r156 = DYMsg(objc_getClass("TKKSConfig"), @selector(shared));
+    r157 = DYMsg(r156, @selector(customTextColor));
     if (!r157) goto label_0x0ad008;
-    r158 = [NSArray arrayWithObjects:&local_0x490 count:1];
+    r158 = DYMsg(objc_getClass("NSArray"), @selector(arrayWithObjects:count:), &local_0x490, 1);
     goto label_0x0ad0b4;
 
 label_0x0ad008: ;
-    r159 = [UIColor colorWithRed:v2 green:v3 blue:v4 alpha:v5];
-    r160 = [UIColor colorWithRed:v2 green:v3 blue:v4 alpha:v5];
-    r161 = [UIColor colorWithRed:v2 green:v3 blue:v4 alpha:v5];
-    r162 = [NSArray arrayWithObjects:&local_0x490 count:3];
+    r159 = DYMsg(objc_getClass("UIColor"), @selector(colorWithRed:green:blue:alpha:), v2, v3, v4, v5);
+    r160 = DYMsg(objc_getClass("UIColor"), @selector(colorWithRed:green:blue:alpha:), v2, v3, v4, v5);
+    r161 = DYMsg(objc_getClass("UIColor"), @selector(colorWithRed:green:blue:alpha:), v2, v3, v4, v5);
+    r162 = DYMsg(objc_getClass("NSArray"), @selector(arrayWithObjects:count:), &local_0x490, 3);
 
 label_0x0ad0bc: ;
-    r163 = [(id)r68 updateCardRimInRect:r162 radius:v3 colors:v4];
+    r163 = DYMsg(r68, @selector(updateCardRimInRect:radius:colors:), r162, v3, v4);
     if ((0x88bde3 & 1)) goto label_0x0ad0e0;
 
 label_0x0ad0e0: ;
     if (!arg1) goto label_0x0ad0ec;
     r164 = hook_or_fn_0x0ad2e8(arg0);
-    if ((*stack_chk_guard) != v8) goto label_0x0ad120;
+    if (stack_chk_guard != v8) goto label_0x0ad120;
     return arg0;
 
 label_0x0ad120: ;
@@ -1407,61 +1407,61 @@ label_0x0ab2cc: ;
     DYVal local_0x10, local_0x100, local_0x180, local_0x50, local_0x90, local_0xd8;
     DYVal stack_chk_guard, v29, v8;
     double d0 = 0.0, d8 = 0.0;
-    r1 = [NSThread isMainThread];
+    r1 = DYMsg(objc_getClass("NSThread"), @selector(isMainThread));
     if (!(r1 & 1)) goto label_0x0ab328;
-    r2 = [TKKSConfig shared];
-    r3 = [(id)r2 profileGridGlassEnabled];
+    r2 = DYMsg(objc_getClass("TKKSConfig"), @selector(shared));
+    r3 = DYMsg(r2, @selector(profileGridGlassEnabled));
     if (!(r3 & 1)) goto label_0x0ab35c;
     goto label_0x0ab368;
-    r4 = DY_SDK_CALL(dispatch_async, dispatch_main_q, &local_0xd8);
+    r4 = DYCallSDK(dispatch_async, dispatch_main_q, &local_0xd8);
     goto label_0x0ab4e4;
 
 label_0x0ab35c: ;
-    r5 = [(id)r2 profileGridGlowEnabled];
-    r6 = [(id)g_data_0x88d038 allObjects];
-    r7 = [(id)r6 countByEnumeratingWithState:&local_0x90 objects:(v29 - 0xf0) count:16];
+    r5 = DYMsg(r2, @selector(profileGridGlowEnabled));
+    r6 = DYMsg(g_data_0x88d038, @selector(allObjects));
+    r7 = DYMsg(r6, @selector(countByEnumeratingWithState:objects:count:), &local_0x90, (v29 - 0xf0), 16);
     if (!r7) goto label_0x0ab3d0;
 
 label_0x0ab398: ;
-    if ((*v8) == g_data_0x88d000) goto label_0x0ab3a8;
-    r8 = DY_SDK_CALL(objc_enumerationMutation, r6);
+    if ((*DYVal(v8)) == g_data_0x88d000) goto label_0x0ab3a8;
+    r8 = DYCallSDK(objc_enumerationMutation, r6);
 
 label_0x0ab3a8: ;
     r9 = hook_or_fn_0x0ac2e8(v8[0], 0);
     if ((0 + 1) < r7) goto label_0x0ab39c;
-    r10 = [(id)r6 countByEnumeratingWithState:&local_0x90 objects:(v29 - 0xf0) count:16];
+    r10 = DYMsg(r6, @selector(countByEnumeratingWithState:objects:count:), &local_0x90, (v29 - 0xf0), 16);
     if (r10) goto label_0x0ab398;
     if (!r5) goto label_0x0ab4e0;
-    r11 = UIApplication.sharedApplication;
-    r12 = [(id)r11 connectedScenes];
-    r13 = [(id)r12 countByEnumeratingWithState:&local_0x50 objects:&local_0x180 count:16];
+    r11 = objc_getClass("UIApplication").sharedApplication;
+    r12 = DYMsg(r11, @selector(connectedScenes));
+    r13 = DYMsg(r12, @selector(countByEnumeratingWithState:objects:count:), &local_0x50, &local_0x180, 16);
     if (!r13) goto label_0x0ab4d8;
 
 label_0x0ab428: ;
-    if ((*v8) == @selector(iconOnlyMode)) goto label_0x0ab438;
-    r14 = DY_SDK_CALL(objc_enumerationMutation, r12);
-    r15 = [UIWindowScene class];
-    r16 = DY_SDK_CALL(objc_opt_isKindOfClass, (*v8)[0], r15);
+    if ((*DYVal(v8)) == @selector(iconOnlyMode)) goto label_0x0ab438;
+    r14 = DYCallSDK(objc_enumerationMutation, r12);
+    r15 = DYMsg(objc_getClass("UIWindowScene"), @selector(class));
+    r16 = DYCallSDK(objc_opt_isKindOfClass, (*DYVal(v8))[0], r15);
     if (!(r16 & 1)) goto label_0x0ab4bc;
-    r17 = [(*v8)[0] windows];
-    r18 = [(id)r17 countByEnumeratingWithState:&local_0x10 objects:&local_0x100 count:16];
+    r17 = DYMsg((*DYVal(v8))[0], @selector(windows));
+    r18 = DYMsg(r17, @selector(countByEnumeratingWithState:objects:count:), &local_0x10, &local_0x100, 16);
     if (!r18) goto label_0x0ab4b8;
 
 label_0x0ab46c: ;
-    if ((*v8) == (*(*v8))) goto label_0x0ab47c;
-    r19 = DY_SDK_CALL(objc_enumerationMutation, r17);
-    r20 = [(*v8)[0] isHidden];
+    if ((*DYVal(v8)) == (*(*DYVal(v8)))) goto label_0x0ab47c;
+    r19 = DYCallSDK(objc_enumerationMutation, r17);
+    r20 = DYMsg((*DYVal(v8))[0], @selector(isHidden));
     if ((r20 & 1)) goto label_0x0ab49c;
-    r21 = [(*v8)[0] windowLevel];
+    r21 = DYMsg((*DYVal(v8))[0], @selector(windowLevel));
     if (d0 != d8) goto label_0x0ab49c;
-    r22 = hook_or_fn_0x0abec0((*v8)[0], 0);
+    r22 = hook_or_fn_0x0abec0((*DYVal(v8))[0], 0);
     if ((0 + 1) < r18) goto label_0x0ab470;
-    r23 = [(id)r17 countByEnumeratingWithState:&local_0x10 objects:&local_0x100 count:16];
+    r23 = DYMsg(r17, @selector(countByEnumeratingWithState:objects:count:), &local_0x10, &local_0x100, 16);
     if (r23) goto label_0x0ab46c;
     if ((0 + 1) < r13) goto label_0x0ab42c;
-    r24 = [(id)r12 countByEnumeratingWithState:&local_0x50 objects:&local_0x180 count:16];
+    r24 = DYMsg(r12, @selector(countByEnumeratingWithState:objects:count:), &local_0x50, &local_0x180, 16);
     if (r24) goto label_0x0ab428;
-    if ((*stack_chk_guard) != (*v8)) goto label_0x0ab4f8;
+    if (stack_chk_guard != (*DYVal(v8))) goto label_0x0ab4f8;
     return;
 
 label_0x0ab4f8: ;
@@ -1493,7 +1493,7 @@ label_0x0ab534: ;
     return;
 
 label_0x0ab53c: ;
-    r1 = DY_SDK_CALL(dispatch_once, 0x88b978, &local_0x8);
+    r1 = DYCallSDK(dispatch_once, 0x88b978, &local_0x8);
     goto label_0x0ab534;
     return;
 }

@@ -16,8 +16,8 @@
 DYVal hook_or_fn_0x181494(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2;
     DYVal v19;
-    r1 = [(id)arg0 ambientImageView];
-    r2 = [(id)r1 setImage:v19];
+    r1 = DYMsg(arg0, @selector(ambientImageView));
+    r2 = DYMsg(r1, @selector(setImage:), v19);
     return r1;
 }
 
@@ -25,8 +25,8 @@ DYVal hook_or_fn_0x181494(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
 DYVal hook_or_fn_0x1814c0(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2;
     DYVal v19;
-    r1 = [(id)arg0 ambientImageView];
-    r2 = [(id)r1 setImage:v19];
+    r1 = DYMsg(arg0, @selector(ambientImageView));
+    r2 = DYMsg(r1, @selector(setImage:), v19);
     return r1;
 }
 
@@ -35,11 +35,11 @@ DYVal hook_or_fn_0x182320(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3;
     DYVal v0, v2, v3, v4, v5;
     if (!(arg0 & 1)) goto label_0x182368;
-    r1 = [UIColor colorWithRed:arg2 green:arg3 blue:v4 alpha:v5];
+    r1 = DYMsg(objc_getClass("UIColor"), @selector(colorWithRed:green:blue:alpha:), arg2, arg3, v4, v5);
     goto label_0x182380;
 
 label_0x182368: ;
-    r2 = [(id)v0 colorWithWhite:v2 alpha:v3];
+    r2 = DYMsg(v0, @selector(colorWithWhite:alpha:), v2, v3);
 
 label_0x182380: ;
     r3 = hook_or_fn_0x13eb58(5);
@@ -54,12 +54,12 @@ label_0x182380: ;
 - (id)initWithFrame:(CGRect)frame {
     DYVal r1, r2, r3, r4;
     double d1 = 0.0, d2 = 0.0, d3 = 0.0;
-    r1 = [super initWithFrame:CGRectMake(frame, d1, d2, d3)];
+    r1 = DYMsgSuper(self, class_getSuperclass(objc_getClass("TKKSUserDetailNavBar")), @selector(initWithFrame:), CGRectMake(frame, d1, d2, d3));
     if (!r1) goto label_0x18153c;
-    r2 = [UIColor clearColor];
-    r3 = [(id)r1 setBackgroundColor:r2];
-    r1->_detailStyle = 1;
-    r4 = [(id)r1 setupUI];
+    r2 = DYMsg(objc_getClass("UIColor"), @selector(clearColor));
+    r3 = DYMsg(r1, @selector(setBackgroundColor:), r2);
+    ((TKKSUserDetailNavBar *)(id)DYVal(r1))->_detailStyle = 1;
+    r4 = DYMsg(r1, @selector(setupUI));
 
 label_0x18153c: ;
     return r1;
@@ -72,82 +72,82 @@ label_0x18153c: ;
     DYVal r33, r34, r35, r36, r37, r38, r39, r40, r41, r42, r43, r44, r45, r46, r47, r48;
     DYVal r49, r50, r51, r52, r53, r54, r55, r56, r57, r58, r59, r60, r61, r62, r63, r64;
     DYVal v21, v3, v30;
-    r1 = [UIImageSymbolConfiguration configurationWithPointSize:v21 weight:v3];
-    r2 = [[TKKSGlassCardView alloc] initWithCornerRadius:v21 tintAlpha:v3];
+    r1 = DYMsg(UIImageSymbolConfiguration, @selector(configurationWithPointSize:weight:), v21, v3);
+    r2 = DYMsg(DYMsg(objc_getClass("TKKSGlassCardView"), @selector(alloc)), @selector(initWithCornerRadius:tintAlpha:), v21, v3);
     self->_backGlass = r2;
-    r3 = [self->_backGlass setInteractiveGlass:1];
-    r4 = [UIButton buttonWithType:1];
+    r3 = DYMsg(self->_backGlass, @selector(setInteractiveGlass:), 1);
+    r4 = DYMsg(objc_getClass("UIButton"), @selector(buttonWithType:), 1);
     self->_backButton = r4;
-    r5 = [UIImage systemImageNamed:@"chevron.left" withConfiguration:r1];
-    r6 = [self->_backButton setImage:r5 forState:0];
-    r7 = [self->_backButton addTarget:self action:@selector(tapBack) forControlEvents:64];
-    r8 = [self->_backGlass contentView];
-    r9 = [(id)r8 addSubview:self->_backButton];
-    r10 = [self addSubview:self->_backGlass];
-    r11 = [[UILabel alloc] init];
+    r5 = DYMsg(objc_getClass("UIImage"), @selector(systemImageNamed:withConfiguration:), @"chevron.left", r1);
+    r6 = DYMsg(self->_backButton, @selector(setImage:forState:), r5, 0);
+    r7 = DYMsg(self->_backButton, @selector(addTarget:action:forControlEvents:), self, @selector(tapBack), 64);
+    r8 = DYMsg(self->_backGlass, @selector(contentView));
+    r9 = DYMsg(r8, @selector(addSubview:), self->_backButton);
+    r10 = DYMsg(self, @selector(addSubview:), self->_backGlass);
+    r11 = DYMsg(DYMsg(objc_getClass("UILabel"), @selector(alloc)), @selector(init));
     self->_collapsedTitleLabel = r11;
-    r12 = [UIFont systemFontOfSize:self->_backGlass weight:@selector(tapBack)];
-    r13 = [self->_collapsedTitleLabel setFont:r12];
-    r14 = [self->_collapsedTitleLabel setTextAlignment:1];
-    r15 = [self->_collapsedTitleLabel setAlpha:0.0];
-    r16 = [self addSubview:self->_collapsedTitleLabel];
-    r17 = [[TKKSGlassCardView alloc] initWithCornerRadius:self->_collapsedTitleLabel tintAlpha:@selector(tapBack)];
+    r12 = DYMsg(objc_getClass("UIFont"), @selector(systemFontOfSize:weight:), self->_backGlass, @selector(tapBack));
+    r13 = DYMsg(self->_collapsedTitleLabel, @selector(setFont:), r12);
+    r14 = DYMsg(self->_collapsedTitleLabel, @selector(setTextAlignment:), 1);
+    r15 = DYMsg(self->_collapsedTitleLabel, @selector(setAlpha:), 0.0);
+    r16 = DYMsg(self, @selector(addSubview:), self->_collapsedTitleLabel);
+    r17 = DYMsg(DYMsg(objc_getClass("TKKSGlassCardView"), @selector(alloc)), @selector(initWithCornerRadius:tintAlpha:), self->_collapsedTitleLabel, @selector(tapBack));
     self->_urgeGlass = r17;
-    r18 = [self->_urgeGlass setInteractiveGlass:1];
-    r19 = [UIButton buttonWithType:1];
+    r18 = DYMsg(self->_urgeGlass, @selector(setInteractiveGlass:), 1);
+    r19 = DYMsg(objc_getClass("UIButton"), @selector(buttonWithType:), 1);
     self->_urgeButton = r19;
-    r20 = [UIFont systemFontOfSize:1 weight:@selector(tapBack)];
-    r21 = [self->_urgeButton titleLabel];
-    r22 = [(id)r21 setFont:r20];
-    r23 = [UIImageSymbolConfiguration configurationWithPointSize:v21 weight:@selector(tapBack)];
-    r24 = [UIImage systemImageNamed:@"sparkles" withConfiguration:r23];
-    r25 = [self->_urgeButton setImage:r24 forState:0];
-    r26 = [self->_urgeButton setTitle:@" 求更新" forState:0];
-    r27 = [self->_urgeButton addTarget:self action:@selector(tapUrge) forControlEvents:64];
-    r28 = [self->_urgeGlass contentView];
-    r29 = [(id)r28 addSubview:self->_urgeButton];
-    r30 = [self->_urgeGlass setHidden:1];
-    r31 = [self addSubview:self->_urgeGlass];
-    r32 = [[TKKSGlassCardView alloc] initWithCornerRadius:self->_urgeGlass tintAlpha:@selector(tapUrge)];
+    r20 = DYMsg(objc_getClass("UIFont"), @selector(systemFontOfSize:weight:), 1, @selector(tapBack));
+    r21 = DYMsg(self->_urgeButton, @selector(titleLabel));
+    r22 = DYMsg(r21, @selector(setFont:), r20);
+    r23 = DYMsg(UIImageSymbolConfiguration, @selector(configurationWithPointSize:weight:), v21, @selector(tapBack));
+    r24 = DYMsg(objc_getClass("UIImage"), @selector(systemImageNamed:withConfiguration:), @"sparkles", r23);
+    r25 = DYMsg(self->_urgeButton, @selector(setImage:forState:), r24, 0);
+    r26 = DYMsg(self->_urgeButton, @selector(setTitle:forState:), @" 求更新", 0);
+    r27 = DYMsg(self->_urgeButton, @selector(addTarget:action:forControlEvents:), self, @selector(tapUrge), 64);
+    r28 = DYMsg(self->_urgeGlass, @selector(contentView));
+    r29 = DYMsg(r28, @selector(addSubview:), self->_urgeButton);
+    r30 = DYMsg(self->_urgeGlass, @selector(setHidden:), 1);
+    r31 = DYMsg(self, @selector(addSubview:), self->_urgeGlass);
+    r32 = DYMsg(DYMsg(objc_getClass("TKKSGlassCardView"), @selector(alloc)), @selector(initWithCornerRadius:tintAlpha:), self->_urgeGlass, @selector(tapUrge));
     self->_starGlass = r32;
-    r33 = [self->_starGlass setInteractiveGlass:1];
-    r34 = [UIButton buttonWithType:1];
+    r33 = DYMsg(self->_starGlass, @selector(setInteractiveGlass:), 1);
+    r34 = DYMsg(objc_getClass("UIButton"), @selector(buttonWithType:), 1);
     self->_starButton = r34;
-    r35 = [UIImage systemImageNamed:@"star.circle" withConfiguration:r1];
-    r36 = [self->_starButton setImage:r35 forState:0];
-    r37 = [self->_starButton addTarget:self action:@selector(tapStar) forControlEvents:64];
-    r38 = [self->_starGlass contentView];
-    r39 = [(id)r38 addSubview:self->_starButton];
+    r35 = DYMsg(objc_getClass("UIImage"), @selector(systemImageNamed:withConfiguration:), @"star.circle", r1);
+    r36 = DYMsg(self->_starButton, @selector(setImage:forState:), r35, 0);
+    r37 = DYMsg(self->_starButton, @selector(addTarget:action:forControlEvents:), self, @selector(tapStar), 64);
+    r38 = DYMsg(self->_starGlass, @selector(contentView));
+    r39 = DYMsg(r38, @selector(addSubview:), self->_starButton);
     r40 = hook_or_fn_0x190cc4(@"fans.enabled", v30, self->_starButton, @selector(tapStar));
-    r41 = [self->_starGlass setHidden:self->_starButton];
-    r42 = [self addSubview:self->_starGlass];
-    r43 = [[TKKSGlassCardView alloc] initWithCornerRadius:self->_starGlass tintAlpha:@selector(tapStar)];
+    r41 = DYMsg(self->_starGlass, @selector(setHidden:), self->_starButton);
+    r42 = DYMsg(self, @selector(addSubview:), self->_starGlass);
+    r43 = DYMsg(DYMsg(objc_getClass("TKKSGlassCardView"), @selector(alloc)), @selector(initWithCornerRadius:tintAlpha:), self->_starGlass, @selector(tapStar));
     self->_searchGlass = r43;
-    r44 = [self->_searchGlass setInteractiveGlass:1];
-    r45 = [UIButton buttonWithType:1];
+    r44 = DYMsg(self->_searchGlass, @selector(setInteractiveGlass:), 1);
+    r45 = DYMsg(objc_getClass("UIButton"), @selector(buttonWithType:), 1);
     self->_searchButton = r45;
-    r46 = [UIImage systemImageNamed:@"magnifyingglass" withConfiguration:r1];
-    r47 = [self->_searchButton setImage:r46 forState:0];
-    r48 = [self->_searchButton addTarget:self action:@selector(tapSearch) forControlEvents:64];
-    r49 = [self->_searchGlass contentView];
-    r50 = [(id)r49 addSubview:self->_searchButton];
-    r51 = [self addSubview:self->_searchGlass];
-    r52 = [[TKKSGlassCardView alloc] initWithCornerRadius:self->_searchGlass tintAlpha:@selector(tapSearch)];
+    r46 = DYMsg(objc_getClass("UIImage"), @selector(systemImageNamed:withConfiguration:), @"magnifyingglass", r1);
+    r47 = DYMsg(self->_searchButton, @selector(setImage:forState:), r46, 0);
+    r48 = DYMsg(self->_searchButton, @selector(addTarget:action:forControlEvents:), self, @selector(tapSearch), 64);
+    r49 = DYMsg(self->_searchGlass, @selector(contentView));
+    r50 = DYMsg(r49, @selector(addSubview:), self->_searchButton);
+    r51 = DYMsg(self, @selector(addSubview:), self->_searchGlass);
+    r52 = DYMsg(DYMsg(objc_getClass("TKKSGlassCardView"), @selector(alloc)), @selector(initWithCornerRadius:tintAlpha:), self->_searchGlass, @selector(tapSearch));
     self->_moreGlass = r52;
-    r53 = [self->_moreGlass setInteractiveGlass:1];
-    r54 = [UIButton buttonWithType:1];
+    r53 = DYMsg(self->_moreGlass, @selector(setInteractiveGlass:), 1);
+    r54 = DYMsg(objc_getClass("UIButton"), @selector(buttonWithType:), 1);
     self->_moreButton = r54;
-    r55 = [UIImage systemImageNamed:@"ellipsis" withConfiguration:r1];
-    r56 = [self->_moreButton setImage:r55 forState:0];
-    r57 = [self->_moreButton addTarget:self action:@selector(tapMore) forControlEvents:64];
-    r58 = [self->_moreGlass contentView];
-    r59 = [(id)r58 addSubview:self->_moreButton];
-    r60 = [self addSubview:self->_moreGlass];
-    r61 = [self applyInkColors];
-    r62 = [TKKSConfig shared];
-    r63 = [(id)r62 hiddenUserDetailElements];
+    r55 = DYMsg(objc_getClass("UIImage"), @selector(systemImageNamed:withConfiguration:), @"ellipsis", r1);
+    r56 = DYMsg(self->_moreButton, @selector(setImage:forState:), r55, 0);
+    r57 = DYMsg(self->_moreButton, @selector(addTarget:action:forControlEvents:), self, @selector(tapMore), 64);
+    r58 = DYMsg(self->_moreGlass, @selector(contentView));
+    r59 = DYMsg(r58, @selector(addSubview:), self->_moreButton);
+    r60 = DYMsg(self, @selector(addSubview:), self->_moreGlass);
+    r61 = DYMsg(self, @selector(applyInkColors));
+    r62 = DYMsg(objc_getClass("TKKSConfig"), @selector(shared));
+    r63 = DYMsg(r62, @selector(hiddenUserDetailElements));
     self->_hiddenElements = r63;
-    r64 = [self updateControlVisibility];
+    r64 = DYMsg(self, @selector(updateControlVisibility));
     return;
 }
 
@@ -155,8 +155,8 @@ label_0x18153c: ;
 - (void)setDetailStyle:(NSInteger)detailStyle {
     DYVal r1;
     self->_detailStyle = detailStyle;
-    r1 = [self updateUrgeVisibility];
-    [self setNeedsLayout];
+    r1 = DYMsg(self, @selector(updateUrgeVisibility));
+    DYMsg(self, @selector(setNeedsLayout));
     return;
 }
 
@@ -164,8 +164,8 @@ label_0x18153c: ;
 - (void)setShowsUrgePill:(BOOL)showsUrgePill {
     DYVal r1;
     self->_showsUrgePill = showsUrgePill;
-    r1 = [self updateUrgeVisibility];
-    [self setNeedsLayout];
+    r1 = DYMsg(self, @selector(updateUrgeVisibility));
+    DYMsg(self, @selector(setNeedsLayout));
     return;
 }
 
@@ -173,8 +173,8 @@ label_0x18153c: ;
 - (void)setHiddenElements:(NSUInteger)hiddenElements {
     DYVal r1;
     self->_hiddenElements = hiddenElements;
-    r1 = [self updateControlVisibility];
-    [self setNeedsLayout];
+    r1 = DYMsg(self, @selector(updateControlVisibility));
+    DYMsg(self, @selector(setNeedsLayout));
     return;
 }
 
@@ -182,12 +182,12 @@ label_0x18153c: ;
 - (void)updateControlVisibility {
     DYVal r1, r2, r3, r4, r5;
     DYVal v2;
-    r1 = [self->_backGlass setHidden:v2];
+    r1 = DYMsg(self->_backGlass, @selector(setHidden:), v2);
     r2 = hook_or_fn_0x190cc4(@"fans.enabled");
-    r3 = [self->_starGlass setHidden:v2];
-    r4 = [self->_searchGlass setHidden:v2];
-    r5 = [self->_moreGlass setHidden:v2];
-    [self updateUrgeVisibility];
+    r3 = DYMsg(self->_starGlass, @selector(setHidden:), v2);
+    r4 = DYMsg(self->_searchGlass, @selector(setHidden:), v2);
+    r5 = DYMsg(self->_moreGlass, @selector(setHidden:), v2);
+    DYMsg(self, @selector(updateUrgeVisibility));
     return;
 }
 
@@ -201,7 +201,7 @@ label_0x18153c: ;
 label_0x181a78: ;
 
 label_0x181a7c: ;
-    [v0->_urgeGlass setHidden:v2];
+    DYMsg(((TKKSUserDetailNavBar *)(id)DYVal(v0))->_urgeGlass, @selector(setHidden:), v2);
     return;
 }
 
@@ -210,11 +210,11 @@ label_0x181a7c: ;
     DYVal r1, r2, r3, r4, r5;
     r1 = collapsedTitle.length;
     if (!r1) goto label_0x181adc;
-    r2 = [self->_collapsedTitleLabel text];
-    r3 = [(id)r2 isEqualToString:collapsedTitle];
+    r2 = DYMsg(self->_collapsedTitleLabel, @selector(text));
+    r3 = DYMsg(r2, @selector(isEqualToString:), collapsedTitle);
     if ((r3 & 1)) goto label_0x181adc;
-    r4 = [self->_collapsedTitleLabel setText:collapsedTitle];
-    r5 = [self->_collapsedTitleLabel setAlpha:1];
+    r4 = DYMsg(self->_collapsedTitleLabel, @selector(setText:), collapsedTitle);
+    r5 = DYMsg(self->_collapsedTitleLabel, @selector(setAlpha:), 1);
     return;
 
 label_0x181adc: ;
@@ -225,12 +225,12 @@ label_0x181adc: ;
 - (void)setLightBackdrop:(BOOL)lightBackdrop {
     DYVal r1, r2;
     self->_lightBackdrop = lightBackdrop;
-    r1 = [self overrideUserInterfaceStyle];
+    r1 = DYMsg(self, @selector(overrideUserInterfaceStyle));
     if (r1 == ((lightBackdrop != 0) ? 1 : (1 + 1))) goto label_0x181b30;
-    r2 = [self setOverrideUserInterfaceStyle:((lightBackdrop != 0) ? 1 : (1 + 1))];
+    r2 = DYMsg(self, @selector(setOverrideUserInterfaceStyle:), ((lightBackdrop != 0) ? 1 : (1 + 1)));
 
 label_0x181b30: ;
-    [self applyInkColors];
+    DYMsg(self, @selector(applyInkColors));
     return;
 }
 
@@ -239,33 +239,33 @@ label_0x181b30: ;
     DYVal r1, r2, r3, r4, r5, r6, r7, r8, r9, r10, r11, r12, r13;
     DYVal v2;
     r1 = hook_or_fn_0x182320(self->_lightBackdrop);
-    r2 = [self->_backGlass setTintAlpha:v2];
-    r3 = [self->_urgeGlass setTintAlpha:v2];
-    r4 = [self->_starGlass setTintAlpha:v2];
-    r5 = [self->_searchGlass setTintAlpha:v2];
-    r6 = [self->_moreGlass setTintAlpha:v2];
-    r7 = [self->_backButton setTintColor:r1];
-    r8 = [self->_starButton setTintColor:r1];
-    r9 = [self->_searchButton setTintColor:r1];
-    r10 = [self->_moreButton setTintColor:r1];
-    r11 = [self->_urgeButton setTintColor:r1];
-    r12 = [self->_urgeButton setTitleColor:r1 forState:0];
-    r13 = [self->_collapsedTitleLabel setTextColor:r1];
+    r2 = DYMsg(self->_backGlass, @selector(setTintAlpha:), v2);
+    r3 = DYMsg(self->_urgeGlass, @selector(setTintAlpha:), v2);
+    r4 = DYMsg(self->_starGlass, @selector(setTintAlpha:), v2);
+    r5 = DYMsg(self->_searchGlass, @selector(setTintAlpha:), v2);
+    r6 = DYMsg(self->_moreGlass, @selector(setTintAlpha:), v2);
+    r7 = DYMsg(self->_backButton, @selector(setTintColor:), r1);
+    r8 = DYMsg(self->_starButton, @selector(setTintColor:), r1);
+    r9 = DYMsg(self->_searchButton, @selector(setTintColor:), r1);
+    r10 = DYMsg(self->_moreButton, @selector(setTintColor:), r1);
+    r11 = DYMsg(self->_urgeButton, @selector(setTintColor:), r1);
+    r12 = DYMsg(self->_urgeButton, @selector(setTitleColor:forState:), r1, 0);
+    r13 = DYMsg(self->_collapsedTitleLabel, @selector(setTextColor:), r1);
     return;
 }
 
 // [0x181c14..0x181c7c]
 - (void)refreshAppearance {
     DYVal r1, r2, r3, r4, r5, r6, r7, r8, r9;
-    r1 = [self->_backGlass refreshGlassAppearance];
-    r2 = [self->_urgeGlass refreshGlassAppearance];
-    r3 = [self->_starGlass refreshGlassAppearance];
-    r4 = [self->_searchGlass refreshGlassAppearance];
-    r5 = [self->_moreGlass refreshGlassAppearance];
-    r6 = [self applyInkColors];
-    r7 = [TKKSConfig shared];
-    r8 = [(id)r7 hiddenUserDetailElements];
-    r9 = [self setHiddenElements:r8];
+    r1 = DYMsg(self->_backGlass, @selector(refreshGlassAppearance));
+    r2 = DYMsg(self->_urgeGlass, @selector(refreshGlassAppearance));
+    r3 = DYMsg(self->_starGlass, @selector(refreshGlassAppearance));
+    r4 = DYMsg(self->_searchGlass, @selector(refreshGlassAppearance));
+    r5 = DYMsg(self->_moreGlass, @selector(refreshGlassAppearance));
+    r6 = DYMsg(self, @selector(applyInkColors));
+    r7 = DYMsg(objc_getClass("TKKSConfig"), @selector(shared));
+    r8 = DYMsg(r7, @selector(hiddenUserDetailElements));
+    r9 = DYMsg(self, @selector(setHiddenElements:), r8);
     return;
 }
 
@@ -274,17 +274,17 @@ label_0x181b30: ;
     DYVal r1, r2, r3, r4, r5, r6, r7, r8, r9, r10, r11, r12, r13, r14, r15, r16;
     DYVal r17, r18, r19, r20, r21, r22, r23, r24, r25, r26, r27, r28, r29;
     double d1 = 0.0, d11 = 0.0, d2 = 0.0, d3 = 0.0, d8 = 0.0, d9 = 0.0;
-    r1 = [super layoutSubviews];
-    r2 = [self bounds];
-    r3 = [self bounds];
-    r4 = [self->_backGlass isHidden];
-    r5 = [self->_moreGlass isHidden];
-    r6 = [self->_searchGlass isHidden];
-    r7 = [self->_starGlass isHidden];
-    r8 = [self->_urgeGlass isHidden];
+    r1 = DYMsgSuper(self, class_getSuperclass(objc_getClass("TKKSUserDetailNavBar")), @selector(layoutSubviews));
+    r2 = DYMsg(self, @selector(bounds));
+    r3 = DYMsg(self, @selector(bounds));
+    r4 = DYMsg(self->_backGlass, @selector(isHidden));
+    r5 = DYMsg(self->_moreGlass, @selector(isHidden));
+    r6 = DYMsg(self->_searchGlass, @selector(isHidden));
+    r7 = DYMsg(self->_starGlass, @selector(isHidden));
+    r8 = DYMsg(self->_urgeGlass, @selector(isHidden));
     if ((r4 & 1)) goto label_0x181d44;
-    r9 = [self->_backGlass setFrame:CGRectMake(14, 0.5, d2, d3)];
-    r10 = [self->_backButton setFrame:CGRectMake(0.0, 0.0, d2, d3)];
+    r9 = DYMsg(self->_backGlass, @selector(setFrame:), CGRectMake(14, 0.5, d2, d3));
+    r10 = DYMsg(self->_backButton, @selector(setFrame:), CGRectMake(0.0, 0.0, d2, d3));
 
 label_0x181d44: ;
     if (!(r5 & 1)) goto label_0x181e48;
@@ -292,35 +292,35 @@ label_0x181d44: ;
 
 label_0x181d54: ;
     if ((r7 & 1)) goto label_0x181d8c;
-    r11 = [self->_starGlass setFrame:CGRectMake((d11 + -36), d1, d2, d3)];
-    r12 = [self->_starButton setFrame:CGRectMake(0.0, 0.0, d2, d3)];
-    r13 = [self->_starGlass frame];
-    r14 = DY_SDK_CALL(CGRectGetMinX, r13);
+    r11 = DYMsg(self->_starGlass, @selector(setFrame:), CGRectMake((d11 + -36), d1, d2, d3));
+    r12 = DYMsg(self->_starButton, @selector(setFrame:), CGRectMake(0.0, 0.0, d2, d3));
+    r13 = DYMsg(self->_starGlass, @selector(frame));
+    r14 = DYCallSDK(CGRectGetMinX, r13);
 
 label_0x181d8c: ;
     if ((r8 & 1)) goto label_0x181de8;
-    r15 = [self->_urgeGlass setFrame:CGRectMake((d11 + -78), ((d8 + -32) * 0.5), 0.5, d3)];
-    r16 = [self->_urgeButton setFrame:CGRectMake(0.0, 0.0, 0.5, d3)];
-    r17 = [self->_urgeGlass frame];
-    r18 = DY_SDK_CALL(CGRectGetMinX, r17);
+    r15 = DYMsg(self->_urgeGlass, @selector(setFrame:), CGRectMake((d11 + -78), ((d8 + -32) * 0.5), 0.5, d3));
+    r16 = DYMsg(self->_urgeButton, @selector(setFrame:), CGRectMake(0.0, 0.0, 0.5, d3));
+    r17 = DYMsg(self->_urgeGlass, @selector(frame));
+    r18 = DYCallSDK(CGRectGetMinX, r17);
 
 label_0x181de8: ;
     if ((r4 & 1)) goto label_0x181e00;
-    r19 = [self->_backGlass frame];
-    r20 = DY_SDK_CALL(CGRectGetMaxX, r19);
+    r19 = DYMsg(self->_backGlass, @selector(frame));
+    r20 = DYCallSDK(CGRectGetMaxX, r19);
 
 label_0x181e00: ;
-    r21 = [self->_collapsedTitleLabel setFrame:CGRectMake(((d9 - -2) * 0.5), 0.0, -2, d3)];
+    r21 = DYMsg(self->_collapsedTitleLabel, @selector(setFrame:), CGRectMake(((d9 - -2) * 0.5), 0.0, -2, d3));
     return;
-    r22 = [self->_moreGlass setFrame:CGRectMake((d11 + -36), 0.0, -2, d3)];
-    r23 = [self->_moreButton setFrame:CGRectMake(0.0, 0.0, -2, d3)];
-    r24 = [self->_moreGlass frame];
-    r25 = DY_SDK_CALL(CGRectGetMinX, r24);
+    r22 = DYMsg(self->_moreGlass, @selector(setFrame:), CGRectMake((d11 + -36), 0.0, -2, d3));
+    r23 = DYMsg(self->_moreButton, @selector(setFrame:), CGRectMake(0.0, 0.0, -2, d3));
+    r24 = DYMsg(self->_moreGlass, @selector(frame));
+    r25 = DYCallSDK(CGRectGetMinX, r24);
     if ((r6 & 1)) goto label_0x181d54;
-    r26 = [self->_searchGlass setFrame:CGRectMake(((0.0 + -8) + -36), -8, -2, d3)];
-    r27 = [self->_searchButton setFrame:CGRectMake(0.0, 0.0, -2, d3)];
-    r28 = [self->_searchGlass frame];
-    r29 = DY_SDK_CALL(CGRectGetMinX, r28);
+    r26 = DYMsg(self->_searchGlass, @selector(setFrame:), CGRectMake(((0.0 + -8) + -36), -8, -2, d3));
+    r27 = DYMsg(self->_searchButton, @selector(setFrame:), CGRectMake(0.0, 0.0, -2, d3));
+    r28 = DYMsg(self->_searchGlass, @selector(frame));
+    r29 = DYCallSDK(CGRectGetMinX, r28);
     if (!(r7 & 1)) goto label_0x181d58;
     goto label_0x181d8c;
 
@@ -333,34 +333,34 @@ label_0x181e7c: ;
 // [0x181eb8..0x181ef8]
 - (id)hitTest:(CGPoint)hitTest withEvent:(id)withEvent {
     DYVal r1;
-    r1 = [super hitTest:hitTest withEvent:withEvent];
-    return ((r1 == self) ? 0 : r1);
+    r1 = DYMsgSuper(self, class_getSuperclass(objc_getClass("TKKSUserDetailNavBar")), @selector(hitTest:withEvent:), hitTest, withEvent);
+    return ((r1 == self) ? DYVal(0 ) : DYVal(r1));
 }
 
 // [0x181ef8..0x181f24]
 - (void)tapBack {
     DYVal r1, r2;
-    r1 = [self delegate];
-    r2 = [(id)r1 userDetailNavBarDidTapBack];
+    r1 = DYMsg(self, @selector(delegate));
+    r2 = DYMsg(r1, @selector(userDetailNavBarDidTapBack));
     return;
 }
 
 // [0x181f24..0x181f50]
 - (void)tapUrge {
     DYVal r1, r2;
-    r1 = [self delegate];
-    r2 = [(id)r1 userDetailNavBarDidTapUrge];
+    r1 = DYMsg(self, @selector(delegate));
+    r2 = DYMsg(r1, @selector(userDetailNavBarDidTapUrge));
     return;
 }
 
 // [0x181f50..0x181fb4]
 - (void)tapStar {
     DYVal r1, r2, r3, r4;
-    r1 = [self delegate];
-    r2 = DY_SDK_CALL(objc_opt_respondsToSelector, r1, @selector(userDetailNavBarDidTapStar));
+    r1 = DYMsg(self, @selector(delegate));
+    r2 = DYCallSDK(objc_opt_respondsToSelector, r1, @selector(userDetailNavBarDidTapStar));
     if (!(r2 & 1)) goto label_0x181fac;
-    r3 = [self delegate];
-    r4 = [(id)r3 userDetailNavBarDidTapStar];
+    r3 = DYMsg(self, @selector(delegate));
+    r4 = DYMsg(r3, @selector(userDetailNavBarDidTapStar));
     return;
 
 label_0x181fac: ;
@@ -370,16 +370,16 @@ label_0x181fac: ;
 // [0x181fb4..0x181fe0]
 - (void)tapSearch {
     DYVal r1, r2;
-    r1 = [self delegate];
-    r2 = [(id)r1 userDetailNavBarDidTapSearch];
+    r1 = DYMsg(self, @selector(delegate));
+    r2 = DYMsg(r1, @selector(userDetailNavBarDidTapSearch));
     return;
 }
 
 // [0x181fe0..0x18200c]
 - (void)tapMore {
     DYVal r1, r2;
-    r1 = [self delegate];
-    r2 = [(id)r1 userDetailNavBarDidTapMore];
+    r1 = DYMsg(self, @selector(delegate));
+    r2 = DYMsg(r1, @selector(userDetailNavBarDidTapMore));
     return;
 }
 
@@ -535,10 +535,5 @@ label_0x181fac: ;
     return self->_lightBackdrop;
 }
 
-// [0x1822d0..0x182320]
-- (void).cxx_destruct {
-    // Compiler-synthesized ARC ivar destructor (.cxx_destruct)
-    return;
-}
 
 @end

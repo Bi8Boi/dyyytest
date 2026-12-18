@@ -16,7 +16,7 @@
 DYVal hook_or_fn_0x080780(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1;
     DYVal local_0x0;
-    r1 = [arg0[0x20] setTransform:&local_0x0];
+    r1 = DYMsg(arg0[0x20], @selector(setTransform:), &local_0x0);
     return r1;
 }
 
@@ -24,7 +24,7 @@ DYVal hook_or_fn_0x080780(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
 DYVal hook_or_fn_0x0807a8(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1;
     DYVal local_0x0;
-    r1 = [arg0[0x20] setTransform:&local_0x0];
+    r1 = DYMsg(arg0[0x20], @selector(setTransform:), &local_0x0);
     return r1;
 }
 
@@ -35,13 +35,13 @@ DYVal hook_or_fn_0x0807a8(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
 // [0x0807d0..0x080824]
 - (BOOL)touchesShouldCancelInContentView:(id)touchesShouldCancelInContentView {
     DYVal r1, r2, r3;
-    r1 = [UIButton class];
-    r2 = DY_SDK_CALL(objc_opt_isKindOfClass, touchesShouldCancelInContentView, r1, touchesShouldCancelInContentView);
+    r1 = DYMsg(objc_getClass("UIButton"), @selector(class));
+    r2 = DYCallSDK(objc_opt_isKindOfClass, touchesShouldCancelInContentView, r1, touchesShouldCancelInContentView);
     if (!(r2 & 1)) goto label_0x0807f8;
     goto label_0x080814;
 
 label_0x0807f8: ;
-    r3 = [super touchesShouldCancelInContentView:touchesShouldCancelInContentView];
+    r3 = DYMsgSuper(self, class_getSuperclass(objc_getClass("TKKSHomeChannelWheel")), @selector(touchesShouldCancelInContentView:), touchesShouldCancelInContentView);
     return r3;
 
 label_0x080814: ;

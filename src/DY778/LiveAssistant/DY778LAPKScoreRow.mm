@@ -21,57 +21,57 @@
     DYVal r33, r34, r35, r36;
     DYVal stack_chk_guard, v0, v2, v3;
     double d1 = 0.0, d2 = 0.0, d3 = 0.0;
-    r1 = [super initWithFrame:CGRectMake(team, d1, d2, d3)];
+    r1 = DYMsgSuper(self, class_getSuperclass(objc_getClass("DY778LAPKScoreRow")), @selector(initWithFrame:), CGRectMake(team, d1, d2, d3));
     if (!r1) goto label_0x2c7fac;
-    r2 = [(id)r1 setIsAccessibilityElement:1];
+    r2 = DYMsg(r1, @selector(setIsAccessibilityElement:), 1);
     r3 = hook_or_fn_0x2c6a7c(r2, @selector(initWithFrame:), 1);
-    r1->_rank = r3;
-    r4 = hook_or_fn_0x2c236c(r1->_rank, @selector(initWithFrame:), 1);
-    r1->_avatar = r4;
-    r5 = [UIColor labelColor];
+    ((DY778LAPKScoreRow *)(id)DYVal(r1))->_rank = r3;
+    r4 = hook_or_fn_0x2c236c(((DY778LAPKScoreRow *)(id)DYVal(r1))->_rank, @selector(initWithFrame:), 1);
+    ((DY778LAPKScoreRow *)(id)DYVal(r1))->_avatar = r4;
+    r5 = DYMsg(objc_getClass("UIColor"), @selector(labelColor));
     r6 = hook_or_fn_0x2bf874(r5, 0, 1);
-    r1->_name = r6;
-    r7 = [r1->_name setNumberOfLines:2];
-    r8 = [UIColor labelColor];
+    ((DY778LAPKScoreRow *)(id)DYVal(r1))->_name = r6;
+    r7 = DYMsg(((DY778LAPKScoreRow *)(id)DYVal(r1))->_name, @selector(setNumberOfLines:), 2);
+    r8 = DYMsg(objc_getClass("UIColor"), @selector(labelColor));
     r9 = hook_or_fn_0x2bf874(r8, 1, 2);
-    r1->_value = r9;
-    r10 = [r1->_value setNumberOfLines:0];
-    r11 = [UIFontMetrics metricsForTextStyle:(*UIFontTextStyleCaption1)];
-    r12 = [UIFont monospacedDigitSystemFontOfSize:(*UIFontTextStyleCaption1) weight:v3];
-    r13 = [(id)r11 scaledFontForFont:r12 maximumPointSize:v3];
-    r14 = [r1->_value setFont:r13];
-    r15 = [r1->_value setLineBreakMode:1];
-    r16 = [r1->_value setTextAlignment:1];
-    r17 = [UIView new];
-    r1->_valuePill = r17;
-    r18 = [r1->_valuePill layer];
-    r19 = [(id)r18 setCornerCurve:(*kCACornerCurveContinuous)];
+    ((DY778LAPKScoreRow *)(id)DYVal(r1))->_value = r9;
+    r10 = DYMsg(((DY778LAPKScoreRow *)(id)DYVal(r1))->_value, @selector(setNumberOfLines:), 0);
+    r11 = DYMsg(UIFontMetrics, @selector(metricsForTextStyle:), DYVal(UIFontTextStyleCaption1));
+    r12 = DYMsg(objc_getClass("UIFont"), @selector(monospacedDigitSystemFontOfSize:weight:), DYVal(UIFontTextStyleCaption1), v3);
+    r13 = DYMsg(r11, @selector(scaledFontForFont:maximumPointSize:), r12, v3);
+    r14 = DYMsg(((DY778LAPKScoreRow *)(id)DYVal(r1))->_value, @selector(setFont:), r13);
+    r15 = DYMsg(((DY778LAPKScoreRow *)(id)DYVal(r1))->_value, @selector(setLineBreakMode:), 1);
+    r16 = DYMsg(((DY778LAPKScoreRow *)(id)DYVal(r1))->_value, @selector(setTextAlignment:), 1);
+    r17 = DYMsg(objc_getClass("UIView"), @selector(new));
+    ((DY778LAPKScoreRow *)(id)DYVal(r1))->_valuePill = r17;
+    r18 = DYMsg(((DY778LAPKScoreRow *)(id)DYVal(r1))->_valuePill, @selector(layer));
+    r19 = DYMsg(r18, @selector(setCornerCurve:), DYVal(kCACornerCurveContinuous));
     if (!team) goto label_0x2c7e58;
-    r20 = [DAITheme monoAccentBg];
+    r20 = DYMsg(objc_getClass("DAITheme"), @selector(monoAccentBg));
     goto label_0x2c7e68;
-    r21 = [UIColor systemIndigoColor];
+    r21 = DYMsg(objc_getClass("UIColor"), @selector(systemIndigoColor));
 
 label_0x2c7e68: ;
-    r22 = [(id)v0 colorWithAlphaComponent:v2];
-    r23 = [r1->_valuePill setBackgroundColor:r22];
-    r24 = hook_or_fn_0x2c021c(r1->_value, r1->_valuePill, r22);
-    r25 = [r1->_name setContentCompressionResistancePriority:0 forAxis:v3];
-    r26 = [r1->_name setContentHuggingPriority:0 forAxis:v3];
-    r27 = [r1->_rank setContentCompressionResistancePriority:0 forAxis:v3];
-    r28 = [r1->_value setContentHuggingPriority:0 forAxis:v3];
-    r29 = [r1->_value setContentCompressionResistancePriority:0 forAxis:v3];
+    r22 = DYMsg(v0, @selector(colorWithAlphaComponent:), v2);
+    r23 = DYMsg(((DY778LAPKScoreRow *)(id)DYVal(r1))->_valuePill, @selector(setBackgroundColor:), r22);
+    r24 = hook_or_fn_0x2c021c(((DY778LAPKScoreRow *)(id)DYVal(r1))->_value, ((DY778LAPKScoreRow *)(id)DYVal(r1))->_valuePill, r22);
+    r25 = DYMsg(((DY778LAPKScoreRow *)(id)DYVal(r1))->_name, @selector(setContentCompressionResistancePriority:forAxis:), 0, v3);
+    r26 = DYMsg(((DY778LAPKScoreRow *)(id)DYVal(r1))->_name, @selector(setContentHuggingPriority:forAxis:), 0, v3);
+    r27 = DYMsg(((DY778LAPKScoreRow *)(id)DYVal(r1))->_rank, @selector(setContentCompressionResistancePriority:forAxis:), 0, v3);
+    r28 = DYMsg(((DY778LAPKScoreRow *)(id)DYVal(r1))->_value, @selector(setContentHuggingPriority:forAxis:), 0, v3);
+    r29 = DYMsg(((DY778LAPKScoreRow *)(id)DYVal(r1))->_value, @selector(setContentCompressionResistancePriority:forAxis:), 0, v3);
     if (!(team & 1)) goto label_0x2c7f00;
     goto label_0x2c7f1c;
 
 label_0x2c7f1c: ;
-    r30 = [(id)v0 arrayWithObjects:v2 count:v3];
+    r30 = DYMsg(v0, @selector(arrayWithObjects:count:), v2, v3);
     r31 = hook_or_fn_0x2bf950(r30, 0);
     r32 = hook_or_fn_0x2c021c(r31, r1);
-    r33 = [r1->_valuePill widthAnchor];
-    r34 = [(id)r1 widthAnchor];
-    r35 = [(id)r33 constraintLessThanOrEqualToAnchor:r34 multiplier:v3];
-    r36 = [(id)r35 setActive:1];
-    if ((*stack_chk_guard) != (*stack_chk_guard)) goto label_0x2c7fdc;
+    r33 = DYMsg(((DY778LAPKScoreRow *)(id)DYVal(r1))->_valuePill, @selector(widthAnchor));
+    r34 = DYMsg(r1, @selector(widthAnchor));
+    r35 = DYMsg(r33, @selector(constraintLessThanOrEqualToAnchor:multiplier:), r34, v3);
+    r36 = DYMsg(r35, @selector(setActive:), 1);
+    if (stack_chk_guard != stack_chk_guard) goto label_0x2c7fdc;
     return r1;
 
 label_0x2c7fdc: ;
@@ -85,13 +85,13 @@ label_0x2c7fac: ;
 // [0x2c7fe0..0x2c8064]
 - (void)layoutSubviews {
     DYVal r1, r2, r3, r4, r5, r6, r7;
-    r1 = [super layoutSubviews];
-    r2 = [self valuePill];
-    r3 = [(id)r2 bounds];
-    r4 = DY_SDK_CALL(CGRectGetHeight, r3, @selector(layoutSubviews));
-    r5 = [self valuePill];
-    r6 = [(id)r5 layer];
-    r7 = [(id)r6 setCornerRadius:20];
+    r1 = DYMsgSuper(self, class_getSuperclass(objc_getClass("DY778LAPKScoreRow")), @selector(layoutSubviews));
+    r2 = DYMsg(self, @selector(valuePill));
+    r3 = DYMsg(r2, @selector(bounds));
+    r4 = DYCallSDK(CGRectGetHeight, r3, @selector(layoutSubviews));
+    r5 = DYMsg(self, @selector(valuePill));
+    r6 = DYMsg(r5, @selector(layer));
+    r7 = DYMsg(r6, @selector(setCornerRadius:), 20);
     return;
 }
 
@@ -161,10 +161,5 @@ label_0x2c7fac: ;
     return;
 }
 
-// [0x2c8194..0x2c81cc]
-- (void).cxx_destruct {
-    // Compiler-synthesized ARC ivar destructor (.cxx_destruct)
-    return;
-}
 
 @end

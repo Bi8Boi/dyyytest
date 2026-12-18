@@ -18,39 +18,39 @@ DYVal hook_or_fn_0x318494(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4, r5, r6, r7, r8, r9, r10, r11, r12, r13, r14, r15, r16;
     DYVal r17, r18, r19, r20, r21, r22, r23, r24, r25, r26, r27, r28;
     double d0 = 0.0;
-    r1 = [(id)arg0 owned];
+    r1 = DYMsg(arg0, @selector(owned));
     if (!r1) goto label_0x3185d0;
-    r2 = [(id)arg0 busy];
+    r2 = DYMsg(arg0, @selector(busy));
     if ((r2 & 1)) goto label_0x3185d0;
-    r3 = [NSThread isMainThread];
+    r3 = DYMsg(objc_getClass("NSThread"), @selector(isMainThread));
     if (!r3) goto label_0x3185d0;
     r4 = hook_or_fn_0x318604(arg0, arg1, arg2, arg3);
     if (!r4) goto label_0x3185c8;
-    r5 = [(id)arg0 service];
+    r5 = DYMsg(arg0, @selector(service));
     r6 = hook_or_fn_0x317060(r5, @"isFixedMaxDuration", arg2, arg3);
     if (!r6) goto label_0x3185c4;
-    r7 = [(id)arg0 context];
+    r7 = DYMsg(arg0, @selector(context));
     r8 = hook_or_fn_0x318dcc(r7, @"isFixedMaxDuration", arg2, arg3);
-    r9 = [(id)arg0 setOwned:0];
+    r9 = DYMsg(arg0, @selector(setOwned:), 0);
     if (!r8) goto label_0x3185d0;
-    r10 = [(id)arg0 original];
+    r10 = DYMsg(arg0, @selector(original));
     if (@selector(iconOnlyMode) > 9218868437227405311) goto label_0x3185d0;
-    r11 = [(id)arg0 original];
-    if (d0 ls 0.0) goto label_0x3185d0;
-    r12 = [(id)arg0 setBusy:1];
-    r13 = [(id)arg0 setRestoring:1];
-    r14 = [(id)arg0 service];
-    r15 = DY_SDK_CALL(NSSelectorFromString, @"startFixedMaxDurationMode:", @"isFixedMaxDuration", 1, arg3);
-    r16 = [(id)arg0 original];
-    r17 = objc_msgSend(r14, r15, 1);
-    r18 = [(id)arg0 service];
-    r19 = DY_SDK_CALL(NSSelectorFromString, @"endFixedMaxDurationMode", r15, 1, arg3);
-    r20 = objc_msgSend(r18, r19, 1);
-    r21 = [(id)arg0 setRestoring:0];
-    r22 = [(id)arg0 setBusy:0];
+    r11 = DYMsg(arg0, @selector(original));
+    if (d0 <= 0.0) goto label_0x3185d0;
+    r12 = DYMsg(arg0, @selector(setBusy:), 1);
+    r13 = DYMsg(arg0, @selector(setRestoring:), 1);
+    r14 = DYMsg(arg0, @selector(service));
+    r15 = DYCallSDK(NSSelectorFromString, @"startFixedMaxDurationMode:", @"isFixedMaxDuration", 1, arg3);
+    r16 = DYMsg(arg0, @selector(original));
+    r17 = DYMsg(r14, r15, 1);
+    r18 = DYMsg(arg0, @selector(service));
+    r19 = DYCallSDK(NSSelectorFromString, @"endFixedMaxDurationMode", r15, 1, arg3);
+    r20 = DYMsg(r18, r19, 1);
+    r21 = DYMsg(arg0, @selector(setRestoring:), 0);
+    r22 = DYMsg(arg0, @selector(setBusy:), 0);
     if (!0) goto label_0x3185d0;
-    r23 = DY_SDK_CALL(objc_exception_rethrow, r22, r19, 0, arg3);
-    r24 = [(id)arg0 setOwned:0];
+    r23 = DYCallSDK(objc_exception_rethrow, r22, r19, 0, arg3);
+    r24 = DYMsg(arg0, @selector(setOwned:), 0);
 
 label_0x3185d0: ;
     return arg0;
@@ -58,10 +58,10 @@ label_0x3185d0: ;
     if (!0) goto label_0x3185f0;
 
 label_0x3185ec: ;
-    r25 = DY_SDK_CALL(objc_end_catch);
+    r25 = DYCallSDK(objc_end_catch);
     r26 = __Unwind_Resume(arg0);
-    r27 = DY_SDK_CALL(objc_terminate, r26);
-    r28 = DY_SDK_CALL(objc_begin_catch, r27);
+    r27 = DYCallSDK(objc_terminate, r26);
+    r28 = DYCallSDK(objc_begin_catch, r27);
     goto label_0x3185ac;
 
 label_0x3185ac: ;
@@ -74,13 +74,13 @@ label_0x3185f0: ;
 // [0x318604..0x31870c]
 DYVal hook_or_fn_0x318604(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4, r5, r6, r7, r8;
-    r1 = [(id)arg0 repository];
+    r1 = DYMsg(arg0, @selector(repository));
     if (!r1) goto label_0x318690;
-    r2 = [(id)arg0 context];
+    r2 = DYMsg(arg0, @selector(context));
     if (!r2) goto label_0x318698;
-    r3 = [(id)arg0 service];
+    r3 = DYMsg(arg0, @selector(service));
     r4 = hook_or_fn_0x190d78(r3, @"publishModel", arg2, arg3);
-    r5 = [(id)arg0 repository];
+    r5 = DYMsg(arg0, @selector(repository));
     if (r4 == r5) goto label_0x3186a0;
     goto label_0x3186e8;
 
@@ -91,9 +91,9 @@ label_0x318698: ;
     goto label_0x3186f4;
 
 label_0x3186a0: ;
-    r6 = [(id)arg0 repository];
+    r6 = DYMsg(arg0, @selector(repository));
     r7 = hook_or_fn_0x190d78(r6, @"repoContext");
-    r8 = [(id)arg0 context];
+    r8 = DYMsg(arg0, @selector(context));
     return (r7 == r8);
 
 label_0x3186e8: ;
@@ -111,9 +111,9 @@ DYVal hook_or_fn_0x31870c(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r66, r67, tmp64;
     DYVal local_0x20, local_0x60;
     DYVal stack_chk_guard, v8;
-    r1 = [(id)arg1 suspended];
+    r1 = DYMsg(arg1, @selector(suspended));
     if (!r1) goto label_0x31874c;
-    r2 = [(id)arg1 setDenial:@"outside_recorder"];
+    r2 = DYMsg(arg1, @selector(setDenial:), @"outside_recorder");
     goto label_0x318908;
     r3 = hook_or_fn_0x190d78(arg0, @"publishModel", @"outside_recorder", arg3);
     r4 = hook_or_fn_0x190d78(r3, @"repoContext", @"outside_recorder", arg3);
@@ -151,14 +151,14 @@ label_0x3187c0: ;
     if (!r19) goto label_0x31893c;
 
 label_0x3188cc: ;
-    r20 = [(id)arg1 setDenial:@"soundtrack_duration"];
+    r20 = DYMsg(arg1, @selector(setDenial:), @"soundtrack_duration");
 
 label_0x3188d8: ;
     goto label_0x3188f8;
 
 label_0x3188e8: ;
-    r21 = [(id)arg1 setDenial:@"mode_not_ready"];
-    if ((*stack_chk_guard) != v8) goto label_0x318dc8;
+    r21 = DYMsg(arg1, @selector(setDenial:), @"mode_not_ready");
+    if (stack_chk_guard != v8) goto label_0x318dc8;
     return 0;
 
 label_0x31893c: ;
@@ -174,19 +174,19 @@ label_0x31893c: ;
     if ((r26 & 1)) goto label_0x3188cc;
     r27 = hook_or_fn_0x317060(r4, @"isReedit");
     if (r27) goto label_0x3188cc;
-    r28 = [@[@"isMVVideo", @"isKaraokeAudio", @"isKaraokeOfficialBGVideo", @"isImageAlbumOnly", @"isReedit", @"isFromMomentFeed", @"isIMRecord", @"isLive", @"isLivePhoto", @"isSystemLivePhoto", @"isMomentLivePhoto"] countByEnumeratingWithState:&local_0x20 objects:&local_0x60 count:16];
+    r28 = DYMsg(@[@"isMVVideo", @"isKaraokeAudio", @"isKaraokeOfficialBGVideo", @"isImageAlbumOnly", @"isReedit", @"isFromMomentFeed", @"isIMRecord", @"isLive", @"isLivePhoto", @"isSystemLivePhoto", @"isMomentLivePhoto"], @selector(countByEnumeratingWithState:objects:count:), &local_0x20, &local_0x60, 16);
     if (!r28) goto label_0x318a24;
 
 label_0x3189d0: ;
 
 label_0x3189d4: ;
-    if ((*v8) == (*v8)) goto label_0x3189ec;
-    r29 = DY_SDK_CALL(objc_enumerationMutation, @[@"isMVVideo", @"isKaraokeAudio", @"isKaraokeOfficialBGVideo", @"isImageAlbumOnly", @"isReedit", @"isFromMomentFeed", @"isIMRecord", @"isLive", @"isLivePhoto", @"isSystemLivePhoto", @"isMomentLivePhoto"]);
+    if ((*DYVal(v8)) == (*DYVal(v8))) goto label_0x3189ec;
+    r29 = DYCallSDK(objc_enumerationMutation, @[@"isMVVideo", @"isKaraokeAudio", @"isKaraokeOfficialBGVideo", @"isImageAlbumOnly", @"isReedit", @"isFromMomentFeed", @"isIMRecord", @"isLive", @"isLivePhoto", @"isSystemLivePhoto", @"isMomentLivePhoto"]);
 
 label_0x3189ec: ;
     r30 = hook_or_fn_0x317060(r4, v8[0]);
     if ((0 + 1) < r28) goto label_0x3189d4;
-    r31 = [@[@"isMVVideo", @"isKaraokeAudio", @"isKaraokeOfficialBGVideo", @"isImageAlbumOnly", @"isReedit", @"isFromMomentFeed", @"isIMRecord", @"isLive", @"isLivePhoto", @"isSystemLivePhoto", @"isMomentLivePhoto"] countByEnumeratingWithState:&local_0x20 objects:&local_0x60 count:16];
+    r31 = DYMsg(@[@"isMVVideo", @"isKaraokeAudio", @"isKaraokeOfficialBGVideo", @"isImageAlbumOnly", @"isReedit", @"isFromMomentFeed", @"isIMRecord", @"isLive", @"isLivePhoto", @"isSystemLivePhoto", @"isMomentLivePhoto"], @selector(countByEnumeratingWithState:objects:count:), &local_0x20, &local_0x60, 16);
     if (r31) goto label_0x3189d0;
 
 label_0x318a24: ;
@@ -234,7 +234,7 @@ label_0x318c2c: ;
     r53 = hook_or_fn_0x316fe8(r52, @"mvID");
     r54 = hook_or_fn_0x190d78(r3, @"repoGame");
     r55 = hook_or_fn_0x190d78(r54, @"gameType");
-    r56 = [(id)r55 integerValue];
+    r56 = DYMsg(r55, @selector(integerValue));
     r57 = hook_or_fn_0x317060(r7, @"isVideo");
     if (!(r57 & 1)) goto label_0x318cc0;
     goto label_0x318cd0;
@@ -246,7 +246,7 @@ label_0x318cd0: ;
     r59 = hook_or_fn_0x317060(r7, @"isPhoto");
     r60 = hook_or_fn_0x317060(arg0, @"isFixedMaxDuration");
     if (!r60) goto label_0x318cf4;
-    r61 = [(id)arg1 owned];
+    r61 = DYMsg(arg1, @selector(owned));
     goto label_0x318cf8;
 
 label_0x318cf4: ;
@@ -254,14 +254,14 @@ label_0x318cf4: ;
     if (!r62) goto label_0x318d60;
     if (r58) goto label_0x318d68;
     if (((r56 == 0) ? 1 : (0 + 1))) goto label_0x318d68;
-    r63 = [(id)arg1 assetLimited];
-    tmp64 = ((r63 != 0) ? @"asset_limit" : ((0 != 0) ? @"native_fixed_limit" : @"invalid_native_duration"));
+    r63 = DYMsg(arg1, @selector(assetLimited));
+    tmp64 = ((r63 != 0) ? @"asset_limit" : ((0 != 0) ? DYVal(@"native_fixed_limit" ) : DYVal(@"invalid_native_duration")));
     goto label_0x318d68;
 
 label_0x318d60: ;
-    r65 = [(id)arg1 setDenial:@"disabled"];
+    r65 = DYMsg(arg1, @selector(setDenial:), @"disabled");
     r66 = hook_or_fn_0x190cc4(@"record.extendedDuration", @"disabled");
-    r67 = [(id)arg1 assetLimited];
+    r67 = DYMsg(arg1, @selector(assetLimited));
     if ((r58 & 1)) goto label_0x3188d8;
     goto label_0x3188dc;
 
@@ -287,10 +287,10 @@ label_0x318d68: ;
 DYVal hook_or_fn_0x318dcc(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4;
     r1 = hook_or_fn_0x190d78(arg0, @"maxDuration", arg2, arg3);
-    r2 = [NSNumber class];
-    r3 = DY_SDK_CALL(objc_opt_isKindOfClass, r1, r2, arg2, arg3);
+    r2 = DYMsg(objc_getClass("NSNumber"), @selector(class));
+    r3 = DYCallSDK(objc_opt_isKindOfClass, r1, r2, arg2, arg3);
     if (!(r3 & 1)) goto label_0x318e24;
-    r4 = [(id)r1 doubleValue];
+    r4 = DYMsg(r1, @selector(doubleValue));
     goto label_0x318e28;
 
 label_0x318e24: ;
@@ -303,14 +303,14 @@ label_0x318e28: ;
 // [0x318e38..0x318eec]
 DYVal hook_or_fn_0x318e38(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4, r5, r6, r7;
-    r1 = [(id)arg0 context];
-    r2 = DY_SDK_CALL(NSSelectorFromString, @"setMaxDuration:", arg1, arg2, arg3);
-    r3 = DY_SDK_CALL(object_getClass, r1, arg1, arg2, arg3);
+    r1 = DYMsg(arg0, @selector(context));
+    r2 = DYCallSDK(NSSelectorFromString, @"setMaxDuration:", arg1, arg2, arg3);
+    r3 = DYCallSDK(object_getClass, r1, arg1, arg2, arg3);
     r4 = hook_or_fn_0x317838(r3, @"setMaxDuration:", @"v", @[@"d"]);
     if (!r4) goto label_0x318ed8;
-    r5 = objc_msgSend(r1, r2, @"v");
+    r5 = DYMsg(r1, r2, @"v");
     r6 = hook_or_fn_0x190d78(r1, @"maxDuration", @"v", @[@"d"]);
-    r7 = [(id)r6 doubleValue];
+    r7 = DYMsg(r6, @selector(doubleValue));
     goto label_0x318edc;
 
 label_0x318ed8: ;
@@ -326,44 +326,44 @@ DYVal hook_or_fn_0x318eec(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r17, r18, r19;
     DYVal local_0x0, local_0x40;
     DYVal stack_chk_guard, v0, v8;
-    r1 = [(id)arg0 service];
+    r1 = DYMsg(arg0, @selector(service));
     r2 = hook_or_fn_0x190d78(r1, @"durationHandlers", arg2, arg3);
-    r3 = [NSHashTable class];
-    r4 = DY_SDK_CALL(objc_opt_isKindOfClass, r2, r3, arg2, arg3);
+    r3 = DYMsg(objc_getClass("NSHashTable"), @selector(class));
+    r4 = DYCallSDK(objc_opt_isKindOfClass, r2, r3, arg2, arg3);
     if ((r4 & 1)) goto label_0x318f68;
-    r5 = [NSArray class];
-    r6 = DY_SDK_CALL(objc_opt_isKindOfClass, r2, r5, arg2, arg3);
+    r5 = DYMsg(objc_getClass("NSArray"), @selector(class));
+    r6 = DYCallSDK(objc_opt_isKindOfClass, r2, r5, arg2, arg3);
     if ((r6 & 1)) goto label_0x318f68;
-    r7 = [NSSet class];
-    r8 = DY_SDK_CALL(objc_opt_isKindOfClass, r2, r7, arg2, arg3);
+    r7 = DYMsg(objc_getClass("NSSet"), @selector(class));
+    r8 = DYCallSDK(objc_opt_isKindOfClass, r2, r7, arg2, arg3);
     if (!(r8 & 1)) goto label_0x319024;
 
 label_0x318f68: ;
-    r9 = [NSArray class];
-    r10 = DY_SDK_CALL(objc_opt_isKindOfClass, r2, r9);
+    r9 = DYMsg(objc_getClass("NSArray"), @selector(class));
+    r10 = DYCallSDK(objc_opt_isKindOfClass, r2, r9);
     if (!(r10 & 1)) goto label_0x318f80;
-    r11 = [(id)r2 copy];
+    r11 = DYMsg(r2, @selector(copy));
     goto label_0x318f90;
 
 label_0x318f80: ;
-    r12 = [(id)r2 allObjects];
+    r12 = DYMsg(r2, @selector(allObjects));
 
 label_0x318f90: ;
-    r13 = DY_SDK_CALL(NSSelectorFromString, @"didSetMaxDuration:");
-    r14 = [(id)v0 countByEnumeratingWithState:&local_0x0 objects:&local_0x40 count:16];
+    r13 = DYCallSDK(NSSelectorFromString, @"didSetMaxDuration:");
+    r14 = DYMsg(v0, @selector(countByEnumeratingWithState:objects:count:), &local_0x0, &local_0x40, 16);
     if (!r14) goto label_0x31901c;
 
 label_0x318fcc: ;
-    if ((*v8) == (*v8)) goto label_0x318fdc;
-    r15 = DY_SDK_CALL(objc_enumerationMutation, v0);
-    r16 = DY_SDK_CALL(object_getClass, (*v8)[0]);
+    if ((*DYVal(v8)) == (*DYVal(v8))) goto label_0x318fdc;
+    r15 = DYCallSDK(objc_enumerationMutation, v0);
+    r16 = DYCallSDK(object_getClass, (*DYVal(v8))[0]);
     r17 = hook_or_fn_0x317838(r16, @"didSetMaxDuration:", @"v", @[@"d"]);
     if (!r17) goto label_0x319008;
-    r18 = objc_msgSend((*v8)[0], r13, @"v");
+    r18 = DYMsg((*DYVal(v8))[0], r13, @"v");
     if ((0 + 1) < r14) goto label_0x318fd0;
-    r19 = [(id)v0 countByEnumeratingWithState:&local_0x0 objects:&local_0x40 count:16];
+    r19 = DYMsg(v0, @selector(countByEnumeratingWithState:objects:count:), &local_0x0, &local_0x40, 16);
     if (r19) goto label_0x318fcc;
-    if ((*stack_chk_guard) != (*v8)) goto label_0x319038;
+    if (stack_chk_guard != (*DYVal(v8))) goto label_0x319038;
     return r2;
 
 label_0x319038: ;
@@ -389,27 +389,27 @@ label_0x319090: ;
 
 label_0x319094: ;
     r4 = hook_or_fn_0x318494(0);
-    r5 = [0 setSuspended:1];
+    r5 = DYMsg(0, @selector(setSuspended:), 1);
     return r2;
 }
 
 // [0x3190b4..0x319160] // Refs: NSThread
 DYVal hook_or_fn_0x3190b4(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4, r5, r6, r7, r8, r9, r10, r11;
-    r1 = [NSThread isMainThread];
+    r1 = DYMsg(objc_getClass("NSThread"), @selector(isMainThread));
     if (!r1) goto label_0x319154;
     r2 = hook_or_fn_0x3180c4(arg0, arg1, arg2, arg3);
     if (!r2) goto label_0x319150;
     r3 = hook_or_fn_0x318194(r2, arg1, arg2, arg3);
-    r4 = [(id)r3 busy];
+    r4 = DYMsg(r3, @selector(busy));
     if (!(r4 & 1)) goto label_0x319144;
-    r5 = [(id)r3 owned];
+    r5 = DYMsg(r3, @selector(owned));
     if (!r5) goto label_0x31914c;
-    r6 = [(id)r3 restoring];
+    r6 = DYMsg(r3, @selector(restoring));
     if ((r6 & 1)) goto label_0x31914c;
     r7 = hook_or_fn_0x318604(r3, arg1, arg2, arg3);
     if (!r7) goto label_0x31914c;
-    r8 = [(id)r3 original];
+    r8 = DYMsg(r3, @selector(original));
     r9 = hook_or_fn_0x31870c(r2, r3, arg2, arg3);
     if (!r9) goto label_0x31914c;
     r10 = hook_or_fn_0x318e38(r3, r3, arg2, arg3);
@@ -435,14 +435,14 @@ DYVal __global_block_invoke_0x319160(DYVal arg0, DYVal arg1, DYVal arg2, DYVal a
 DYVal hook_or_fn_0x319168(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3;
     DYVal v8;
-    r1 = [NSThread isMainThread];
+    r1 = DYMsg(objc_getClass("NSThread"), @selector(isMainThread));
     if (!r1) goto label_0x319198;
     if (!arg0[0x20]) goto label_0x319198;
     return (arg0[0x20][0x10])(arg0[0x20], arg1, arg2, arg3);
 
 label_0x319198: ;
     r2 = (v8[0x8][0x18])(arg1);
-    r3 = [NSThread isMainThread];
+    r3 = DYMsg(objc_getClass("NSThread"), @selector(isMainThread));
     if (!r3) goto label_0x3191bc;
     if (!arg0[0x28]) goto label_0x3191bc;
     return (arg0[0x28][0x10])(arg0[0x28], arg1);
@@ -455,9 +455,9 @@ label_0x3191bc: ;
 DYVal __global_block_invoke_0x3191c8(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3;
     r1 = hook_or_fn_0x318194(arg1, arg1, arg2, arg3);
-    r2 = [(id)r1 busy];
+    r2 = DYMsg(r1, @selector(busy));
     if ((r2 & 1)) goto label_0x3191f4;
-    r3 = [(id)r1 setOwned:0];
+    r3 = DYMsg(r1, @selector(setOwned:), 0);
 
 label_0x3191f4: ;
     return r1;
@@ -466,15 +466,15 @@ label_0x3191f4: ;
 // [0x319200..0x3192cc] // GlobalBlock struct @ 0x747488 | Keys: DYInsSparkPreferencesChangedNotification | Refs: NSHashTable, NSMutableSet, NSNotificationCenter, NSOperationQueue
 DYVal __global_block_invoke_0x319200(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4, r5, r6, r7;
-    r1 = [NSMutableSet new];
+    r1 = DYMsg(objc_getClass("NSMutableSet"), @selector(new));
     g_data_0x88eba0 = r1;
-    r2 = [NSHashTable weakObjectsHashTable];
+    r2 = DYMsg(objc_getClass("NSHashTable"), @selector(weakObjectsHashTable));
     g_data_0x88eba8 = r2;
-    r3 = NSNotificationCenter.defaultCenter;
-    r4 = [NSOperationQueue mainQueue];
-    r5 = [(id)r3 addObserverForName:@"DYInsSparkPreferencesChangedNotification" object:0 queue:r4 usingBlock:__global_block_0x3193c0];
-    r6 = NSNotificationCenter.defaultCenter;
-    r7 = [(id)r6 addObserverForName:(*NSBundleDidLoadNotification) object:0 queue:0 usingBlock:__global_block_0x3192cc];
+    r3 = objc_getClass("NSNotificationCenter").defaultCenter;
+    r4 = DYMsg(objc_getClass("NSOperationQueue"), @selector(mainQueue));
+    r5 = DYMsg(r3, @selector(addObserverForName:object:queue:usingBlock:), @"DYInsSparkPreferencesChangedNotification", 0, r4, __global_block_0x3193c0);
+    r6 = objc_getClass("NSNotificationCenter").defaultCenter;
+    r7 = DYMsg(r6, @selector(addObserverForName:object:queue:usingBlock:), DYVal(NSBundleDidLoadNotification), 0, 0, __global_block_0x3192cc);
     return r6;
 }
 
@@ -483,30 +483,30 @@ DYVal __global_block_invoke_0x3192cc(DYVal arg0, DYVal arg1, DYVal arg2, DYVal a
     DYVal r1, r2, r3, r4, r5, r6, r7, r8, r9, r10;
     DYVal local_0x0, local_0x48;
     DYVal stack_chk_guard, v8;
-    r1 = [(id)arg1 userInfo];
-    r2 = [(id)r1 objectForKeyedSubscript:(*NSLoadedClasses)];
-    r3 = [(id)r2 countByEnumeratingWithState:&local_0x0 objects:&local_0x48 count:16];
+    r1 = DYMsg(arg1, @selector(userInfo));
+    r2 = DYMsg(r1, @selector(objectForKeyedSubscript:), DYVal(NSLoadedClasses));
+    r3 = DYMsg(r2, @selector(countByEnumeratingWithState:objects:count:), &local_0x0, &local_0x48, 16);
     if (!r3) goto label_0x3193a4;
 
 label_0x319338: ;
-    if ((*v8) == (*NSLoadedClasses)) goto label_0x319348;
-    r4 = DY_SDK_CALL(objc_enumerationMutation, r2);
+    if ((*DYVal(v8)) == DYVal(NSLoadedClasses)) goto label_0x319348;
+    r4 = DYCallSDK(objc_enumerationMutation, r2);
 
 label_0x319348: ;
-    r5 = [v8[0] isEqual:@"ACCRecordConfigServiceImpl"];
+    r5 = DYMsg(v8[0], @selector(isEqual:), @"ACCRecordConfigServiceImpl");
     if ((r5 & 1)) goto label_0x319394;
-    r6 = [v8[0] isEqual:@"ACCRecordSwitchModeServiceImpl"];
+    r6 = DYMsg(v8[0], @selector(isEqual:), @"ACCRecordSwitchModeServiceImpl");
     if ((r6 & 1)) goto label_0x319394;
-    r7 = [v8[0] isEqual:@"ACCRecordFlowServiceImpl"];
+    r7 = DYMsg(v8[0], @selector(isEqual:), @"ACCRecordFlowServiceImpl");
     if ((r7 & 1)) goto label_0x319394;
-    r8 = [v8[0] isEqual:@"ACCRecordFlowComponent"];
+    r8 = DYMsg(v8[0], @selector(isEqual:), @"ACCRecordFlowComponent");
     if (r8) goto label_0x319394;
     if ((0 + 1) < r3) goto label_0x31933c;
-    r9 = [(id)r2 countByEnumeratingWithState:&local_0x0 objects:&local_0x48 count:16];
+    r9 = DYMsg(r2, @selector(countByEnumeratingWithState:objects:count:), &local_0x0, &local_0x48, 16);
     if (r9) goto label_0x319338;
     goto label_0x3193a4;
-    r10 = DY_SDK_CALL(dispatch_async, dispatch_main_q, __global_block_0x3193bc, &local_0x0, &local_0x48);
-    if ((*stack_chk_guard) != v8) goto label_0x3193b8;
+    r10 = DYCallSDK(dispatch_async, dispatch_main_q, __global_block_0x3193bc, &local_0x0, &local_0x48);
+    if (stack_chk_guard != v8) goto label_0x3193b8;
     return r2;
 
 label_0x3193b8: ;
@@ -527,26 +527,26 @@ DYVal __global_block_invoke_0x3193c0(DYVal arg0, DYVal arg1, DYVal arg2, DYVal a
     DYVal r1, r2, r3, r4, r5, r6, r7, r8, r9, r10;
     DYVal local_0x0, local_0x48;
     DYVal stack_chk_guard, v8;
-    r1 = [(id)arg1 userInfo];
-    r2 = [(id)r1 objectForKeyedSubscript:@"key"];
-    r3 = [(id)r2 length];
+    r1 = DYMsg(arg1, @selector(userInfo));
+    r2 = DYMsg(r1, @selector(objectForKeyedSubscript:), @"key");
+    r3 = DYMsg(r2, @selector(length));
     if (!r3) goto label_0x31941c;
-    r4 = [(id)r2 isEqual:@"record.extendedDuration"];
+    r4 = DYMsg(r2, @selector(isEqual:), @"record.extendedDuration");
     if (!r4) goto label_0x319488;
-    r5 = [(id)g_data_0x88eba8 allObjects];
-    r6 = [(id)r5 countByEnumeratingWithState:&local_0x0 objects:&local_0x48 count:16];
+    r5 = DYMsg(g_data_0x88eba8, @selector(allObjects));
+    r6 = DYMsg(r5, @selector(countByEnumeratingWithState:objects:count:), &local_0x0, &local_0x48, 16);
     if (!r6) goto label_0x319484;
 
 label_0x319448: ;
-    if ((*v8) == g_data_0x88e000) goto label_0x319458;
-    r7 = DY_SDK_CALL(objc_enumerationMutation, r5);
+    if ((*DYVal(v8)) == g_data_0x88e000) goto label_0x319458;
+    r7 = DYCallSDK(objc_enumerationMutation, r5);
     r8 = hook_or_fn_0x190cc4(@"record.extendedDuration");
     if ((r8 & 1)) goto label_0x319470;
-    r9 = hook_or_fn_0x318494((*v8)[0]);
+    r9 = hook_or_fn_0x318494((*DYVal(v8))[0]);
     if ((0 + 1) < r6) goto label_0x31944c;
-    r10 = [(id)r5 countByEnumeratingWithState:&local_0x0 objects:&local_0x48 count:16];
+    r10 = DYMsg(r5, @selector(countByEnumeratingWithState:objects:count:), &local_0x0, &local_0x48, 16);
     if (r10) goto label_0x319448;
-    if ((*stack_chk_guard) != (*v8)) goto label_0x31949c;
+    if (stack_chk_guard != (*DYVal(v8))) goto label_0x31949c;
     return r2;
 
 label_0x31949c: ;
@@ -657,10 +657,5 @@ DYVal __global_block_invoke_0x3194a0(DYVal arg0, DYVal arg1, DYVal arg2, DYVal a
     return;
 }
 
-// [0x31954c..0x319578]
-- (void).cxx_destruct {
-    // Compiler-synthesized ARC ivar destructor (.cxx_destruct)
-    return;
-}
 
 @end

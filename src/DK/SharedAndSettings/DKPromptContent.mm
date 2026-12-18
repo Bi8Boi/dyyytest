@@ -17,7 +17,7 @@
 // [0x02d5e4..0x02d640]
 - (id)init {
     DYVal r1;
-    r1 = [super init];
+    r1 = DYMsgSuper(self, class_getSuperclass(objc_getClass("DKPromptContent")), @selector(init));
     if (!r1) goto label_0x02d634;
     *(r1 + 0x18) = @"";
     *(r1 + 0x48) = NSArray0__struct;
@@ -33,60 +33,60 @@ label_0x02d634: ;
     DYVal r33, r34, r35, r36, r37, r38, r39, r40;
     DYVal local_0x10, local_0x50;
     DYVal stack_chk_guard, v8;
-    r1 = [self class];
-    r2 = [(id)r1 allocWithZone:zone];
-    r3 = [(id)r2 init];
-    r4 = [self icon];
-    r5 = [(id)r3 setIcon:r4];
-    r6 = [self title];
-    r7 = [(id)r3 setTitle:((r6 == 0) ? @"" : r6)];
-    r8 = [self subtitle];
-    r9 = [(id)r3 setSubtitle:r8];
-    r10 = [self progressText];
-    r11 = [(id)r3 setProgressText:r10];
-    r12 = [self tone];
-    r13 = [(id)r3 setTone:r12];
-    r14 = [self progressMode];
-    r15 = [(id)r3 setProgressMode:r14];
-    r16 = [self progress];
+    r1 = DYMsg(self, @selector(class));
+    r2 = DYMsg(r1, @selector(allocWithZone:), zone);
+    r3 = DYMsg(r2, @selector(init));
+    r4 = DYMsg(self, @selector(icon));
+    r5 = DYMsg(r3, @selector(setIcon:), r4);
+    r6 = DYMsg(self, @selector(title));
+    r7 = DYMsg(r3, @selector(setTitle:), ((r6 == 0) ? DYVal(@"" ) : DYVal(r6)));
+    r8 = DYMsg(self, @selector(subtitle));
+    r9 = DYMsg(r3, @selector(setSubtitle:), r8);
+    r10 = DYMsg(self, @selector(progressText));
+    r11 = DYMsg(r3, @selector(setProgressText:), r10);
+    r12 = DYMsg(self, @selector(tone));
+    r13 = DYMsg(r3, @selector(setTone:), r12);
+    r14 = DYMsg(self, @selector(progressMode));
+    r15 = DYMsg(r3, @selector(setProgressMode:), r14);
+    r16 = DYMsg(self, @selector(progress));
     if (@"" > 9218868437227405311) goto label_0x02d72c;
-    r17 = [self progress];
-    r18 = [(id)r3 setProgress:r14];
-    r19 = [NSMutableArray array];
-    r20 = [NSMutableSet set];
-    r21 = [self actions];
-    r22 = [(id)r21 countByEnumeratingWithState:&local_0x10 objects:&local_0x50 count:16];
+    r17 = DYMsg(self, @selector(progress));
+    r18 = DYMsg(r3, @selector(setProgress:), r14);
+    r19 = DYMsg(objc_getClass("NSMutableArray"), @selector(array));
+    r20 = DYMsg(objc_getClass("NSMutableSet"), @selector(set));
+    r21 = DYMsg(self, @selector(actions));
+    r22 = DYMsg(r21, @selector(countByEnumeratingWithState:objects:count:), &local_0x10, &local_0x50, 16);
     if (!r22) goto label_0x02d82c;
 
 label_0x02d78c: ;
-    if ((*v8) == @selector(iconOnlyMode)) goto label_0x02d79c;
-    r23 = DY_SDK_CALL(objc_enumerationMutation, r21);
+    if ((*DYVal(v8)) == @selector(iconOnlyMode)) goto label_0x02d79c;
+    r23 = DYCallSDK(objc_enumerationMutation, r21);
 
 label_0x02d79c: ;
-    r24 = [v8[0] identifier];
-    r25 = [(id)r24 length];
+    r24 = DYMsg(v8[0], @selector(identifier));
+    r25 = DYMsg(r24, @selector(length));
     if (!r25) goto label_0x02d814;
-    r26 = [v8[0] identifier];
-    r27 = [(id)r20 containsObject:r26];
+    r26 = DYMsg(v8[0], @selector(identifier));
+    r27 = DYMsg(r20, @selector(containsObject:), r26);
     if ((r27 & 1)) goto label_0x02d818;
-    r28 = [v8[0] copy];
-    r29 = [(id)r19 addObject:r28];
-    r30 = [v8[0] identifier];
-    r31 = [(id)r20 addObject:r30];
-    r32 = [(id)r19 count];
+    r28 = DYMsg(v8[0], @selector(copy));
+    r29 = DYMsg(r19, @selector(addObject:), r28);
+    r30 = DYMsg(v8[0], @selector(identifier));
+    r31 = DYMsg(r20, @selector(addObject:), r30);
+    r32 = DYMsg(r19, @selector(count));
     if (r32 == 2) goto label_0x02d82c;
     goto label_0x02d818;
     if ((0 + 1) < r22) goto label_0x02d790;
-    r33 = [(id)r21 countByEnumeratingWithState:&local_0x10 objects:&local_0x50 count:16];
+    r33 = DYMsg(r21, @selector(countByEnumeratingWithState:objects:count:), &local_0x10, &local_0x50, 16);
     if (r33) goto label_0x02d78c;
-    r34 = [(id)r3 setActions:r19];
-    r35 = [self cardAction];
-    r36 = [(id)r3 setCardAction:r35];
-    r37 = [self cardActionDismisses];
-    r38 = [(id)r3 setCardActionDismisses:r37];
-    r39 = [self materialOverride];
-    r40 = [(id)r3 setMaterialOverride:r39];
-    if ((*stack_chk_guard) != v8) goto label_0x02d898;
+    r34 = DYMsg(r3, @selector(setActions:), r19);
+    r35 = DYMsg(self, @selector(cardAction));
+    r36 = DYMsg(r3, @selector(setCardAction:), r35);
+    r37 = DYMsg(self, @selector(cardActionDismisses));
+    r38 = DYMsg(r3, @selector(setCardActionDismisses:), r37);
+    r39 = DYMsg(self, @selector(materialOverride));
+    r40 = DYMsg(r3, @selector(setMaterialOverride:), r39);
+    if (stack_chk_guard != v8) goto label_0x02d898;
     return r3;
 
 label_0x02d898: ;
@@ -220,10 +220,5 @@ label_0x02d82c: ;
     return;
 }
 
-// [0x02d90c..0x02d938]
-- (void).cxx_destruct {
-    // Compiler-synthesized ARC ivar destructor (.cxx_destruct)
-    return;
-}
 
 @end

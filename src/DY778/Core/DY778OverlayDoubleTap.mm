@@ -17,10 +17,10 @@
 DYVal hook_or_fn_0x2e1d0c(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4;
     double d0 = 0.0;
-    r1 = [DKColorSample new];
-    r2 = [(id)r1 setText:@"这是一条彩色弹幕"];
-    r3 = [(id)r1 setAlpha:d0];
-    r4 = [(id)r1 setAlphaNote:__global_block_0x2e1da4];
+    r1 = DYMsg(objc_getClass("DKColorSample"), @selector(new));
+    r2 = DYMsg(r1, @selector(setText:), @"这是一条彩色弹幕");
+    r3 = DYMsg(r1, @selector(setAlpha:), d0);
+    r4 = DYMsg(r1, @selector(setAlphaNote:), __global_block_0x2e1da4);
     return r1;
 }
 
@@ -40,7 +40,7 @@ DYVal __global_block_invoke_0x2e1da0(DYVal arg0, DYVal arg1, DYVal arg2, DYVal a
 // [0x2e1da4..0x2e1dd4] // GlobalBlock struct @ 0x746758 | Refs: NSString
 DYVal __global_block_invoke_0x2e1da4(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1;
-    r1 = [NSString stringWithFormat:@"抖音原生不透明度 %.0f%%（只读），样例按此显示。"];
+    r1 = DYMsg(objc_getClass("NSString"), @selector(stringWithFormat:), @"抖音原生不透明度 %.0.0f%%（只读），样例按此显示。");
     return r1;
 }
 
@@ -54,7 +54,7 @@ DYVal __global_block_invoke_0x2e1dd8(DYVal arg0, DYVal arg1, DYVal arg2, DYVal a
     DYVal r1, r2, r3, r4;
     r1 = hook_or_fn_0x2e1d0c(arg0, arg1, arg2, arg3);
     r2 = hook_or_fn_0x4c476c(@"十六进制颜色入口", r1, arg2, arg3);
-    r3 = [(id)r2 setIdentifier:@"DYInsDanmakuHexColor"];
+    r3 = DYMsg(r2, @selector(setIdentifier:), @"DYInsDanmakuHexColor");
     r4 = hook_or_fn_0x2e1d60(r2, r1, @"DYInsDanmakuHexColor", arg3);
     return r2;
 }
@@ -103,7 +103,7 @@ DYVal hook_or_fn_0x2e2640(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1;
     if (!*(arg0 + 0x20)) goto label_0x2e267c;
     if (*(arg0 + 0x20)->_timeoutGeneration != arg0[0x28]) goto label_0x2e267c;
-    r1 = [(id)*(arg0 + 0x20) step:4 travel:arg3];
+    r1 = DYMsg(*(arg0 + 0x20), @selector(step:travel:), 4, arg3);
 
 label_0x2e267c: ;
     return *(arg0 + 0x20);
@@ -116,13 +116,13 @@ label_0x2e267c: ;
 // [0x2e1f84..0x2e1ff8]
 - (id)initWithTarget:(id)target action:(SEL)action {
     DYVal r1, r2, r3, r4, r5;
-    r1 = [super initWithTarget:target action:action];
+    r1 = DYMsgSuper(self, class_getSuperclass(objc_getClass("DY778OverlayDoubleTap")), @selector(initWithTarget:action:), target, action);
     if (!r1) goto label_0x2e1fec;
-    r2 = [NSMapTable strongToStrongObjectsMapTable];
-    r1->_origins = r2;
-    r3 = [(id)r1 setCancelsTouchesInView:0];
-    r4 = [(id)r1 setDelaysTouchesBegan:0];
-    r5 = [(id)r1 setDelaysTouchesEnded:0];
+    r2 = DYMsg(objc_getClass("NSMapTable"), @selector(strongToStrongObjectsMapTable));
+    ((DY778OverlayDoubleTap *)(id)DYVal(r1))->_origins = r2;
+    r3 = DYMsg(r1, @selector(setCancelsTouchesInView:), 0);
+    r4 = DYMsg(r1, @selector(setDelaysTouchesBegan:), 0);
+    r5 = DYMsg(r1, @selector(setDelaysTouchesEnded:), 0);
 
 label_0x2e1fec: ;
     return r1;
@@ -131,9 +131,9 @@ label_0x2e1fec: ;
 // [0x2e1ff8..0x2e2070]
 - (void)reset {
     DYVal r1, r2, r3;
-    r1 = [super reset];
-    r2 = [self origins];
-    r3 = [(id)r2 removeAllObjects];
+    r1 = DYMsgSuper(self, class_getSuperclass(objc_getClass("DY778OverlayDoubleTap")), @selector(reset));
+    r2 = DYMsg(self, @selector(origins));
+    r3 = DYMsg(r2, @selector(removeAllObjects));
     self->_timeoutGeneration = (self->_timeoutGeneration + 1);
     return;
 }
@@ -153,9 +153,9 @@ label_0x2e1fec: ;
     DYVal r1, r2, r3;
     DYVal v2, v30, v8, v9, w8;
     double d0 = 0.0, d1 = 0.0, d2 = 0.0, d8 = 0.0;
-    r1 = [self origins];
-    r2 = [(id)r1 count];
-    r3 = DY_SDK_CALL(CACurrentMediaTime, r2, v30, step, travel);
+    r1 = DYMsg(self, @selector(origins));
+    r2 = DYMsg(r1, @selector(count));
+    r3 = DYCallSDK(CACurrentMediaTime, r2, v30, step, travel);
     if ((&(self->_touchState)[0xa] & 1)) goto label_0x2e20ec;
     if ((&(self->_touchState)[0xb] & 1)) goto label_0x2e20ec;
     if (step == 3) goto label_0x2e20e4;
@@ -172,7 +172,7 @@ label_0x2e2100: ;
 
 label_0x2e2110: ;
     self->_timeoutGeneration = (self->_timeoutGeneration + 1);
-    [self setState:v2];
+    DYMsg(self, @selector(setState:), v2);
     return;
 
 label_0x2e2138: ;
@@ -181,7 +181,7 @@ label_0x2e2138: ;
 label_0x2e2140: ;
     if (d8 > 14) goto label_0x2e20e4;
     if (((v9 > v8) & 1)) goto label_0x2e20e4;
-    if (r2 hi 2) goto label_0x2e20e4;
+    if (r2 > 2) goto label_0x2e20e4;
     if (!(*&(self->_touchState))) goto label_0x2e2188;
     if (d0 > &(self->_touchState)[0x10]) goto label_0x2e20e4;
     goto label_0x2e21a8;
@@ -209,7 +209,7 @@ label_0x2e21dc: ;
     goto label_0x2e2244;
 
 label_0x2e2208: ;
-    if (w8 ls r2) goto label_0x2e20e4;
+    if (w8 <= r2) goto label_0x2e20e4;
     if (!(&(self->_touchState)[0x8] & 1)) goto label_0x2e20e4;
     *(&(self->_touchState) + 0x9) = 1;
     if (r2) goto label_0x2e2244;
@@ -232,8 +232,8 @@ label_0x2e20ec: ;
     DYVal local_0x38, local_0x8;
     self->_timeoutGeneration = (self->_timeoutGeneration + 1);
     *&local_0x38 = /* weak */ self;
-    r1 = DY_SDK_CALL(dispatch_time, 0, self, armTimeout);
-    r2 = DY_SDK_CALL(dispatch_after, r1, dispatch_main_q, &local_0x8);
+    r1 = DYCallSDK(dispatch_time, 0, self, armTimeout);
+    r2 = DYCallSDK(dispatch_after, r1, dispatch_main_q, &local_0x8);
     return;
 }
 
@@ -243,26 +243,26 @@ label_0x2e20ec: ;
     DYVal local_0x0, local_0x48;
     DYVal stack_chk_guard, v8;
     double d0 = 0.0;
-    r1 = [travel countByEnumeratingWithState:&local_0x0 objects:&local_0x48 count:16];
+    r1 = DYMsg(travel, @selector(countByEnumeratingWithState:objects:count:), &local_0x0, &local_0x48, 16);
     if (!r1) goto label_0x2e2398;
 
 label_0x2e2308: ;
-    if ((*v8) == (*(*stack_chk_guard))) goto label_0x2e2318;
-    r2 = DY_SDK_CALL(objc_enumerationMutation, travel);
-    r3 = [self origins];
-    r4 = [(id)r3 objectForKey:(*v8)[0]];
+    if ((*DYVal(v8)) == (*stack_chk_guard)) goto label_0x2e2318;
+    r2 = DYCallSDK(objc_enumerationMutation, travel);
+    r3 = DYMsg(self, @selector(origins));
+    r4 = DYMsg(r3, @selector(objectForKey:), (*DYVal(v8))[0]);
     if (!r4) goto label_0x2e237c;
-    r5 = [self view];
-    r6 = [(*v8)[0] locationInView:r5];
-    r7 = [(id)r4 CGPointValue];
-    r8 = DY_SDK_CALL(hypot, r7, r5);
+    r5 = DYMsg(self, @selector(view));
+    r6 = DYMsg((*DYVal(v8))[0], @selector(locationInView:), r5);
+    r7 = DYMsg(r4, @selector(CGPointValue));
+    r8 = DYCallSDK(hypot, r7, r5);
     if ((0 + 1) < r1) goto label_0x2e230c;
-    r9 = [travel countByEnumeratingWithState:&local_0x0 objects:&local_0x48 count:16];
+    r9 = DYMsg(travel, @selector(countByEnumeratingWithState:objects:count:), &local_0x0, &local_0x48, 16);
     if (r9) goto label_0x2e2308;
     goto label_0x2e239c;
 
 label_0x2e2398: ;
-    if ((*stack_chk_guard) != v8) goto label_0x2e23c0;
+    if (stack_chk_guard != v8) goto label_0x2e23c0;
     return d0;
 
 label_0x2e23c0: ;
@@ -279,27 +279,27 @@ label_0x2e239c: ;
     DYVal r1, r2, r3, r4, r5, r6, r7, r8, r9, r10, r11, r12;
     DYVal local_0x10, local_0x50;
     DYVal stack_chk_guard, v8;
-    r1 = [self origins];
-    r2 = [(id)r1 count];
-    r3 = [touchesBegan countByEnumeratingWithState:&local_0x10 objects:&local_0x50 count:16];
+    r1 = DYMsg(self, @selector(origins));
+    r2 = DYMsg(r1, @selector(count));
+    r3 = DYMsg(touchesBegan, @selector(countByEnumeratingWithState:objects:count:), &local_0x10, &local_0x50, 16);
     if (!r3) goto label_0x2e248c;
 
 label_0x2e2410: ;
-    if ((*v8) == (*(*stack_chk_guard))) goto label_0x2e2420;
-    r4 = DY_SDK_CALL(objc_enumerationMutation, touchesBegan);
-    r5 = [self origins];
-    r6 = [self view];
-    r7 = [(*v8)[0] locationInView:r6];
-    r8 = [NSValue valueWithCGPoint:r6];
-    r9 = [(id)r5 setObject:r8 forKey:(*v8)[0]];
+    if ((*DYVal(v8)) == (*stack_chk_guard)) goto label_0x2e2420;
+    r4 = DYCallSDK(objc_enumerationMutation, touchesBegan);
+    r5 = DYMsg(self, @selector(origins));
+    r6 = DYMsg(self, @selector(view));
+    r7 = DYMsg((*DYVal(v8))[0], @selector(locationInView:), r6);
+    r8 = DYMsg(objc_getClass("NSValue"), @selector(valueWithCGPoint:), r6);
+    r9 = DYMsg(r5, @selector(setObject:forKey:), r8, (*DYVal(v8))[0]);
     if ((0 + 1) < r3) goto label_0x2e2414;
-    r10 = [touchesBegan countByEnumeratingWithState:&local_0x10 objects:&local_0x50 count:16];
+    r10 = DYMsg(touchesBegan, @selector(countByEnumeratingWithState:objects:count:), &local_0x10, &local_0x50, 16);
     if (r10) goto label_0x2e2410;
-    r11 = [self step:0 travel:&local_0x50];
+    r11 = DYMsg(self, @selector(step:travel:), 0, &local_0x50);
     if (r2) goto label_0x2e24c8;
     if ((&(self->_touchState)[0xa] & 1)) goto label_0x2e24c8;
-    r12 = [self armTimeout:0];
-    if ((*stack_chk_guard) != 0x5c1000) goto label_0x2e24dc;
+    r12 = DYMsg(self, @selector(armTimeout:), 0);
+    if (stack_chk_guard != 0x5c1000) goto label_0x2e24dc;
     return;
 
 label_0x2e24dc: ;
@@ -314,8 +314,8 @@ label_0x2e24c8: ;
 // [0x2e24e0..0x2e2504]
 - (void)touchesMoved:(id)touchesMoved withEvent:(id)withEvent {
     DYVal r1;
-    r1 = [self travel:touchesMoved];
-    [self step:1 travel:withEvent];
+    r1 = DYMsg(self, @selector(travel:), touchesMoved);
+    DYMsg(self, @selector(step:travel:), 1, withEvent);
     return;
 }
 
@@ -324,26 +324,26 @@ label_0x2e24c8: ;
     DYVal r1, r2, r3, r4, r5, r6, r7, r8, r9, r10;
     DYVal local_0x0, local_0x48;
     DYVal stack_chk_guard, v8;
-    r1 = [self travel:touchesEnded];
-    r2 = [touchesEnded countByEnumeratingWithState:&local_0x0 objects:&local_0x48 count:16];
+    r1 = DYMsg(self, @selector(travel:), touchesEnded);
+    r2 = DYMsg(touchesEnded, @selector(countByEnumeratingWithState:objects:count:), &local_0x0, &local_0x48, 16);
     if (!r2) goto label_0x2e257c;
 
 label_0x2e2538: ;
-    if ((*v8) == (*(*stack_chk_guard))) goto label_0x2e2548;
-    r3 = DY_SDK_CALL(objc_enumerationMutation, touchesEnded);
-    r4 = [self origins];
-    r5 = [(id)r4 removeObjectForKey:(*v8)[0]];
+    if ((*DYVal(v8)) == (*stack_chk_guard)) goto label_0x2e2548;
+    r3 = DYCallSDK(objc_enumerationMutation, touchesEnded);
+    r4 = DYMsg(self, @selector(origins));
+    r5 = DYMsg(r4, @selector(removeObjectForKey:), (*DYVal(v8))[0]);
     if ((0 + 1) < r2) goto label_0x2e253c;
-    r6 = [touchesEnded countByEnumeratingWithState:&local_0x0 objects:&local_0x48 count:16];
+    r6 = DYMsg(touchesEnded, @selector(countByEnumeratingWithState:objects:count:), &local_0x0, &local_0x48, 16);
     if (r6) goto label_0x2e2538;
-    r7 = [self step:2 travel:&local_0x48];
+    r7 = DYMsg(self, @selector(step:travel:), 2, &local_0x48);
     if ((&(self->_touchState)[0xa] & 1)) goto label_0x2e25d8;
     if ((&(self->_touchState)[0xb] & 1)) goto label_0x2e25d8;
-    r8 = [self origins];
-    r9 = [(id)r8 count];
+    r8 = DYMsg(self, @selector(origins));
+    r9 = DYMsg(r8, @selector(count));
     if (r9) goto label_0x2e25d8;
-    r10 = [self armTimeout:2];
-    if ((*stack_chk_guard) != 0x5c1000) goto label_0x2e25ec;
+    r10 = DYMsg(self, @selector(armTimeout:), 2);
+    if (stack_chk_guard != 0x5c1000) goto label_0x2e25ec;
     return;
 
 label_0x2e25ec: ;
@@ -357,7 +357,7 @@ label_0x2e25d8: ;
 
 // [0x2e25f0..0x2e25fc]
 - (void)touchesCancelled:(id)touchesCancelled withEvent:(id)withEvent {
-    [self step:3 travel:withEvent];
+    DYMsg(self, @selector(step:travel:), 3, withEvent);
     return;
 }
 
@@ -372,10 +372,5 @@ label_0x2e25d8: ;
     return;
 }
 
-// [0x2e2634..0x2e2640]
-- (void).cxx_destruct {
-    // Compiler-synthesized ARC ivar destructor (.cxx_destruct)
-    return;
-}
 
 @end

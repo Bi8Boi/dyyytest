@@ -16,24 +16,24 @@
 // [0x3a8c78..0x3a8d34] // Keys: DYInsMediaSaveGlass, DYInsMediaSaveGlassClear, DYInsPromptInsSolid, DYInsPromptMaterialMode | Refs: NSUserDefaults
 DYVal hook_or_fn_0x3a8c78(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4, r5, r6, r7;
-    r1 = NSUserDefaults.standardUserDefaults;
-    r2 = [(id)r1 objectForKey:@"DYInsPromptMaterialMode"];
+    r1 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r2 = DYMsg(r1, @selector(objectForKey:), @"DYInsPromptMaterialMode");
     if (!r2) goto label_0x3a8cd8;
-    r3 = [(id)r1 integerForKey:@"DYInsPromptMaterialMode"];
+    r3 = DYMsg(r1, @selector(integerForKey:), @"DYInsPromptMaterialMode");
     if (r3 == 1) goto label_0x3a8d10;
     goto label_0x3a8d24;
 
 label_0x3a8cd8: ;
-    r4 = [(id)r1 boolForKey:@"DYInsMediaSaveGlass"];
+    r4 = DYMsg(r1, @selector(boolForKey:), @"DYInsMediaSaveGlass");
     if (!r4) goto label_0x3a8d00;
-    r5 = [(id)r1 boolForKey:@"DYInsMediaSaveGlassClear"];
+    r5 = DYMsg(r1, @selector(boolForKey:), @"DYInsMediaSaveGlassClear");
     if ((r5 & 1)) goto label_0x3a8d20;
 
 label_0x3a8cf8: ;
     goto label_0x3a8d24;
 
 label_0x3a8d00: ;
-    r6 = [(id)r1 boolForKey:@"DYInsPromptInsSolid"];
+    r6 = DYMsg(r1, @selector(boolForKey:), @"DYInsPromptInsSolid");
     if (!(r6 & 1)) goto label_0x3a8d18;
 
 label_0x3a8d10: ;
@@ -55,7 +55,7 @@ label_0x3a8d24: ;
 
 // [0x3a8d34..0x3a8d38]
 - (BOOL)canBecomeKeyWindow {
-    return [self allowKeyInput];
+    return DYMsg(self, @selector(allowKeyInput));
 }
 
 // [0x3a8d38..0x3a8d44]

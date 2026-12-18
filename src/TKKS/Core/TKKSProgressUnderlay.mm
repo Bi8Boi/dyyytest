@@ -15,11 +15,11 @@
 // [0x08fd84..0x08fde0]
 DYVal hook_or_fn_0x08fd84(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4;
-    r1 = [(id)*(arg0 + 0x20) setScheduled:0];
-    r2 = [(id)*(arg0 + 0x20) container];
-    r3 = [(id)r2 window];
+    r1 = DYMsg(*(arg0 + 0x20), @selector(setScheduled:), 0);
+    r2 = DYMsg(*(arg0 + 0x20), @selector(container));
+    r3 = DYMsg(r2, @selector(window));
     if (!r3) goto label_0x08fdd4;
-    r4 = [(id)*(arg0 + 0x20) sync];
+    r4 = DYMsg(*(arg0 + 0x20), @selector(sync));
 
 label_0x08fdd4: ;
     return *(arg0 + 0x20);
@@ -36,26 +36,26 @@ label_0x08fdd4: ;
     DYVal r33, r34, r35;
     DYVal v30;
     double d2 = 0.0, d8 = 0.0;
-    r1 = [self view];
-    r2 = [(id)r1 window];
-    r3 = [TKKSConfig shared];
+    r1 = DYMsg(self, @selector(view));
+    r2 = DYMsg(r1, @selector(window));
+    r3 = DYMsg(objc_getClass("TKKSConfig"), @selector(shared));
     if (!r2) goto label_0x08ffa4;
-    r4 = [(id)r2 bounds];
-    r5 = [(id)r2 bounds];
+    r4 = DYMsg(r2, @selector(bounds));
+    r5 = DYMsg(r2, @selector(bounds));
     if (d8 <= d2) goto label_0x08ffa4;
-    r6 = [(id)r3 homeVideoFullScreen];
+    r6 = DYMsg(r3, @selector(homeVideoFullScreen));
     if ((r6 & 1)) goto label_0x08fe84;
-    r7 = [(id)r3 homeDockEnabled];
+    r7 = DYMsg(r3, @selector(homeDockEnabled));
     if (!r7) goto label_0x08fe60;
     r8 = hook_or_fn_0x020708(r7, v30);
     if ((r8 & 1)) goto label_0x08fe84;
 
 label_0x08fe60: ;
-    r9 = [(id)r3 homeVideoProgressOffset];
+    r9 = DYMsg(r3, @selector(homeVideoProgressOffset));
     if (r9) goto label_0x08fe84;
-    r10 = [(id)r3 progressPersistent];
+    r10 = DYMsg(r3, @selector(progressPersistent));
     if ((r10 & 1)) goto label_0x08fe84;
-    r11 = [(id)r3 progressTimePlacement];
+    r11 = DYMsg(r3, @selector(progressTimePlacement));
     if (!r11) goto label_0x08ffa4;
 
 label_0x08fe84: ;
@@ -69,36 +69,36 @@ label_0x08fea0: ;
     if (r14 != 1) goto label_0x08ffa4;
 
 label_0x08fec4: ;
-    r15 = [self mask];
+    r15 = DYMsg(self, @selector(mask));
     if (r15) goto label_0x08fefc;
-    r16 = CALayer.layer;
-    r17 = [self setMask:r16];
+    r16 = objc_getClass("CALayer").layer;
+    r17 = DYMsg(self, @selector(setMask:), r16);
 
 label_0x08fefc: ;
-    r18 = [(id)r1 layer];
-    r19 = [(id)r18 mask];
-    r20 = [self mask];
+    r18 = DYMsg(r1, @selector(layer));
+    r19 = DYMsg(r18, @selector(mask));
+    r20 = DYMsg(self, @selector(mask));
     if (r19 == r20) goto label_0x090040;
-    r21 = [(id)r1 layer];
-    r22 = [(id)r21 mask];
-    r23 = [self setOriginal:r22];
-    r24 = [self mask];
-    r25 = [(id)r1 layer];
-    r26 = [(id)r25 setMask:r24];
+    r21 = DYMsg(r1, @selector(layer));
+    r22 = DYMsg(r21, @selector(mask));
+    r23 = DYMsg(self, @selector(setOriginal:), r22);
+    r24 = DYMsg(self, @selector(mask));
+    r25 = DYMsg(r1, @selector(layer));
+    r26 = DYMsg(r25, @selector(setMask:), r24);
     goto label_0x090040;
 
 label_0x08ffa4: ;
-    r27 = [(id)r24 mask];
+    r27 = DYMsg(r24, @selector(mask));
     if (!r27) goto label_0x090040;
-    r28 = [(id)r1 layer];
-    r29 = [(id)r28 mask];
-    r30 = [(id)r24 mask];
+    r28 = DYMsg(r1, @selector(layer));
+    r29 = DYMsg(r28, @selector(mask));
+    r30 = DYMsg(r24, @selector(mask));
     if (r29 != r30) goto label_0x090030;
-    r31 = [(id)r24 original];
-    r32 = [(id)r1 layer];
-    r33 = [(id)r32 setMask:r31];
-    r34 = [(id)r24 setMask:0];
-    r35 = [(id)r24 setOriginal:0];
+    r31 = DYMsg(r24, @selector(original));
+    r32 = DYMsg(r1, @selector(layer));
+    r33 = DYMsg(r32, @selector(setMask:), r31);
+    r34 = DYMsg(r24, @selector(setMask:), 0);
+    r35 = DYMsg(r24, @selector(setOriginal:), 0);
     return;
 
 label_0x090030: ;
@@ -139,10 +139,5 @@ label_0x090040: ;
     return;
 }
 
-// [0x0900ac..0x0900cc]
-- (void).cxx_destruct {
-    // Compiler-synthesized ARC ivar destructor (.cxx_destruct)
-    return;
-}
 
 @end

@@ -19,9 +19,9 @@ DYVal hook_or_fn_0x4c3af8(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal v4, v5, v6, v9;
     if (!arg0) goto label_0x4c3b4c;
     goto label_0x4c3b58;
-    if (!*0x891058) goto label_0x4c3b90;
-    r1 = [[DISettingsSliderSheet alloc] initWithTitle:arg1 min:arg2 max:arg3 defaultVal:v4 current:v5 unit:((v6 == 0) ? @"" : v6) onLiveChange:@"" onDone:v9];
-    r2 = [*0x891058 presentViewController:r1 animated:0 completion:0];
+    if (!(*DYVal(0x891058))) goto label_0x4c3b90;
+    r1 = DYMsg(DYMsg(objc_getClass("DISettingsSliderSheet"), @selector(alloc)), @selector(initWithTitle:min:max:defaultVal:current:unit:onLiveChange:onDone:), arg1, arg2, arg3, v4, v5, ((v6 == 0) ? DYVal(@"" ) : DYVal(v6)), @"", v9);
+    r2 = DYMsg((*DYVal(0x891058)), @selector(presentViewController:animated:completion:), r1, 0, 0);
     return arg0;
 
 label_0x4c3b4c: ;
@@ -35,15 +35,15 @@ DYVal hook_or_fn_0x4c3bac(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4, r5;
     DYVal local_0x18, local_0x40, local_0x68;
     DYVal stack_chk_guard;
-    if (!*0x891058) goto label_0x4c3d20;
-    r1 = [NSString stringWithFormat:@"开启「%@」后，「%@」将自动关闭。\n确定要关闭「%@」吗？"];
-    r2 = [DAIInsDialogAction actionWithTitle:@"确定关闭" style:0 handler:&local_0x40];
-    r3 = [DAIInsDialogAction actionWithTitle:@"取消" style:3 handler:&local_0x18];
-    r4 = [NSArray arrayWithObjects:&local_0x68 count:2];
-    r5 = [DAITheme presentInsActionsDialogFromViewController:*0x891058 symbolName:@"exclamationmark.triangle" title:@"功能冲突确认" message:r1 actions:r4];
+    if (!(*DYVal(0x891058))) goto label_0x4c3d20;
+    r1 = DYMsg(objc_getClass("NSString"), @selector(stringWithFormat:), @"开启「%@」后，「%@」将自动关闭。\n确定要关闭「%@」吗？");
+    r2 = DYMsg(objc_getClass("DAIInsDialogAction"), @selector(actionWithTitle:style:handler:), @"确定关闭", 0, &local_0x40);
+    r3 = DYMsg(objc_getClass("DAIInsDialogAction"), @selector(actionWithTitle:style:handler:), @"取消", 3, &local_0x18);
+    r4 = DYMsg(objc_getClass("NSArray"), @selector(arrayWithObjects:count:), &local_0x68, 2);
+    r5 = DYMsg(objc_getClass("DAITheme"), @selector(presentInsActionsDialogFromViewController:symbolName:title:message:actions:), (*DYVal(0x891058)), @"exclamationmark.triangle", @"功能冲突确认", r1, r4);
     goto label_0x4c3d24;
-    return (arg2[0x10])(arg2, arg1, *0x891058, @"exclamationmark.triangle");
-    if ((*stack_chk_guard) != arg2[0x10]) goto label_0x4c3d48;
+    return (arg2[0x10])(arg2, arg1, (*DYVal(0x891058)), @"exclamationmark.triangle");
+    if (stack_chk_guard != arg2[0x10]) goto label_0x4c3d48;
     return 0;
 
 label_0x4c3d48: ;
@@ -79,12 +79,12 @@ DYVal hook_or_fn_0x4c3d6c(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal local_0x28, local_0x90, local_0x98;
     DYVal v7;
     r1 = hook_or_fn_0x4c010c(arg0, arg1, 26, @"slider");
-    r2 = (&local_0x98[0x10])(&local_0x98, arg1, 26, @"slider");
-    r3 = [NSString stringWithFormat:@"%ld%@"];
-    r4 = [(id)r1 setDetail:r3];
+    r2 = (DYVal(&local_0x98[0x10]))(&local_0x98, arg1, 26, @"slider");
+    r3 = DYMsg(objc_getClass("NSString"), @selector(stringWithFormat:), @"%ld%@");
+    r4 = DYMsg(r1, @selector(setDetail:), r3);
     *&local_0x90 = /* weak */ r1;
-    r5 = [(id)v7 copy];
-    r6 = [(id)r1 setCellTappedBlock:&local_0x28];
+    r5 = DYMsg(v7, @selector(copy));
+    r6 = DYMsg(r1, @selector(setCellTappedBlock:), &local_0x28);
     return r1;
     goto label_0x4c3f1c;
     r7 = __Unwind_Resume((&local_0x28 + 0x48), &local_0x90, &local_0x28, @"slider");
@@ -97,30 +97,30 @@ label_0x4c3f1c: ;
 DYVal hook_or_fn_0x4c3f24(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3;
     DYVal v0, v8, v9;
-    r1 = NSUserDefaults.standardUserDefaults;
-    r2 = [(id)r1 objectForKey:arg0[0x20]];
+    r1 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r2 = DYMsg(r1, @selector(objectForKey:), arg0[0x20]);
     if (!r2) goto label_0x4c3f68;
-    r3 = [(id)r2 integerValue];
+    r3 = DYMsg(r2, @selector(integerValue));
     goto label_0x4c3f6c;
 
 label_0x4c3f68: ;
 
 label_0x4c3f6c: ;
-    return ((v8 < ((v9 > v0) ? v9 : v0)) ? v8 : ((v9 > v0) ? v9 : v0));
+    return ((v8 < ((v9 > v0) ? DYVal(v9 ) : DYVal(v0))) ? v8 : ((v9 > v0) ? DYVal(v9 ) : DYVal(v0)));
 }
 
 // [0x4c3f90..0x4c4100] // Refs: DISettingsSliderSheet
 DYVal hook_or_fn_0x4c3f90(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4, r5;
     DYVal v0, v24, v27, v30, v9;
-    if (!*0x891058) goto label_0x4c40dc;
+    if (!(*DYVal(0x891058))) goto label_0x4c40dc;
     if (!*(arg0 + 0x48)) goto label_0x4c40dc;
-    r1 = [(id)*(arg0 + 0x48) isEnable];
+    r1 = DYMsg(*(arg0 + 0x48), @selector(isEnable));
     if (!r1) goto label_0x4c40dc;
     r2 = (arg0[0x38][0x10])(arg0[0x38], v30, arg2, arg3);
-    r3 = [arg0[0x40] initWithTitle:arg2 min:r1 max:v24 defaultVal:arg0[0x60] current:r2 unit:v27 onLiveChange:&hook_or_fn_0x4c4184 onDone:v9];
-    r4 = [*0x891058 presentViewController:r3 animated:0 completion:0];
-    return *0x891058;
+    r3 = DYMsg(arg0[0x40], @selector(initWithTitle:min:max:defaultVal:current:unit:onLiveChange:onDone:), arg2, r1, v24, arg0[0x60], r2, v27, &hook_or_fn_0x4c4184, v9);
+    r4 = DYMsg((*DYVal(0x891058)), @selector(presentViewController:animated:completion:), r3, 0, 0);
+    return (*DYVal(0x891058));
     goto label_0x4c40ec;
 
 label_0x4c40ec: ;
@@ -134,10 +134,10 @@ label_0x4c40dc: ;
 DYVal hook_or_fn_0x4c4100(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4;
     DYVal v0;
-    r1 = NSUserDefaults.standardUserDefaults;
-    r2 = [(id)r1 setInteger:arg1 forKey:arg0[0x20]];
-    r3 = [NSString stringWithFormat:@"%ld%@"];
-    r4 = [(id)*(arg0 + 0x38) setDetail:r3];
+    r1 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r2 = DYMsg(r1, @selector(setInteger:forKey:), arg1, arg0[0x20]);
+    r3 = DYMsg(objc_getClass("NSString"), @selector(stringWithFormat:), @"%ld%@");
+    r4 = DYMsg(*(arg0 + 0x38), @selector(setDetail:), r3);
     if (!arg0[0x30]) goto label_0x4c417c;
     return (arg0[0x30][0x10])(arg0[0x30], arg1, arg0[0x30][0x10], arg0[0x20]);
 
@@ -149,10 +149,10 @@ label_0x4c417c: ;
 DYVal hook_or_fn_0x4c4184(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4, r5;
     DYVal v0;
-    r1 = NSUserDefaults.standardUserDefaults;
-    r2 = [(id)r1 setInteger:arg1 forKey:arg0[0x20]];
-    r3 = [NSString stringWithFormat:@"%ld%@"];
-    r4 = [(id)*(arg0 + 0x38) setDetail:r3];
+    r1 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r2 = DYMsg(r1, @selector(setInteger:forKey:), arg1, arg0[0x20]);
+    r3 = DYMsg(objc_getClass("NSString"), @selector(stringWithFormat:), @"%ld%@");
+    r4 = DYMsg(*(arg0 + 0x38), @selector(setDetail:), r3);
     r5 = hook_or_fn_0x4b5278(r3, arg1, r3, arg0[0x20]);
     if (!arg0[0x30]) goto label_0x4c4204;
     return (arg0[0x30][0x10])(arg0[0x30], arg1, arg0[0x30][0x10], arg0[0x20]);
@@ -176,26 +176,26 @@ DYVal hook_or_fn_0x4c4244(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4, r5, r6, r7, r8, r9, r10, r11, r12, r13, r14, r15, r16;
     DYVal local_0x58, local_0x8;
     DYVal v29;
-    r1 = [(id)arg0 stringByAppendingString:@".DISeg"];
-    r2 = NSUserDefaults.standardUserDefaults;
-    r3 = [(id)r2 boolForKey:arg0];
+    r1 = DYMsg(arg0, @selector(stringByAppendingString:), @".DISeg");
+    r2 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r3 = DYMsg(r2, @selector(boolForKey:), arg0);
     if (!r3) goto label_0x4c42b4;
-    r4 = [(id)r2 boolForKey:arg1];
+    r4 = DYMsg(r2, @selector(boolForKey:), arg1);
     goto label_0x4c42b8;
 
 label_0x4c42b4: ;
-    r5 = [(id)r2 setInteger:0 forKey:r1];
+    r5 = DYMsg(r2, @selector(setInteger:forKey:), 0, r1);
     r6 = hook_or_fn_0x4c010c(arg0, arg2, 26, @"choice");
-    r7 = [@[@"关", @"标准", @"清透"] objectAtIndexedSubscript:0];
-    r8 = [(id)r6 setDetail:r7];
+    r7 = DYMsg(@[@"关", @"标准", @"清透"], @selector(objectAtIndexedSubscript:), 0);
+    r8 = DYMsg(r6, @selector(setDetail:), r7);
     *(v29 - 0x70) = /* weak */ r6;
-    r9 = [(id)arg3 copy];
-    r10 = [DIInlineChoiceMeta new];
-    r11 = [(id)r10 setKey:r1];
-    r12 = [(id)r10 setOptions:@[@"关", @"标准", @"清透"]];
-    r13 = [(id)r10 setSelectIndex:&local_0x58];
-    r14 = DY_SDK_CALL(objc_setAssociatedObject, r6, 0x88bf4c, r10, 1);
-    r15 = [(id)r6 setCellTappedBlock:&local_0x8];
+    r9 = DYMsg(arg3, @selector(copy));
+    r10 = DYMsg(objc_getClass("DIInlineChoiceMeta"), @selector(new));
+    r11 = DYMsg(r10, @selector(setKey:), r1);
+    r12 = DYMsg(r10, @selector(setOptions:), @[@"关", @"标准", @"清透"]);
+    r13 = DYMsg(r10, @selector(setSelectIndex:), &local_0x58);
+    r14 = DYCallSDK(objc_setAssociatedObject, r6, 0x88bf4c, r10, 1);
+    r15 = DYMsg(r6, @selector(setCellTappedBlock:), &local_0x8);
     return r6;
     goto label_0x4c44a0;
     goto label_0x4c44a8;
@@ -212,15 +212,15 @@ label_0x4c44a8: ;
 DYVal hook_or_fn_0x4c44b0(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4, r5, r6, r7;
     DYVal v0, v1;
-    if (arg1 ls 2) goto label_0x4c44bc;
+    if (arg1 <= 2) goto label_0x4c44bc;
     return arg0;
 
 label_0x4c44bc: ;
-    r1 = [v0[0x20] setBool:(v1 != 0) forKey:v0[0x28]];
-    r2 = [v0[0x20] setBool:(v1 == 2) forKey:v0[0x30]];
-    r3 = [v0[0x20] setInteger:v1 forKey:v0[0x38]];
-    r4 = [v0[0x40] objectAtIndexedSubscript:v1];
-    r5 = [(id)*(v0 + 0x50) setDetail:r4];
+    r1 = DYMsg(v0[0x20], @selector(setBool:forKey:), (v1 != 0), v0[0x28]);
+    r2 = DYMsg(v0[0x20], @selector(setBool:forKey:), (v1 == 2), v0[0x30]);
+    r3 = DYMsg(v0[0x20], @selector(setInteger:forKey:), v1, v0[0x38]);
+    r4 = DYMsg(v0[0x40], @selector(objectAtIndexedSubscript:), v1);
+    r5 = DYMsg(*(v0 + 0x50), @selector(setDetail:), r4);
     r6 = hook_or_fn_0x4b5278(r4, r4, v0[0x38]);
     if (!v0[0x48]) goto label_0x4c4520;
     return (v0[0x48][0x10])(v0[0x48], r4, v0[0x38]);
@@ -235,21 +235,21 @@ label_0x4c4520: ;
 DYVal hook_or_fn_0x4c4534(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4, r5;
     DYVal v2, v5;
-    if (!*0x891058) goto label_0x4c45c4;
+    if (!(*DYVal(0x891058))) goto label_0x4c45c4;
     if (!*(arg0 + 0x48)) goto label_0x4c45c4;
-    r1 = [(id)*(arg0 + 0x48) isEnable];
+    r1 = DYMsg(*(arg0 + 0x48), @selector(isEnable));
     if (!r1) goto label_0x4c45c4;
-    r2 = [(id)*(arg0 + 0x48) boolForKey:arg2];
+    r2 = DYMsg(*(arg0 + 0x48), @selector(boolForKey:), arg2);
     if (!r2) goto label_0x4c459c;
-    r3 = [arg0[0x20] boolForKey:arg0[0x30]];
+    r3 = DYMsg(arg0[0x20], @selector(boolForKey:), arg0[0x30]);
     goto label_0x4c45a0;
 
 label_0x4c459c: ;
-    r4 = [[DISettingsChoiceSheet alloc] initWithTitle:v2 options:@[@"关闭", @"标准液态", @"清透液态"] selectedIndex:0 onPick:v5];
-    r5 = [*0x891058 presentViewController:r4 animated:0 completion:0];
+    r4 = DYMsg(DYMsg(objc_getClass("DISettingsChoiceSheet"), @selector(alloc)), @selector(initWithTitle:options:selectedIndex:onPick:), v2, @[@"关闭", @"标准液态", @"清透液态"], 0, v5);
+    r5 = DYMsg((*DYVal(0x891058)), @selector(presentViewController:animated:completion:), r4, 0, 0);
 
 label_0x4c45c4: ;
-    return *0x891058;
+    return (*DYVal(0x891058));
 
 label_0x4c45a0: ;
     return (DYVal)DYVal();
@@ -259,16 +259,16 @@ label_0x4c45a0: ;
 DYVal hook_or_fn_0x4c45d0(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1;
     r1 = __Block_object_assign((arg0 + 0x48), arg1[0x48], 7, arg3);
-    return DY_SDK_CALL(objc_copyWeak, (arg0 + 0x50), (arg1 + 0x50), 7, arg3);
+    return DYCallSDK(objc_copyWeak, (arg0 + 0x50), (arg1 + 0x50), 7, arg3);
 }
 
 // [0x4c4600..0x4c4658]
 DYVal hook_or_fn_0x4c4600(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3;
     DYVal v0;
-    r1 = [arg0[0x20] boolForKey:arg0[0x28]];
+    r1 = DYMsg(arg0[0x20], @selector(boolForKey:), arg0[0x28]);
     if (!r1) goto label_0x4c4630;
-    r2 = [arg0[0x20] boolForKey:arg0[0x30]];
+    r2 = DYMsg(arg0[0x20], @selector(boolForKey:), arg0[0x30]);
     if (!(r2 & 1)) goto label_0x4c4638;
     goto label_0x4c4650;
 
@@ -276,7 +276,7 @@ label_0x4c4630: ;
     goto label_0x4c4650;
 
 label_0x4c4638: ;
-    r3 = [arg0[0x20] boolForKey:arg0[0x38]];
+    r3 = DYMsg(arg0[0x20], @selector(boolForKey:), arg0[0x38]);
 
 label_0x4c4650: ;
     return v0;
@@ -286,16 +286,16 @@ label_0x4c4650: ;
 DYVal hook_or_fn_0x4c4658(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4, r5, r6, r7, r8;
     DYVal v0, v1;
-    if (arg1 ls 3) goto label_0x4c4664;
+    if (arg1 <= 3) goto label_0x4c4664;
     return arg0;
 
 label_0x4c4664: ;
-    r1 = [v0[0x20] setBool:(v1 != 0) forKey:v0[0x28]];
-    r2 = [v0[0x20] setBool:(v1 == 2) forKey:v0[0x30]];
-    r3 = [v0[0x20] setBool:(v1 == 3) forKey:v0[0x38]];
-    r4 = [v0[0x20] synchronize];
-    r5 = [v0[0x40] objectAtIndexedSubscript:v1];
-    r6 = [(id)*(v0 + 0x50) setDetail:r5];
+    r1 = DYMsg(v0[0x20], @selector(setBool:forKey:), (v1 != 0), v0[0x28]);
+    r2 = DYMsg(v0[0x20], @selector(setBool:forKey:), (v1 == 2), v0[0x30]);
+    r3 = DYMsg(v0[0x20], @selector(setBool:forKey:), (v1 == 3), v0[0x38]);
+    r4 = DYMsg(v0[0x20], @selector(synchronize));
+    r5 = DYMsg(v0[0x40], @selector(objectAtIndexedSubscript:), v1);
+    r6 = DYMsg(*(v0 + 0x50), @selector(setDetail:), r5);
     r7 = hook_or_fn_0x4b5278(r5, r5, v0[0x38]);
     if (!v0[0x48]) goto label_0x4c46d4;
     return (v0[0x48][0x10])(v0[0x48], r5, v0[0x38]);
@@ -309,29 +309,29 @@ label_0x4c46d4: ;
 // [0x4c46e8..0x4c476c] // Refs: DISettingsChoiceSheet
 DYVal hook_or_fn_0x4c46e8(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4;
-    if (!*0x891058) goto label_0x4c4760;
+    if (!(*DYVal(0x891058))) goto label_0x4c4760;
     if (!*(arg0 + 0x40)) goto label_0x4c4760;
-    r1 = [(id)*(arg0 + 0x40) isEnable];
+    r1 = DYMsg(*(arg0 + 0x40), @selector(isEnable));
     if (!r1) goto label_0x4c4760;
     r2 = (arg0[0x30][0x10])(arg0[0x30], arg1, arg2, arg3);
-    r3 = [[DISettingsChoiceSheet alloc] initWithTitle:*(arg0 + 0x40) options:r1 selectedIndex:r2 onPick:arg0[0x38]];
-    r4 = [*0x891058 presentViewController:r3 animated:0 completion:0];
+    r3 = DYMsg(DYMsg(objc_getClass("DISettingsChoiceSheet"), @selector(alloc)), @selector(initWithTitle:options:selectedIndex:onPick:), *(arg0 + 0x40), r1, r2, arg0[0x38]);
+    r4 = DYMsg((*DYVal(0x891058)), @selector(presentViewController:animated:completion:), r3, 0, 0);
 
 label_0x4c4760: ;
-    return *0x891058;
+    return (*DYVal(0x891058));
 }
 
 // [0x4c476c..0x4c4874] // Keys: DYInsDanmakuFixedColor | Refs: NSUserDefaults
 DYVal hook_or_fn_0x4c476c(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4, r5, r6, r7;
     DYVal local_0x0, local_0x38;
-    r1 = NSUserDefaults.standardUserDefaults;
-    r2 = [(id)r1 stringForKey:@"DYInsDanmakuFixedColor"];
+    r1 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r2 = DYMsg(r1, @selector(stringForKey:), @"DYInsDanmakuFixedColor");
     r3 = hook_or_fn_0x4c010c(@"DYInsDanmakuFixedColor", arg0, 26, @"action");
-    r4 = [(id)r2 length];
-    r5 = [(id)r3 setDetail:((r4 == 0) ? @"默认" : r2)];
+    r4 = DYMsg(r2, @selector(length));
+    r5 = DYMsg(r3, @selector(setDetail:), ((r4 == 0) ? DYVal(@"默认" ) : DYVal(r2)));
     *&local_0x38 = /* weak */ r3;
-    r6 = [(id)r3 setCellTappedBlock:&local_0x0];
+    r6 = DYMsg(r3, @selector(setCellTappedBlock:), &local_0x0);
     return r3;
     r7 = __Unwind_Resume(r3, &local_0x38, &local_0x0, @"action");
     return (DYVal)DYVal();
@@ -342,33 +342,33 @@ DYVal hook_or_fn_0x4c4874(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4, r5, r6, r7, r8, r9, r10, r11, r12, r13, r14, r15;
     DYVal local_0x0;
     DYVal v30;
-    if (!*0x891058) goto label_0x4c49c0;
+    if (!(*DYVal(0x891058))) goto label_0x4c49c0;
     if (!*(arg0 + 0x30)) goto label_0x4c49c0;
-    r1 = [(id)*(arg0 + 0x30) isEnable];
+    r1 = DYMsg(*(arg0 + 0x30), @selector(isEnable));
     if (!r1) goto label_0x4c49c0;
-    r2 = [UIColorPickerViewController new];
-    r3 = [(id)r2 setTitle:arg0[0x20]];
-    r4 = [(id)r2 setSupportsAlpha:0];
-    r5 = NSUserDefaults.standardUserDefaults;
-    r6 = [(id)r5 stringForKey:arg0[0x28]];
+    r2 = DYMsg(objc_getClass("UIColorPickerViewController"), @selector(new));
+    r3 = DYMsg(r2, @selector(setTitle:), arg0[0x20]);
+    r4 = DYMsg(r2, @selector(setSupportsAlpha:), 0);
+    r5 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r6 = DYMsg(r5, @selector(stringForKey:), arg0[0x28]);
     r7 = hook_or_fn_0x02a614(r6, v30, arg0[0x28], arg3);
     if (!r7) goto label_0x4c4934;
     r8 = hook_or_fn_0x02aaf4(r6, v30, arg0[0x28], arg3);
     if (!r8) goto label_0x4c4938;
-    r9 = [(id)r2 setSelectedColor:r8];
+    r9 = DYMsg(r2, @selector(setSelectedColor:), r8);
     goto label_0x4c4938;
 
 label_0x4c4934: ;
 
 label_0x4c4938: ;
-    r10 = [DIColorPickerRelay new];
-    r11 = [(id)r10 setOnPick:&local_0x0];
-    r12 = DY_SDK_CALL(objc_setAssociatedObject, r2, "di_color_relay", r10, 1);
-    r13 = [(id)r2 setDelegate:r10];
-    r14 = [*0x891058 presentViewController:r2 animated:1 completion:0];
-    return *0x891058;
+    r10 = DYMsg(objc_getClass("DIColorPickerRelay"), @selector(new));
+    r11 = DYMsg(r10, @selector(setOnPick:), &local_0x0);
+    r12 = DYCallSDK(objc_setAssociatedObject, r2, "di_color_relay", r10, 1);
+    r13 = DYMsg(r2, @selector(setDelegate:), r10);
+    r14 = DYMsg((*DYVal(0x891058)), @selector(presentViewController:animated:completion:), r2, 1, 0);
+    return (*DYVal(0x891058));
     goto label_0x4c49d0;
-    r15 = __Unwind_Resume(*0x891058, "di_color_relay", r2, 1);
+    r15 = __Unwind_Resume((*DYVal(0x891058)), "di_color_relay", r2, 1);
 
 label_0x4c49c0: ;
 label_0x4c49d0: ;
@@ -381,17 +381,17 @@ DYVal hook_or_fn_0x4c49d8(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal local_0x18, local_0x20, local_0x28, local_0x30;
     DYVal v29;
     if (!arg1) goto label_0x4c4a7c;
-    r1 = [(id)arg1 getRed:(v29 - 0x28) green:&local_0x30 blue:&local_0x28 alpha:&local_0x20];
+    r1 = DYMsg(arg1, @selector(getRed:green:blue:alpha:), (v29 - 0x28), &local_0x30, &local_0x28, &local_0x20);
     if ((r1 & 1)) goto label_0x4c4a28;
-    r2 = [(id)arg1 getWhite:&local_0x18 alpha:&local_0x20];
+    r2 = DYMsg(arg1, @selector(getWhite:alpha:), &local_0x18, &local_0x20);
     if (!r2) goto label_0x4c4a28;
-    r3 = [NSString stringWithFormat:@"#%02X%02X%02X"];
+    r3 = DYMsg(objc_getClass("NSString"), @selector(stringWithFormat:), @"#%02X%02X%02X");
     goto label_0x4c4a84;
 
 label_0x4c4a7c: ;
-    r4 = NSUserDefaults.standardUserDefaults;
-    r5 = [(id)r4 setObject:@"#FFFFFF" forKey:arg0[0x20]];
-    r6 = [(id)*(arg0 + 0x28) setDetail:@"#FFFFFF"];
+    r4 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r5 = DYMsg(r4, @selector(setObject:forKey:), @"#FFFFFF", arg0[0x20]);
+    r6 = DYMsg(*(arg0 + 0x28), @selector(setDetail:), @"#FFFFFF");
     r7 = hook_or_fn_0x4b5278(*(arg0 + 0x28), @"#FFFFFF", arg0[0x20]);
     r8 = hook_or_fn_0x4c2d84(*(arg0 + 0x28), @"#FFFFFF", arg0[0x20]);
     return arg1;
@@ -405,26 +405,26 @@ label_0x4c4a84: ;
 DYVal hook_or_fn_0x4c4ad0(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4, r5, r6, r7, r8, r9, r10, r11, r12, r13, r14, r15, r16;
     DYVal local_0x30, local_0x70, local_0x8, local_0x98, local_0xc0;
-    if (!*0x891058) goto label_0x4c4d5c;
+    if (!(*DYVal(0x891058))) goto label_0x4c4d5c;
     if (!*(arg0 + 0x30)) goto label_0x4c4d5c;
-    r1 = [(id)*(arg0 + 0x30) isEnable];
+    r1 = DYMsg(*(arg0 + 0x30), @selector(isEnable));
     if (!r1) goto label_0x4c4d5c;
-    r2 = [NSMutableArray array];
-    r3 = [DAIInsDialogAction actionWithTitle:@"Ins 落日粉紫（#FF3040,#833AB4）" style:1 handler:&local_0xc0];
-    r4 = [(id)r2 addObject:r3];
-    r5 = [DAIInsDialogAction actionWithTitle:@"极光蓝青（#455EFF,#00D2FF）" style:1 handler:&local_0x98];
-    r6 = [(id)r2 addObject:r5];
-    r7 = [DAIInsDialogAction actionWithTitle:@"暖阳琥珀（#FF9F0A,#FF375F）" style:1 handler:&local_0x70];
-    r8 = [(id)r2 addObject:r7];
-    r9 = [DAIInsDialogAction actionWithTitle:@"自定义色值输入…" style:0 handler:&local_0x30];
-    r10 = [(id)r2 addObject:r9];
-    r11 = [DAIInsDialogAction actionWithTitle:@"恢复默认" style:2 handler:&local_0x8];
-    r12 = [(id)r2 addObject:r11];
-    r13 = [DAIInsDialogAction actionWithTitle:@"取消" style:3 handler:0];
-    r14 = [(id)r2 addObject:r13];
-    r15 = [DAITheme presentInsActionsDialogFromViewController:*0x891058 symbolName:@"sparkles" title:arg0[0x28] message:@"选择预设或输入多色渐变" actions:r2];
-    return *0x891058;
-    r16 = __Unwind_Resume(*0x891058, (arg0 + 0x30), *0x891058, @"sparkles");
+    r2 = DYMsg(objc_getClass("NSMutableArray"), @selector(array));
+    r3 = DYMsg(objc_getClass("DAIInsDialogAction"), @selector(actionWithTitle:style:handler:), @"Ins 落日粉紫（#FF3040,#833AB4）", 1, &local_0xc0);
+    r4 = DYMsg(r2, @selector(addObject:), r3);
+    r5 = DYMsg(objc_getClass("DAIInsDialogAction"), @selector(actionWithTitle:style:handler:), @"极光蓝青（#455EFF,#00D2FF）", 1, &local_0x98);
+    r6 = DYMsg(r2, @selector(addObject:), r5);
+    r7 = DYMsg(objc_getClass("DAIInsDialogAction"), @selector(actionWithTitle:style:handler:), @"暖阳琥珀（#FF9F0A,#FF375F）", 1, &local_0x70);
+    r8 = DYMsg(r2, @selector(addObject:), r7);
+    r9 = DYMsg(objc_getClass("DAIInsDialogAction"), @selector(actionWithTitle:style:handler:), @"自定义色值输入…", 0, &local_0x30);
+    r10 = DYMsg(r2, @selector(addObject:), r9);
+    r11 = DYMsg(objc_getClass("DAIInsDialogAction"), @selector(actionWithTitle:style:handler:), @"恢复默认", 2, &local_0x8);
+    r12 = DYMsg(r2, @selector(addObject:), r11);
+    r13 = DYMsg(objc_getClass("DAIInsDialogAction"), @selector(actionWithTitle:style:handler:), @"取消", 3, 0);
+    r14 = DYMsg(r2, @selector(addObject:), r13);
+    r15 = DYMsg(objc_getClass("DAITheme"), @selector(presentInsActionsDialogFromViewController:symbolName:title:message:actions:), (*DYVal(0x891058)), @"sparkles", arg0[0x28], @"选择预设或输入多色渐变", r2);
+    return (*DYVal(0x891058));
+    r16 = __Unwind_Resume((*DYVal(0x891058)), (arg0 + 0x30), (*DYVal(0x891058)), @"sparkles");
 
 label_0x4c4d5c: ;
     return (DYVal)DYVal();
@@ -433,16 +433,16 @@ label_0x4c4d5c: ;
 // [0x4c4d70..0x4c4df0] // Refs: NSUserDefaults
 DYVal hook_or_fn_0x4c4d70(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4, r5, r6, r7, r8;
-    r1 = [(id)arg1 length];
-    r2 = NSUserDefaults.standardUserDefaults;
+    r1 = DYMsg(arg1, @selector(length));
+    r2 = objc_getClass("NSUserDefaults").standardUserDefaults;
     if (!r1) goto label_0x4c4dac;
-    r3 = [(id)r2 setObject:arg1 forKey:arg0[0x20]];
+    r3 = DYMsg(r2, @selector(setObject:forKey:), arg1, arg0[0x20]);
     goto label_0x4c4db0;
-    r4 = [(id)r3 removeObjectForKey:arg0[0x20]];
-    r5 = [(id)arg1 length];
-    r6 = [(id)*(arg0 + 0x28) setDetail:((r5 == 0) ? @"默认渐变" : arg1)];
-    r7 = hook_or_fn_0x4b5278(*(arg0 + 0x28), arg1, ((r5 == 0) ? @"默认渐变" : arg1), arg0[0x20]);
-    r8 = hook_or_fn_0x4c2d84(*(arg0 + 0x28), arg1, ((r5 == 0) ? @"默认渐变" : arg1), arg0[0x20]);
+    r4 = DYMsg(r3, @selector(removeObjectForKey:), arg0[0x20]);
+    r5 = DYMsg(arg1, @selector(length));
+    r6 = DYMsg(*(arg0 + 0x28), @selector(setDetail:), ((r5 == 0) ? DYVal(@"默认渐变" ) : DYVal(arg1)));
+    r7 = hook_or_fn_0x4b5278(*(arg0 + 0x28), arg1, ((r5 == 0) ? DYVal(@"默认渐变" ) : DYVal(arg1)), arg0[0x20]);
+    r8 = hook_or_fn_0x4c2d84(*(arg0 + 0x28), arg1, ((r5 == 0) ? DYVal(@"默认渐变" ) : DYVal(arg1)), arg0[0x20]);
     return arg1;
 
 label_0x4c4dac: ;
@@ -469,14 +469,14 @@ DYVal hook_or_fn_0x4c4e18(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
 DYVal hook_or_fn_0x4c4e2c(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4, r5, r6, r7, r8;
     DYVal local_0x0, local_0x30, local_0x38;
-    r1 = [UIAlertController alertControllerWithTitle:arg0[0x20] message:@"逗号分隔多个色值，如 #FF3040,#455EFF" preferredStyle:1];
-    r2 = [(id)r1 addTextFieldWithConfigurationHandler:&local_0x38];
+    r1 = DYMsg(objc_getClass("UIAlertController"), @selector(alertControllerWithTitle:message:preferredStyle:), arg0[0x20], @"逗号分隔多个色值，如 #FF3040,#455EFF", 1);
+    r2 = DYMsg(r1, @selector(addTextFieldWithConfigurationHandler:), &local_0x38);
     *&local_0x30 = /* weak */ r1;
-    r3 = [UIAlertAction actionWithTitle:@"取消" style:1 handler:0];
-    r4 = [(id)r1 addAction:r3];
-    r5 = [UIAlertAction actionWithTitle:@"保存" style:0 handler:&local_0x0];
-    r6 = [(id)r1 addAction:r5];
-    r7 = [arg0[0x30] presentViewController:r1 animated:1 completion:0];
+    r3 = DYMsg(objc_getClass("UIAlertAction"), @selector(actionWithTitle:style:handler:), @"取消", 1, 0);
+    r4 = DYMsg(r1, @selector(addAction:), r3);
+    r5 = DYMsg(objc_getClass("UIAlertAction"), @selector(actionWithTitle:style:handler:), @"保存", 0, &local_0x0);
+    r6 = DYMsg(r1, @selector(addAction:), r5);
+    r7 = DYMsg(arg0[0x30], @selector(presentViewController:animated:completion:), r1, 1, 0);
     return r1;
     goto label_0x4c4f38;
     goto label_0x4c4f44;
@@ -495,21 +495,21 @@ DYVal hook_or_fn_0x4c4f4c(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
 // [0x4c4f54..0x4c4fbc] // Refs: NSUserDefaults
 DYVal hook_or_fn_0x4c4f54(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4;
-    r1 = NSUserDefaults.standardUserDefaults;
-    r2 = [(id)r1 stringForKey:arg0[0x20]];
-    r3 = [(id)arg1 setText:r2];
-    r4 = [(id)arg1 setPlaceholder:@"#FF3040,#455EFF"];
+    r1 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r2 = DYMsg(r1, @selector(stringForKey:), arg0[0x20]);
+    r3 = DYMsg(arg1, @selector(setText:), r2);
+    r4 = DYMsg(arg1, @selector(setPlaceholder:), @"#FF3040,#455EFF");
     return arg1;
 }
 
 // [0x4c4fbc..0x4c5054] // Refs: NSCharacterSet
 DYVal hook_or_fn_0x4c4fbc(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4, r5;
-    r1 = [(id)*(arg0 + 0x28) textFields];
-    r2 = [(id)r1 firstObject];
-    r3 = [(id)r2 text];
-    r4 = [NSCharacterSet whitespaceAndNewlineCharacterSet];
-    r5 = [(id)r3 stringByTrimmingCharactersInSet:r4];
+    r1 = DYMsg(*(arg0 + 0x28), @selector(textFields));
+    r2 = DYMsg(r1, @selector(firstObject));
+    r3 = DYMsg(r2, @selector(text));
+    r4 = DYMsg(objc_getClass("NSCharacterSet"), @selector(whitespaceAndNewlineCharacterSet));
+    r5 = DYMsg(r3, @selector(stringByTrimmingCharactersInSet:), r4);
     return (arg0[0x20][0x10])(arg0[0x20], r5, r4, arg3);
     return r5;
 }
@@ -519,39 +519,39 @@ DYVal hook_or_fn_0x4c5054(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4, r5, r6, r7, r8, r9, r10, r11, r12, r13, r14;
     DYVal local_0x20, local_0x60, local_0xa0;
     DYVal stack_chk_guard, v29, v8;
-    r1 = [(id)arg0 navigationController];
+    r1 = DYMsg(arg0, @selector(navigationController));
     if (!r1) goto label_0x4c51ac;
-    r2 = [(id)arg3 count];
+    r2 = DYMsg(arg3, @selector(count));
     if (!r2) goto label_0x4c51ac;
-    r3 = [(id)arg3 countByEnumeratingWithState:&local_0x60 objects:(v29 - 0xe0) count:16];
+    r3 = DYMsg(arg3, @selector(countByEnumeratingWithState:objects:count:), &local_0x60, (v29 - 0xe0), 16);
     if (!r3) goto label_0x4c516c;
 
 label_0x4c50d8: ;
-    if ((*v8) == (*(*stack_chk_guard))) goto label_0x4c50e8;
-    r4 = DY_SDK_CALL(objc_enumerationMutation, arg3);
-    r5 = [(*v8)[0] itemArray];
-    r6 = [(id)r5 countByEnumeratingWithState:&local_0x20 objects:&local_0xa0 count:16];
+    if ((*DYVal(v8)) == (*stack_chk_guard)) goto label_0x4c50e8;
+    r4 = DYCallSDK(objc_enumerationMutation, arg3);
+    r5 = DYMsg((*DYVal(v8))[0], @selector(itemArray));
+    r6 = DYMsg(r5, @selector(countByEnumeratingWithState:objects:count:), &local_0x20, &local_0xa0, 16);
     if (!r6) goto label_0x4c5150;
 
 label_0x4c5110: ;
-    if ((*v8) == (*(*v8))) goto label_0x4c5120;
-    r7 = DY_SDK_CALL(objc_enumerationMutation, r5);
+    if ((*DYVal(v8)) == (*(*DYVal(v8)))) goto label_0x4c5120;
+    r7 = DYCallSDK(objc_enumerationMutation, r5);
 
 label_0x4c5120: ;
-    r8 = [v8[0] setColorStyle:2];
-    r9 = DY_SDK_CALL(objc_setAssociatedObject, v8[0], 0x88bf52, kCFBooleanTrue, 1);
+    r8 = DYMsg(v8[0], @selector(setColorStyle:), 2);
+    r9 = DYCallSDK(objc_setAssociatedObject, v8[0], 0x88bf52, kCFBooleanTrue, 1);
     if ((0 + 1) < r6) goto label_0x4c5114;
-    r10 = [(id)r5 countByEnumeratingWithState:&local_0x20 objects:&local_0xa0 count:16];
+    r10 = DYMsg(r5, @selector(countByEnumeratingWithState:objects:count:), &local_0x20, &local_0xa0, 16);
     if (r10) goto label_0x4c5110;
     if ((0 + 1) < r3) goto label_0x4c50dc;
-    r11 = [(id)arg3 countByEnumeratingWithState:&local_0x60 objects:(v29 - 0xe0) count:16];
+    r11 = DYMsg(arg3, @selector(countByEnumeratingWithState:objects:count:), &local_0x60, (v29 - 0xe0), 16);
     if (r11) goto label_0x4c50d8;
 
 label_0x4c516c: ;
-    r12 = [[DISettingsViewController alloc] initWithTitle:(*(*stack_chk_guard)) sections:arg3 note:(0 + 1) isRoot:0];
-    r13 = [(id)arg0 navigationController];
-    r14 = [(id)r13 pushViewController:r12 animated:1];
-    if ((*stack_chk_guard) != DITopDropCustomizeVC) goto label_0x4c51d0;
+    r12 = DYMsg(DYMsg(objc_getClass("DISettingsViewController"), @selector(alloc)), @selector(initWithTitle:sections:note:isRoot:), (*stack_chk_guard), arg3, (0 + 1), 0);
+    r13 = DYMsg(arg0, @selector(navigationController));
+    r14 = DYMsg(r13, @selector(pushViewController:animated:), r12, 1);
+    if (stack_chk_guard != objc_getClass("DITopDropCustomizeVC")) goto label_0x4c51d0;
     return arg0;
 
 label_0x4c51d0: ;
@@ -569,12 +569,12 @@ DYVal hook_or_fn_0x4c51d4(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4;
     DYVal local_0x0;
     DYVal stack_chk_guard;
-    r1 = [(id)arg3 count];
+    r1 = DYMsg(arg3, @selector(count));
     if (!r1) goto label_0x4c524c;
     r2 = hook_or_fn_0x4bf510(arg2, 0, arg3, arg3);
-    r3 = [NSArray arrayWithObjects:&local_0x0 count:1];
+    r3 = DYMsg(objc_getClass("NSArray"), @selector(arrayWithObjects:count:), &local_0x0, 1);
     r4 = hook_or_fn_0x4c5054(arg0, arg1, 0, r3);
-    if ((*stack_chk_guard) != (*stack_chk_guard)) goto label_0x4c526c;
+    if (stack_chk_guard != stack_chk_guard) goto label_0x4c526c;
     return arg0;
 
 label_0x4c526c: ;
@@ -588,26 +588,26 @@ DYVal hook_or_fn_0x4c5270(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4, r5, r6, r7, r8, r9, r10, r11, r12, r13, r14;
     DYVal v30;
     r1 = hook_or_fn_0x4c2434(arg0, v30, arg2, arg3);
-    r2 = [(id)arg0 navigationController];
+    r2 = DYMsg(arg0, @selector(navigationController));
     if (!r2) goto label_0x4c5334;
-    r3 = [(id)arg0 navigationController];
-    r4 = [(id)r3 presentedViewController];
+    r3 = DYMsg(arg0, @selector(navigationController));
+    r4 = DYMsg(r3, @selector(presentedViewController));
     if (r4) goto label_0x4c5328;
-    r5 = [(id)arg0 navigationController];
-    r6 = [UINavigationController class];
-    r7 = DY_SDK_CALL(objc_opt_isKindOfClass, r5, r6, arg2, arg3);
+    r5 = DYMsg(arg0, @selector(navigationController));
+    r6 = DYMsg(objc_getClass("UINavigationController"), @selector(class));
+    r7 = DYCallSDK(objc_opt_isKindOfClass, r5, r6, arg2, arg3);
     if (!(r7 & 1)) goto label_0x4c5328;
-    r8 = [DISettingsViewController class];
-    r9 = DY_SDK_CALL(objc_opt_isKindOfClass, arg0, r8, arg2, arg3);
+    r8 = DYMsg(objc_getClass("DISettingsViewController"), @selector(class));
+    r9 = DYCallSDK(objc_opt_isKindOfClass, arg0, r8, arg2, arg3);
     if (!(r9 & 1)) goto label_0x4c5334;
-    r10 = [(id)arg0 navigationController];
-    r11 = [(id)r10 pushViewController:r1 animated:1];
+    r10 = DYMsg(arg0, @selector(navigationController));
+    r11 = DYMsg(r10, @selector(pushViewController:animated:), r1, 1);
     goto label_0x4c5348;
 
 label_0x4c5334: ;
-    r12 = [[UINavigationController alloc] initWithRootViewController:r1];
-    r13 = [(id)r12 setModalPresentationStyle:1];
-    r14 = [(id)arg0 presentViewController:r12 animated:1 completion:0];
+    r12 = DYMsg(DYMsg(objc_getClass("UINavigationController"), @selector(alloc)), @selector(initWithRootViewController:), r1);
+    r13 = DYMsg(r12, @selector(setModalPresentationStyle:), 1);
+    r14 = DYMsg(arg0, @selector(presentViewController:animated:completion:), r12, 1, 0);
     return arg0;
 
 label_0x4c5328: ;
@@ -619,12 +619,12 @@ label_0x4c5348: ;
 DYVal hook_or_fn_0x4c535c(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4, r5;
     if (!arg0) goto label_0x4c53f8;
-    r1 = [(id)arg0 title];
-    r2 = [(id)arg0 sections];
+    r1 = DYMsg(arg0, @selector(title));
+    r2 = DYMsg(arg0, @selector(sections));
     r3 = hook_or_fn_0x4bfc90(r2, arg1, arg2, arg3);
-    r4 = [[DISettingsViewController alloc] initWithTitle:r1 sections:r3 note:0 isRoot:0];
-    r5 = [(id)r4 setHighlightKey:arg1];
-    *0x891058 = /* weak */ r4;
+    r4 = DYMsg(DYMsg(objc_getClass("DISettingsViewController"), @selector(alloc)), @selector(initWithTitle:sections:note:isRoot:), r1, r3, 0, 0);
+    r5 = DYMsg(r4, @selector(setHighlightKey:), arg1);
+    (*DYVal(0x891058)) = /* weak */ r4;
 
 label_0x4c53f8: ;
     return r4;
@@ -661,10 +661,5 @@ DYVal hook_or_fn_0x4c5404(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     return;
 }
 
-// [0x4c541c..0x4c5438]
-- (void).cxx_destruct {
-    // Compiler-synthesized ARC ivar destructor (.cxx_destruct)
-    return;
-}
 
 @end

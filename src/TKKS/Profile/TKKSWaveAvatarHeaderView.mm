@@ -16,18 +16,18 @@
 DYVal __global_block_invoke_0x18ec54(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4, r5, r6, r7, r8;
     double d0 = 0.0, d8 = 0.0, d9 = 0.0;
-    r1 = [(id)arg1 layer];
-    r2 = [(id)r1 zPosition];
-    r3 = [(id)arg2 layer];
-    r4 = [(id)r3 zPosition];
+    r1 = DYMsg(arg1, @selector(layer));
+    r2 = DYMsg(r1, @selector(zPosition));
+    r3 = DYMsg(arg2, @selector(layer));
+    r4 = DYMsg(r3, @selector(zPosition));
     if (d8 <= d9) goto label_0x18ecb4;
     goto label_0x18ecf0;
 
 label_0x18ecb4: ;
-    r5 = [(id)arg1 layer];
-    r6 = [(id)r5 zPosition];
-    r7 = [(id)arg2 layer];
-    r8 = [(id)r7 zPosition];
+    r5 = DYMsg(arg1, @selector(layer));
+    r6 = DYMsg(r5, @selector(zPosition));
+    r7 = DYMsg(arg2, @selector(layer));
+    r8 = DYMsg(r7, @selector(zPosition));
     return (d8 > d0);
 
 label_0x18ecf0: ;
@@ -44,29 +44,29 @@ label_0x18ecf0: ;
     DYVal r17, r18, r19;
     DYVal v3;
     double d1 = 0.0, d2 = 0.0, d3 = 0.0;
-    r1 = [super initWithFrame:CGRectMake(frame, d1, d2, d3)];
+    r1 = DYMsgSuper(self, class_getSuperclass(objc_getClass("TKKSWaveAvatarHeaderView")), @selector(initWithFrame:), CGRectMake(frame, d1, d2, d3));
     if (!r1) goto label_0x18de4c;
-    r2 = [(id)r1 setClipsToBounds:0];
-    r3 = [UIColor clearColor];
-    r4 = [(id)r1 setBackgroundColor:r3];
-    r5 = [NSMutableArray array];
-    r1->_nodes = r5;
-    r1->_orbitAngle = ((0 | (0xcccd << 0)) | (0x3fdc << 48));
-    r6 = CAShapeLayer.layer;
-    r1->_orbitRingLayer = r6;
-    r7 = [UIColor clearColor];
-    r8 = [(id)r7 CGColor];
-    r9 = [r1->_orbitRingLayer setFillColor:r8];
-    r10 = [UIColor colorWithWhite:r8 alpha:v3];
-    r11 = [(id)r10 CGColor];
-    r12 = [r1->_orbitRingLayer setStrokeColor:r11];
-    r13 = [r1->_orbitRingLayer setLineWidth:r11];
-    r14 = [r1->_orbitRingLayer setZPosition:r11];
-    r15 = [(id)r1 layer];
-    r16 = [(id)r15 addSublayer:r1->_orbitRingLayer];
-    r17 = [[UIPanGestureRecognizer alloc] initWithTarget:r1 action:@selector(handlePan:)];
-    r18 = [(id)r17 setCancelsTouchesInView:0];
-    r19 = [(id)r1 addGestureRecognizer:r17];
+    r2 = DYMsg(r1, @selector(setClipsToBounds:), 0);
+    r3 = DYMsg(objc_getClass("UIColor"), @selector(clearColor));
+    r4 = DYMsg(r1, @selector(setBackgroundColor:), r3);
+    r5 = DYMsg(objc_getClass("NSMutableArray"), @selector(array));
+    ((TKKSWaveAvatarHeaderView *)(id)DYVal(r1))->_nodes = r5;
+    ((TKKSWaveAvatarHeaderView *)(id)DYVal(r1))->_orbitAngle = ((0 | (0xcccd << 0)) | (0x3fdc << 48));
+    r6 = objc_getClass("CAShapeLayer").layer;
+    ((TKKSWaveAvatarHeaderView *)(id)DYVal(r1))->_orbitRingLayer = r6;
+    r7 = DYMsg(objc_getClass("UIColor"), @selector(clearColor));
+    r8 = DYMsg(r7, @selector(CGColor));
+    r9 = DYMsg(((TKKSWaveAvatarHeaderView *)(id)DYVal(r1))->_orbitRingLayer, @selector(setFillColor:), r8);
+    r10 = DYMsg(objc_getClass("UIColor"), @selector(colorWithWhite:alpha:), r8, v3);
+    r11 = DYMsg(r10, @selector(CGColor));
+    r12 = DYMsg(((TKKSWaveAvatarHeaderView *)(id)DYVal(r1))->_orbitRingLayer, @selector(setStrokeColor:), r11);
+    r13 = DYMsg(((TKKSWaveAvatarHeaderView *)(id)DYVal(r1))->_orbitRingLayer, @selector(setLineWidth:), r11);
+    r14 = DYMsg(((TKKSWaveAvatarHeaderView *)(id)DYVal(r1))->_orbitRingLayer, @selector(setZPosition:), r11);
+    r15 = DYMsg(r1, @selector(layer));
+    r16 = DYMsg(r15, @selector(addSublayer:), ((TKKSWaveAvatarHeaderView *)(id)DYVal(r1))->_orbitRingLayer);
+    r17 = DYMsg(DYMsg(objc_getClass("UIPanGestureRecognizer"), @selector(alloc)), @selector(initWithTarget:action:), r1, @selector(handlePan:));
+    r18 = DYMsg(r17, @selector(setCancelsTouchesInView:), 0);
+    r19 = DYMsg(r1, @selector(addGestureRecognizer:), r17);
 
 label_0x18de4c: ;
     return r1;
@@ -78,40 +78,40 @@ label_0x18de4c: ;
     DYVal local_0x10, local_0x58;
     DYVal stack_chk_guard, v3, v8;
     double d0 = 0.0, d12 = 0.0;
-    r1 = [self isHidden];
+    r1 = DYMsg(self, @selector(isHidden));
     if ((r1 & 1)) goto label_0x18df9c;
-    r2 = [self isUserInteractionEnabled];
+    r2 = DYMsg(self, @selector(isUserInteractionEnabled));
     if (!r2) goto label_0x18df9c;
-    r3 = [self alpha];
+    r3 = DYMsg(self, @selector(alpha));
     if (hitTest > 0.01) goto label_0x18df9c;
-    r4 = [self pointInside:hitTest withEvent:withEvent];
+    r4 = DYMsg(self, @selector(pointInside:withEvent:), hitTest, withEvent);
     if (!r4) goto label_0x18df9c;
-    r5 = [self nodes];
-    r6 = [(id)r5 sortedArrayUsingComparator:__global_block_0x18ec54];
-    r7 = [(id)r6 countByEnumeratingWithState:&local_0x10 objects:&local_0x58 count:16];
+    r5 = DYMsg(self, @selector(nodes));
+    r6 = DYMsg(r5, @selector(sortedArrayUsingComparator:), __global_block_0x18ec54);
+    r7 = DYMsg(r6, @selector(countByEnumeratingWithState:objects:count:), &local_0x10, &local_0x58, 16);
     if (!r7) goto label_0x18df68;
 
 label_0x18df0c: ;
-    if ((*v8) == g_data_0x5c0000) goto label_0x18df1c;
-    r8 = DY_SDK_CALL(objc_enumerationMutation, r6);
+    if ((*DYVal(v8)) == g_data_0x5c0000) goto label_0x18df1c;
+    r8 = DYCallSDK(objc_enumerationMutation, r6);
 
 label_0x18df1c: ;
-    r9 = [v8[0] isHidden];
+    r9 = DYMsg(v8[0], @selector(isHidden));
     if ((r9 & 1)) goto label_0x18df50;
-    r10 = [v8[0] alpha];
+    r10 = DYMsg(v8[0], @selector(alpha));
     if (d0 > d12) goto label_0x18df50;
-    r11 = [v8[0] convertPoint:self fromView:v3];
-    r12 = [v8[0] bounds];
-    r13 = DY_SDK_CALL(CGRectContainsPoint, r12, self);
+    r11 = DYMsg(v8[0], @selector(convertPoint:fromView:), self, v3);
+    r12 = DYMsg(v8[0], @selector(bounds));
+    r13 = DYCallSDK(CGRectContainsPoint, r12, self);
     if ((r13 & 1)) goto label_0x18dfd4;
     if ((0 + 1) < r7) goto label_0x18df10;
-    r14 = [(id)r6 countByEnumeratingWithState:&local_0x10 objects:&local_0x58 count:16];
+    r14 = DYMsg(r6, @selector(countByEnumeratingWithState:objects:count:), &local_0x10, &local_0x58, 16);
     if (r14) goto label_0x18df0c;
-    r15 = [super hitTest:hitTest withEvent:&local_0x58];
+    r15 = DYMsgSuper(self, class_getSuperclass(objc_getClass("TKKSWaveAvatarHeaderView")), @selector(hitTest:withEvent:), hitTest, &local_0x58);
     goto label_0x18dfdc;
 
 label_0x18df9c: ;
-    if ((*stack_chk_guard) != v8) goto label_0x18dfe4;
+    if (stack_chk_guard != v8) goto label_0x18dfe4;
     return 0;
     goto label_0x18dfa0;
 
@@ -129,8 +129,8 @@ label_0x18dfdc: ;
 // [0x18dfe8..0x18e020]
 - (void)dealloc {
     DYVal r1, r2;
-    r1 = [self stopAnimating];
-    r2 = [super dealloc];
+    r1 = DYMsg(self, @selector(stopAnimating));
+    r2 = DYMsgSuper(self, class_getSuperclass(objc_getClass("TKKSWaveAvatarHeaderView")), @selector(dealloc));
     return;
 }
 
@@ -138,25 +138,25 @@ label_0x18dfdc: ;
 - (void)handlePan:(id)handlePan {
     DYVal r1, r2, r3, r4, r5, r6, r7, r8, r9, r10, r11, r12, r13;
     DYVal v3;
-    r1 = [self bounds];
-    r2 = [handlePan state];
+    r1 = DYMsg(self, @selector(bounds));
+    r2 = DYMsg(handlePan, @selector(state));
     if (r2 != 1) goto label_0x18e05c;
-    r3 = [self setIsDragging:1];
-    r4 = [self setAngularVelocity:1];
+    r3 = DYMsg(self, @selector(setIsDragging:), 1);
+    r4 = DYMsg(self, @selector(setAngularVelocity:), 1);
     goto label_0x18e0e4;
 
 label_0x18e05c: ;
-    r5 = [handlePan state];
+    r5 = DYMsg(handlePan, @selector(state));
     if (r5 != 2) goto label_0x18e0bc;
-    r6 = [handlePan translationInView:self];
-    r7 = [handlePan setTranslation:self inView:v3];
-    r8 = [self orbitAngle];
-    r9 = [self setOrbitAngle:self];
-    r10 = [self layoutOrbitNodes];
+    r6 = DYMsg(handlePan, @selector(translationInView:), self);
+    r7 = DYMsg(handlePan, @selector(setTranslation:inView:), self, v3);
+    r8 = DYMsg(self, @selector(orbitAngle));
+    r9 = DYMsg(self, @selector(setOrbitAngle:), self);
+    r10 = DYMsg(self, @selector(layoutOrbitNodes));
     goto label_0x18e0e4;
-    r11 = [handlePan velocityInView:self];
-    r12 = [self setAngularVelocity:self];
-    r13 = [self setIsDragging:0];
+    r11 = DYMsg(handlePan, @selector(velocityInView:), self);
+    r12 = DYMsg(self, @selector(setAngularVelocity:), self);
+    r13 = DYMsg(self, @selector(setIsDragging:), 0);
 
 label_0x18e0e4: ;
     return;
@@ -173,77 +173,77 @@ label_0x18e0bc: ;
     DYVal local_0x30, local_0x70, local_0xb0;
     DYVal stack_chk_guard, v2, v29, v8;
     double d2 = 0.0, d3 = 0.0;
-    r1 = [NSMutableString string];
-    r2 = [avatars countByEnumeratingWithState:&local_0x70 objects:(v29 - 0xf0) count:16];
+    r1 = DYMsg(objc_getClass("NSMutableString"), @selector(string));
+    r2 = DYMsg(avatars, @selector(countByEnumeratingWithState:objects:count:), &local_0x70, (v29 - 0xf0), 16);
     if (!r2) goto label_0x18e1c8;
 
 label_0x18e158: ;
-    if ((*v8) == @selector(iconOnlyMode)) goto label_0x18e168;
-    r3 = DY_SDK_CALL(objc_enumerationMutation, avatars);
+    if ((*DYVal(v8)) == @selector(iconOnlyMode)) goto label_0x18e168;
+    r3 = DYCallSDK(objc_enumerationMutation, avatars);
 
 label_0x18e168: ;
-    r4 = [v8[0] identifier];
-    r5 = [v8[0] avatarURL];
-    r6 = [(id)r1 appendFormat:@"%@|%@;"];
+    r4 = DYMsg(v8[0], @selector(identifier));
+    r5 = DYMsg(v8[0], @selector(avatarURL));
+    r6 = DYMsg(r1, @selector(appendFormat:), @"%@|%@;");
     if ((0 + 1) < r2) goto label_0x18e15c;
-    r7 = [avatars countByEnumeratingWithState:&local_0x70 objects:(v29 - 0xf0) count:16];
+    r7 = DYMsg(avatars, @selector(countByEnumeratingWithState:objects:count:), &local_0x70, (v29 - 0xf0), 16);
     if (r7) goto label_0x18e158;
-    r8 = [self lastAvatarSignature];
-    r9 = [(id)r1 isEqualToString:r8];
+    r8 = DYMsg(self, @selector(lastAvatarSignature));
+    r9 = DYMsg(r1, @selector(isEqualToString:), r8);
     if (!(r9 & 1)) goto label_0x18e210;
-    r10 = [self nodes];
-    r11 = [(id)r10 count];
+    r10 = DYMsg(self, @selector(nodes));
+    r11 = DYMsg(r10, @selector(count));
     if (!r11) goto label_0x18e214;
     goto label_0x18e42c;
-    r12 = [self setLastAvatarSignature:r1];
-    r13 = [self nodes];
-    r14 = [(id)r13 countByEnumeratingWithState:&local_0x30 objects:&local_0xb0 count:16];
+    r12 = DYMsg(self, @selector(setLastAvatarSignature:), r1);
+    r13 = DYMsg(self, @selector(nodes));
+    r14 = DYMsg(r13, @selector(countByEnumeratingWithState:objects:count:), &local_0x30, &local_0xb0, 16);
     if (!r14) goto label_0x18e274;
 
 label_0x18e244: ;
-    if ((*v8) == (*((r5 == 0) ? @"" : r5))) goto label_0x18e254;
-    r15 = DY_SDK_CALL(objc_enumerationMutation, r13);
+    if ((*DYVal(v8)) == (*((r5 == 0) ? DYVal(@"" ) : DYVal(r5)))) goto label_0x18e254;
+    r15 = DYCallSDK(objc_enumerationMutation, r13);
 
 label_0x18e254: ;
-    r16 = [v8[0] removeFromSuperview];
+    r16 = DYMsg(v8[0], @selector(removeFromSuperview));
     if ((0 + 1) < r14) goto label_0x18e248;
-    r17 = [(id)r13 countByEnumeratingWithState:&local_0x30 objects:&local_0xb0 count:16];
+    r17 = DYMsg(r13, @selector(countByEnumeratingWithState:objects:count:), &local_0x30, &local_0xb0, 16);
     if (r17) goto label_0x18e244;
-    r18 = [self nodes];
-    r19 = [(id)r18 removeAllObjects];
+    r18 = DYMsg(self, @selector(nodes));
+    r19 = DYMsg(r18, @selector(removeAllObjects));
     r20 = avatars.count;
     if (!r20) goto label_0x18e42c;
-    r21 = [NSMutableArray array];
+    r21 = DYMsg(objc_getClass("NSMutableArray"), @selector(array));
     r22 = avatars.count;
 
 label_0x18e2d0: ;
-    if (((((r22 hi 6) ? r22 : 6) < 8) ? ((r22 hi 6) ? r22 : 6) : 8) == 0) goto label_0x18e300;
+    if (((((r22 > 6) ? DYVal(r22 ) : DYVal(6)) < 8) ? ((r22 > 6) ? DYVal(r22 ) : DYVal(6)) : 8) == 0) goto label_0x18e300;
     r23 = avatars.count;
-    r24 = [avatars objectAtIndexedSubscript:v2];
-    r25 = [(id)r21 addObject:r24];
+    r24 = DYMsg(avatars, @selector(objectAtIndexedSubscript:), v2);
+    r25 = DYMsg(r21, @selector(addObject:), r24);
     goto label_0x18e2d0;
 
 label_0x18e300: ;
-    r26 = [(id)r21 count];
+    r26 = DYMsg(r21, @selector(count));
     if (0 >= r26) goto label_0x18e420;
-    r27 = [(id)r21 objectAtIndexedSubscript:0];
-    r28 = [[TKKSOrbitBubbleNode alloc] initWithFrame:CGRectMake(0.0, 0.0, d2, d3)];
-    r29 = [(id)r28 setItem:r27];
-    r30 = [TKKSImageLoader shared];
-    r31 = [(id)r27 avatarURL];
-    r32 = [(id)r27 fallbackImage];
-    r33 = [(id)r27 displayName];
-    r34 = [(id)r28 avatarView];
-    r35 = [(id)r30 loadURL:r31 placeholder:r32 title:r33 intoImageView:r34];
-    r36 = [(id)r28 addTarget:r33 action:r32 forControlEvents:64];
-    r37 = [(id)r33 addSubview:r28];
-    r38 = [(id)r33 nodes];
-    r39 = [(id)r38 addObject:r28];
+    r27 = DYMsg(r21, @selector(objectAtIndexedSubscript:), 0);
+    r28 = DYMsg(DYMsg(objc_getClass("TKKSOrbitBubbleNode"), @selector(alloc)), @selector(initWithFrame:), CGRectMake(0.0, 0.0, d2, d3));
+    r29 = DYMsg(r28, @selector(setItem:), r27);
+    r30 = DYMsg(objc_getClass("TKKSImageLoader"), @selector(shared));
+    r31 = DYMsg(r27, @selector(avatarURL));
+    r32 = DYMsg(r27, @selector(fallbackImage));
+    r33 = DYMsg(r27, @selector(displayName));
+    r34 = DYMsg(r28, @selector(avatarView));
+    r35 = DYMsg(r30, @selector(loadURL:placeholder:title:intoImageView:), r31, r32, r33, r34);
+    r36 = DYMsg(r28, @selector(addTarget:action:forControlEvents:), r33, r32, 64);
+    r37 = DYMsg(r33, @selector(addSubview:), r28);
+    r38 = DYMsg(r33, @selector(nodes));
+    r39 = DYMsg(r38, @selector(addObject:), r28);
     goto label_0x18e318;
 
 label_0x18e420: ;
-    r40 = [self layoutOrbitNodes];
-    if ((*stack_chk_guard) != v8) goto label_0x18e448;
+    r40 = DYMsg(self, @selector(layoutOrbitNodes));
+    if (stack_chk_guard != v8) goto label_0x18e448;
     return;
 
 label_0x18e448: ;
@@ -262,12 +262,12 @@ label_0x18e42c: ;
 // [0x18e44c..0x18e4d0]
 - (void)handleNodeTap:(id)handleNodeTap {
     DYVal r1, r2, r3, r4, r5;
-    r1 = [self onTapAvatar];
+    r1 = DYMsg(self, @selector(onTapAvatar));
     if (!r1) goto label_0x18e4c4;
-    r2 = [handleNodeTap item];
+    r2 = DYMsg(handleNodeTap, @selector(item));
     if (!r2) goto label_0x18e4c4;
-    r3 = [self onTapAvatar];
-    r4 = [handleNodeTap item];
+    r3 = DYMsg(self, @selector(onTapAvatar));
+    r4 = DYMsg(handleNodeTap, @selector(item));
     r5 = (r3[0x10])(r3, r4, handleNodeTap);
 
 label_0x18e4c4: ;
@@ -278,22 +278,22 @@ label_0x18e4c4: ;
 - (void)startAnimating {
     DYVal r1, r2, r3, r4, r5, r6, r7, r8, r9, r10, r11;
     DYVal v2;
-    r1 = [self displayLink];
+    r1 = DYMsg(self, @selector(displayLink));
     if (!r1) goto label_0x18e504;
     return;
-    r2 = [self setLastTimestamp:v2];
-    r3 = [CADisplayLink displayLinkWithTarget:self selector:@selector(tick:)];
-    r4 = [self setDisplayLink:r3];
+    r2 = DYMsg(self, @selector(setLastTimestamp:), v2);
+    r3 = DYMsg(objc_getClass("CADisplayLink"), @selector(displayLinkWithTarget:selector:), self, @selector(tick:));
+    r4 = DYMsg(self, @selector(setDisplayLink:), r3);
     r5 = hook_or_fn_0x038560(r3, 15, 0, 0);
     if (!r5) goto label_0x18e588;
-    r6 = DY_SDK_CALL(CAFrameRateRangeMake, r5, 15, 0, 0);
-    r7 = [self displayLink];
-    r8 = [(id)r7 setPreferredFrameRateRange:0];
+    r6 = DYCallSDK(CAFrameRateRangeMake, r5, 15, 0, 0);
+    r7 = DYMsg(self, @selector(displayLink));
+    r8 = DYMsg(r7, @selector(setPreferredFrameRateRange:), 0);
 
 label_0x18e588: ;
-    r9 = [self displayLink];
-    r10 = [NSRunLoop mainRunLoop];
-    r11 = [(id)r9 addToRunLoop:r10 forMode:(*NSRunLoopCommonModes)];
+    r9 = DYMsg(self, @selector(displayLink));
+    r10 = DYMsg(NSRunLoop, @selector(mainRunLoop));
+    r11 = DYMsg(r9, @selector(addToRunLoop:forMode:), r10, DYVal(NSRunLoopCommonModes));
     return;
 
 label_0x18e504: ;
@@ -303,28 +303,28 @@ label_0x18e504: ;
 // [0x18e5d0..0x18e60c]
 - (void)stopAnimating {
     DYVal r1, r2, r3;
-    r1 = [self displayLink];
-    r2 = [(id)r1 invalidate];
-    r3 = [self setDisplayLink:0];
-    [self setLastTimestamp:0];
+    r1 = DYMsg(self, @selector(displayLink));
+    r2 = DYMsg(r1, @selector(invalidate));
+    r3 = DYMsg(self, @selector(setDisplayLink:), 0);
+    DYMsg(self, @selector(setLastTimestamp:), 0);
     return;
 }
 
 // [0x18e60c..0x18e670]
 - (void)didMoveToWindow {
     DYVal r1, r2, r3, r4, r5;
-    r1 = [super didMoveToWindow];
-    r2 = [self window];
+    r1 = DYMsgSuper(self, class_getSuperclass(objc_getClass("TKKSWaveAvatarHeaderView")), @selector(didMoveToWindow));
+    r2 = DYMsg(self, @selector(window));
     if (!r2) goto label_0x18e654;
-    r3 = [self isHidden];
+    r3 = DYMsg(self, @selector(isHidden));
     if (!(r3 & 1)) goto label_0x18e660;
 
 label_0x18e654: ;
-    r4 = [self stopAnimating];
+    r4 = DYMsg(self, @selector(stopAnimating));
     goto label_0x18e668;
 
 label_0x18e660: ;
-    r5 = [self startAnimating];
+    r5 = DYMsg(self, @selector(startAnimating));
 
 label_0x18e668: ;
     return;
@@ -336,34 +336,34 @@ label_0x18e668: ;
     DYVal r17, r18;
     DYVal v2;
     double d10 = 0.0, d8 = 0.0, d9 = 0.0;
-    r1 = [self isHidden];
+    r1 = DYMsg(self, @selector(isHidden));
     if ((r1 & 1)) goto label_0x18e76c;
-    r2 = [self alpha];
+    r2 = DYMsg(self, @selector(alpha));
     if (tick > 0.01) goto label_0x18e76c;
-    r3 = [self lastTimestamp];
-    r4 = [tick timestamp];
+    r3 = DYMsg(self, @selector(lastTimestamp));
+    r4 = DYMsg(tick, @selector(timestamp));
     if (d9 != 0.0) goto label_0x18e6cc;
-    r5 = [self setLastTimestamp:tick];
+    r5 = DYMsg(self, @selector(setLastTimestamp:), tick);
     goto label_0x18e76c;
 
 label_0x18e6cc: ;
-    r6 = [self lastTimestamp];
-    r7 = [tick timestamp];
-    r8 = [self setLastTimestamp:v2];
-    r9 = [self isDragging];
+    r6 = DYMsg(self, @selector(lastTimestamp));
+    r7 = DYMsg(tick, @selector(timestamp));
+    r8 = DYMsg(self, @selector(setLastTimestamp:), v2);
+    r9 = DYMsg(self, @selector(isDragging));
     if ((r9 & 1)) goto label_0x18e76c;
-    r10 = [self angularVelocity];
-    r11 = [self orbitAngle];
-    r12 = [self setOrbitAngle:v2];
-    r13 = DY_SDK_CALL(pow, r12);
-    r14 = [self angularVelocity];
-    r15 = [self setAngularVelocity:v2];
-    r16 = [self angularVelocity];
+    r10 = DYMsg(self, @selector(angularVelocity));
+    r11 = DYMsg(self, @selector(orbitAngle));
+    r12 = DYMsg(self, @selector(setOrbitAngle:), v2);
+    r13 = DYCallSDK(pow, r12);
+    r14 = DYMsg(self, @selector(angularVelocity));
+    r15 = DYMsg(self, @selector(setAngularVelocity:), v2);
+    r16 = DYMsg(self, @selector(angularVelocity));
     if ((d8 * 0.08) <= d10) goto label_0x18e764;
-    r17 = [self setAngularVelocity:v2];
+    r17 = DYMsg(self, @selector(setAngularVelocity:), v2);
 
 label_0x18e764: ;
-    r18 = [self layoutOrbitNodes];
+    r18 = DYMsg(self, @selector(layoutOrbitNodes));
 
 label_0x18e76c: ;
     return;
@@ -372,9 +372,9 @@ label_0x18e76c: ;
 // [0x18e778..0x18e7b4]
 - (void)layoutSubviews {
     DYVal r1, r2, r3;
-    r1 = [super layoutSubviews];
-    r2 = [self updateOrbitRingPath];
-    r3 = [self layoutOrbitNodes];
+    r1 = DYMsgSuper(self, class_getSuperclass(objc_getClass("TKKSWaveAvatarHeaderView")), @selector(layoutSubviews));
+    r2 = DYMsg(self, @selector(updateOrbitRingPath));
+    r3 = DYMsg(self, @selector(layoutOrbitNodes));
     return;
 }
 
@@ -383,31 +383,31 @@ label_0x18e76c: ;
     DYVal r1, r2, r3, r4, r5, r6, r7, r8, r9, r10;
     DYVal v0, v2;
     double d0 = 0.0, d1 = 0.0, d2 = 0.0, d3 = 0.0, d8 = 0.0;
-    r1 = [self bounds];
-    r2 = [self bounds];
-    if (d8 ls 0.0) goto label_0x18e898;
-    if (d3 ls 0.0) goto label_0x18e898;
-    r3 = [UIBezierPath bezierPath];
+    r1 = DYMsg(self, @selector(bounds));
+    r2 = DYMsg(self, @selector(bounds));
+    if (d8 <= 0.0) goto label_0x18e898;
+    if (d3 <= 0.0) goto label_0x18e898;
+    r3 = DYMsg(objc_getClass("UIBezierPath"), @selector(bezierPath));
 
 label_0x18e848: ;
     if (0 == 0x49) goto label_0x18e8ac;
     r4 = ___sincos_stret();
     if (!0) goto label_0x18e88c;
-    r5 = [(id)r3 addLineToPoint:v2];
+    r5 = DYMsg(r3, @selector(addLineToPoint:), v2);
     goto label_0x18e890;
 
 label_0x18e88c: ;
-    r6 = [(id)v0 moveToPoint:v2];
+    r6 = DYMsg(v0, @selector(moveToPoint:), v2);
 
 label_0x18e890: ;
     goto label_0x18e848;
 
 label_0x18e898: ;
     return;
-    r7 = [self bounds];
-    r8 = [self->_orbitRingLayer setFrame:CGRectMake(d0, d1, d2, d3)];
-    r9 = [(id)r3 CGPath];
-    r10 = [self->_orbitRingLayer setPath:r9];
+    r7 = DYMsg(self, @selector(bounds));
+    r8 = DYMsg(self->_orbitRingLayer, @selector(setFrame:), CGRectMake(d0, d1, d2, d3));
+    r9 = DYMsg(r3, @selector(CGPath));
+    r10 = DYMsg(self->_orbitRingLayer, @selector(setPath:), r9);
     return;
 
 label_0x18e8ac: ;
@@ -419,27 +419,27 @@ label_0x18e8ac: ;
     DYVal r1, r2, r3, r4, r5, r6, r7, r8, r9, r10, r11, r12, r13, r14, r15;
     DYVal local_0x50;
     double d0 = 0.0, d10 = 0.0, d9 = 0.0;
-    r1 = [self bounds];
-    r2 = [self bounds];
-    r3 = [self nodes];
-    r4 = [(id)r3 count];
-    if (d9 ls 0.0) goto label_0x18eac4;
-    if (d10 ls 0.0) goto label_0x18eac4;
+    r1 = DYMsg(self, @selector(bounds));
+    r2 = DYMsg(self, @selector(bounds));
+    r3 = DYMsg(self, @selector(nodes));
+    r4 = DYMsg(r3, @selector(count));
+    if (d9 <= 0.0) goto label_0x18eac4;
+    if (d10 <= 0.0) goto label_0x18eac4;
     if (!r4) goto label_0x18eac4;
 
 label_0x18e9dc: ;
     if (r4 == 0) goto label_0x18eac4;
-    r5 = [self nodes];
-    r6 = [(id)r5 objectAtIndexedSubscript:0];
-    r7 = [self orbitAngle];
+    r5 = DYMsg(self, @selector(nodes));
+    r6 = DYMsg(r5, @selector(objectAtIndexedSubscript:), 0);
+    r7 = DYMsg(self, @selector(orbitAngle));
     r8 = ___sincos_stret(r7, 0);
-    r9 = DY_SDK_CALL(pow, r8, 0);
-    r10 = [(id)r6 setCenter:0];
-    r11 = DY_SDK_CALL(CGAffineTransformMakeScale, r10, 0);
-    r12 = [(id)r6 setTransform:&local_0x50];
-    r13 = [(id)r6 setAlpha:(d0 + 1)];
-    r14 = [(id)r6 layer];
-    r15 = [(id)r14 setZPosition:&local_0x50];
+    r9 = DYCallSDK(pow, r8, 0);
+    r10 = DYMsg(r6, @selector(setCenter:), 0);
+    r11 = DYCallSDK(CGAffineTransformMakeScale, r10, 0);
+    r12 = DYMsg(r6, @selector(setTransform:), &local_0x50);
+    r13 = DYMsg(r6, @selector(setAlpha:), (d0 + 1));
+    r14 = DYMsg(r6, @selector(layer));
+    r15 = DYMsg(r14, @selector(setZPosition:), &local_0x50);
     goto label_0x18e9dc;
 
 label_0x18eac4: ;
@@ -545,10 +545,5 @@ label_0x18eac4: ;
     return;
 }
 
-// [0x18ec20..0x18ec54]
-- (void).cxx_destruct {
-    // Compiler-synthesized ARC ivar destructor (.cxx_destruct)
-    return;
-}
 
 @end

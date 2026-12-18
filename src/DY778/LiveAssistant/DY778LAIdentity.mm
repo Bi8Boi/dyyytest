@@ -16,9 +16,9 @@
 // [0x2c3fcc..0x2c4018]
 - (BOOL)accessibilityActivate {
     DYVal r1, r2;
-    r1 = [self activate];
+    r1 = DYMsg(self, @selector(activate));
     if (!r1) goto label_0x2c4008;
-    r2 = [self activate];
+    r2 = DYMsg(self, @selector(activate));
     return (r2[0x10])(r2, _cmd);
 
 label_0x2c4008: ;
@@ -36,10 +36,5 @@ label_0x2c4008: ;
     return;
 }
 
-// [0x2c4030..0x2c403c]
-- (void).cxx_destruct {
-    // Compiler-synthesized ARC ivar destructor (.cxx_destruct)
-    return;
-}
 
 @end

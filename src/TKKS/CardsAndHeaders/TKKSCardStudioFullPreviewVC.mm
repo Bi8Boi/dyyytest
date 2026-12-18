@@ -16,19 +16,19 @@
 DYVal hook_or_fn_0x11f7ec(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4, r5, r6, r7, r8, r9, r10;
     if (!arg0) goto label_0x11f880;
-    r1 = [(id)arg0 setDelegate:0];
-    r2 = [(id)arg0 store];
-    r3 = [(id)r2 loadCachedSnapshotIfEmpty];
-    r4 = [(id)arg0 store];
-    r5 = [(id)r4 allItems];
-    r6 = [(id)r5 count];
+    r1 = DYMsg(arg0, @selector(setDelegate:), 0);
+    r2 = DYMsg(arg0, @selector(store));
+    r3 = DYMsg(r2, @selector(loadCachedSnapshotIfEmpty));
+    r4 = DYMsg(arg0, @selector(store));
+    r5 = DYMsg(r4, @selector(allItems));
+    r6 = DYMsg(r5, @selector(count));
     if (r6) goto label_0x11f874;
-    r7 = [(id)arg0 store];
-    r8 = [(id)r7 loadDemoPreviewDataIfEmpty];
+    r7 = DYMsg(arg0, @selector(store));
+    r8 = DYMsg(r7, @selector(loadDemoPreviewDataIfEmpty));
 
 label_0x11f874: ;
-    r9 = [(id)arg0 applyConfigChanges];
-    r10 = [(id)arg0 reloadAllData];
+    r9 = DYMsg(arg0, @selector(applyConfigChanges));
+    r10 = DYMsg(arg0, @selector(reloadAllData));
 
 label_0x11f880: ;
     return arg0;
@@ -44,69 +44,69 @@ label_0x11f880: ;
     DYVal r17, r18, r19, r20, r21, r22, r23, r24, r25, r26, r27, r28, r29, r30, r31, r32;
     DYVal r33, r34, r35, r36, r37;
     double d0 = 0.0, d1 = 0.0, d2 = 0.0, d3 = 0.0;
-    r1 = [super viewDidLoad];
-    r2 = [DAITheme canvasBg];
-    r3 = [self view];
-    r4 = [(id)r3 setBackgroundColor:r2];
-    r5 = [self view];
-    r6 = [(id)r5 bounds];
-    r7 = [[TKKSMessageOverlayView alloc] initWithFrame:CGRectMake(d0, d1, d2, d3)];
+    r1 = DYMsgSuper(self, class_getSuperclass(objc_getClass("TKKSCardStudioFullPreviewVC")), @selector(viewDidLoad));
+    r2 = DYMsg(objc_getClass("DAITheme"), @selector(canvasBg));
+    r3 = DYMsg(self, @selector(view));
+    r4 = DYMsg(r3, @selector(setBackgroundColor:), r2);
+    r5 = DYMsg(self, @selector(view));
+    r6 = DYMsg(r5, @selector(bounds));
+    r7 = DYMsg(DYMsg(objc_getClass("TKKSMessageOverlayView"), @selector(alloc)), @selector(initWithFrame:), CGRectMake(d0, d1, d2, d3));
     self->_overlayView = r7;
-    r8 = [self->_overlayView setAutoresizingMask:18];
-    r9 = [self view];
-    r10 = [(id)r9 addSubview:self->_overlayView];
+    r8 = DYMsg(self->_overlayView, @selector(setAutoresizingMask:), 18);
+    r9 = DYMsg(self, @selector(view));
+    r10 = DYMsg(r9, @selector(addSubview:), self->_overlayView);
     r11 = hook_or_fn_0x11f7ec(self->_overlayView, @selector(viewDidLoad), self->_overlayView);
-    r12 = [UIButton buttonWithType:0];
+    r12 = DYMsg(objc_getClass("UIButton"), @selector(buttonWithType:), 0);
     self->_closePill = r12;
-    r13 = [self->_closePill setTitle:@"返回卡片工坊" forState:0];
-    r14 = [DAITheme monoAccentFg];
-    r15 = [self->_closePill setTitleColor:r14 forState:0];
-    r16 = [DAITheme monoAccentBg];
-    r17 = [self->_closePill setBackgroundColor:r16];
-    r18 = [UIFont systemFontOfSize:r16 weight:0];
-    r19 = [self->_closePill titleLabel];
-    r20 = [(id)r19 setFont:r18];
-    r21 = [self->_closePill layer];
-    r22 = [(id)r21 setCornerRadius:21];
-    r23 = [self->_closePill layer];
-    r24 = [(id)r23 setCornerCurve:(*kCACornerCurveContinuous)];
-    r25 = [UIColor blackColor];
-    r26 = [(id)r25 CGColor];
-    r27 = [self->_closePill layer];
-    r28 = [(id)r27 setShadowColor:r26];
-    r29 = [self->_closePill layer];
-    r30 = [(id)r29 setShadowOpacity:r26];
-    r31 = [self->_closePill layer];
-    r32 = [(id)r31 setShadowRadius:r26];
-    r33 = [self->_closePill layer];
-    r34 = [(id)r33 setShadowOffset:r26];
-    r35 = [self->_closePill addTarget:self action:@selector(handleClose) forControlEvents:64];
-    r36 = [self view];
-    r37 = [(id)r36 addSubview:self->_closePill];
+    r13 = DYMsg(self->_closePill, @selector(setTitle:forState:), @"返回卡片工坊", 0);
+    r14 = DYMsg(objc_getClass("DAITheme"), @selector(monoAccentFg));
+    r15 = DYMsg(self->_closePill, @selector(setTitleColor:forState:), r14, 0);
+    r16 = DYMsg(objc_getClass("DAITheme"), @selector(monoAccentBg));
+    r17 = DYMsg(self->_closePill, @selector(setBackgroundColor:), r16);
+    r18 = DYMsg(objc_getClass("UIFont"), @selector(systemFontOfSize:weight:), r16, 0);
+    r19 = DYMsg(self->_closePill, @selector(titleLabel));
+    r20 = DYMsg(r19, @selector(setFont:), r18);
+    r21 = DYMsg(self->_closePill, @selector(layer));
+    r22 = DYMsg(r21, @selector(setCornerRadius:), 21);
+    r23 = DYMsg(self->_closePill, @selector(layer));
+    r24 = DYMsg(r23, @selector(setCornerCurve:), DYVal(kCACornerCurveContinuous));
+    r25 = DYMsg(objc_getClass("UIColor"), @selector(blackColor));
+    r26 = DYMsg(r25, @selector(CGColor));
+    r27 = DYMsg(self->_closePill, @selector(layer));
+    r28 = DYMsg(r27, @selector(setShadowColor:), r26);
+    r29 = DYMsg(self->_closePill, @selector(layer));
+    r30 = DYMsg(r29, @selector(setShadowOpacity:), r26);
+    r31 = DYMsg(self->_closePill, @selector(layer));
+    r32 = DYMsg(r31, @selector(setShadowRadius:), r26);
+    r33 = DYMsg(self->_closePill, @selector(layer));
+    r34 = DYMsg(r33, @selector(setShadowOffset:), r26);
+    r35 = DYMsg(self->_closePill, @selector(addTarget:action:forControlEvents:), self, @selector(handleClose), 64);
+    r36 = DYMsg(self, @selector(view));
+    r37 = DYMsg(r36, @selector(addSubview:), self->_closePill);
     return;
 }
 
 // [0x11f5b0..0x11f5ec]
 - (void)viewDidAppear:(BOOL)viewDidAppear {
     DYVal r1, r2;
-    r1 = [super viewDidAppear:viewDidAppear];
-    r2 = [self->_overlayView setOverlayVisibleOnScreen:1];
+    r1 = DYMsgSuper(self, class_getSuperclass(objc_getClass("TKKSCardStudioFullPreviewVC")), @selector(viewDidAppear:), viewDidAppear);
+    r2 = DYMsg(self->_overlayView, @selector(setOverlayVisibleOnScreen:), 1);
     return;
 }
 
 // [0x11f5ec..0x11f628]
 - (void)viewWillDisappear:(BOOL)viewWillDisappear {
     DYVal r1, r2;
-    r1 = [super viewWillDisappear:viewWillDisappear];
-    r2 = [self->_overlayView setOverlayVisibleOnScreen:0];
+    r1 = DYMsgSuper(self, class_getSuperclass(objc_getClass("TKKSCardStudioFullPreviewVC")), @selector(viewWillDisappear:), viewWillDisappear);
+    r2 = DYMsg(self->_overlayView, @selector(setOverlayVisibleOnScreen:), 0);
     return;
 }
 
 // [0x11f628..0x11f670]
 - (void)dealloc {
     DYVal r1, r2;
-    r1 = [self->_overlayView setOverlayVisibleOnScreen:0];
-    r2 = [super dealloc];
+    r1 = DYMsg(self->_overlayView, @selector(setOverlayVisibleOnScreen:), 0);
+    r2 = DYMsgSuper(self, class_getSuperclass(objc_getClass("TKKSCardStudioFullPreviewVC")), @selector(dealloc));
     return;
 }
 
@@ -114,25 +114,25 @@ label_0x11f880: ;
 - (void)viewDidLayoutSubviews {
     DYVal r1, r2, r3, r4, r5, r6, r7, r8, r9, r10, r11, r12, r13;
     double d0 = 0.0, d1 = 0.0, d10 = 0.0, d2 = 0.0, d3 = 0.0, d8 = 0.0, d9 = 0.0;
-    r1 = [super viewDidLayoutSubviews];
-    r2 = [self view];
-    r3 = [(id)r2 bounds];
-    r4 = [self->_overlayView setFrame:CGRectMake(d0, d1, d2, d3)];
-    r5 = [self view];
-    r6 = [(id)r5 bounds];
-    r7 = DY_SDK_CALL(CGRectGetWidth, r6, @selector(viewDidLayoutSubviews));
-    r8 = [self view];
-    r9 = [(id)r8 bounds];
-    r10 = DY_SDK_CALL(CGRectGetHeight, r9, @selector(viewDidLayoutSubviews));
-    r11 = [self view];
-    r12 = [(id)r11 safeAreaInsets];
-    r13 = [self->_closePill setFrame:CGRectMake(((d8 + -148) * 0.5), (((d9 - d10) + -42) + -18), 148, 42)];
+    r1 = DYMsgSuper(self, class_getSuperclass(objc_getClass("TKKSCardStudioFullPreviewVC")), @selector(viewDidLayoutSubviews));
+    r2 = DYMsg(self, @selector(view));
+    r3 = DYMsg(r2, @selector(bounds));
+    r4 = DYMsg(self->_overlayView, @selector(setFrame:), CGRectMake(d0, d1, d2, d3));
+    r5 = DYMsg(self, @selector(view));
+    r6 = DYMsg(r5, @selector(bounds));
+    r7 = DYCallSDK(CGRectGetWidth, r6, @selector(viewDidLayoutSubviews));
+    r8 = DYMsg(self, @selector(view));
+    r9 = DYMsg(r8, @selector(bounds));
+    r10 = DYCallSDK(CGRectGetHeight, r9, @selector(viewDidLayoutSubviews));
+    r11 = DYMsg(self, @selector(view));
+    r12 = DYMsg(r11, @selector(safeAreaInsets));
+    r13 = DYMsg(self->_closePill, @selector(setFrame:), CGRectMake(((d8 + -148) * 0.5), (((d9 - d10) + -42) + -18), 148, 42));
     return;
 }
 
 // [0x11f750..0x11f754]
 - (void)handleClose {
-    [self dismissViewControllerAnimated:1 completion:0];
+    DYMsg(self, @selector(dismissViewControllerAnimated:completion:), 1, 0);
     return;
 }
 
@@ -158,10 +158,5 @@ label_0x11f880: ;
     return;
 }
 
-// [0x11f7c4..0x11f7ec]
-- (void).cxx_destruct {
-    // Compiler-synthesized ARC ivar destructor (.cxx_destruct)
-    return;
-}
 
 @end

@@ -18,13 +18,13 @@ DYVal hook_or_fn_0x4f06c8(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4, r5, r6;
     DYVal v0;
     r1 = (g_data_0x891950)(arg0, arg1, arg2, arg3);
-    r2 = [NSThread isMainThread];
+    r2 = DYMsg(objc_getClass("NSThread"), @selector(isMainThread));
     if (!r2) goto label_0x4f072c;
-    r3 = [(id)arg0 window];
+    r3 = DYMsg(arg0, @selector(window));
     if (!r3) goto label_0x4f072c;
     r4 = hook_or_fn_0x038560(r3, 26, 0, 0);
     if (!r4) goto label_0x4f072c;
-    r5 = [(id)g_data_0x891908 addObject:arg0];
+    r5 = DYMsg(g_data_0x891908, @selector(addObject:), arg0);
     r6 = hook_or_fn_0x4f0c80(arg0, 26, arg0, 0);
     return hook_or_fn_0x4f33ec(arg0, 26, arg0, 0);
 
@@ -37,18 +37,18 @@ DYVal hook_or_fn_0x4f0734(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4, r5, r6, r7, r8, r9, r10, r11, r12;
     DYVal v0;
     r1 = (g_data_0x891958)(arg0, arg1, arg2, arg3);
-    r2 = [NSThread isMainThread];
+    r2 = DYMsg(objc_getClass("NSThread"), @selector(isMainThread));
     if (!r2) goto label_0x4f07dc;
     r3 = hook_or_fn_0x038560(r2, 26, 0, 0);
     if (!r3) goto label_0x4f07dc;
-    r4 = [(id)g_data_0x891908 addObject:arg0];
+    r4 = DYMsg(g_data_0x891908, @selector(addObject:), arg0);
     r5 = hook_or_fn_0x4f0c80(arg0, 26, arg0, 0);
     r6 = hook_or_fn_0x4f0ba0(arg0, 26, arg0, 0);
-    r7 = [(id)arg0 window];
+    r7 = DYMsg(arg0, @selector(window));
     if (!r7) goto label_0x4f07d0;
     if (!r6) goto label_0x4f07c4;
-    r8 = [(id)r6 middleItems];
-    r9 = [(id)r8 count];
+    r8 = DYMsg(r6, @selector(middleItems));
+    r9 = DYMsg(r8, @selector(count));
     if (r9 >= 2) goto label_0x4f07e4;
 
 label_0x4f07c8: ;
@@ -61,8 +61,8 @@ label_0x4f07dc: ;
     return v0;
 
 label_0x4f07e4: ;
-    r11 = [(id)r6 parts];
-    r12 = [(id)r11 search];
+    r11 = DYMsg(r6, @selector(parts));
+    r12 = DYMsg(r11, @selector(search));
     if (!r12) goto label_0x4f07c8;
     goto label_0x4f07d0;
 
@@ -75,16 +75,16 @@ DYVal hook_or_fn_0x4f081c(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4, r5, r6, r7, r8, r9;
     DYVal v0;
     r1 = (g_data_0x891960)(arg0, arg1, arg2, arg3);
-    r2 = [NSThread isMainThread];
+    r2 = DYMsg(objc_getClass("NSThread"), @selector(isMainThread));
     if (!r2) goto label_0x4f08bc;
     r3 = hook_or_fn_0x4efcdc(r2, arg1, arg2, arg3);
     if (!r3) goto label_0x4f08bc;
     r4 = hook_or_fn_0x038560(r3, 26, 0, 0);
     if (!r4) goto label_0x4f08bc;
     r5 = hook_or_fn_0x4f0ba0(arg0, 26, 0, 0);
-    r6 = [(id)r5 parts];
-    r7 = [(id)r6 visibleMiddle];
-    r8 = [(id)r5 middle];
+    r6 = DYMsg(r5, @selector(parts));
+    r7 = DYMsg(r6, @selector(visibleMiddle));
+    r8 = DYMsg(r5, @selector(middle));
     if (r7 == r8) goto label_0x4f08b0;
     r9 = hook_or_fn_0x4f0c80(arg0, 26, 0, 0);
 
@@ -100,7 +100,7 @@ DYVal hook_or_fn_0x4f08c4(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3;
     r1 = (g_data_0x891968)(arg0, arg1, arg2, arg3);
     if (!r1) goto label_0x4f091c;
-    r2 = [NSThread isMainThread];
+    r2 = DYMsg(objc_getClass("NSThread"), @selector(isMainThread));
     if (!(r2 & 1)) goto label_0x4f091c;
     r3 = hook_or_fn_0x4efd18(arg0, arg1, arg2, arg3);
     goto label_0x4f0924;
@@ -117,21 +117,21 @@ DYVal hook_or_fn_0x4f0934(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal local_0x0, local_0x28;
     DYVal v0;
     r1 = (g_data_0x891978)(arg0, arg1, arg2, arg3);
-    r2 = [NSThread isMainThread];
+    r2 = DYMsg(objc_getClass("NSThread"), @selector(isMainThread));
     if (!r2) goto label_0x4f09e8;
     r3 = hook_or_fn_0x4efcdc(r2, arg1, arg2, arg3);
     if (!r3) goto label_0x4f09e8;
     r4 = hook_or_fn_0x4f0b2c(arg0, arg1, arg2, arg3);
     if (!r4) goto label_0x4f09e4;
-    r5 = [(id)r4 window];
+    r5 = DYMsg(r4, @selector(window));
     if (!r5) goto label_0x4f09e4;
     r6 = hook_or_fn_0x4f0ba0(r4, arg1, arg2, arg3);
-    r7 = [(id)r6 syncing];
+    r7 = DYMsg(r6, @selector(syncing));
     if ((r7 & 1)) goto label_0x4f09e0;
     r8 = hook_or_fn_0x038560(r7, 26, 0, 0);
     if (!r8) goto label_0x4f09e0;
     *&local_0x28 = /* weak */ r4;
-    r9 = DY_SDK_CALL(dispatch_async, dispatch_main_q, &local_0x0, 0, 0);
+    r9 = DYCallSDK(dispatch_async, dispatch_main_q, &local_0x0, 0, 0);
 
 label_0x4f09e8: ;
     return v0;
@@ -146,19 +146,19 @@ DYVal hook_or_fn_0x4f09f0(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4, r5, r6, r7, r8, r9, r10;
     DYVal v0;
     r1 = (g_data_0x891988)(arg0, arg1, arg2, arg3);
-    r2 = [NSThread isMainThread];
+    r2 = DYMsg(objc_getClass("NSThread"), @selector(isMainThread));
     if (!r2) goto label_0x4f0a98;
     r3 = hook_or_fn_0x4efcdc(r2, arg1, arg2, arg3);
     if (!r3) goto label_0x4f0a98;
     r4 = hook_or_fn_0x4f0b2c(arg0, arg1, arg2, arg3);
     r5 = hook_or_fn_0x4f0ba0(r4, arg1, arg2, arg3);
-    r6 = [(id)r5 syncing];
+    r6 = DYMsg(r5, @selector(syncing));
     if ((r6 & 1)) goto label_0x4f0a88;
-    r7 = [(id)r5 parts];
-    r8 = [(id)r7 follow];
+    r7 = DYMsg(r5, @selector(parts));
+    r8 = DYMsg(r7, @selector(follow));
     if (r8 != arg0) goto label_0x4f0a84;
     r9 = hook_or_fn_0x4f0bc8(r5, arg1, arg2, arg3);
-    r10 = [(id)r4 setNeedsLayout];
+    r10 = DYMsg(r4, @selector(setNeedsLayout));
     return r4;
 
 label_0x4f0a98: ;
@@ -175,11 +175,11 @@ DYVal hook_or_fn_0x4f0aa0(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     r1 = (g_data_0x891990)(arg0, arg1, arg2, arg3);
     if (!(r1 & 1)) goto label_0x4f0acc;
     goto label_0x4f0b20;
-    r2 = [NSThread isMainThread];
+    r2 = DYMsg(objc_getClass("NSThread"), @selector(isMainThread));
     if (!r2) goto label_0x4f0b10;
     r3 = hook_or_fn_0x4f0b2c(1, arg1, arg2, arg3);
     if (!r3) goto label_0x4f0b18;
-    r4 = [1 convertPoint:r3 toView:arg3];
+    r4 = DYMsg(1, @selector(convertPoint:toView:), r3, arg3);
     r5 = hook_or_fn_0x4efd18(r3, arg1, r3, arg3);
     goto label_0x4f0b1c;
 
@@ -199,13 +199,13 @@ label_0x4f0b1c: ;
 // [0x4f0b2c..0x4f0ba0]
 DYVal hook_or_fn_0x4f0b2c(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3;
-    r1 = [(id)arg0 superview];
+    r1 = DYMsg(arg0, @selector(superview));
     if (!r1) goto label_0x4f0b8c;
 
 label_0x4f0b5c: ;
-    r2 = DY_SDK_CALL(objc_opt_isKindOfClass, r1, g_data_0x891910);
+    r2 = DYCallSDK(objc_opt_isKindOfClass, r1, g_data_0x891910);
     if ((r2 & 1)) goto label_0x4f0b88;
-    r3 = [(id)r1 superview];
+    r3 = DYMsg(r1, @selector(superview));
     if (!r3) goto label_0x4f0b8c;
     goto label_0x4f0b5c;
     return r3;
@@ -220,7 +220,7 @@ DYVal hook_or_fn_0x4f0ba0(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1;
     DYVal v0;
     if (!arg0) goto label_0x4f0bc4;
-    r1 = DY_SDK_CALL(objc_getAssociatedObject, arg0, 0x88bf70, arg2, arg3);
+    r1 = DYCallSDK(objc_getAssociatedObject, arg0, 0x88bf70, arg2, arg3);
 
 label_0x4f0bc4: ;
     return v0;
@@ -230,13 +230,13 @@ label_0x4f0bc4: ;
 DYVal hook_or_fn_0x4f0bc8(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4, r5, r6;
     double d0 = 0.0;
-    r1 = [(id)arg0 parts];
-    r2 = [(id)r1 follow];
-    r3 = [(id)r2 layer];
-    r4 = [(id)r3 borderWidth];
+    r1 = DYMsg(arg0, @selector(parts));
+    r2 = DYMsg(r1, @selector(follow));
+    r3 = DYMsg(r2, @selector(layer));
+    r4 = DYMsg(r3, @selector(borderWidth));
     if (d0 == 0.0) goto label_0x4f0c30;
-    r5 = [(id)r3 setBorderWidth:0.0];
-    r6 = [(id)arg0 setFollowBorderCleared:1];
+    r5 = DYMsg(r3, @selector(setBorderWidth:), 0.0);
+    r6 = DYMsg(arg0, @selector(setFollowBorderCleared:), 1);
     return arg0;
 
 label_0x4f0c30: ;
@@ -247,7 +247,7 @@ label_0x4f0c30: ;
 DYVal hook_or_fn_0x4f0c40(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2;
     if (!*(arg0 + 0x20)) goto label_0x4f0c74;
-    r1 = [(id)*(arg0 + 0x20) window];
+    r1 = DYMsg(*(arg0 + 0x20), @selector(window));
     if (!r1) goto label_0x4f0c74;
     r2 = hook_or_fn_0x4f0c80(*(arg0 + 0x20), arg1, arg2, arg3);
 
@@ -270,21 +270,21 @@ DYVal hook_or_fn_0x4f0c80(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal stack_chk_guard, v30, v8;
     double d0 = 0.0, d1 = 0.0, d10 = 0.0, d12 = 0.0, d13 = 0.0, d14 = 0.0, d15 = 0.0, d8 = 0.0, d9 = 0.0;
     r1 = hook_or_fn_0x4f0ba0(arg0, v30, arg2, arg3);
-    r2 = [(id)r1 syncing];
+    r2 = DYMsg(r1, @selector(syncing));
     if ((r2 & 1)) goto label_0x4f1754;
     r3 = hook_or_fn_0x4efcdc(r2, v30, arg2, arg3);
     if (!r3) goto label_0x4f1540;
-    r4 = [(id)r1 glassContainer];
-    r5 = [(id)arg0 bounds];
-    r6 = DY_SDK_CALL(CGRectGetWidth, r5, v30, arg2, arg3);
-    r7 = [(id)arg0 bounds];
-    r8 = DY_SDK_CALL(CGRectGetHeight, r7, v30, arg2, arg3);
-    r9 = [(id)arg0 window];
+    r4 = DYMsg(r1, @selector(glassContainer));
+    r5 = DYMsg(arg0, @selector(bounds));
+    r6 = DYCallSDK(CGRectGetWidth, r5, v30, arg2, arg3);
+    r7 = DYMsg(arg0, @selector(bounds));
+    r8 = DYCallSDK(CGRectGetHeight, r7, v30, arg2, arg3);
+    r9 = DYMsg(arg0, @selector(window));
     if (!r9) goto label_0x4f0d30;
-    r10 = [(id)arg0 window];
-    r11 = [(id)r10 safeAreaInsets];
+    r10 = DYMsg(arg0, @selector(window));
+    r11 = DYMsg(r10, @selector(safeAreaInsets));
     goto label_0x4f0d38;
-    r12 = [(id)arg0 safeAreaInsets];
+    r12 = DYMsg(arg0, @selector(safeAreaInsets));
     if (d9 > 200) goto label_0x4f0d60;
     if (d10 <= (d1 + 34)) goto label_0x4f0d68;
 
@@ -292,101 +292,101 @@ label_0x4f0d60: ;
     goto label_0x4f14c0;
 
 label_0x4f0d68: ;
-    r13 = [DKNoteNativeParts new];
-    r14 = [(id)arg0 subviews];
-    r15 = [(id)r14 countByEnumeratingWithState:&local_0x2b0 objects:&local_0x6f0 count:16];
+    r13 = DYMsg(objc_getClass("DKNoteNativeParts"), @selector(new));
+    r14 = DYMsg(arg0, @selector(subviews));
+    r15 = DYMsg(r14, @selector(countByEnumeratingWithState:objects:count:), &local_0x2b0, &local_0x6f0, 16);
     if (!r15) goto label_0x4f10cc;
 
 label_0x4f0df8: ;
 
 label_0x4f0dfc: ;
-    if ((*v8) == DITopDropCustomizeVC) goto label_0x4f0e0c;
-    r16 = DY_SDK_CALL(objc_enumerationMutation, r14);
+    if ((*DYVal(v8)) == objc_getClass("DITopDropCustomizeVC")) goto label_0x4f0e0c;
+    r16 = DYCallSDK(objc_enumerationMutation, r14);
 
 label_0x4f0e0c: ;
     if (v8[0] == r4) goto label_0x4f0f80;
     r17 = hook_or_fn_0x02cef0(v8[0]);
-    r18 = DY_SDK_CALL(CGRectGetHeight, r17);
+    r18 = DYCallSDK(CGRectGetHeight, r17);
     if (d0 > d8) goto label_0x4f0f80;
-    r19 = DY_SDK_CALL(CGRectGetWidth, r18);
+    r19 = DYCallSDK(CGRectGetWidth, r18);
     if (d0 > d13) goto label_0x4f0f80;
     if (d0 <= 20) goto label_0x4f0e60;
-    r20 = DY_SDK_CALL(CGRectGetMinY, r19);
+    r20 = DYCallSDK(CGRectGetMinY, r19);
     if (d0 > 20) goto label_0x4f0f80;
-    r21 = [v8[0] subviews];
-    r22 = [(id)r21 countByEnumeratingWithState:&local_0x270 objects:&local_0x670 count:16];
+    r21 = DYMsg(v8[0], @selector(subviews));
+    r22 = DYMsg(r21, @selector(countByEnumeratingWithState:objects:count:), &local_0x270, &local_0x670, 16);
     if (!r22) goto label_0x4f0f74;
 
 label_0x4f0e9c: ;
 
 label_0x4f0ea0: ;
-    if ((*v8) == (*v8)) goto label_0x4f0eb0;
-    r23 = DY_SDK_CALL(objc_enumerationMutation, r21);
+    if ((*DYVal(v8)) == (*DYVal(v8))) goto label_0x4f0eb0;
+    r23 = DYCallSDK(objc_enumerationMutation, r21);
 
 label_0x4f0eb0: ;
-    r24 = [UIImageView class];
-    r25 = DY_SDK_CALL(objc_opt_isKindOfClass, v8[0], r24);
+    r24 = DYMsg(objc_getClass("UIImageView"), @selector(class));
+    r25 = DYCallSDK(objc_opt_isKindOfClass, v8[0], r24);
     if (!(r25 & 1)) goto label_0x4f0f40;
     r26 = hook_or_fn_0x02cef0(v8[0], r24);
-    r27 = DY_SDK_CALL(CGRectIsEmpty, r26, r24);
+    r27 = DYCallSDK(CGRectIsEmpty, r26, r24);
     if ((r27 & 1)) goto label_0x4f0f3c;
-    r28 = DY_SDK_CALL(CGRectGetMidX, r27, r24);
+    r28 = DYCallSDK(CGRectGetMidX, r27, r24);
     if (d0 <= d15) goto label_0x4f0f14;
     if (!0) goto label_0x4f0f08;
     r29 = hook_or_fn_0x02cef0(0, r24);
-    r30 = DY_SDK_CALL(CGRectGetMidX, r29, r24);
+    r30 = DYCallSDK(CGRectGetMidX, r29, r24);
     if (d9 <= d0) goto label_0x4f0f14;
 
 label_0x4f0f14: ;
     if (d9 <= d14) goto label_0x4f0f3c;
     if (!0) goto label_0x4f0f30;
     r31 = hook_or_fn_0x02cef0(0);
-    r32 = DY_SDK_CALL(CGRectGetMidX, r31);
+    r32 = DYCallSDK(CGRectGetMidX, r31);
     if (d9 <= d0) goto label_0x4f0f3c;
     if ((0 + 1) < r22) goto label_0x4f0ea0;
-    r33 = [(id)r21 countByEnumeratingWithState:&local_0x270 objects:&local_0x670 count:16];
+    r33 = DYMsg(r21, @selector(countByEnumeratingWithState:objects:count:), &local_0x270, &local_0x670, 16);
     if (r33) goto label_0x4f0e9c;
     if (v8[0]) goto label_0x4f0fac;
     goto label_0x4f0f7c;
     if ((0 + 1) < r15) goto label_0x4f0dfc;
-    r34 = [(id)r14 countByEnumeratingWithState:&local_0x2b0 objects:&local_0x6f0 count:16];
+    r34 = DYMsg(r14, @selector(countByEnumeratingWithState:objects:count:), &local_0x2b0, &local_0x6f0, 16);
     if (r34) goto label_0x4f0df8;
     goto label_0x4f14b4;
 
 label_0x4f0fac: ;
-    r35 = [(id)r13 setBack:r14];
-    r36 = [(id)r13 setSearch:0];
+    r35 = DYMsg(r13, @selector(setBack:), r14);
+    r36 = DYMsg(r13, @selector(setSearch:), 0);
     if (!v8[0]) goto label_0x4f10d8;
-    r37 = [(id)arg0 subviews];
-    r38 = [(id)r37 countByEnumeratingWithState:&local_0x230 objects:&local_0x5f0 count:16];
+    r37 = DYMsg(arg0, @selector(subviews));
+    r38 = DYMsg(r37, @selector(countByEnumeratingWithState:objects:count:), &local_0x230, &local_0x5f0, 16);
     if (!r38) goto label_0x4f10f4;
 
 label_0x4f1014: ;
 
 label_0x4f1018: ;
-    if ((*v8) == (*v8)) goto label_0x4f1028;
-    r39 = DY_SDK_CALL(objc_enumerationMutation, r37);
+    if ((*DYVal(v8)) == (*DYVal(v8))) goto label_0x4f1028;
+    r39 = DYCallSDK(objc_enumerationMutation, r37);
 
 label_0x4f1028: ;
     if (v8[0] == v8[0]) goto label_0x4f10ac;
-    r40 = [v8[0] class];
-    r41 = [UIView class];
+    r40 = DYMsg(v8[0], @selector(class));
+    r41 = DYMsg(objc_getClass("UIView"), @selector(class));
     if (r40 != r41) goto label_0x4f10ac;
     r42 = hook_or_fn_0x02cef0(v8[0]);
-    r43 = DY_SDK_CALL(CGRectGetHeight, r42);
+    r43 = DYCallSDK(CGRectGetHeight, r42);
     if (d0 <= 0.0) goto label_0x4f10ac;
-    r44 = DY_SDK_CALL(CGRectGetHeight, r43);
-    if (d0 hi d13) goto label_0x4f10ac;
-    r45 = DY_SDK_CALL(CGRectGetWidth, r44);
-    r46 = [(id)arg0 bounds];
-    r47 = DY_SDK_CALL(CGRectGetWidth, r46);
+    r44 = DYCallSDK(CGRectGetHeight, r43);
+    if (d0 > d13) goto label_0x4f10ac;
+    r45 = DYCallSDK(CGRectGetWidth, r44);
+    r46 = DYMsg(arg0, @selector(bounds));
+    r47 = DYCallSDK(CGRectGetWidth, r46);
     if (d12 < d0) goto label_0x4f10ac;
-    r48 = DY_SDK_CALL(CGRectGetMaxY, r47);
-    r49 = [(id)arg0 bounds];
-    r50 = DY_SDK_CALL(CGRectGetMaxY, r49);
+    r48 = DYCallSDK(CGRectGetMaxY, r47);
+    r49 = DYMsg(arg0, @selector(bounds));
+    r50 = DYCallSDK(CGRectGetMaxY, r49);
     if (d8 >= (d0 + d14)) goto label_0x4f10ec;
     if ((0 + 1) < r38) goto label_0x4f1018;
-    r51 = [(id)r37 countByEnumeratingWithState:&local_0x230 objects:&local_0x5f0 count:16];
+    r51 = DYMsg(r37, @selector(countByEnumeratingWithState:objects:count:), &local_0x230, &local_0x5f0, 16);
     if (r51) goto label_0x4f1014;
     goto label_0x4f10f4;
 
@@ -395,155 +395,155 @@ label_0x4f10cc: ;
 
 label_0x4f10d8: ;
     goto label_0x4f14b8;
-    r52 = [(id)r13 setSeparator:v8[0]];
-    r53 = [v8[0] subviews];
-    r54 = [(id)r53 countByEnumeratingWithState:&local_0x1f0 objects:&local_0x570 count:16];
+    r52 = DYMsg(r13, @selector(setSeparator:), v8[0]);
+    r53 = DYMsg(v8[0], @selector(subviews));
+    r54 = DYMsg(r53, @selector(countByEnumeratingWithState:objects:count:), &local_0x1f0, &local_0x570, 16);
     if (!r54) goto label_0x4f121c;
 
 label_0x4f1134: ;
 
 label_0x4f1138: ;
-    if ((*v8) == (*v8)) goto label_0x4f1148;
-    r55 = DY_SDK_CALL(objc_enumerationMutation, r53);
+    if ((*DYVal(v8)) == (*DYVal(v8))) goto label_0x4f1148;
+    r55 = DYCallSDK(objc_enumerationMutation, r53);
 
 label_0x4f1148: ;
-    r56 = [v8[0] subviews];
-    r57 = [(id)r56 countByEnumeratingWithState:&local_0x1b0 objects:&local_0x4f0 count:16];
+    r56 = DYMsg(v8[0], @selector(subviews));
+    r57 = DYMsg(r56, @selector(countByEnumeratingWithState:objects:count:), &local_0x1b0, &local_0x4f0, 16);
     if (!r57) goto label_0x4f11fc;
 
 label_0x4f1180: ;
 
 label_0x4f1184: ;
-    if ((*v8) == (*v8)) goto label_0x4f1194;
-    r58 = DY_SDK_CALL(objc_enumerationMutation, r56);
+    if ((*DYVal(v8)) == (*DYVal(v8))) goto label_0x4f1194;
+    r58 = DYCallSDK(objc_enumerationMutation, r56);
 
 label_0x4f1194: ;
-    r59 = DY_SDK_CALL(objc_opt_isKindOfClass, v8[0], g_data_0x891918);
+    r59 = DYCallSDK(objc_opt_isKindOfClass, v8[0], g_data_0x891918);
     if (!(r59 & 1)) goto label_0x4f11b4;
-    r60 = [(id)r13 setAuthor:v8[0]];
+    r60 = DYMsg(r13, @selector(setAuthor:), v8[0]);
     goto label_0x4f11e0;
 
 label_0x4f11b4: ;
-    r61 = DY_SDK_CALL(objc_opt_isKindOfClass, v8[0], g_data_0x891920);
+    r61 = DYCallSDK(objc_opt_isKindOfClass, v8[0], g_data_0x891920);
     if (!(r61 & 1)) goto label_0x4f11cc;
-    r62 = [(id)r13 setRecommend:v8[0]];
+    r62 = DYMsg(r13, @selector(setRecommend:), v8[0]);
     goto label_0x4f11e0;
 
 label_0x4f11cc: ;
-    r63 = DY_SDK_CALL(objc_opt_isKindOfClass, v8[0], g_data_0x891928);
+    r63 = DYCallSDK(objc_opt_isKindOfClass, v8[0], g_data_0x891928);
     if (!(r63 & 1)) goto label_0x4f11e0;
-    r64 = [(id)r13 setSegmented:v8[0]];
+    r64 = DYMsg(r13, @selector(setSegmented:), v8[0]);
     if ((0 + 1) < r57) goto label_0x4f1184;
-    r65 = [(id)r56 countByEnumeratingWithState:&local_0x1b0 objects:&local_0x4f0 count:16];
+    r65 = DYMsg(r56, @selector(countByEnumeratingWithState:objects:count:), &local_0x1b0, &local_0x4f0, 16);
     if (r65) goto label_0x4f1180;
     if ((0 + 1) < r54) goto label_0x4f1138;
-    r66 = [(id)r53 countByEnumeratingWithState:&local_0x1f0 objects:&local_0x570 count:16];
+    r66 = DYMsg(r53, @selector(countByEnumeratingWithState:objects:count:), &local_0x1f0, &local_0x570, 16);
     if (r66) goto label_0x4f1134;
-    r67 = [(id)r13 author];
-    r68 = [(id)r67 subviews];
-    r69 = [(id)r68 countByEnumeratingWithState:&local_0x170 objects:&local_0x470 count:16];
+    r67 = DYMsg(r13, @selector(author));
+    r68 = DYMsg(r67, @selector(subviews));
+    r69 = DYMsg(r68, @selector(countByEnumeratingWithState:objects:count:), &local_0x170, &local_0x470, 16);
     if (!r69) goto label_0x4f12e8;
 
 label_0x4f1268: ;
 
 label_0x4f126c: ;
-    if ((*v8) == (*r54)) goto label_0x4f127c;
-    r70 = DY_SDK_CALL(objc_enumerationMutation, r68);
+    if ((*DYVal(v8)) == (*DYVal(r54))) goto label_0x4f127c;
+    r70 = DYCallSDK(objc_enumerationMutation, r68);
 
 label_0x4f127c: ;
-    r71 = [UIImageView class];
-    r72 = DY_SDK_CALL(objc_opt_isKindOfClass, v8[0], r71);
+    r71 = DYMsg(objc_getClass("UIImageView"), @selector(class));
+    r72 = DYCallSDK(objc_opt_isKindOfClass, v8[0], r71);
     if (!(r72 & 1)) goto label_0x4f129c;
-    r73 = [(id)r13 setAvatar:v8[0]];
+    r73 = DYMsg(r13, @selector(setAvatar:), v8[0]);
     goto label_0x4f12cc;
 
 label_0x4f129c: ;
-    r74 = [UILabel class];
-    r75 = DY_SDK_CALL(objc_opt_isKindOfClass, v8[0], r74);
+    r74 = DYMsg(objc_getClass("UILabel"), @selector(class));
+    r75 = DYCallSDK(objc_opt_isKindOfClass, v8[0], r74);
     if (!(r75 & 1)) goto label_0x4f12b8;
-    r76 = [(id)r13 setName:v8[0]];
+    r76 = DYMsg(r13, @selector(setName:), v8[0]);
     goto label_0x4f12cc;
 
 label_0x4f12b8: ;
-    r77 = DY_SDK_CALL(objc_opt_isKindOfClass, v8[0], g_data_0x891940);
+    r77 = DYCallSDK(objc_opt_isKindOfClass, v8[0], g_data_0x891940);
     if (!(r77 & 1)) goto label_0x4f12cc;
-    r78 = [(id)r13 setFollow:v8[0]];
+    r78 = DYMsg(r13, @selector(setFollow:), v8[0]);
     if ((0 + 1) < r69) goto label_0x4f126c;
-    r79 = [(id)r68 countByEnumeratingWithState:&local_0x170 objects:&local_0x470 count:16];
+    r79 = DYMsg(r68, @selector(countByEnumeratingWithState:objects:count:), &local_0x170, &local_0x470, 16);
     if (r79) goto label_0x4f1268;
-    r80 = [(id)r13 recommend];
-    r81 = [(id)r80 subviews];
-    r82 = [(id)r81 countByEnumeratingWithState:&local_0x130 objects:&local_0x3f0 count:16];
+    r80 = DYMsg(r13, @selector(recommend));
+    r81 = DYMsg(r80, @selector(subviews));
+    r82 = DYMsg(r81, @selector(countByEnumeratingWithState:objects:count:), &local_0x130, &local_0x3f0, 16);
     if (!r82) goto label_0x4f137c;
 
 label_0x4f132c: ;
 
 label_0x4f1330: ;
-    if ((*v8) == (*v8)) goto label_0x4f1340;
-    r83 = DY_SDK_CALL(objc_enumerationMutation, r81);
+    if ((*DYVal(v8)) == (*DYVal(v8))) goto label_0x4f1340;
+    r83 = DYCallSDK(objc_enumerationMutation, r81);
 
 label_0x4f1340: ;
-    r84 = [UILabel class];
-    r85 = DY_SDK_CALL(objc_opt_isKindOfClass, v8[0], r84);
+    r84 = DYMsg(objc_getClass("UILabel"), @selector(class));
+    r85 = DYCallSDK(objc_opt_isKindOfClass, v8[0], r84);
     if (!(r85 & 1)) goto label_0x4f1360;
-    r86 = [(id)r13 setTitle:v8[0]];
+    r86 = DYMsg(r13, @selector(setTitle:), v8[0]);
     if ((0 + 1) < r82) goto label_0x4f1330;
-    r87 = [(id)r81 countByEnumeratingWithState:&local_0x130 objects:&local_0x3f0 count:16];
+    r87 = DYMsg(r81, @selector(countByEnumeratingWithState:objects:count:), &local_0x130, &local_0x3f0, 16);
     if (r87) goto label_0x4f132c;
-    r88 = [(id)r13 segmented];
-    r89 = [(id)r88 subviews];
-    r90 = [(id)r89 countByEnumeratingWithState:&local_0xf0 objects:&local_0x370 count:16];
+    r88 = DYMsg(r13, @selector(segmented));
+    r89 = DYMsg(r88, @selector(subviews));
+    r90 = DYMsg(r89, @selector(countByEnumeratingWithState:objects:count:), &local_0xf0, &local_0x370, 16);
     if (!r90) goto label_0x4f149c;
 
 label_0x4f13d0: ;
 
 label_0x4f13d8: ;
-    if ((*v8) == (*v8)) goto label_0x4f13e8;
-    r91 = DY_SDK_CALL(objc_enumerationMutation, r89);
+    if ((*DYVal(v8)) == (*DYVal(v8))) goto label_0x4f13e8;
+    r91 = DYCallSDK(objc_enumerationMutation, r89);
 
 label_0x4f13e8: ;
-    r92 = [UICollectionView class];
-    r93 = DY_SDK_CALL(objc_opt_isKindOfClass, v8[0], r92);
+    r92 = DYMsg(objc_getClass("UICollectionView"), @selector(class));
+    r93 = DYCallSDK(objc_opt_isKindOfClass, v8[0], r92);
     if (!(r93 & 1)) goto label_0x4f1480;
-    r94 = [v8[0] subviews];
-    r95 = [(id)r94 countByEnumeratingWithState:&local_0xb0 objects:&local_0x2f0 count:16];
+    r94 = DYMsg(v8[0], @selector(subviews));
+    r95 = DYMsg(r94, @selector(countByEnumeratingWithState:objects:count:), &local_0xb0, &local_0x2f0, 16);
     if (!r95) goto label_0x4f1478;
 
 label_0x4f1430: ;
-    if ((*v8) == (*v8)) goto label_0x4f1440;
-    r96 = DY_SDK_CALL(objc_enumerationMutation, r94);
+    if ((*DYVal(v8)) == (*DYVal(v8))) goto label_0x4f1440;
+    r96 = DYCallSDK(objc_enumerationMutation, r94);
 
 label_0x4f1440: ;
-    r97 = DY_SDK_CALL(objc_opt_isKindOfClass, v8[0], g_data_0x891938);
+    r97 = DYCallSDK(objc_opt_isKindOfClass, v8[0], g_data_0x891938);
     if (!(r97 & 1)) goto label_0x4f145c;
-    r98 = [(id)r13 setIndicator:v8[0]];
+    r98 = DYMsg(r13, @selector(setIndicator:), v8[0]);
     if ((0 + 1) < r95) goto label_0x4f1434;
-    r99 = [(id)r94 countByEnumeratingWithState:&local_0xb0 objects:&local_0x2f0 count:16];
+    r99 = DYMsg(r94, @selector(countByEnumeratingWithState:objects:count:), &local_0xb0, &local_0x2f0, 16);
     if (r99) goto label_0x4f1430;
     if ((0 + 1) < r90) goto label_0x4f13d8;
-    r100 = [(id)r89 countByEnumeratingWithState:&local_0xf0 objects:&local_0x370 count:16];
+    r100 = DYMsg(r89, @selector(countByEnumeratingWithState:objects:count:), &local_0xf0, &local_0x370, 16);
     if (r100) goto label_0x4f13d0;
 
 label_0x4f14b4: ;
     if (!r13) goto label_0x4f1540;
     if (r1) goto label_0x4f14f4;
-    r101 = [DKNoteNativeGlassState new];
-    r102 = DY_SDK_CALL(objc_setAssociatedObject, arg0, 0x88bf70, r101, 1);
+    r101 = DYMsg(objc_getClass("DKNoteNativeGlassState"), @selector(new));
+    r102 = DYCallSDK(objc_setAssociatedObject, arg0, 0x88bf70, r101, 1);
 
 label_0x4f14f4: ;
-    r103 = [(id)r13 visibleMiddle];
-    r104 = [(id)r101 parts];
+    r103 = DYMsg(r13, @selector(visibleMiddle));
+    r104 = DYMsg(r101, @selector(parts));
     if (!r104) goto label_0x4f158c;
-    r105 = [(id)r101 middle];
+    r105 = DYMsg(r101, @selector(middle));
     goto label_0x4f1594;
 
 label_0x4f1540: ;
     if (!(r103 != r105)) goto label_0x4f1754;
-    r106 = [UIView performWithoutAnimation:&local_0x80];
+    r106 = DYMsg(objc_getClass("UIView"), @selector(performWithoutAnimation:), &local_0x80);
     goto label_0x4f1750;
 
 label_0x4f158c: ;
-    r107 = [UIView inheritedAnimationDuration];
+    r107 = DYMsg(objc_getClass("UIView"), @selector(inheritedAnimationDuration));
     if (!0) goto label_0x4f161c;
     if (d8 > 0.0) goto label_0x4f161c;
     r108 = hook_or_fn_0x4f180c(r103);
@@ -551,12 +551,12 @@ label_0x4f158c: ;
     goto label_0x4f15f8;
 
 label_0x4f15d0: ;
-    r109 = [(r103 != r105) middle];
+    r109 = DYMsg((r103 != r105), @selector(middle));
     r110 = hook_or_fn_0x4f180c(r109);
     if (!r110) goto label_0x4f161c;
 
 label_0x4f15f8: ;
-    r111 = [(id)r110 timingFunction];
+    r111 = DYMsg(r110, @selector(timingFunction));
     if (!r111) goto label_0x4f163c;
     goto label_0x4f1660;
 
@@ -565,15 +565,15 @@ label_0x4f161c: ;
     goto label_0x4f174c;
 
 label_0x4f163c: ;
-    r113 = [CAMediaTimingFunction functionWithName:(*kCAMediaTimingFunctionDefault)];
-    r114 = [(id)r113 getControlPointAtIndex:1 values:&local_0x6f0];
-    r115 = [(id)r113 getControlPointAtIndex:2 values:&local_0x670];
-    r116 = [[UICubicTimingParameters alloc] initWithControlPoint1:2 controlPoint2:&local_0x670];
-    r117 = [(id)r110 duration];
-    r118 = [[UIViewPropertyAnimator alloc] initWithDuration:r116 timingParameters:&local_0x670];
-    r119 = [(id)r118 addAnimations:&local_0x40];
-    r120 = [(id)r118 startAnimation];
-    if ((*stack_chk_guard) != &hook_or_fn_0x4f191c) goto label_0x4f1770;
+    r113 = DYMsg(objc_getClass("CAMediaTimingFunction"), @selector(functionWithName:), DYVal(kCAMediaTimingFunctionDefault));
+    r114 = DYMsg(r113, @selector(getControlPointAtIndex:values:), 1, &local_0x6f0);
+    r115 = DYMsg(r113, @selector(getControlPointAtIndex:values:), 2, &local_0x670);
+    r116 = DYMsg(DYMsg(UICubicTimingParameters, @selector(alloc)), @selector(initWithControlPoint1:controlPoint2:), 2, &local_0x670);
+    r117 = DYMsg(r110, @selector(duration));
+    r118 = DYMsg(DYMsg(objc_getClass("UIViewPropertyAnimator"), @selector(alloc)), @selector(initWithDuration:timingParameters:), r116, &local_0x670);
+    r119 = DYMsg(r118, @selector(addAnimations:), &local_0x40);
+    r120 = DYMsg(r118, @selector(startAnimation));
+    if (stack_chk_guard != &hook_or_fn_0x4f191c) goto label_0x4f1770;
     return arg0;
 
 label_0x4f1770: ;
@@ -616,16 +616,16 @@ label_0x4f1754: ;
 // [0x4f1774..0x4f180c] // Refs: DKChatGlassStore
 DYVal hook_or_fn_0x4f1774(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4, r5, r6, r7, r8, r9;
-    r1 = [arg0[0x20] setSyncing:1];
-    r2 = [DKChatGlassStore removeStoreForOwner:arg0[0x28]];
-    r3 = [arg0[0x20] glassContainer];
-    r4 = [(id)r3 removeFromSuperview];
+    r1 = DYMsg(arg0[0x20], @selector(setSyncing:), 1);
+    r2 = DYMsg(objc_getClass("DKChatGlassStore"), @selector(removeStoreForOwner:), arg0[0x28]);
+    r3 = DYMsg(arg0[0x20], @selector(glassContainer));
+    r4 = DYMsg(r3, @selector(removeFromSuperview));
     r5 = hook_or_fn_0x4f2a10(arg0[0x20], 0, arg0[0x28], arg3);
     r6 = hook_or_fn_0x4f3278(r5, 0, 0, arg3);
     r7 = hook_or_fn_0x4f3770(arg0[0x28], 0, 0, arg3);
     r8 = hook_or_fn_0x4efd04(arg0[0x28], 0, 0, arg3);
     r9 = hook_or_fn_0x4effa4(arg0[0x28], 0, 0, arg3);
-    return DY_SDK_CALL(objc_setAssociatedObject, arg0[0x28], 0x88bf70, 0, 1);
+    return DYCallSDK(objc_setAssociatedObject, arg0[0x28], 0x88bf70, 0, 1);
 }
 
 // [0x4f180c..0x4f191c] // Refs: CAPropertyAnimation
@@ -634,31 +634,31 @@ DYVal hook_or_fn_0x4f180c(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal local_0x0, local_0x48;
     DYVal stack_chk_guard, v8;
     double d8 = 0.0;
-    r1 = [(id)arg0 layer];
-    r2 = [(id)r1 animationKeys];
-    r3 = [(id)r2 countByEnumeratingWithState:&local_0x0 objects:&local_0x48 count:16];
+    r1 = DYMsg(arg0, @selector(layer));
+    r2 = DYMsg(r1, @selector(animationKeys));
+    r3 = DYMsg(r2, @selector(countByEnumeratingWithState:objects:count:), &local_0x0, &local_0x48, 16);
     if (!r3) goto label_0x4f18f8;
 
 label_0x4f1860: ;
-    if ((*v8) == (*(*stack_chk_guard))) goto label_0x4f1870;
-    r4 = DY_SDK_CALL(objc_enumerationMutation, r2);
-    r5 = [(id)arg0 layer];
-    r6 = [(id)r5 animationForKey:(*v8)[0]];
-    r7 = [CAPropertyAnimation class];
-    r8 = DY_SDK_CALL(objc_opt_isKindOfClass, r6, r7, (*v8)[0]);
+    if ((*DYVal(v8)) == (*stack_chk_guard)) goto label_0x4f1870;
+    r4 = DYCallSDK(objc_enumerationMutation, r2);
+    r5 = DYMsg(arg0, @selector(layer));
+    r6 = DYMsg(r5, @selector(animationForKey:), (*DYVal(v8))[0]);
+    r7 = DYMsg(CAPropertyAnimation, @selector(class));
+    r8 = DYCallSDK(objc_opt_isKindOfClass, r6, r7, (*DYVal(v8))[0]);
     if (!(r8 & 1)) goto label_0x4f18e0;
-    r9 = [(id)r6 keyPath];
-    r10 = [(id)r9 isEqualToString:@"opacity"];
+    r9 = DYMsg(r6, @selector(keyPath));
+    r10 = DYMsg(r9, @selector(isEqualToString:), @"opacity");
     if (!(r10 & 1)) goto label_0x4f18dc;
-    r11 = [(id)r6 duration];
+    r11 = DYMsg(r6, @selector(duration));
     if (d8 > 0.0) goto label_0x4f18fc;
     goto label_0x4f18e0;
     if ((0 + 1) < r3) goto label_0x4f1864;
-    r12 = [(id)r2 countByEnumeratingWithState:&local_0x0 objects:&local_0x48 count:16];
+    r12 = DYMsg(r2, @selector(countByEnumeratingWithState:objects:count:), &local_0x0, &local_0x48, 16);
     if (r12) goto label_0x4f1860;
 
 label_0x4f18f8: ;
-    if ((*stack_chk_guard) != v8) goto label_0x4f1918;
+    if (stack_chk_guard != v8) goto label_0x4f1918;
     return 0;
 
 label_0x4f1918: ;
@@ -694,59 +694,59 @@ DYVal hook_or_fn_0x4f1930(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal local_0x120, local_0x160, local_0x1a8, local_0x228, local_0x230, local_0x2b0, local_0x330, local_0xa0, local_0xe0;
     DYVal stack_chk_guard, v2, v3, v4, v7, v8, v9;
     double d0 = 0.0, d1 = 0.0, d10 = 0.0, d13 = 0.0, d2 = 0.0, d3 = 0.0;
-    r1 = [(id)arg1 setSyncing:1];
+    r1 = DYMsg(arg1, @selector(setSyncing:), 1);
     r2 = hook_or_fn_0x4f2a10(arg1, arg2, 1, arg3);
-    r3 = [(id)arg1 setParts:arg2];
-    r4 = [(id)arg1 setMiddle:arg3];
-    r5 = [DKChatGlassStore storeForOwner:arg0 create:1];
+    r3 = DYMsg(arg1, @selector(setParts:), arg2);
+    r4 = DYMsg(arg1, @selector(setMiddle:), arg3);
+    r5 = DYMsg(objc_getClass("DKChatGlassStore"), @selector(storeForOwner:create:), arg0, 1);
     r6 = hook_or_fn_0x457224(arg0, arg2, arg0, 1);
     r7 = DKPrefBool(@"DYInsNoteDetailGlassClear", arg2, arg0, 1);
-    r8 = [(id)r5 beginWithClear:r7 style:((r6 == 0) ? 1 : (1 + 1)) animateSlotChanges:v4];
-    r9 = [(id)r5 clearBackingOfView:arg0];
-    r10 = [(id)arg2 separator];
+    r8 = DYMsg(r5, @selector(beginWithClear:style:animateSlotChanges:), r7, ((r6 == 0) ? 1 : (1 + 1)), v4);
+    r9 = DYMsg(r5, @selector(clearBackingOfView:), arg0);
+    r10 = DYMsg(arg2, @selector(separator));
     r11 = hook_or_fn_0x02d0ac(r10, arg2, arg0, ((r6 == 0) ? 1 : (1 + 1)));
-    r12 = [(id)arg2 indicator];
+    r12 = DYMsg(arg2, @selector(indicator));
     r13 = hook_or_fn_0x02d0ac(r12, arg2, arg0, ((r6 == 0) ? 1 : (1 + 1)));
     r14 = hook_or_fn_0x4f0bc8(arg1, arg2, arg0, ((r6 == 0) ? 1 : (1 + 1)));
-    r15 = [(id)arg2 back];
-    r16 = [(id)r15 superview];
+    r15 = DYMsg(arg2, @selector(back));
+    r16 = DYMsg(r15, @selector(superview));
     if (!r16) goto label_0x4f1a74;
     if (r16 == arg0) goto label_0x4f1a74;
     r17 = hook_or_fn_0x4f2cdc(r16, arg0, arg0, ((r6 == 0) ? 1 : (1 + 1)));
     goto label_0x4f1a94;
 
 label_0x4f1a74: ;
-    r18 = [(id)arg2 back];
+    r18 = DYMsg(arg2, @selector(back));
     r19 = hook_or_fn_0x4f2cdc(r18, arg0);
 
 label_0x4f1a94: ;
-    r20 = [(id)arg0 window];
+    r20 = DYMsg(arg0, @selector(window));
     if (!r20) goto label_0x4f1acc;
-    r21 = [(id)arg0 window];
-    r22 = [(id)r21 safeAreaInsets];
+    r21 = DYMsg(arg0, @selector(window));
+    r22 = DYMsg(r21, @selector(safeAreaInsets));
     goto label_0x4f1ad4;
-    r23 = [(id)arg0 safeAreaInsets];
+    r23 = DYMsg(arg0, @selector(safeAreaInsets));
 
 label_0x4f1ad4: ;
-    r24 = DY_SDK_CALL(CGRectGetMidY, r20);
-    r25 = [(id)arg0 bounds];
-    r26 = DY_SDK_CALL(CGRectGetMinX, r25);
-    r27 = [(id)arg0 bounds];
-    r28 = DY_SDK_CALL(CGRectGetMaxX, r27);
-    r29 = [(id)arg2 back];
+    r24 = DYCallSDK(CGRectGetMidY, r20);
+    r25 = DYMsg(arg0, @selector(bounds));
+    r26 = DYCallSDK(CGRectGetMinX, r25);
+    r27 = DYMsg(arg0, @selector(bounds));
+    r28 = DYCallSDK(CGRectGetMaxX, r27);
+    r29 = DYMsg(arg2, @selector(back));
     r30 = hook_or_fn_0x4f2d48(r29, arg0);
-    r31 = [(id)arg2 search];
+    r31 = DYMsg(arg2, @selector(search));
     if (!r31) goto label_0x4f1b9c;
-    r32 = [(id)arg2 search];
+    r32 = DYMsg(arg2, @selector(search));
     r33 = hook_or_fn_0x4f2d48(r32, arg0);
 
 label_0x4f1b9c: ;
-    r34 = [(id)arg2 back];
+    r34 = DYMsg(arg2, @selector(back));
     r35 = hook_or_fn_0x4f2ef8(r34);
-    r36 = [(id)arg2 search];
+    r36 = DYMsg(arg2, @selector(search));
     if (!r36) goto label_0x4f1c0c;
-    r37 = [(id)arg2 search];
-    r38 = [(id)r37 isHidden];
+    r37 = DYMsg(arg2, @selector(search));
+    r38 = DYMsg(r37, @selector(isHidden));
     if (!(r38 & 1)) goto label_0x4f1c14;
     goto label_0x4f1c78;
 
@@ -754,17 +754,17 @@ label_0x4f1c0c: ;
     goto label_0x4f1c7c;
 
 label_0x4f1c14: ;
-    r39 = [(id)arg2 search];
-    r40 = [(id)r39 alpha];
+    r39 = DYMsg(arg2, @selector(search));
+    r40 = DYMsg(r39, @selector(alpha));
     if (d0 <= 0.01) goto label_0x4f1c70;
-    r41 = [(id)arg2 search];
+    r41 = DYMsg(arg2, @selector(search));
     r42 = hook_or_fn_0x4f2ef8(r41);
     goto label_0x4f1c74;
 
 label_0x4f1c70: ;
     if (!arg3) goto label_0x4f1ccc;
-    r43 = [(id)arg2 author];
-    r44 = [(id)arg2 segmented];
+    r43 = DYMsg(arg2, @selector(author));
+    r44 = DYMsg(arg2, @selector(segmented));
     if (arg3 == r43) goto label_0x4f1cdc;
     goto label_0x4f1cd4;
 
@@ -774,284 +774,284 @@ label_0x4f1cd4: ;
     goto label_0x4f1d00;
 
 label_0x4f1cdc: ;
-    r45 = [NSMutableArray arrayWithCapacity:3];
+    r45 = DYMsg(objc_getClass("NSMutableArray"), @selector(arrayWithCapacity:), 3);
 
 label_0x4f1d00: ;
-    r46 = DY_SDK_CALL(CGRectGetMaxX);
-    r47 = DY_SDK_CALL(CGRectGetMinX, r46);
-    r48 = [(id)arg2 avatar];
+    r46 = DYCallSDK(CGRectGetMaxX);
+    r47 = DYCallSDK(CGRectGetMinX, r46);
+    r48 = DYMsg(arg2, @selector(avatar));
     if (!r48) goto label_0x4f1da4;
-    r49 = [(id)r48 isHidden];
+    r49 = DYMsg(r48, @selector(isHidden));
     if ((r49 & 1)) goto label_0x4f1da4;
     r50 = hook_or_fn_0x4f2f44(r48, arg0);
     if (!r45) goto label_0x4f1d90;
     r51 = hook_or_fn_0x4f2ef8(r48, arg0);
-    r52 = [(id)r45 addObject:r51];
+    r52 = DYMsg(r45, @selector(addObject:), r51);
 
 label_0x4f1d90: ;
-    r53 = DY_SDK_CALL(CGRectGetMaxX);
+    r53 = DYCallSDK(CGRectGetMaxX);
 
 label_0x4f1da4: ;
-    r54 = [(id)arg2 follow];
+    r54 = DYMsg(arg2, @selector(follow));
     r55 = hook_or_fn_0x4f2cdc(r54, arg0);
     if (!r54) goto label_0x4f1dec;
-    r56 = [(id)r54 isHidden];
+    r56 = DYMsg(r54, @selector(isHidden));
     if ((r56 & 1)) goto label_0x4f1dec;
-    r57 = [(id)r54 alpha];
+    r57 = DYMsg(r54, @selector(alpha));
     if (d0 <= 0.01) goto label_0x4f1dec;
-    r58 = DY_SDK_CALL(CGRectIsEmpty, r57, arg0);
+    r58 = DYCallSDK(CGRectIsEmpty, r57, arg0);
     if (!(r58 & 1)) goto label_0x4f29a8;
 
 label_0x4f1dec: ;
 
 label_0x4f1df0: ;
-    r59 = [(id)arg2 name];
+    r59 = DYMsg(arg2, @selector(name));
     r60 = hook_or_fn_0x4f3040(r59);
-    if (d0 ls 0.0) goto label_0x4f1e34;
-    if (d10 ls 0.0) goto label_0x4f1e34;
-    r61 = [(id)r59 isHidden];
+    if (d0 <= 0.0) goto label_0x4f1e34;
+    if (d10 <= 0.0) goto label_0x4f1e34;
+    r61 = DYMsg(r59, @selector(isHidden));
     if (!r61) goto label_0x4f21f0;
     r62 = hook_or_fn_0x02cf4c(r59, &local_0x330);
     if (!0) goto label_0x4f1e60;
 
 label_0x4f1e58: ;
-    r63 = [(id)r45 addObject:0];
+    r63 = DYMsg(r45, @selector(addObject:), 0);
     if (!1) goto label_0x4f1f24;
-    r64 = [(id)r45 countByEnumeratingWithState:&local_0xe0 objects:&local_0x230 count:16];
+    r64 = DYMsg(r45, @selector(countByEnumeratingWithState:objects:count:), &local_0xe0, &local_0x230, 16);
     if (!r64) goto label_0x4f228c;
 
 label_0x4f1eb4: ;
-    if ((*v8) == (*1)) goto label_0x4f1ec4;
-    r65 = DY_SDK_CALL(objc_enumerationMutation, r45);
+    if ((*DYVal(v8)) == (*1)) goto label_0x4f1ec4;
+    r65 = DYCallSDK(objc_enumerationMutation, r45);
 
 label_0x4f1ec4: ;
-    r66 = [v8[0] source];
-    r67 = [(id)arg2 name];
+    r66 = DYMsg(v8[0], @selector(source));
+    r67 = DYMsg(arg2, @selector(name));
     if (r66 != r67) goto label_0x4f1f04;
     if ((0 + 1) < r64) goto label_0x4f1eb8;
-    r68 = [(id)r45 countByEnumeratingWithState:&local_0xe0 objects:&local_0x230 count:16];
+    r68 = DYMsg(r45, @selector(countByEnumeratingWithState:objects:count:), &local_0xe0, &local_0x230, 16);
     if (r68) goto label_0x4f1eb4;
     goto label_0x4f2290;
 
 label_0x4f1f24: ;
     if (!arg3) goto label_0x4f1f4c;
-    r69 = [(id)arg2 recommend];
+    r69 = DYMsg(arg2, @selector(recommend));
     if (arg3 == r69) goto label_0x4f229c;
 
 label_0x4f1f4c: ;
     if (!0) goto label_0x4f2388;
-    r70 = [(id)arg2 segmented];
-    r71 = [NSMutableArray array];
-    r72 = [(id)r70 subviews];
-    r73 = [(id)r72 countByEnumeratingWithState:&local_0x160 objects:&local_0x330 count:16];
+    r70 = DYMsg(arg2, @selector(segmented));
+    r71 = DYMsg(objc_getClass("NSMutableArray"), @selector(array));
+    r72 = DYMsg(r70, @selector(subviews));
+    r73 = DYMsg(r72, @selector(countByEnumeratingWithState:objects:count:), &local_0x160, &local_0x330, 16);
     if (!r73) goto label_0x4f21b0;
 
 label_0x4f1fc4: ;
 
 label_0x4f1fcc: ;
-    if ((*v8) == @selector(iconOnlyMode)) goto label_0x4f1fdc;
-    r74 = DY_SDK_CALL(objc_enumerationMutation, r72);
+    if ((*DYVal(v8)) == @selector(iconOnlyMode)) goto label_0x4f1fdc;
+    r74 = DYCallSDK(objc_enumerationMutation, r72);
 
 label_0x4f1fdc: ;
-    r75 = [UICollectionView class];
-    r76 = DY_SDK_CALL(objc_opt_isKindOfClass, v8[0], r75);
+    r75 = DYMsg(objc_getClass("UICollectionView"), @selector(class));
+    r76 = DYCallSDK(objc_opt_isKindOfClass, v8[0], r75);
     if (!(r76 & 1)) goto label_0x4f2198;
-    r77 = [v8[0] subviews];
-    r78 = [(id)r77 countByEnumeratingWithState:&local_0x120 objects:&local_0x2b0 count:16];
+    r77 = DYMsg(v8[0], @selector(subviews));
+    r78 = DYMsg(r77, @selector(countByEnumeratingWithState:objects:count:), &local_0x120, &local_0x2b0, 16);
     if (!r78) goto label_0x4f2188;
 
 label_0x4f2024: ;
-    if ((*v8) == (*v8)) goto label_0x4f2034;
-    r79 = DY_SDK_CALL(objc_enumerationMutation, r77);
+    if ((*DYVal(v8)) == (*DYVal(v8))) goto label_0x4f2034;
+    r79 = DYCallSDK(objc_enumerationMutation, r77);
 
 label_0x4f2034: ;
-    r80 = DY_SDK_CALL(objc_opt_isKindOfClass, v8[0], g_data_0x891930);
+    r80 = DYCallSDK(objc_opt_isKindOfClass, v8[0], g_data_0x891930);
     if (!(r80 & 1)) goto label_0x4f216c;
-    r81 = [v8[0] isHidden];
+    r81 = DYMsg(v8[0], @selector(isHidden));
     if ((r81 & 1)) goto label_0x4f216c;
     r82 = hook_or_fn_0x4f3084(v8[0], g_data_0x891930);
     r83 = hook_or_fn_0x4f3040(r82, g_data_0x891930);
-    if (d0 ls 0.0) goto label_0x4f2168;
+    if (d0 <= 0.0) goto label_0x4f2168;
     r84 = hook_or_fn_0x4f2cdc(v8[0], arg0);
-    r85 = [(id)r82 bounds];
-    r86 = [(id)r82 numberOfLines];
-    r87 = [(id)r82 textRectForBounds:r86 limitedToNumberOfLines:v3];
-    r88 = DY_SDK_CALL(CGRectGetMidX, r87, arg0, r86);
-    r89 = DY_SDK_CALL(CGRectGetMidY, r88, arg0, r86);
-    r90 = [(id)r82 convertPoint:arg0 toView:v3];
-    r91 = DY_SDK_CALL(CGRectInset, r90, arg0, arg0);
-    r92 = DY_SDK_CALL(CGRectGetMinX, r91, arg0, arg0);
-    r93 = DY_SDK_CALL(CGRectGetMaxX, r92, arg0, arg0);
-    if (12 ls 0.0) goto label_0x4f2168;
+    r85 = DYMsg(r82, @selector(bounds));
+    r86 = DYMsg(r82, @selector(numberOfLines));
+    r87 = DYMsg(r82, @selector(textRectForBounds:limitedToNumberOfLines:), r86, v3);
+    r88 = DYCallSDK(CGRectGetMidX, r87, arg0, r86);
+    r89 = DYCallSDK(CGRectGetMidY, r88, arg0, r86);
+    r90 = DYMsg(r82, @selector(convertPoint:toView:), arg0, v3);
+    r91 = DYCallSDK(CGRectInset, r90, arg0, arg0);
+    r92 = DYCallSDK(CGRectGetMinX, r91, arg0, arg0);
+    r93 = DYCallSDK(CGRectGetMaxX, r92, arg0, arg0);
+    if (12 <= 0.0) goto label_0x4f2168;
     r94 = hook_or_fn_0x4f2ef8(v8[0], arg0, arg0);
-    r95 = [(id)r71 addObject:r94];
+    r95 = DYMsg(r71, @selector(addObject:), r94);
     if ((0 + 1) < r78) goto label_0x4f2028;
-    r96 = [(id)r77 countByEnumeratingWithState:&local_0x120 objects:&local_0x2b0 count:16];
+    r96 = DYMsg(r77, @selector(countByEnumeratingWithState:objects:count:), &local_0x120, &local_0x2b0, 16);
     if (r96) goto label_0x4f2024;
     if ((0 + 1) < r82) goto label_0x4f1fcc;
-    r97 = [(id)r72 countByEnumeratingWithState:&local_0x160 objects:&local_0x330 count:16];
+    r97 = DYMsg(r72, @selector(countByEnumeratingWithState:objects:count:), &local_0x160, &local_0x330, 16);
     if (r97) goto label_0x4f1fc4;
-    r98 = [(id)r71 sortUsingComparator:__global_block_0x4f3390];
-    r99 = [(id)r71 firstObject];
+    r98 = DYMsg(r71, @selector(sortUsingComparator:), __global_block_0x4f3390);
+    r99 = DYMsg(r71, @selector(firstObject));
     goto label_0x4f2390;
     r100 = hook_or_fn_0x4f2cdc(@selector(iconOnlyMode), arg0, __global_block_0x4f3390, &local_0x330);
-    r101 = DY_SDK_CALL(CGRectGetMinY, r100, arg0, __global_block_0x4f3390, &local_0x330);
-    r102 = DY_SDK_CALL(CGRectGetWidth, r101, arg0, __global_block_0x4f3390, &local_0x330);
-    r103 = DY_SDK_CALL(CGRectGetHeight, r102, arg0, __global_block_0x4f3390, &local_0x330);
+    r101 = DYCallSDK(CGRectGetMinY, r100, arg0, __global_block_0x4f3390, &local_0x330);
+    r102 = DYCallSDK(CGRectGetWidth, r101, arg0, __global_block_0x4f3390, &local_0x330);
+    r103 = DYCallSDK(CGRectGetHeight, r102, arg0, __global_block_0x4f3390, &local_0x330);
     r104 = hook_or_fn_0x4f2f44(@selector(iconOnlyMode), arg0, __global_block_0x4f3390, &local_0x330);
     if (!(0 + 1)) goto label_0x4f2278;
     r105 = hook_or_fn_0x4f2ef8(@selector(iconOnlyMode), arg0, __global_block_0x4f3390, &local_0x330);
-    r106 = [(0 + 1) addObject:r105];
+    r106 = DYMsg((0 + 1), @selector(addObject:), r105);
 
 label_0x4f2278: ;
-    if ((*v8)) goto label_0x4f1e58;
+    if ((*DYVal(v8))) goto label_0x4f1e58;
     goto label_0x4f1e60;
 
 label_0x4f228c: ;
     goto label_0x4f2390;
 
 label_0x4f229c: ;
-    r107 = [(0 + 1) title];
+    r107 = DYMsg((0 + 1), @selector(title));
     r108 = hook_or_fn_0x4f2cdc(r107, arg0);
-    r109 = [(0 + 1) title];
+    r109 = DYMsg((0 + 1), @selector(title));
     r110 = hook_or_fn_0x4f3040(r109, arg0);
     if (d13 <= 0.0) goto label_0x4f2388;
-    r111 = DY_SDK_CALL(CGRectGetMidX, r109, arg0);
-    r112 = [(0 + 1) title];
+    r111 = DYCallSDK(CGRectGetMidX, r109, arg0);
+    r112 = DYMsg((0 + 1), @selector(title));
     r113 = hook_or_fn_0x4f2f44(r112, arg0);
-    r114 = [(0 + 1) title];
+    r114 = DYMsg((0 + 1), @selector(title));
     r115 = hook_or_fn_0x4f2ef8(r114, arg0);
-    r116 = [NSArray arrayWithObjects:&local_0x228 count:1];
+    r116 = DYMsg(objc_getClass("NSArray"), @selector(arrayWithObjects:count:), &local_0x228, 1);
     goto label_0x4f2390;
 
 label_0x4f2388: ;
 
 label_0x4f2390: ;
-    r117 = [NSMutableArray arrayWithObject:r35];
-    r118 = [(id)r117 addObjectsFromArray:NSArray0__struct];
+    r117 = DYMsg(objc_getClass("NSMutableArray"), @selector(arrayWithObject:), r35);
+    r118 = DYMsg(r117, @selector(addObjectsFromArray:), NSArray0__struct);
     if (!0) goto label_0x4f23bc;
-    r119 = [(id)r117 addObject:0];
+    r119 = DYMsg(r117, @selector(addObject:), 0);
 
 label_0x4f23bc: ;
-    r120 = [(id)arg1 glassContainer];
+    r120 = DYMsg(arg1, @selector(glassContainer));
     if (r120) goto label_0x4f244c;
-    r121 = [UIView performWithoutAnimation:&local_0x330];
-    r122 = [(id)arg1 glassContainer];
-    r123 = [(id)arg0 bounds];
-    r124 = [(id)r122 setFrame:CGRectMake(1.60807e-314, d1, d2, d3)];
-    r125 = [(id)r122 effect];
+    r121 = DYMsg(objc_getClass("UIView"), @selector(performWithoutAnimation:), &local_0x330);
+    r122 = DYMsg(arg1, @selector(glassContainer));
+    r123 = DYMsg(arg0, @selector(bounds));
+    r124 = DYMsg(r122, @selector(setFrame:), CGRectMake(1.60807e-314, d1, d2, d3));
+    r125 = DYMsg(r122, @selector(effect));
     if (r125) goto label_0x4f24cc;
-    r126 = [(id)r122 bounds];
-    r127 = DY_SDK_CALL(CGRectIsEmpty, r126, &local_0x330);
+    r126 = DYMsg(r122, @selector(bounds));
+    r127 = DYCallSDK(CGRectIsEmpty, r126, &local_0x330);
     if ((r127 & 1)) goto label_0x4f24d0;
-    r128 = [UIGlassContainerEffect new];
-    r129 = [(id)r128 setSpacing:&local_0x330];
-    r130 = [UIView performWithoutAnimation:&local_0x2b0];
+    r128 = DYMsg(UIGlassContainerEffect, @selector(new));
+    r129 = DYMsg(r128, @selector(setSpacing:), &local_0x330);
+    r130 = DYMsg(objc_getClass("UIView"), @selector(performWithoutAnimation:), &local_0x2b0);
 
 label_0x4f24d0: ;
-    r131 = [(id)r122 contentView];
+    r131 = DYMsg(r122, @selector(contentView));
     if (!v4) goto label_0x4f27c0;
-    r132 = [(id)arg1 middleItems];
-    r133 = [(id)r132 mutableCopy];
+    r132 = DYMsg(arg1, @selector(middleItems));
+    r133 = DYMsg(r132, @selector(mutableCopy));
     r134 = NSArray0__struct.mutableCopy;
-    r135 = [(id)arg1 primaryItem];
+    r135 = DYMsg(arg1, @selector(primaryItem));
     if (!0) goto label_0x4f2664;
     if (!r135) goto label_0x4f2664;
-    r136 = [(id)arg1 primaryItem];
-    r137 = [(id)r132 indexOfObjectIdenticalTo:r136];
-    r138 = [NSArray0__struct indexOfObjectIdenticalTo:0];
-    r139 = [(id)r132 count];
+    r136 = DYMsg(arg1, @selector(primaryItem));
+    r137 = DYMsg(r132, @selector(indexOfObjectIdenticalTo:), r136);
+    r138 = DYMsg(NSArray0__struct, @selector(indexOfObjectIdenticalTo:), 0);
+    r139 = DYMsg(r132, @selector(count));
     r140 = NSArray0__struct.count;
-    tmp141 = (((((r139 - r137) < (r140 - r138)) ? (r139 - r137) : (r140 - r138)) > -((r137 < r138) ? r137 : r138)) ? (((r139 - r137) < (r140 - r138)) ? (r139 - r137) : (r140 - r138)) : (((r137 < r138) ? r137 : r138) + 1));
-    if (!(((r137 < r138) ? r137 : r138) + tmp141)) goto label_0x4f2664;
+    tmp141 = (((((r139 - r137) < (r140 - r138)) ? (r139 - r137) : (r140 - r138)) > -((r137 < r138) ? DYVal(r137 ) : DYVal(r138))) ? (((r139 - r137) < (r140 - r138)) ? (r139 - r137) : (r140 - r138)) : (((r137 < r138) ? DYVal(r137 ) : DYVal(r138)) + 1));
+    if (!(((r137 < r138) ? DYVal(r137 ) : DYVal(r138)) + tmp141)) goto label_0x4f2664;
 
 label_0x4f25c8: ;
-    r142 = [(id)r132 objectAtIndexedSubscript:v2];
-    r143 = [NSArray0__struct objectAtIndexedSubscript:(r138 - ((r137 < r138) ? r137 : r138))];
-    r144 = [(id)r142 source];
-    r145 = [(id)r143 source];
-    r146 = [(id)r5 moveSlotFromSource:r144 toSource:r145];
+    r142 = DYMsg(r132, @selector(objectAtIndexedSubscript:), v2);
+    r143 = DYMsg(NSArray0__struct, @selector(objectAtIndexedSubscript:), (r138 - ((r137 < r138) ? DYVal(r137 ) : DYVal(r138))));
+    r144 = DYMsg(r142, @selector(source));
+    r145 = DYMsg(r143, @selector(source));
+    r146 = DYMsg(r5, @selector(moveSlotFromSource:toSource:), r144, r145);
     if (!r146) goto label_0x4f2640;
-    r147 = [(id)r133 removeObjectIdenticalTo:r142];
-    r148 = [(id)r134 removeObjectIdenticalTo:r143];
+    r147 = DYMsg(r133, @selector(removeObjectIdenticalTo:), r142);
+    r148 = DYMsg(r134, @selector(removeObjectIdenticalTo:), r143);
     if ((v8 - 1)) goto label_0x4f25c8;
-    r149 = [(id)r133 countByEnumeratingWithState:&local_0x160 objects:&local_0x330 count:16];
+    r149 = DYMsg(r133, @selector(countByEnumeratingWithState:objects:count:), &local_0x160, &local_0x330, 16);
     if (!r149) goto label_0x4f26f8;
 
 label_0x4f2684: ;
 
 label_0x4f2688: ;
-    if ((*v8) == (*(v8 - 1))) goto label_0x4f2698;
-    r150 = DY_SDK_CALL(objc_enumerationMutation, r133);
+    if ((*DYVal(v8)) == (*(v8 - 1))) goto label_0x4f2698;
+    r150 = DYCallSDK(objc_enumerationMutation, r133);
 
 label_0x4f2698: ;
     r151 = hook_or_fn_0x4f3188(v8[0], r117);
     if (!r151) goto label_0x4f26dc;
-    r152 = [v8[0] source];
-    r153 = [(id)r151 frame];
-    r154 = [(id)r5 retireGlassFor:r152 toFrame:v3];
+    r152 = DYMsg(v8[0], @selector(source));
+    r153 = DYMsg(r151, @selector(frame));
+    r154 = DYMsg(r5, @selector(retireGlassFor:toFrame:), r152, v3);
     if ((0 + 1) < r149) goto label_0x4f2688;
-    r155 = [(id)r133 countByEnumeratingWithState:&local_0x160 objects:&local_0x330 count:16];
+    r155 = DYMsg(r133, @selector(countByEnumeratingWithState:objects:count:), &local_0x160, &local_0x330, 16);
     if (r155) goto label_0x4f2684;
-    r156 = [(id)r134 countByEnumeratingWithState:&local_0x120 objects:&local_0x2b0 count:16];
+    r156 = DYMsg(r134, @selector(countByEnumeratingWithState:objects:count:), &local_0x120, &local_0x2b0, 16);
     if (!r156) goto label_0x4f2794;
 
 label_0x4f271c: ;
-    if ((*v8) == (*v8)) goto label_0x4f272c;
-    r157 = DY_SDK_CALL(objc_enumerationMutation, r134);
+    if ((*DYVal(v8)) == (*DYVal(v8))) goto label_0x4f272c;
+    r157 = DYCallSDK(objc_enumerationMutation, r134);
 
 label_0x4f272c: ;
     r158 = hook_or_fn_0x4f3188(v8[0], r117);
     if (!r158) goto label_0x4f2774;
-    r159 = [v8[0] source];
-    r160 = [(id)r158 frame];
-    r161 = [(id)r5 prepareGlassFor:r159 in:r131 fromFrame:v4];
+    r159 = DYMsg(v8[0], @selector(source));
+    r160 = DYMsg(r158, @selector(frame));
+    r161 = DYMsg(r5, @selector(prepareGlassFor:in:fromFrame:), r159, r131, v4);
     if ((0 + 1) < r156) goto label_0x4f2720;
-    r162 = [(id)r134 countByEnumeratingWithState:&local_0x120 objects:&local_0x2b0 count:16];
+    r162 = DYMsg(r134, @selector(countByEnumeratingWithState:objects:count:), &local_0x120, &local_0x2b0, 16);
     if (r162) goto label_0x4f271c;
 
 label_0x4f27c0: ;
-    r163 = [(id)r117 count];
-    r164 = [NSMutableArray arrayWithCapacity:r163];
-    r165 = [(id)r117 countByEnumeratingWithState:&local_0xa0 objects:&local_0x1a8 count:16];
+    r163 = DYMsg(r117, @selector(count));
+    r164 = DYMsg(objc_getClass("NSMutableArray"), @selector(arrayWithCapacity:), r163);
+    r165 = DYMsg(r117, @selector(countByEnumeratingWithState:objects:count:), &local_0xa0, &local_0x1a8, 16);
     if (!r165) goto label_0x4f28f4;
 
 label_0x4f2810: ;
 
 label_0x4f2814: ;
-    if ((*v8) == @selector(iconOnlyMode)) goto label_0x4f2824;
-    r166 = DY_SDK_CALL(objc_enumerationMutation, r117);
+    if ((*DYVal(v8)) == @selector(iconOnlyMode)) goto label_0x4f2824;
+    r166 = DYCallSDK(objc_enumerationMutation, r117);
 
 label_0x4f2824: ;
-    r167 = [v8[0] source];
-    r168 = [v8[0] frame];
-    r169 = [(id)r5 placeGlassFor:r167 in:r131 frame:0 shape:0 radius:0 interactive:v7 tint:v8];
+    r167 = DYMsg(v8[0], @selector(source));
+    r168 = DYMsg(v8[0], @selector(frame));
+    r169 = DYMsg(r5, @selector(placeGlassFor:in:frame:shape:radius:interactive:tint:), r167, r131, 0, 0, 0, v7, v8);
     if (!r169) goto label_0x4f28d0;
     if (((v8[0] != v9) ? 1 : (0 + 1)) != 1) goto label_0x4f28b4;
-    r170 = [v8[0] frame];
-    r171 = [DKNoteGlassHit hitWithRect:r167 target:r131];
-    r172 = [(id)r164 addObject:r171];
+    r170 = DYMsg(v8[0], @selector(frame));
+    r171 = DYMsg(objc_getClass("DKNoteGlassHit"), @selector(hitWithRect:target:), r167, r131);
+    r172 = DYMsg(r164, @selector(addObject:), r171);
 
 label_0x4f28b4: ;
-    if (((v8[0] != 0) ? 0 : NSMutableArray) != 1) goto label_0x4f28d0;
-    r173 = [(id)r5 maskView:r167 toGlass:r169];
+    if (((v8[0] != 0) ? 0 : objc_getClass("NSMutableArray")) != 1) goto label_0x4f28d0;
+    r173 = DYMsg(r5, @selector(maskView:toGlass:), r167, r169);
     if ((0 + 1) < r165) goto label_0x4f2814;
-    r174 = [(id)r117 countByEnumeratingWithState:&local_0xa0 objects:&local_0x1a8 count:16];
+    r174 = DYMsg(r117, @selector(countByEnumeratingWithState:objects:count:), &local_0xa0, &local_0x1a8, 16);
     if (r174) goto label_0x4f2810;
 
 label_0x4f28f4: ;
-    r175 = [(id)arg1 setMiddleItems:NSArray0__struct];
-    r176 = [(id)arg1 setPrimaryItem:0];
+    r175 = DYMsg(arg1, @selector(setMiddleItems:), NSArray0__struct);
+    r176 = DYMsg(arg1, @selector(setPrimaryItem:), 0);
     r177 = hook_or_fn_0x4efd04(arg0, r164, 0);
     r178 = hook_or_fn_0x4effa4(arg0, 1, 0);
-    r179 = [(id)r5 end];
+    r179 = DYMsg(r5, @selector(end));
     r180 = hook_or_fn_0x4f3278(arg0, arg1, 0);
     r181 = hook_or_fn_0x4f3770(arg0, 0, 0);
-    r182 = [(id)arg1 setSyncing:0];
-    if ((*stack_chk_guard) != v8) goto label_0x4f2a0c;
+    r182 = DYMsg(arg1, @selector(setSyncing:), 0);
+    if (stack_chk_guard != v8) goto label_0x4f2a0c;
     return arg0;
-    r183 = DY_SDK_CALL(CGRectGetMinX, arg0, 0, 0);
-    r184 = DY_SDK_CALL(CGRectGetWidth, r183, 0, 0);
+    r183 = DYCallSDK(CGRectGetMinX, arg0, 0, 0);
+    r184 = DYCallSDK(CGRectGetWidth, r183, 0, 0);
     r185 = hook_or_fn_0x4f2f44(arg1, arg0, 0);
     if (!r164) goto label_0x4f29f0;
     r186 = hook_or_fn_0x4f2ef8(arg1, arg0, 0);
@@ -1060,7 +1060,7 @@ label_0x4f28f4: ;
 label_0x4f29f0: ;
 
 label_0x4f29f4: ;
-    r187 = DY_SDK_CALL(CGRectGetMinX);
+    r187 = DYCallSDK(CGRectGetMinX);
     goto label_0x4f1df0;
 
 label_0x4f2a0c: ;
@@ -1103,7 +1103,7 @@ label_0x4f29a8: ;
 - (void)dealloc {
     DYVal r1, r2;
     r1 = hook_or_fn_0x02d0ac(*(self + 0x20));
-    r2 = [super dealloc];
+    r2 = DYMsgSuper(self, class_getSuperclass(objc_getClass("DKNoteNativeGlassState")), @selector(dealloc));
     return;
 }
 
@@ -1195,10 +1195,5 @@ label_0x4f29a8: ;
     return;
 }
 
-// [0x4f0410..0x4f043c]
-- (void).cxx_destruct {
-    // Compiler-synthesized ARC ivar destructor (.cxx_destruct)
-    return;
-}
 
 @end

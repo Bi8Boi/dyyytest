@@ -17,15 +17,15 @@
 // [0x14bf9c..0x14c020]
 - (id)init {
     DYVal r1, r2, r3, r4, r5;
-    r1 = [super init];
+    r1 = DYMsgSuper(self, class_getSuperclass(objc_getClass("DICommentSortSession")), @selector(init));
     if (!r1) goto label_0x14c014;
-    r2 = [DICommentSortOrder new];
+    r2 = DYMsg(objc_getClass("DICommentSortOrder"), @selector(new));
     *(r1 + 0x28) = r2;
-    r3 = [DICommentSortOrder new];
+    r3 = DYMsg(objc_getClass("DICommentSortOrder"), @selector(new));
     *(r1 + 0x30) = r3;
-    r4 = [NSMutableArray array];
+    r4 = DYMsg(objc_getClass("NSMutableArray"), @selector(array));
     *(r1 + 0x38) = r4;
-    r5 = [NSMutableDictionary dictionary];
+    r5 = DYMsg(objc_getClass("NSMutableDictionary"), @selector(dictionary));
     *(r1 + 0x40) = r5;
 
 label_0x14c014: ;
@@ -35,14 +35,14 @@ label_0x14c014: ;
 // [0x14c020..0x14c09c]
 - (void)resetAll {
     DYVal r1, r2, r3, r4, r5, r6, r7, r8;
-    r1 = [self sectionOrder];
-    r2 = [(id)r1 reset];
-    r3 = [self rowOrder];
-    r4 = [(id)r3 reset];
-    r5 = [self masterSections];
-    r6 = [(id)r5 removeAllObjects];
-    r7 = [self masterByKey];
-    r8 = [(id)r7 removeAllObjects];
+    r1 = DYMsg(self, @selector(sectionOrder));
+    r2 = DYMsg(r1, @selector(reset));
+    r3 = DYMsg(self, @selector(rowOrder));
+    r4 = DYMsg(r3, @selector(reset));
+    r5 = DYMsg(self, @selector(masterSections));
+    r6 = DYMsg(r5, @selector(removeAllObjects));
+    r7 = DYMsg(self, @selector(masterByKey));
+    r8 = DYMsg(r7, @selector(removeAllObjects));
     return;
 }
 
@@ -178,10 +178,5 @@ label_0x14c014: ;
     return;
 }
 
-// [0x14c17c..0x14c1ac]
-- (void).cxx_destruct {
-    // Compiler-synthesized ARC ivar destructor (.cxx_destruct)
-    return;
-}
 
 @end

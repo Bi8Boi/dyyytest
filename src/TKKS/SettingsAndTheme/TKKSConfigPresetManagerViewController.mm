@@ -16,10 +16,10 @@
 DYVal hook_or_fn_0x04a258(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4;
     DYVal v19;
-    r1 = [(id)arg0 presetId];
-    r2 = [(id)v19 applyPresetWithId:r1];
-    r3 = [[UIImpactFeedbackGenerator alloc] initWithStyle:1];
-    r4 = [(id)r3 impactOccurred];
+    r1 = DYMsg(arg0, @selector(presetId));
+    r2 = DYMsg(v19, @selector(applyPresetWithId:), r1);
+    r3 = DYMsg(DYMsg(objc_getClass("UIImpactFeedbackGenerator"), @selector(alloc)), @selector(initWithStyle:), 1);
+    r4 = DYMsg(r3, @selector(impactOccurred));
     return r3;
 }
 
@@ -27,22 +27,22 @@ DYVal hook_or_fn_0x04a258(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
 DYVal hook_or_fn_0x04a298(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4, r5, r6, r7;
     DYVal local_0x38, local_0x8;
-    r1 = [UIAlertController alertControllerWithTitle:@"保存当前配置为新方案" message:0 preferredStyle:1];
-    r2 = [(id)r1 addTextFieldWithConfigurationHandler:&local_0x38];
-    r3 = [UIAlertAction actionWithTitle:@"取消" style:1 handler:0];
-    r4 = [(id)r1 addAction:r3];
-    r5 = [UIAlertAction actionWithTitle:@"保存" style:0 handler:&local_0x8];
-    r6 = [(id)r1 addAction:r5];
-    r7 = [arg0[0x30] presentViewController:r1 animated:1 completion:0];
+    r1 = DYMsg(objc_getClass("UIAlertController"), @selector(alertControllerWithTitle:message:preferredStyle:), @"保存当前配置为新方案", 0, 1);
+    r2 = DYMsg(r1, @selector(addTextFieldWithConfigurationHandler:), &local_0x38);
+    r3 = DYMsg(objc_getClass("UIAlertAction"), @selector(actionWithTitle:style:handler:), @"取消", 1, 0);
+    r4 = DYMsg(r1, @selector(addAction:), r3);
+    r5 = DYMsg(objc_getClass("UIAlertAction"), @selector(actionWithTitle:style:handler:), @"保存", 0, &local_0x8);
+    r6 = DYMsg(r1, @selector(addAction:), r5);
+    r7 = DYMsg(arg0[0x30], @selector(presentViewController:animated:completion:), r1, 1, 0);
     return r1;
 }
 
 // [0x04a378..0x04a3c8] // Refs: TKKSConfigPresetManagerViewController, UINavigationController
 DYVal hook_or_fn_0x04a378(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3;
-    r1 = [TKKSConfigPresetManagerViewController new];
-    r2 = [[UINavigationController alloc] initWithRootViewController:r1];
-    r3 = [arg0[0x20] presentViewController:r2 animated:1 completion:0];
+    r1 = DYMsg(objc_getClass("TKKSConfigPresetManagerViewController"), @selector(new));
+    r2 = DYMsg(DYMsg(objc_getClass("UINavigationController"), @selector(alloc)), @selector(initWithRootViewController:), r1);
+    r3 = DYMsg(arg0[0x20], @selector(presentViewController:animated:completion:), r2, 1, 0);
     return r2;
 }
 
@@ -55,10 +55,10 @@ DYVal hook_or_fn_0x04a3c8(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
 DYVal hook_or_fn_0x04ad6c(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4;
     DYVal v19;
-    r1 = [(id)arg0 presetId];
-    r2 = [(id)v19 applyPresetWithId:r1];
-    r3 = [[UIImpactFeedbackGenerator alloc] initWithStyle:1];
-    r4 = [(id)r3 impactOccurred];
+    r1 = DYMsg(arg0, @selector(presetId));
+    r2 = DYMsg(v19, @selector(applyPresetWithId:), r1);
+    r3 = DYMsg(DYMsg(objc_getClass("UIImpactFeedbackGenerator"), @selector(alloc)), @selector(initWithStyle:), 1);
+    r4 = DYMsg(r3, @selector(impactOccurred));
     return r3;
 }
 
@@ -66,8 +66,8 @@ DYVal hook_or_fn_0x04ad6c(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
 DYVal hook_or_fn_0x04adac(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2;
     DYVal v19;
-    r1 = [(id)arg0 presetId];
-    r2 = [(id)v19 overwritePresetWithId:r1];
+    r1 = DYMsg(arg0, @selector(presetId));
+    r2 = DYMsg(v19, @selector(overwritePresetWithId:), r1);
     return r1;
 }
 
@@ -75,13 +75,13 @@ DYVal hook_or_fn_0x04adac(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
 DYVal hook_or_fn_0x04addc(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4, r5, r6, r7;
     DYVal local_0x0, local_0x38;
-    r1 = [UIAlertController alertControllerWithTitle:@"重命名方案" message:0 preferredStyle:1];
-    r2 = [(id)r1 addTextFieldWithConfigurationHandler:&local_0x38];
-    r3 = [UIAlertAction actionWithTitle:@"取消" style:1 handler:0];
-    r4 = [(id)r1 addAction:r3];
-    r5 = [UIAlertAction actionWithTitle:@"保存" style:0 handler:&local_0x0];
-    r6 = [(id)r1 addAction:r5];
-    r7 = [(id)*(arg0 + 0x30) presentViewController:r1 animated:1 completion:0];
+    r1 = DYMsg(objc_getClass("UIAlertController"), @selector(alertControllerWithTitle:message:preferredStyle:), @"重命名方案", 0, 1);
+    r2 = DYMsg(r1, @selector(addTextFieldWithConfigurationHandler:), &local_0x38);
+    r3 = DYMsg(objc_getClass("UIAlertAction"), @selector(actionWithTitle:style:handler:), @"取消", 1, 0);
+    r4 = DYMsg(r1, @selector(addAction:), r3);
+    r5 = DYMsg(objc_getClass("UIAlertAction"), @selector(actionWithTitle:style:handler:), @"保存", 0, &local_0x0);
+    r6 = DYMsg(r1, @selector(addAction:), r5);
+    r7 = DYMsg(*(arg0 + 0x30), @selector(presentViewController:animated:completion:), r1, 1, 0);
     return r1;
 }
 
@@ -89,14 +89,14 @@ DYVal hook_or_fn_0x04addc(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
 DYVal hook_or_fn_0x04aed4(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2;
     DYVal v19;
-    r1 = [(id)arg0 presetId];
-    r2 = [(id)v19 deletePresetWithId:r1];
+    r1 = DYMsg(arg0, @selector(presetId));
+    r2 = DYMsg(v19, @selector(deletePresetWithId:), r1);
     return r1;
 }
 
 // [0x04af04..0x04af24]
 DYVal hook_or_fn_0x04af04(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
-    return DY_SDK_CALL(objc_copyWeak, (arg0 + 0x30), (arg1 + 0x30), arg2, arg3);
+    return DYCallSDK(objc_copyWeak, (arg0 + 0x30), (arg1 + 0x30), arg2, arg3);
 }
 
 // [0x04af24..0x04af44]
@@ -107,8 +107,8 @@ DYVal hook_or_fn_0x04af24(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
 // [0x04af44..0x04af7c]
 DYVal hook_or_fn_0x04af44(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2;
-    r1 = [arg0[0x20] name];
-    r2 = [(id)arg1 setText:r1];
+    r1 = DYMsg(arg0[0x20], @selector(name));
+    r2 = DYMsg(arg1, @selector(setText:), r1);
     return r1;
 }
 
@@ -116,11 +116,11 @@ DYVal hook_or_fn_0x04af44(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
 DYVal hook_or_fn_0x04af7c(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4, r5;
     DYVal v20;
-    r1 = [(id)arg0 presetId];
-    r2 = [arg0[0x30] textFields];
-    r3 = [(id)r2 firstObject];
-    r4 = [(id)r3 text];
-    r5 = [(id)v20 renamePresetWithId:r1 toName:((r4 == 0) ? @"" : r4)];
+    r1 = DYMsg(arg0, @selector(presetId));
+    r2 = DYMsg(arg0[0x30], @selector(textFields));
+    r3 = DYMsg(r2, @selector(firstObject));
+    r4 = DYMsg(r3, @selector(text));
+    r5 = DYMsg(v20, @selector(renamePresetWithId:toName:), r1, ((r4 == 0) ? DYVal(@"" ) : DYVal(r4)));
     return r1;
 }
 
@@ -131,7 +131,7 @@ DYVal hook_or_fn_0x04af7c(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
 // [0x04a3cc..0x04a3f8]
 - (id)init {
     DYVal r1;
-    r1 = [super initWithStyle:2];
+    r1 = DYMsgSuper(self, class_getSuperclass(objc_getClass("TKKSConfigPresetManagerViewController")), @selector(initWithStyle:), 2);
     return r1;
 }
 
@@ -139,21 +139,21 @@ DYVal hook_or_fn_0x04af7c(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
 - (void)viewDidLoad {
     DYVal r1, r2, r3, r4, r5, r6, r7, r8, r9, r10, r11, r12, r13, r14;
     DYVal local_0x0, local_0x28;
-    r1 = [super viewDidLoad];
-    r2 = [self setTitle:@"配置方案预设 · 左上角快切"];
-    r3 = [[UIBarButtonItem alloc] initWithBarButtonSystemItem:0 target:self action:@selector(closeSelf)];
-    r4 = [self navigationItem];
-    r5 = [(id)r4 setRightBarButtonItem:r3];
-    r6 = [[UIBarButtonItem alloc] initWithBarButtonSystemItem:4 target:self action:@selector(addPresetTapped)];
-    r7 = [self navigationItem];
-    r8 = [(id)r7 setLeftBarButtonItem:r6];
+    r1 = DYMsgSuper(self, class_getSuperclass(objc_getClass("TKKSConfigPresetManagerViewController")), @selector(viewDidLoad));
+    r2 = DYMsg(self, @selector(setTitle:), @"配置方案预设 · 左上角快切");
+    r3 = DYMsg(DYMsg(objc_getClass("UIBarButtonItem"), @selector(alloc)), @selector(initWithBarButtonSystemItem:target:action:), 0, self, @selector(closeSelf));
+    r4 = DYMsg(self, @selector(navigationItem));
+    r5 = DYMsg(r4, @selector(setRightBarButtonItem:), r3);
+    r6 = DYMsg(DYMsg(objc_getClass("UIBarButtonItem"), @selector(alloc)), @selector(initWithBarButtonSystemItem:target:action:), 4, self, @selector(addPresetTapped));
+    r7 = DYMsg(self, @selector(navigationItem));
+    r8 = DYMsg(r7, @selector(setLeftBarButtonItem:), r6);
     *&local_0x28 = /* weak */ self;
-    r9 = NSNotificationCenter.defaultCenter;
-    r10 = [NSOperationQueue mainQueue];
-    r11 = [(id)r9 addObserverForName:@"TKKSConfigPresetsDidChangeNotification" object:0 queue:r10 usingBlock:&local_0x0];
+    r9 = objc_getClass("NSNotificationCenter").defaultCenter;
+    r10 = DYMsg(objc_getClass("NSOperationQueue"), @selector(mainQueue));
+    r11 = DYMsg(r9, @selector(addObserverForName:object:queue:usingBlock:), @"TKKSConfigPresetsDidChangeNotification", 0, r10, &local_0x0);
     self->_observer = r11;
-    r12 = [TKKSConfigPresetStore shared];
-    r13 = [(id)r12 allPresets];
+    r12 = DYMsg(objc_getClass("TKKSConfigPresetStore"), @selector(shared));
+    r13 = DYMsg(r12, @selector(allPresets));
     self->_presets = r13;
     return;
     goto label_0x04a56c;
@@ -169,17 +169,17 @@ label_0x04a578: ;
 - (void)dealloc {
     DYVal r1, r2, r3;
     if (!self->_observer) goto label_0x04a5c8;
-    r1 = NSNotificationCenter.defaultCenter;
-    r2 = [(id)r1 removeObserver:self->_observer];
+    r1 = objc_getClass("NSNotificationCenter").defaultCenter;
+    r2 = DYMsg(r1, @selector(removeObserver:), self->_observer);
 
 label_0x04a5c8: ;
-    r3 = [super dealloc];
+    r3 = DYMsgSuper(self, class_getSuperclass(objc_getClass("TKKSConfigPresetManagerViewController")), @selector(dealloc));
     return;
 }
 
 // [0x04a5e8..0x04a5ec]
 - (void)closeSelf {
-    [self dismissViewControllerAnimated:1 completion:0];
+    DYMsg(self, @selector(dismissViewControllerAnimated:completion:), 1, 0);
     return;
 }
 
@@ -187,13 +187,13 @@ label_0x04a5c8: ;
 - (void)addPresetTapped {
     DYVal r1, r2, r3, r4, r5, r6, r7;
     DYVal local_0x0, local_0x28;
-    r1 = [UIAlertController alertControllerWithTitle:@"将当前配置保存为新方案" message:@"消息页点左上角按钮即可在不同方案间一秒切换" preferredStyle:1];
-    r2 = [(id)r1 addTextFieldWithConfigurationHandler:&local_0x28];
-    r3 = [UIAlertAction actionWithTitle:@"取消" style:1 handler:0];
-    r4 = [(id)r1 addAction:r3];
-    r5 = [UIAlertAction actionWithTitle:@"保存" style:0 handler:&local_0x0];
-    r6 = [(id)r1 addAction:r5];
-    r7 = [self presentViewController:r1 animated:1 completion:0];
+    r1 = DYMsg(objc_getClass("UIAlertController"), @selector(alertControllerWithTitle:message:preferredStyle:), @"将当前配置保存为新方案", @"消息页点左上角按钮即可在不同方案间一秒切换", 1);
+    r2 = DYMsg(r1, @selector(addTextFieldWithConfigurationHandler:), &local_0x28);
+    r3 = DYMsg(objc_getClass("UIAlertAction"), @selector(actionWithTitle:style:handler:), @"取消", 1, 0);
+    r4 = DYMsg(r1, @selector(addAction:), r3);
+    r5 = DYMsg(objc_getClass("UIAlertAction"), @selector(actionWithTitle:style:handler:), @"保存", 0, &local_0x0);
+    r6 = DYMsg(r1, @selector(addAction:), r5);
+    r7 = DYMsg(self, @selector(presentViewController:animated:completion:), r1, 1, 0);
     return;
 }
 
@@ -206,7 +206,7 @@ label_0x04a5c8: ;
 - (NSInteger)tableView:(id)tableView numberOfRowsInSection:(NSInteger)numberOfRowsInSection {
     DYVal r1;
     if (!numberOfRowsInSection) goto label_0x04a700;
-    r1 = [self->_presets count];
+    r1 = DYMsg(self->_presets, @selector(count));
     return ((r1 > 1) ? r1 : (0 + 1));
     return 1;
 
@@ -218,8 +218,8 @@ label_0x04a700: ;
 - (id)tableView:(id)tableView titleForHeaderInSection:(NSInteger)titleForHeaderInSection {
     DYVal r1, r2;
     if (!titleForHeaderInSection) goto label_0x04a748;
-    r1 = [self->_presets count];
-    r2 = [NSString stringWithFormat:@"已保存方案（共 %lu 套 · 点击应用/更新/改名/删除）"];
+    r1 = DYMsg(self->_presets, @selector(count));
+    r2 = DYMsg(objc_getClass("NSString"), @selector(stringWithFormat:), @"已保存方案（共 %lu 套 · 点击应用/更新/改名/删除）");
     return r2;
 
 label_0x04a748: ;
@@ -231,53 +231,53 @@ label_0x04a748: ;
     DYVal r1, r2, r3, r4, r5, r6, r7, r8, r9, r10, r11, r12, r13, r14, r15, r16;
     DYVal r17, r18, r19, r20, r21, r22, r23, r24, r25, r26, r27, r28, r29, r30, r31, r32;
     DYVal r33, r34, r35, r36, r37, r38, r39;
-    r1 = [[UITableViewCell alloc] initWithStyle:3 reuseIdentifier:0];
-    r2 = [cellForRowAtIndexPath section];
+    r1 = DYMsg(DYMsg(objc_getClass("UITableViewCell"), @selector(alloc)), @selector(initWithStyle:reuseIdentifier:), 3, 0);
+    r2 = DYMsg(cellForRowAtIndexPath, @selector(section));
     if (!r2) goto label_0x04a920;
-    r3 = [self->_presets count];
+    r3 = DYMsg(self->_presets, @selector(count));
     if (!r3) goto label_0x04a9a0;
-    r4 = [cellForRowAtIndexPath row];
-    r5 = [self->_presets objectAtIndexedSubscript:r4];
-    r6 = [(id)r5 presetId];
-    r7 = [TKKSConfigPresetStore shared];
-    r8 = [(id)r7 activePresetId];
-    r9 = [(id)r6 isEqualToString:r8];
-    r10 = [(id)r5 name];
-    r11 = [NSString stringWithFormat:@"%@%@"];
-    r12 = [(id)r1 textLabel];
-    r13 = [(id)r12 setText:r11];
-    r14 = [UIFont systemFontOfSize:r11 weight:0];
-    r15 = [(id)r1 textLabel];
-    r16 = [(id)r15 setFont:r14];
-    r17 = [(id)r5 summary];
-    r18 = [(id)r1 detailTextLabel];
-    r19 = [(id)r18 setText:r17];
-    r20 = [UIColor secondaryLabelColor];
-    r21 = [(id)r1 detailTextLabel];
-    r22 = [(id)r21 setTextColor:r20];
-    r23 = [(id)r1 setAccessoryType:1];
+    r4 = DYMsg(cellForRowAtIndexPath, @selector(row));
+    r5 = DYMsg(self->_presets, @selector(objectAtIndexedSubscript:), r4);
+    r6 = DYMsg(r5, @selector(presetId));
+    r7 = DYMsg(objc_getClass("TKKSConfigPresetStore"), @selector(shared));
+    r8 = DYMsg(r7, @selector(activePresetId));
+    r9 = DYMsg(r6, @selector(isEqualToString:), r8);
+    r10 = DYMsg(r5, @selector(name));
+    r11 = DYMsg(objc_getClass("NSString"), @selector(stringWithFormat:), @"%@%@");
+    r12 = DYMsg(r1, @selector(textLabel));
+    r13 = DYMsg(r12, @selector(setText:), r11);
+    r14 = DYMsg(objc_getClass("UIFont"), @selector(systemFontOfSize:weight:), r11, 0);
+    r15 = DYMsg(r1, @selector(textLabel));
+    r16 = DYMsg(r15, @selector(setFont:), r14);
+    r17 = DYMsg(r5, @selector(summary));
+    r18 = DYMsg(r1, @selector(detailTextLabel));
+    r19 = DYMsg(r18, @selector(setText:), r17);
+    r20 = DYMsg(objc_getClass("UIColor"), @selector(secondaryLabelColor));
+    r21 = DYMsg(r1, @selector(detailTextLabel));
+    r22 = DYMsg(r21, @selector(setTextColor:), r20);
+    r23 = DYMsg(r1, @selector(setAccessoryType:), 1);
     goto label_0x04aa1c;
 
 label_0x04a920: ;
-    r24 = [(id)r1 textLabel];
-    r25 = [(id)r24 setText:@"＋ 将当前全套配置存为新方案"];
-    r26 = [UIColor systemBlueColor];
-    r27 = [(id)r1 textLabel];
-    r28 = [(id)r27 setTextColor:r26];
-    r29 = [(id)r1 detailTextLabel];
-    r30 = [(id)r29 setText:@"保存当前卡片流、内置分组开关、主页排版、外观与玻璃参数"];
-    r31 = [(id)r1 setAccessoryType:1];
+    r24 = DYMsg(r1, @selector(textLabel));
+    r25 = DYMsg(r24, @selector(setText:), @"＋ 将当前全套配置存为新方案");
+    r26 = DYMsg(objc_getClass("UIColor"), @selector(systemBlueColor));
+    r27 = DYMsg(r1, @selector(textLabel));
+    r28 = DYMsg(r27, @selector(setTextColor:), r26);
+    r29 = DYMsg(r1, @selector(detailTextLabel));
+    r30 = DYMsg(r29, @selector(setText:), @"保存当前卡片流、内置分组开关、主页排版、外观与玻璃参数");
+    r31 = DYMsg(r1, @selector(setAccessoryType:), 1);
     goto label_0x04aa1c;
 
 label_0x04a9a0: ;
-    r32 = [(id)r1 textLabel];
-    r33 = [(id)r32 setText:@"暂无保存的配置方案"];
-    r34 = [(id)r1 detailTextLabel];
-    r35 = [(id)r34 setText:@"点击上方「＋」即可保存多套配置，供消息页左上角一键快切"];
-    r36 = [UIColor secondaryLabelColor];
-    r37 = [(id)r1 textLabel];
-    r38 = [(id)r37 setTextColor:r36];
-    r39 = [(id)r1 setSelectionStyle:0];
+    r32 = DYMsg(r1, @selector(textLabel));
+    r33 = DYMsg(r32, @selector(setText:), @"暂无保存的配置方案");
+    r34 = DYMsg(r1, @selector(detailTextLabel));
+    r35 = DYMsg(r34, @selector(setText:), @"点击上方「＋」即可保存多套配置，供消息页左上角一键快切");
+    r36 = DYMsg(objc_getClass("UIColor"), @selector(secondaryLabelColor));
+    r37 = DYMsg(r1, @selector(textLabel));
+    r38 = DYMsg(r37, @selector(setTextColor:), r36);
+    r39 = DYMsg(r1, @selector(setSelectionStyle:), 0);
     return r1;
 
 label_0x04aa1c: ;
@@ -290,34 +290,34 @@ label_0x04aa1c: ;
     DYVal r17, r18, r19, r20, r21, r22, r23;
     DYVal local_0x38, local_0x70, local_0x8, local_0xa0;
     DYVal v0, v29;
-    r1 = [tableView deselectRowAtIndexPath:didSelectRowAtIndexPath animated:1];
-    r2 = [didSelectRowAtIndexPath section];
+    r1 = DYMsg(tableView, @selector(deselectRowAtIndexPath:animated:), didSelectRowAtIndexPath, 1);
+    r2 = DYMsg(didSelectRowAtIndexPath, @selector(section));
     if (!r2) goto label_0x04acb8;
-    r3 = [didSelectRowAtIndexPath row];
-    r4 = [self->_presets count];
+    r3 = DYMsg(didSelectRowAtIndexPath, @selector(row));
+    r4 = DYMsg(self->_presets, @selector(count));
     if (r3 >= r4) goto label_0x04acc0;
-    r5 = [didSelectRowAtIndexPath row];
-    r6 = [self->_presets objectAtIndexedSubscript:r5];
-    r7 = [TKKSConfigPresetStore shared];
+    r5 = DYMsg(didSelectRowAtIndexPath, @selector(row));
+    r6 = DYMsg(self->_presets, @selector(objectAtIndexedSubscript:), r5);
+    r7 = DYMsg(objc_getClass("TKKSConfigPresetStore"), @selector(shared));
     *(v29 - 0x70) = /* weak */ self;
-    r8 = [NSMutableArray array];
-    r9 = [DAIInsDialogAction actionWithTitle:@"立即应用此方案" style:0 handler:&local_0xa0];
-    r10 = [(id)r8 addObject:r9];
-    r11 = [DAIInsDialogAction actionWithTitle:@"用当前设置覆盖更新" style:1 handler:&local_0x70];
-    r12 = [(id)r8 addObject:r11];
-    r13 = [DAIInsDialogAction actionWithTitle:@"重命名方案" style:1 handler:&local_0x38];
-    r14 = [(id)r8 addObject:r13];
-    r15 = [DAIInsDialogAction actionWithTitle:@"删除此方案" style:2 handler:&local_0x8];
-    r16 = [(id)r8 addObject:r15];
-    r17 = [DAIInsDialogAction actionWithTitle:@"取消" style:3 handler:0];
-    r18 = [(id)r8 addObject:r17];
-    r19 = [(id)r6 name];
-    r20 = [(id)r6 summary];
-    r21 = [DAITheme presentInsActionsDialogFromViewController:self symbolName:@"square.stack.3d.up" title:r19 message:r20 actions:r8];
+    r8 = DYMsg(objc_getClass("NSMutableArray"), @selector(array));
+    r9 = DYMsg(objc_getClass("DAIInsDialogAction"), @selector(actionWithTitle:style:handler:), @"立即应用此方案", 0, &local_0xa0);
+    r10 = DYMsg(r8, @selector(addObject:), r9);
+    r11 = DYMsg(objc_getClass("DAIInsDialogAction"), @selector(actionWithTitle:style:handler:), @"用当前设置覆盖更新", 1, &local_0x70);
+    r12 = DYMsg(r8, @selector(addObject:), r11);
+    r13 = DYMsg(objc_getClass("DAIInsDialogAction"), @selector(actionWithTitle:style:handler:), @"重命名方案", 1, &local_0x38);
+    r14 = DYMsg(r8, @selector(addObject:), r13);
+    r15 = DYMsg(objc_getClass("DAIInsDialogAction"), @selector(actionWithTitle:style:handler:), @"删除此方案", 2, &local_0x8);
+    r16 = DYMsg(r8, @selector(addObject:), r15);
+    r17 = DYMsg(objc_getClass("DAIInsDialogAction"), @selector(actionWithTitle:style:handler:), @"取消", 3, 0);
+    r18 = DYMsg(r8, @selector(addObject:), r17);
+    r19 = DYMsg(r6, @selector(name));
+    r20 = DYMsg(r6, @selector(summary));
+    r21 = DYMsg(objc_getClass("DAITheme"), @selector(presentInsActionsDialogFromViewController:symbolName:title:message:actions:), self, @"square.stack.3d.up", r19, r20, r8);
     goto label_0x04acc0;
 
 label_0x04acb8: ;
-    r22 = [self addPresetTapped];
+    r22 = DYMsg(self, @selector(addPresetTapped));
     return;
     goto label_0x04acdc;
     goto label_0x04ace8;
@@ -352,10 +352,5 @@ label_0x04ace8: ;
     return;
 }
 
-// [0x04ad40..0x04ad6c]
-- (void).cxx_destruct {
-    // Compiler-synthesized ARC ivar destructor (.cxx_destruct)
-    return;
-}
 
 @end

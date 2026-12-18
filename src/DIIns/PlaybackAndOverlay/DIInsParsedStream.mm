@@ -19,13 +19,13 @@ DYVal hook_or_fn_0x3a5e20(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal v29;
     double d0 = 0.0;
     if (!arg0) goto label_0x3a5e64;
-    r1 = [(id)arg0 getRed:(v29 - 0x18) green:&local_0x20 blue:&local_0x18 alpha:&local_0x10];
+    r1 = DYMsg(arg0, @selector(getRed:green:blue:alpha:), (v29 - 0x18), &local_0x20, &local_0x18, &local_0x10);
     if (!r1) goto label_0x3a5e6c;
     if (d0 <= 0.08) goto label_0x3a5e94;
 
 label_0x3a5e64: ;
     goto label_0x3a5ed0;
-    r2 = [(id)arg0 getWhite:&local_0x8 alpha:&local_0x10];
+    r2 = DYMsg(arg0, @selector(getWhite:alpha:), &local_0x8, &local_0x10);
     if (!r2) goto label_0x3a5ed0;
     if (d0 > 0.08) goto label_0x3a5ed0;
     goto label_0x3a5ec0;
@@ -47,13 +47,13 @@ DYVal hook_or_fn_0x3a5ee0(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal v29;
     double d0 = 0.0;
     if (!arg0) goto label_0x3a5f24;
-    r1 = [(id)arg0 getRed:(v29 - 0x18) green:&local_0x20 blue:&local_0x18 alpha:&local_0x10];
+    r1 = DYMsg(arg0, @selector(getRed:green:blue:alpha:), (v29 - 0x18), &local_0x20, &local_0x18, &local_0x10);
     if (!r1) goto label_0x3a5f2c;
     if (d0 <= 0.08) goto label_0x3a5f54;
 
 label_0x3a5f24: ;
     goto label_0x3a5f90;
-    r2 = [(id)arg0 getWhite:&local_0x8 alpha:&local_0x10];
+    r2 = DYMsg(arg0, @selector(getWhite:alpha:), &local_0x8, &local_0x10);
     if (!r2) goto label_0x3a5f90;
     if (d0 > 0.08) goto label_0x3a5f90;
     goto label_0x3a5f80;
@@ -72,8 +72,8 @@ label_0x3a5f90: ;
 DYVal hook_or_fn_0x3a5fa0(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4;
     DYVal v4;
-    r1 = [UIColor class];
-    r2 = DY_SDK_CALL(objc_opt_isKindOfClass, arg1, r1, arg2, arg3);
+    r1 = DYMsg(objc_getClass("UIColor"), @selector(class));
+    r2 = DYCallSDK(objc_opt_isKindOfClass, arg1, r1, arg2, arg3);
     if (!(r2 & 1)) goto label_0x3a6000;
     if (arg0[0x28] != 1) goto label_0x3a5fe8;
     r3 = hook_or_fn_0x3a5ee0(arg1, r1, arg2, arg3);
@@ -97,8 +97,8 @@ label_0x3a5ffc: ;
 // [0x3a600c..0x3a6078] // Refs: UIColor
 DYVal hook_or_fn_0x3a600c(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4, r5;
-    r1 = [UIColor class];
-    r2 = DY_SDK_CALL(objc_opt_isKindOfClass, arg1, r1, arg2, arg3);
+    r1 = DYMsg(objc_getClass("UIColor"), @selector(class));
+    r2 = DYCallSDK(objc_opt_isKindOfClass, arg1, r1, arg2, arg3);
     if (!(r2 & 1)) goto label_0x3a606c;
     if (arg0[0x30] != 1) goto label_0x3a6054;
     r3 = hook_or_fn_0x3a5ee0(arg1, r1, arg2, arg3);
@@ -106,7 +106,7 @@ DYVal hook_or_fn_0x3a600c(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     if ((arg0[0x30] & 1)) goto label_0x3a6068;
     r4 = hook_or_fn_0x3a5e20(arg1, r1, arg2, arg3);
     if (!r4) goto label_0x3a6068;
-    r5 = [(id)r4 addAttribute:(*NSForegroundColorAttributeName) value:arg3 range:arg2];
+    r5 = DYMsg(r4, @selector(addAttribute:value:range:), DYVal(NSForegroundColorAttributeName), arg3, arg2);
 
 label_0x3a606c: ;
     return arg1;
@@ -123,23 +123,23 @@ DYVal hook_or_fn_0x3a6078(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal local_0x0, local_0x48;
     DYVal stack_chk_guard, v8, w1;
     if (!arg0) goto label_0x3a6120;
-    r1 = [(id)arg0 valueForKey:@"tabBarHiddenTask"];
+    r1 = DYMsg(arg0, @selector(valueForKey:), @"tabBarHiddenTask");
     if (!r1) goto label_0x3a6120;
-    r2 = [@[@"cancel", @"finish", @"invalidate", @"end"] countByEnumeratingWithState:&local_0x0 objects:&local_0x48 count:16];
+    r2 = DYMsg(@[@"cancel", @"finish", @"invalidate", @"end"], @selector(countByEnumeratingWithState:objects:count:), &local_0x0, &local_0x48, 16);
     if (!r2) goto label_0x3a611c;
 
 label_0x3a60d8: ;
-    if ((*v8) == (*(*stack_chk_guard))) goto label_0x3a60e8;
-    r3 = DY_SDK_CALL(objc_enumerationMutation, @[@"cancel", @"finish", @"invalidate", @"end"]);
-    r4 = DY_SDK_CALL(NSSelectorFromString, (*v8)[0]);
-    r5 = DY_SDK_CALL(objc_opt_respondsToSelector, r1, r4);
+    if ((*DYVal(v8)) == (*stack_chk_guard)) goto label_0x3a60e8;
+    r3 = DYCallSDK(objc_enumerationMutation, @[@"cancel", @"finish", @"invalidate", @"end"]);
+    r4 = DYCallSDK(NSSelectorFromString, (*DYVal(v8))[0]);
+    r5 = DYCallSDK(objc_opt_respondsToSelector, r1, r4);
     if ((r5 & 1)) goto label_0x3a6114;
     if ((0 + 1) < r2) goto label_0x3a60dc;
-    r6 = [@[@"cancel", @"finish", @"invalidate", @"end"] countByEnumeratingWithState:&local_0x0 objects:&local_0x48 count:16];
+    r6 = DYMsg(@[@"cancel", @"finish", @"invalidate", @"end"], @selector(countByEnumeratingWithState:objects:count:), &local_0x0, &local_0x48, 16);
     if (r6) goto label_0x3a60d8;
     goto label_0x3a611c;
-    r7 = objc_msgSend(r1, r4, &local_0x0);
-    if ((*stack_chk_guard) != (*v8)) goto label_0x3a6134;
+    r7 = DYMsg(r1, r4, &local_0x0);
+    if (stack_chk_guard != (*DYVal(v8))) goto label_0x3a6134;
     return arg0;
 
 label_0x3a6134: ;
@@ -154,8 +154,8 @@ label_0x3a6148: ;
 
 label_0x3a6150: ;
     if (w1 != 1) goto label_0x3a6148;
-    r9 = DY_SDK_CALL(objc_begin_catch);
-    r10 = DY_SDK_CALL(objc_end_catch, r9);
+    r9 = DYCallSDK(objc_begin_catch);
+    r10 = DYCallSDK(objc_end_catch, r9);
     goto label_0x3a6120;
 
 label_0x3a60dc: ;
@@ -180,53 +180,53 @@ DYVal hook_or_fn_0x3a6164(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     if (!arg0) goto label_0x3a6234;
     r1 = hook_or_fn_0x3a2d8c(arg1, arg1, v30, arg3);
     if (!r1) goto label_0x3a636c;
-    r2 = DY_SDK_CALL(NSProtocolFromString, @"AWECommentModuleService", arg1, v30, arg3);
-    if (!DY_SDK_CALL(NSClassFromString, @"HTSServiceCenter")) goto label_0x3a623c;
+    r2 = DYCallSDK(NSProtocolFromString, @"AWECommentModuleService", arg1, v30, arg3);
+    if (!DYCallSDK(NSClassFromString, @"HTSServiceCenter")) goto label_0x3a623c;
     if (!r2) goto label_0x3a623c;
-    r3 = DY_SDK_CALL(NSSelectorFromString, @"defaultCenter", arg1, v30, arg3);
-    r4 = DY_SDK_CALL(objc_opt_respondsToSelector, DY_SDK_CALL(NSClassFromString, @"HTSServiceCenter"), r3, v30, arg3);
+    r3 = DYCallSDK(NSSelectorFromString, @"defaultCenter", arg1, v30, arg3);
+    r4 = DYCallSDK(objc_opt_respondsToSelector, DYCallSDK(NSClassFromString, @"HTSServiceCenter"), r3, v30, arg3);
     if (!(r4 & 1)) goto label_0x3a623c;
-    r5 = DY_SDK_CALL(NSSelectorFromString, @"defaultCenter", r3, v30, arg3);
-    r6 = objc_msgSend(DY_SDK_CALL(NSClassFromString, @"HTSServiceCenter"), r5, v30);
-    r7 = DY_SDK_CALL(NSSelectorFromString, @"getService:", r5, v30, arg3);
+    r5 = DYCallSDK(NSSelectorFromString, @"defaultCenter", r3, v30, arg3);
+    r6 = DYMsg(DYCallSDK(NSClassFromString, @"HTSServiceCenter"), r5, v30);
+    r7 = DYCallSDK(NSSelectorFromString, @"getService:", r5, v30, arg3);
     if (!r6) goto label_0x3a6454;
-    r8 = DY_SDK_CALL(objc_opt_respondsToSelector, r6, r7, v30, arg3);
+    r8 = DYCallSDK(objc_opt_respondsToSelector, r6, r7, v30, arg3);
     if (!(r8 & 1)) goto label_0x3a6454;
-    r9 = objc_msgSend(r6, r7, r2);
+    r9 = DYMsg(r6, r7, r2);
     goto label_0x3a6458;
 
 label_0x3a6234: ;
     goto label_0x3a6974;
 
 label_0x3a6240: ;
-    r10 = [(id)r1 rootViewController];
+    r10 = DYMsg(r1, @selector(rootViewController));
     if (!r10) goto label_0x3a6374;
-    if (!DY_SDK_CALL(NSClassFromString, @"AWEPlayInteractionViewController")) goto label_0x3a6374;
-    r11 = [NSMutableArray arrayWithObject:r10];
-    r12 = [(id)r11 count];
+    if (!DYCallSDK(NSClassFromString, @"AWEPlayInteractionViewController")) goto label_0x3a6374;
+    r11 = DYMsg(objc_getClass("NSMutableArray"), @selector(arrayWithObject:), r10);
+    r12 = DYMsg(r11, @selector(count));
     if (!r12) goto label_0x3a637c;
     if (0 == 0x78) goto label_0x3a637c;
-    r13 = [(id)r11 firstObject];
-    r14 = [(id)r11 removeObjectAtIndex:0];
-    r15 = DY_SDK_CALL(objc_opt_isKindOfClass, r13, DY_SDK_CALL(NSClassFromString, @"AWEPlayInteractionViewController"), 0);
+    r13 = DYMsg(r11, @selector(firstObject));
+    r14 = DYMsg(r11, @selector(removeObjectAtIndex:), 0);
+    r15 = DYCallSDK(objc_opt_isKindOfClass, r13, DYCallSDK(NSClassFromString, @"AWEPlayInteractionViewController"), 0);
     if ((r15 & 1)) goto label_0x3a6380;
-    r16 = [(id)r13 childViewControllers];
-    r17 = [(id)r16 countByEnumeratingWithState:&local_0xb0 objects:&local_0xf0 count:16];
+    r16 = DYMsg(r13, @selector(childViewControllers));
+    r17 = DYMsg(r16, @selector(countByEnumeratingWithState:objects:count:), &local_0xb0, &local_0xf0, 16);
     if (!r17) goto label_0x3a6320;
 
 label_0x3a62e8: ;
-    if ((*v8) == @selector(iconOnlyMode)) goto label_0x3a62f8;
-    r18 = DY_SDK_CALL(objc_enumerationMutation, r16);
+    if ((*DYVal(v8)) == @selector(iconOnlyMode)) goto label_0x3a62f8;
+    r18 = DYCallSDK(objc_enumerationMutation, r16);
 
 label_0x3a62f8: ;
-    r19 = [(id)r11 addObject:v8[0]];
+    r19 = DYMsg(r11, @selector(addObject:), v8[0]);
     if ((0 + 1) < r17) goto label_0x3a62ec;
-    r20 = [(id)r16 countByEnumeratingWithState:&local_0xb0 objects:&local_0xf0 count:16];
+    r20 = DYMsg(r16, @selector(countByEnumeratingWithState:objects:count:), &local_0xb0, &local_0xf0, 16);
     if (r20) goto label_0x3a62e8;
-    r21 = [(id)r13 presentedViewController];
+    r21 = DYMsg(r13, @selector(presentedViewController));
     if (((r21 == 0) & 1)) goto label_0x3a6360;
-    r22 = [(id)r13 presentedViewController];
-    r23 = [(id)r11 addObject:r22];
+    r22 = DYMsg(r13, @selector(presentedViewController));
+    r23 = DYMsg(r11, @selector(addObject:), r22);
     goto label_0x3a6288;
 
 label_0x3a636c: ;
@@ -237,13 +237,13 @@ label_0x3a6374: ;
 
 label_0x3a637c: ;
     if (!0) goto label_0x3a643c;
-    r24 = DY_SDK_CALL(NSSelectorFromString, @"commentVC");
-    r25 = DY_SDK_CALL(objc_opt_respondsToSelector, 0, r24);
+    r24 = DYCallSDK(NSSelectorFromString, @"commentVC");
+    r25 = DYCallSDK(objc_opt_respondsToSelector, 0, r24);
     if (!(r25 & 1)) goto label_0x3a643c;
-    r26 = DY_SDK_CALL(NSSelectorFromString, @"commentVC", r24);
-    r27 = objc_msgSend(0, r26, v2);
-    r28 = [UIViewController class];
-    r29 = DY_SDK_CALL(objc_opt_isKindOfClass, r27, r28);
+    r26 = DYCallSDK(NSSelectorFromString, @"commentVC", r24);
+    r27 = DYMsg(0, r26, v2);
+    r28 = DYMsg(objc_getClass("UIViewController"), @selector(class));
+    r29 = DYCallSDK(objc_opt_isKindOfClass, r27, r28);
     if (!(r29 & 1)) goto label_0x3a64c8;
     r30 = hook_or_fn_0x3a6a48(r27, @"model");
     r31 = hook_or_fn_0x3a6a48(r27, @"generalModel");
@@ -257,16 +257,16 @@ label_0x3a644c: ;
 label_0x3a6454: ;
 
 label_0x3a6458: ;
-    r32 = DY_SDK_CALL(NSSelectorFromString, @"commentListViewControllerWithData:params:config:");
+    r32 = DYCallSDK(NSSelectorFromString, @"commentListViewControllerWithData:params:config:");
     if (!0) goto label_0x3a64c0;
-    r33 = DY_SDK_CALL(objc_opt_respondsToSelector, 0, r32);
+    r33 = DYCallSDK(objc_opt_respondsToSelector, 0, r32);
     if (!(r33 & 1)) goto label_0x3a64c0;
-    if (!DY_SDK_CALL(NSClassFromString, @"AWECommentBelongData")) goto label_0x3a64f4;
-    r34 = DY_SDK_CALL(NSSelectorFromString, @"initWithAwemeModel:", r32);
-    r35 = [DY_SDK_CALL(NSClassFromString, @"AWECommentBelongData") instancesRespondToSelector:r34];
+    if (!DYCallSDK(NSClassFromString, @"AWECommentBelongData")) goto label_0x3a64f4;
+    r34 = DYCallSDK(NSSelectorFromString, @"initWithAwemeModel:", r32);
+    r35 = DYMsg(DYCallSDK(NSClassFromString, @"AWECommentBelongData"), @selector(instancesRespondToSelector:), r34);
     if (!r35) goto label_0x3a64fc;
-    r36 = DY_SDK_CALL(NSSelectorFromString, @"initWithAwemeModel:", r32, r34);
-    r37 = objc_msgSend([DY_SDK_CALL(NSClassFromString, @"AWECommentBelongData") alloc], r36, arg0);
+    r36 = DYCallSDK(NSSelectorFromString, @"initWithAwemeModel:", r32, r34);
+    r37 = DYMsg(DYMsg(DYCallSDK(NSClassFromString, @"AWECommentBelongData"), @selector(alloc)), r36, arg0);
     goto label_0x3a6530;
 
 label_0x3a64c0: ;
@@ -281,126 +281,126 @@ label_0x3a64e8: ;
 
 label_0x3a64f4: ;
     goto label_0x3a65a8;
-    r38 = DY_SDK_CALL(NSSelectorFromString, @"initWithAweme:");
-    r39 = [DY_SDK_CALL(NSClassFromString, @"AWECommentBelongData") instancesRespondToSelector:r38];
+    r38 = DYCallSDK(NSSelectorFromString, @"initWithAweme:");
+    r39 = DYMsg(DYCallSDK(NSClassFromString, @"AWECommentBelongData"), @selector(instancesRespondToSelector:), r38);
     if (!r39) goto label_0x3a6538;
-    r40 = DY_SDK_CALL(NSSelectorFromString, @"initWithAweme:", r38);
-    r41 = objc_msgSend([DY_SDK_CALL(NSClassFromString, @"AWECommentBelongData") alloc], r40, arg0);
+    r40 = DYCallSDK(NSSelectorFromString, @"initWithAweme:", r38);
+    r41 = DYMsg(DYMsg(DYCallSDK(NSClassFromString, @"AWECommentBelongData"), @selector(alloc)), r40, arg0);
     goto label_0x3a6544;
 
 label_0x3a6538: ;
-    r42 = [[DY_SDK_CALL(NSClassFromString, @"AWECommentBelongData") alloc] init];
+    r42 = DYMsg(DYMsg(DYCallSDK(NSClassFromString, @"AWECommentBelongData"), @selector(alloc)), @selector(init));
 
 label_0x3a6544: ;
     if (!r42) goto label_0x3a65a8;
-    r43 = DY_SDK_CALL(NSSelectorFromString, @"setAwemeModel:");
-    r44 = DY_SDK_CALL(objc_opt_respondsToSelector, r42, r43);
+    r43 = DYCallSDK(NSSelectorFromString, @"setAwemeModel:");
+    r44 = DYCallSDK(objc_opt_respondsToSelector, r42, r43);
     if (!(r44 & 1)) goto label_0x3a6568;
-    r45 = DY_SDK_CALL(NSSelectorFromString, @"setAwemeModel:", r43);
-    r46 = objc_msgSend(r42, r45, arg0);
-    r47 = DY_SDK_CALL(NSSelectorFromString, @"setModel:", r45, arg0);
-    r48 = DY_SDK_CALL(objc_opt_respondsToSelector, r42, r47, arg0);
+    r45 = DYCallSDK(NSSelectorFromString, @"setAwemeModel:", r43);
+    r46 = DYMsg(r42, r45, arg0);
+    r47 = DYCallSDK(NSSelectorFromString, @"setModel:", r45, arg0);
+    r48 = DYCallSDK(objc_opt_respondsToSelector, r42, r47, arg0);
     if (!(r48 & 1)) goto label_0x3a6588;
-    r49 = DY_SDK_CALL(NSSelectorFromString, @"setModel:", r47, arg0);
-    r50 = objc_msgSend(r42, r49, arg0);
-    r51 = DY_SDK_CALL(NSSelectorFromString, @"setGeneralModel:", r49, arg0);
-    r52 = DY_SDK_CALL(objc_opt_respondsToSelector, r42, r51, arg0);
+    r49 = DYCallSDK(NSSelectorFromString, @"setModel:", r47, arg0);
+    r50 = DYMsg(r42, r49, arg0);
+    r51 = DYCallSDK(NSSelectorFromString, @"setGeneralModel:", r49, arg0);
+    r52 = DYCallSDK(objc_opt_respondsToSelector, r42, r51, arg0);
     if (!(r52 & 1)) goto label_0x3a65a8;
-    r53 = DY_SDK_CALL(NSSelectorFromString, @"setGeneralModel:", r51, arg0);
-    r54 = objc_msgSend(r42, r53, arg0);
+    r53 = DYCallSDK(NSSelectorFromString, @"setGeneralModel:", r51, arg0);
+    r54 = DYMsg(r42, r53, arg0);
 
 label_0x3a65a8: ;
-    if (!DY_SDK_CALL(NSClassFromString, @"AWECommentPanelParams")) goto label_0x3a6600;
-    r55 = [[DY_SDK_CALL(NSClassFromString, @"AWECommentPanelParams") alloc] init];
+    if (!DYCallSDK(NSClassFromString, @"AWECommentPanelParams")) goto label_0x3a6600;
+    r55 = DYMsg(DYMsg(DYCallSDK(NSClassFromString, @"AWECommentPanelParams"), @selector(alloc)), @selector(init));
     if (!r55) goto label_0x3a6604;
-    r56 = DY_SDK_CALL(NSSelectorFromString, @"setEnterFrom:");
-    r57 = DY_SDK_CALL(objc_opt_respondsToSelector, r55, r56);
+    r56 = DYCallSDK(NSSelectorFromString, @"setEnterFrom:");
+    r57 = DYCallSDK(objc_opt_respondsToSelector, r55, r56);
     if (!(r57 & 1)) goto label_0x3a65e0;
-    r58 = DY_SDK_CALL(NSSelectorFromString, @"setEnterFrom:", r56);
-    r59 = objc_msgSend(r55, r58, @"homepage_hot");
-    r60 = DY_SDK_CALL(NSSelectorFromString, @"setReferString:", r58, @"homepage_hot");
-    r61 = DY_SDK_CALL(objc_opt_respondsToSelector, r55, r60, @"homepage_hot");
+    r58 = DYCallSDK(NSSelectorFromString, @"setEnterFrom:", r56);
+    r59 = DYMsg(r55, r58, @"homepage_hot");
+    r60 = DYCallSDK(NSSelectorFromString, @"setReferString:", r58, @"homepage_hot");
+    r61 = DYCallSDK(objc_opt_respondsToSelector, r55, r60, @"homepage_hot");
     if (!(r61 & 1)) goto label_0x3a6604;
-    r62 = DY_SDK_CALL(NSSelectorFromString, @"setReferString:", r60, @"homepage_hot");
-    r63 = objc_msgSend(r55, r62, @"homepage_hot");
+    r62 = DYCallSDK(NSSelectorFromString, @"setReferString:", r60, @"homepage_hot");
+    r63 = DYMsg(r55, r62, @"homepage_hot");
     goto label_0x3a6604;
 
 label_0x3a6600: ;
 
 label_0x3a6604: ;
-    if (!DY_SDK_CALL(NSClassFromString, @"AWECommentPanelConfig")) goto label_0x3a6620;
-    r64 = [[DY_SDK_CALL(NSClassFromString, @"AWECommentPanelConfig") alloc] init];
+    if (!DYCallSDK(NSClassFromString, @"AWECommentPanelConfig")) goto label_0x3a6620;
+    r64 = DYMsg(DYMsg(DYCallSDK(NSClassFromString, @"AWECommentPanelConfig"), @selector(alloc)), @selector(init));
     goto label_0x3a6624;
 
 label_0x3a6620: ;
-    r65 = objc_msgSend(0, 0, r42);
-    r66 = [UIViewController class];
-    r67 = DY_SDK_CALL(objc_opt_isKindOfClass, r65, r66, r42, 0);
+    r65 = DYMsg(0, 0, r42);
+    r66 = DYMsg(objc_getClass("UIViewController"), @selector(class));
+    r67 = DYCallSDK(objc_opt_isKindOfClass, r65, r66, r42, 0);
     if (!(r67 & 1)) goto label_0x3a6664;
     goto label_0x3a6668;
 
 label_0x3a6664: ;
     if (!0) goto label_0x3a6240;
-    r68 = DY_SDK_CALL(NSSelectorFromString, @"setModel:");
-    r69 = DY_SDK_CALL(objc_opt_respondsToSelector, 0, r68);
+    r68 = DYCallSDK(NSSelectorFromString, @"setModel:");
+    r69 = DYCallSDK(objc_opt_respondsToSelector, 0, r68);
     if (!(r69 & 1)) goto label_0x3a66ac;
-    r70 = objc_msgSend(0, r68, arg0);
-    r71 = DY_SDK_CALL(NSSelectorFromString, @"setGeneralModel:", r68, arg0);
-    r72 = DY_SDK_CALL(objc_opt_respondsToSelector, 0, r71, arg0);
+    r70 = DYMsg(0, r68, arg0);
+    r71 = DYCallSDK(NSSelectorFromString, @"setGeneralModel:", r68, arg0);
+    r72 = DYCallSDK(objc_opt_respondsToSelector, 0, r71, arg0);
     if (!(r72 & 1)) goto label_0x3a66c4;
-    r73 = objc_msgSend(0, r71, arg0);
-    r74 = DY_SDK_CALL(NSSelectorFromString, @"setReferString:", r71, arg0);
-    r75 = DY_SDK_CALL(objc_opt_respondsToSelector, 0, r74, arg0);
+    r73 = DYMsg(0, r71, arg0);
+    r74 = DYCallSDK(NSSelectorFromString, @"setReferString:", r71, arg0);
+    r75 = DYCallSDK(objc_opt_respondsToSelector, 0, r74, arg0);
     if (!(r75 & 1)) goto label_0x3a66e4;
-    r76 = objc_msgSend(0, r74, @"homepage_hot");
-    r77 = DY_SDK_CALL(NSSelectorFromString, @"setEnterFrom:", r74, @"homepage_hot");
-    r78 = DY_SDK_CALL(objc_opt_respondsToSelector, 0, r77, @"homepage_hot");
+    r76 = DYMsg(0, r74, @"homepage_hot");
+    r77 = DYCallSDK(NSSelectorFromString, @"setEnterFrom:", r74, @"homepage_hot");
+    r78 = DYCallSDK(objc_opt_respondsToSelector, 0, r77, @"homepage_hot");
     if (!(r78 & 1)) goto label_0x3a6704;
-    r79 = objc_msgSend(0, r77, @"homepage_hot");
-    r80 = DY_SDK_CALL(objc_setAssociatedObject, 0, 0x88bec6, kCFBooleanTrue, 1);
+    r79 = DYMsg(0, r77, @"homepage_hot");
+    r80 = DYCallSDK(objc_setAssociatedObject, 0, 0x88bec6, kCFBooleanTrue, 1);
     if ((0 & 1)) goto label_0x3a672c;
     g_data_0x88f2a0 = 0;
 
 label_0x3a672c: ;
     *&local_0xf0 = /* weak */ 0;
-    r81 = DY_SDK_CALL(NSSelectorFromString, @"setDidCompleteDismissBlock:", &local_0xf0);
-    r82 = DY_SDK_CALL(objc_opt_respondsToSelector, 0, r81);
+    r81 = DYCallSDK(NSSelectorFromString, @"setDidCompleteDismissBlock:", &local_0xf0);
+    r82 = DYCallSDK(objc_opt_respondsToSelector, 0, r81);
     if (!(r82 & 1)) goto label_0x3a67c0;
-    r83 = objc_msgSend(0, r81, &local_0x60);
+    r83 = DYMsg(0, r81, &local_0x60);
 
 label_0x3a67c0: ;
     if ((0 & 1)) goto label_0x3a6834;
-    r84 = [0 parentViewController];
+    r84 = DYMsg(0, @selector(parentViewController));
     if (r84) goto label_0x3a6830;
-    r85 = [(id)r1 rootViewController];
+    r85 = DYMsg(r1, @selector(rootViewController));
     if (((r85 == 0) & 1)) goto label_0x3a6834;
-    r86 = [(id)r1 rootViewController];
-    r87 = [(id)r86 addChildViewController:0];
-    r88 = [(id)r1 rootViewController];
-    r89 = [0 didMoveToParentViewController:r88];
+    r86 = DYMsg(r1, @selector(rootViewController));
+    r87 = DYMsg(r86, @selector(addChildViewController:), 0);
+    r88 = DYMsg(r1, @selector(rootViewController));
+    r89 = DYMsg(0, @selector(didMoveToParentViewController:), r88);
 
 label_0x3a6834: ;
-    r90 = DY_SDK_CALL(NSSelectorFromString, @"showOnView:animated:refresh:completion:");
-    r91 = DY_SDK_CALL(NSSelectorFromString, @"showOnView:completion:");
-    r92 = DY_SDK_CALL(objc_opt_respondsToSelector, 0, r90);
+    r90 = DYCallSDK(NSSelectorFromString, @"showOnView:animated:refresh:completion:");
+    r91 = DYCallSDK(NSSelectorFromString, @"showOnView:completion:");
+    r92 = DYCallSDK(objc_opt_respondsToSelector, 0, r90);
     if (!(r92 & 1)) goto label_0x3a6878;
-    r93 = objc_msgSend(0, r90, r1);
+    r93 = DYMsg(0, r90, r1);
     goto label_0x3a6890;
 
 label_0x3a6878: ;
-    r94 = DY_SDK_CALL(objc_opt_respondsToSelector, 0, r91);
+    r94 = DYCallSDK(objc_opt_respondsToSelector, 0, r91);
     if (!(r94 & 1)) goto label_0x3a6944;
-    r95 = objc_msgSend(0, r91, r1);
-    r96 = (&local_0x30[0x10])(&local_0x30, r91, r1, 0);
-    r97 = DY_SDK_CALL(dispatch_async, dispatch_main_q, &local_0x30, r1, 0);
-    r98 = [0 class];
-    r99 = DY_SDK_CALL(NSStringFromClass, r98, &local_0x30, r1, 0);
-    r100 = [NSString stringWithFormat:@"native ok borrowed=%d cls=%@"];
+    r95 = DYMsg(0, r91, r1);
+    r96 = (DYVal(&local_0x30[0x10]))(&local_0x30, r91, r1, 0);
+    r97 = DYCallSDK(dispatch_async, dispatch_main_q, &local_0x30, r1, 0);
+    r98 = DYMsg(0, @selector(class));
+    r99 = DYCallSDK(NSStringFromClass, r98, &local_0x30, r1, 0);
+    r100 = DYMsg(objc_getClass("NSString"), @selector(stringWithFormat:), @"native ok borrowed=%d cls=%@");
     r101 = hook_or_fn_0x3748f8(@"comment_open", r100, @"native ok borrowed=%d cls=%@", 0);
     goto label_0x3a6948;
 
 label_0x3a6944: ;
-    if ((*stack_chk_guard) != v8) goto label_0x3a69a0;
+    if (stack_chk_guard != v8) goto label_0x3a69a0;
     return 0;
 
 label_0x3a69a0: ;
@@ -426,16 +426,16 @@ label_0x3a69a0: ;
 
 label_0x3a6a00: ;
     if (v1 != 1) goto label_0x3a6a44;
-    r102 = DY_SDK_CALL(objc_begin_catch, v0);
-    r103 = DY_SDK_CALL(objc_end_catch, r102);
+    r102 = DYCallSDK(objc_begin_catch, v0);
+    r103 = DYCallSDK(objc_end_catch, r102);
     goto label_0x3a644c;
     if (w1 != 1) goto label_0x3a6a44;
-    r104 = DY_SDK_CALL(objc_begin_catch, r103);
-    r105 = DY_SDK_CALL(objc_end_catch, 0);
+    r104 = DYCallSDK(objc_begin_catch, r103);
+    r105 = DYCallSDK(objc_end_catch, 0);
     goto label_0x3a6440;
     if (w1 != 1) goto label_0x3a6a44;
-    r106 = DY_SDK_CALL(objc_begin_catch, r105);
-    r107 = DY_SDK_CALL(objc_end_catch, r106);
+    r106 = DYCallSDK(objc_begin_catch, r105);
+    r107 = DYCallSDK(objc_end_catch, r106);
     goto label_0x3a6240;
     r108 = __Unwind_Resume(r107);
 
@@ -478,16 +478,16 @@ label_0x3a6a44: ;
 DYVal hook_or_fn_0x3a6a48(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4, r5, r6, r7;
     if (!arg0) goto label_0x3a6aa0;
-    r1 = [(id)arg1 length];
+    r1 = DYMsg(arg1, @selector(length));
     if (!r1) goto label_0x3a6aa0;
-    r2 = DY_SDK_CALL(NSSelectorFromString, arg1, arg1, arg2, arg3);
-    r3 = DY_SDK_CALL(objc_opt_respondsToSelector, arg0, r2, arg2, arg3);
+    r2 = DYCallSDK(NSSelectorFromString, arg1, arg1, arg2, arg3);
+    r3 = DYCallSDK(objc_opt_respondsToSelector, arg0, r2, arg2, arg3);
     if (!(r3 & 1)) goto label_0x3a6aa0;
-    r4 = objc_msgSend(arg0, r2, arg2);
+    r4 = DYMsg(arg0, r2, arg2);
     goto label_0x3a6aa4;
     if (r2 != 1) goto label_0x3a6ab8;
-    r5 = DY_SDK_CALL(objc_begin_catch, r4, r2, arg2, arg3);
-    r6 = DY_SDK_CALL(objc_end_catch, r5, r2, arg2, arg3);
+    r5 = DYCallSDK(objc_begin_catch, r4, r2, arg2, arg3);
+    r6 = DYCallSDK(objc_end_catch, r5, r2, arg2, arg3);
 
 label_0x3a6aa0: ;
     return 0;
@@ -504,19 +504,19 @@ DYVal hook_or_fn_0x3a6abc(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4, r5, r6, r7, r8, r9, r10;
     DYVal w1;
     if (!*(arg0 + 0x30)) goto label_0x3a6b40;
-    r1 = DY_SDK_CALL(objc_setAssociatedObject, *(arg0 + 0x30), 0x88bec6, kCFBooleanFalse, 1);
+    r1 = DYCallSDK(objc_setAssociatedObject, *(arg0 + 0x30), 0x88bec6, kCFBooleanFalse, 1);
     r2 = hook_or_fn_0x3a6078(*(arg0 + 0x30), 0x88bec6, kCFBooleanFalse, 1);
     if (arg0[0x48] != 1) goto label_0x3a6b40;
     if (!arg0[0x20]) goto label_0x3a6b18;
-    r3 = DY_SDK_CALL(objc_opt_respondsToSelector, *(arg0 + 0x30), arg0[0x38], kCFBooleanFalse, 1);
+    r3 = DYCallSDK(objc_opt_respondsToSelector, *(arg0 + 0x30), arg0[0x38], kCFBooleanFalse, 1);
     if (!(r3 & 1)) goto label_0x3a6b18;
-    r4 = objc_msgSend(*(arg0 + 0x30), arg0[0x38], arg0[0x20]);
+    r4 = DYMsg(*(arg0 + 0x30), arg0[0x38], arg0[0x20]);
 
 label_0x3a6b18: ;
     if (!arg0[0x28]) goto label_0x3a6b58;
-    r5 = DY_SDK_CALL(objc_opt_respondsToSelector, *(arg0 + 0x30), arg0[0x40]);
+    r5 = DYCallSDK(objc_opt_respondsToSelector, *(arg0 + 0x30), arg0[0x40]);
     if (!(r5 & 1)) goto label_0x3a6b58;
-    r6 = objc_msgSend(*(arg0 + 0x30), arg0[0x40], arg0[0x28]);
+    r6 = DYMsg(*(arg0 + 0x30), arg0[0x40], arg0[0x28]);
     goto label_0x3a6b58;
 
 label_0x3a6b40: ;
@@ -527,8 +527,8 @@ label_0x3a6b58: ;
     r7 = hook_or_fn_0x468d68();
     return *(arg0 + 0x30);
     if (w1 != 1) goto label_0x3a6b7c;
-    r8 = DY_SDK_CALL(objc_begin_catch, *(arg0 + 0x30));
-    r9 = DY_SDK_CALL(objc_end_catch, r8);
+    r8 = DYCallSDK(objc_begin_catch, *(arg0 + 0x30));
+    r9 = DYCallSDK(objc_end_catch, r8);
     goto label_0x3a6b58;
 
 label_0x3a6b7c: ;
@@ -542,14 +542,14 @@ DYVal hook_or_fn_0x3a6b80(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal v0;
     double d0 = 0.0, d1 = 0.0, d2 = 0.0, d3 = 0.0;
     if (!arg0[0x20]) goto label_0x3a6c04;
-    r1 = [arg0[0x20] view];
+    r1 = DYMsg(arg0[0x20], @selector(view));
     if (!r1) goto label_0x3a6bf8;
-    r2 = [(id)r1 superview];
+    r2 = DYMsg(r1, @selector(superview));
     if (r2 == arg0[0x28]) goto label_0x3a6be0;
-    r3 = [arg0[0x28] bounds];
-    r4 = [(id)r1 setFrame:CGRectMake(d0, d1, d2, d3)];
-    r5 = [arg0[0x28] addSubview:r1];
-    r6 = [arg0[0x28] bringSubviewToFront:r1];
+    r3 = DYMsg(arg0[0x28], @selector(bounds));
+    r4 = DYMsg(r1, @selector(setFrame:), CGRectMake(d0, d1, d2, d3));
+    r5 = DYMsg(arg0[0x28], @selector(addSubview:), r1);
+    r6 = DYMsg(arg0[0x28], @selector(bringSubviewToFront:), r1);
     r7 = hook_or_fn_0x45cbb0(r6, arg1, r1, arg3);
     if (!r7) goto label_0x3a6bf8;
     r8 = hook_or_fn_0x3a4c54(arg0[0x20], arg1, r1, arg3);
@@ -623,10 +623,5 @@ label_0x3a6be0: ;
     return;
 }
 
-// [0x3a6c34..0x3a6c54]
-- (void).cxx_destruct {
-    // Compiler-synthesized ARC ivar destructor (.cxx_destruct)
-    return;
-}
 
 @end

@@ -18,47 +18,47 @@ DYVal hook_or_fn_0x3d6a58(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4, r5, r6, r7, r8, r9, r10, r11, r12, r13;
     DYVal local_0x0, local_0x48;
     DYVal stack_chk_guard, v8, w1;
-    r1 = [(id)arg0 length];
+    r1 = DYMsg(arg0, @selector(length));
     if (!r1) goto label_0x3d6b5c;
-    if (!DY_SDK_CALL(NSClassFromString, @"AWERouter")) goto label_0x3d6a88;
+    if (!DYCallSDK(NSClassFromString, @"AWERouter")) goto label_0x3d6a88;
     goto label_0x3d6a94;
-    if (!DY_SDK_CALL(NSClassFromString, @"AWEOpenURLMessage")) goto label_0x3d6b6c;
-    r2 = [@[@"transferToURLString:", @"openURLString:"] countByEnumeratingWithState:&local_0x0 objects:&local_0x48 count:16];
+    if (!DYCallSDK(NSClassFromString, @"AWEOpenURLMessage")) goto label_0x3d6b6c;
+    r2 = DYMsg(@[@"transferToURLString:", @"openURLString:"], @selector(countByEnumeratingWithState:objects:count:), &local_0x0, &local_0x48, 16);
     if (!r2) goto label_0x3d6b5c;
 
 label_0x3d6ab8: ;
-    if ((*v8) == (*(*stack_chk_guard))) goto label_0x3d6ac8;
-    r3 = DY_SDK_CALL(objc_enumerationMutation, @[@"transferToURLString:", @"openURLString:"]);
-    r4 = DY_SDK_CALL(NSSelectorFromString, (*v8)[0]);
-    r5 = DY_SDK_CALL(objc_opt_respondsToSelector, DY_SDK_CALL(NSClassFromString, @"AWEOpenURLMessage"), r4);
+    if ((*DYVal(v8)) == (*stack_chk_guard)) goto label_0x3d6ac8;
+    r3 = DYCallSDK(objc_enumerationMutation, @[@"transferToURLString:", @"openURLString:"]);
+    r4 = DYCallSDK(NSSelectorFromString, (*DYVal(v8))[0]);
+    r5 = DYCallSDK(objc_opt_respondsToSelector, DYCallSDK(NSClassFromString, @"AWEOpenURLMessage"), r4);
     if (!(r5 & 1)) goto label_0x3d6b20;
-    r6 = [DY_SDK_CALL(NSClassFromString, @"AWEOpenURLMessage") methodSignatureForSelector:r4];
+    r6 = DYMsg(DYCallSDK(NSClassFromString, @"AWEOpenURLMessage"), @selector(methodSignatureForSelector:), r4);
     if (!r6) goto label_0x3d6b2c;
-    r7 = [(id)r6 methodReturnType];
+    r7 = DYMsg(r6, @selector(methodReturnType));
     if (!r7) goto label_0x3d6b2c;
-    if ((*r7) == 0x63) goto label_0x3d6b10;
-    if ((*r7) != 0x42) goto label_0x3d6b2c;
-    r8 = objc_msgSend(DY_SDK_CALL(NSClassFromString, @"AWEOpenURLMessage"), r4, arg0);
+    if ((*DYVal(r7)) == 0x63) goto label_0x3d6b10;
+    if ((*DYVal(r7)) != 0x42) goto label_0x3d6b2c;
+    r8 = DYMsg(DYCallSDK(NSClassFromString, @"AWEOpenURLMessage"), r4, arg0);
     if ((r8 & 1)) goto label_0x3d6b68;
     if ((0 + 1) < r2) goto label_0x3d6abc;
     goto label_0x3d6b50;
-    r9 = objc_msgSend(DY_SDK_CALL(NSClassFromString, @"AWEOpenURLMessage"), r8, arg0);
+    r9 = DYMsg(DYCallSDK(NSClassFromString, @"AWEOpenURLMessage"), r8, arg0);
     goto label_0x3d6b64;
     goto label_0x3d6b3c;
 
 label_0x3d6b3c: ;
     if (w1 != 1) goto label_0x3d6b88;
-    r10 = DY_SDK_CALL(objc_begin_catch);
-    r11 = DY_SDK_CALL(objc_end_catch, r10);
+    r10 = DYCallSDK(objc_begin_catch);
+    r11 = DYCallSDK(objc_end_catch, r10);
     goto label_0x3d6b20;
-    r12 = [@[@"transferToURLString:", @"openURLString:"] countByEnumeratingWithState:&local_0x0 objects:&local_0x48 count:16];
+    r12 = DYMsg(@[@"transferToURLString:", @"openURLString:"], @selector(countByEnumeratingWithState:objects:count:), &local_0x0, &local_0x48, 16);
     if (r12) goto label_0x3d6ab8;
 
 label_0x3d6b5c: ;
     goto label_0x3d6b6c;
 
 label_0x3d6b68: ;
-    if ((*stack_chk_guard) != v8) goto label_0x3d6b84;
+    if (stack_chk_guard != v8) goto label_0x3d6b84;
     return 1;
 
 label_0x3d6b84: ;
@@ -84,34 +84,34 @@ DYVal hook_or_fn_0x3d6b8c(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4, r5, r6, r7, r8, r9, r10, r11, r12, r13, r14, r15;
     DYVal local_0x10, local_0x50;
     DYVal stack_chk_guard, v29, v8;
-    r1 = [(id)arg0 length];
+    r1 = DYMsg(arg0, @selector(length));
     if (!r1) goto label_0x3d6d2c;
-    r2 = [NSCharacterSet characterSetWithCharactersInString:@"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_.~"];
-    r3 = [(id)arg0 stringByAddingPercentEncodingWithAllowedCharacters:r2];
-    r4 = [NSString stringWithFormat:@"snssdk1128://search?keyword=%@&enter_from=homepage_hot&search_from=video_hashtag"];
-    r5 = [NSString stringWithFormat:@"aweme://search?keyword=%@&enter_from=homepage_hot&search_from=video_hashtag"];
-    r6 = [NSString stringWithFormat:@"aweme://search?keyword=%@"];
-    r7 = [NSArray arrayWithObjects:(v29 - 0x60) count:3];
-    r8 = [(id)r7 countByEnumeratingWithState:&local_0x10 objects:&local_0x50 count:16];
+    r2 = DYMsg(objc_getClass("NSCharacterSet"), @selector(characterSetWithCharactersInString:), @"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_.~");
+    r3 = DYMsg(arg0, @selector(stringByAddingPercentEncodingWithAllowedCharacters:), r2);
+    r4 = DYMsg(objc_getClass("NSString"), @selector(stringWithFormat:), @"snssdk1128://search?keyword=%@&enter_from=homepage_hot&search_from=video_hashtag");
+    r5 = DYMsg(objc_getClass("NSString"), @selector(stringWithFormat:), @"aweme://search?keyword=%@&enter_from=homepage_hot&search_from=video_hashtag");
+    r6 = DYMsg(objc_getClass("NSString"), @selector(stringWithFormat:), @"aweme://search?keyword=%@");
+    r7 = DYMsg(objc_getClass("NSArray"), @selector(arrayWithObjects:count:), (v29 - 0x60), 3);
+    r8 = DYMsg(r7, @selector(countByEnumeratingWithState:objects:count:), &local_0x10, &local_0x50, 16);
     if (!r8) goto label_0x3d6cbc;
 
 label_0x3d6c8c: ;
-    if ((*v8) == @selector(iconOnlyMode)) goto label_0x3d6c9c;
-    r9 = DY_SDK_CALL(objc_enumerationMutation, r7);
-    r10 = hook_or_fn_0x3d6a58((*v8)[0]);
+    if ((*DYVal(v8)) == @selector(iconOnlyMode)) goto label_0x3d6c9c;
+    r9 = DYCallSDK(objc_enumerationMutation, r7);
+    r10 = hook_or_fn_0x3d6a58((*DYVal(v8))[0]);
     if ((r10 & 1)) goto label_0x3d6d18;
     if ((0 + 1) < r8) goto label_0x3d6c90;
-    r11 = [(id)r7 countByEnumeratingWithState:&local_0x10 objects:&local_0x50 count:16];
+    r11 = DYMsg(r7, @selector(countByEnumeratingWithState:objects:count:), &local_0x10, &local_0x50, 16);
     if (r11) goto label_0x3d6c8c;
-    r12 = [(id)r7 firstObject];
-    r13 = [NSURL URLWithString:r12];
+    r12 = DYMsg(r7, @selector(firstObject));
+    r13 = DYMsg(objc_getClass("NSURL"), @selector(URLWithString:), r12);
     if (!r13) goto label_0x3d6d1c;
-    r14 = UIApplication.sharedApplication;
-    r15 = [(id)r14 openURL:r13 options:NSDictionary0__struct completionHandler:0];
+    r14 = objc_getClass("UIApplication").sharedApplication;
+    r15 = DYMsg(r14, @selector(openURL:options:completionHandler:), r13, NSDictionary0__struct, 0);
     goto label_0x3d6d1c;
 
 label_0x3d6d18: ;
-    if ((*stack_chk_guard) != v8) goto label_0x3d6d40;
+    if (stack_chk_guard != v8) goto label_0x3d6d40;
     return arg0;
 
 label_0x3d6d40: ;
@@ -127,7 +127,7 @@ label_0x3d6d2c: ;
 // [0x3d6d44..0x3d6d84] // GlobalBlock struct @ 0x74a8b8 | Refs: NSRegularExpression
 DYVal __global_block_invoke_0x3d6d44(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1;
-    r1 = [NSRegularExpression regularExpressionWithPattern:@"[#@][^\\s#@，。！？、；：（）()\\[\\]【】]+" options:0 error:0];
+    r1 = DYMsg(objc_getClass("NSRegularExpression"), @selector(regularExpressionWithPattern:options:error:), @"[#@][^\\s#@，。！？、；：（）()\\[\\]【】]+", 0, 0);
     g_data_0x88f9c0 = r1;
     return g_data_0x88f9c0;
 }
@@ -160,35 +160,35 @@ DYVal hook_or_fn_0x3d6d94(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal v4;
     if (!arg1) goto label_0x3d6ed4;
     if (!arg3) goto label_0x3d6ed4;
-    r1 = [arg0[0x20] length];
-    if ((arg2 + arg3) hi r1) goto label_0x3d6ed4;
-    r2 = [arg0[0x20] string];
-    r3 = [(id)r2 substringWithRange:arg2];
-    r4 = [NSCharacterSet whitespaceAndNewlineCharacterSet];
-    r5 = [(id)r3 stringByTrimmingCharactersInSet:r4];
-    r6 = [(id)r5 length];
+    r1 = DYMsg(arg0[0x20], @selector(length));
+    if ((arg2 + arg3) > r1) goto label_0x3d6ed4;
+    r2 = DYMsg(arg0[0x20], @selector(string));
+    r3 = DYMsg(r2, @selector(substringWithRange:), arg2);
+    r4 = DYMsg(objc_getClass("NSCharacterSet"), @selector(whitespaceAndNewlineCharacterSet));
+    r5 = DYMsg(r3, @selector(stringByTrimmingCharactersInSet:), r4);
+    r6 = DYMsg(r5, @selector(length));
     if (!r6) goto label_0x3d6ed0;
-    r7 = [(id)r5 hasPrefix:@"#"];
+    r7 = DYMsg(r5, @selector(hasPrefix:), @"#");
     if ((r7 & 1)) goto label_0x3d6e3c;
-    r8 = [(id)r5 hasPrefix:@"@"];
+    r8 = DYMsg(r5, @selector(hasPrefix:), @"@");
     if (!(r8 & 1)) goto label_0x3d6e54;
-    r9 = [(id)r5 substringFromIndex:1];
+    r9 = DYMsg(r5, @selector(substringFromIndex:), 1);
     goto label_0x3d6e5c;
 
 label_0x3d6e5c: ;
     if (arg0[0x48] != 1) goto label_0x3d6e7c;
-    r10 = [(id)r5 hasPrefix:@"@"];
+    r10 = DYMsg(r5, @selector(hasPrefix:), @"@");
     if ((r10 & 1)) goto label_0x3d6e94;
     goto label_0x3d6e8c;
-    r11 = [(id)r5 hasPrefix:@"#"];
+    r11 = DYMsg(r5, @selector(hasPrefix:), @"#");
     if ((r11 & 1)) goto label_0x3d6e94;
-    r12 = [(id)r5 hasPrefix:@"@"];
+    r12 = DYMsg(r5, @selector(hasPrefix:), @"@");
     if ((r12 & 1)) goto label_0x3d6ecc;
 
 label_0x3d6e94: ;
-    r13 = [(id)r5 isEqualToString:arg0[0x28]];
+    r13 = DYMsg(r5, @selector(isEqualToString:), arg0[0x28]);
     if ((r13 & 1)) goto label_0x3d6eac;
-    r14 = [(id)r5 isEqualToString:arg0[0x30]];
+    r14 = DYMsg(r5, @selector(isEqualToString:), arg0[0x30]);
     if (!r14) goto label_0x3d6ecc;
 
 label_0x3d6eac: ;
@@ -210,11 +210,11 @@ label_0x3d6ed0: ;
 // [0x3d807c..0x3d80c8] // Refs: UIVisualEffectView
 DYVal hook_or_fn_0x3d807c(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4, r5;
-    r1 = [[UIVisualEffectView alloc] initWithEffect:0];
-    r2 = [(id)r1 setUserInteractionEnabled:0];
-    r3 = [(id)r1 setClipsToBounds:1];
-    r4 = [(id)r1 layer];
-    r5 = [(id)r4 setCornerCurve:(*kCACornerCurveContinuous)];
+    r1 = DYMsg(DYMsg(objc_getClass("UIVisualEffectView"), @selector(alloc)), @selector(initWithEffect:), 0);
+    r2 = DYMsg(r1, @selector(setUserInteractionEnabled:), 0);
+    r3 = DYMsg(r1, @selector(setClipsToBounds:), 1);
+    r4 = DYMsg(r1, @selector(layer));
+    r5 = DYMsg(r4, @selector(setCornerCurve:), DYVal(kCACornerCurveContinuous));
     return r1;
 }
 
@@ -226,25 +226,25 @@ DYVal hook_or_fn_0x3d80c8(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal v0, v2, v3, v30, v4, v5, w1;
     double d0 = 0.0, d1 = 0.0, d2 = 0.0, d3 = 0.0;
     if (!arg0) goto label_0x3d82cc;
-    r1 = [(id)arg0 setFrame:CGRectMake(d0, d1, d2, d3)];
-    r2 = [(id)arg0 layer];
-    r3 = [(id)r2 setCornerRadius:d0];
-    r4 = DY_SDK_CALL(CGRectGetWidth, r2, v30, arg2, arg3);
+    r1 = DYMsg(arg0, @selector(setFrame:), CGRectMake(d0, d1, d2, d3));
+    r2 = DYMsg(arg0, @selector(layer));
+    r3 = DYMsg(r2, @selector(setCornerRadius:), d0);
+    r4 = DYCallSDK(CGRectGetWidth, r2, v30, arg2, arg3);
     if (d0 > 2) goto label_0x3d82cc;
-    r5 = DY_SDK_CALL(CGRectGetHeight, r4, v30, arg2, arg3);
+    r5 = DYCallSDK(CGRectGetHeight, r4, v30, arg2, arg3);
     if (d0 > 2) goto label_0x3d82cc;
-    r6 = [(id)arg0 superview];
+    r6 = DYMsg(arg0, @selector(superview));
     if (!r6) goto label_0x3d82cc;
-    r7 = NSUserDefaults.standardUserDefaults;
-    r8 = [(id)r7 integerForKey:@"DYInsTopBarGlassStyle"];
-    r9 = DY_SDK_CALL(objc_getAssociatedObject, arg0, 0x88bc79, @"DYInsTopBarGlassStyle", arg3);
+    r7 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r8 = DYMsg(r7, @selector(integerForKey:), @"DYInsTopBarGlassStyle");
+    r9 = DYCallSDK(objc_getAssociatedObject, arg0, 0x88bc79, @"DYInsTopBarGlassStyle", arg3);
     if (!r9) goto label_0x3d81c0;
-    r10 = [(id)r9 integerValue];
-    if (r10 != ((r8 < 4) ? r8 : 0)) goto label_0x3d81c0;
+    r10 = DYMsg(r9, @selector(integerValue));
+    if (r10 != ((r8 < 4) ? DYVal(r8 ) : DYVal(0))) goto label_0x3d81c0;
     r11 = hook_or_fn_0x45a5f0(r10, 0x88bc79, @"DYInsTopBarGlassStyle", arg3);
     if ((r11 & 1)) goto label_0x3d82c8;
-    r12 = hook_or_fn_0x45f55c(arg0, (((r8 < 4) ? r8 : 0) != 3), 0, arg3);
-    r13 = [(id)arg0 setClipsToBounds:1];
+    r12 = hook_or_fn_0x45f55c(arg0, (((r8 < 4) ? DYVal(r8 ) : DYVal(0)) != 3), 0, arg3);
+    r13 = DYMsg(arg0, @selector(setClipsToBounds:), 1);
     goto label_0x3d82c8;
 
 label_0x3d81c0: ;
@@ -252,24 +252,24 @@ label_0x3d81c0: ;
     if (!r14) goto label_0x3d823c;
     r15 = hook_or_fn_0x038560(r14, 26, 0, 0);
     if (!r15) goto label_0x3d823c;
-    r16 = DY_SDK_CALL(NSSelectorFromString, @"effectWithStyle:", 26, 0, 0);
-    if (!DY_SDK_CALL(NSClassFromString, @"UIGlassEffect")) goto label_0x3d823c;
-    r17 = DY_SDK_CALL(objc_opt_respondsToSelector, DY_SDK_CALL(NSClassFromString, @"UIGlassEffect"), r16, 0, 0);
+    r16 = DYCallSDK(NSSelectorFromString, @"effectWithStyle:", 26, 0, 0);
+    if (!DYCallSDK(NSClassFromString, @"UIGlassEffect")) goto label_0x3d823c;
+    r17 = DYCallSDK(objc_opt_respondsToSelector, DYCallSDK(NSClassFromString, @"UIGlassEffect"), r16, 0, 0);
     if (!(r17 & 1)) goto label_0x3d823c;
-    r18 = objc_msgSend(DY_SDK_CALL(NSClassFromString, @"UIGlassEffect"), r16, (((r8 < 4) ? r8 : 0) == 1));
+    r18 = DYMsg(DYCallSDK(NSClassFromString, @"UIGlassEffect"), r16, (((r8 < 4) ? DYVal(r8 ) : DYVal(0)) == 1));
     if (!r18) goto label_0x3d823c;
-    if (!((r8 < 4) ? r8 : 0)) goto label_0x3d82d8;
-    if (((r8 < 4) ? r8 : 0) != 1) goto label_0x3d82ec;
+    if (!((r8 < 4) ? DYVal(r8 ) : DYVal(0))) goto label_0x3d82d8;
+    if (((r8 < 4) ? DYVal(r8 ) : DYVal(0)) != 1) goto label_0x3d82ec;
     goto label_0x3d8338;
 
 label_0x3d823c: ;
-    r19 = [UIBlurEffect effectWithStyle:((((r8 < 4) ? r8 : 0) != 3) ? ((((r8 < 4) ? r8 : 0) != 2) ? 16 : (16 + 1)) : 11)];
-    r20 = [(id)arg0 setEffect:r19];
-    r21 = hook_or_fn_0x45f55c(arg0, (((r8 < 4) ? r8 : 0) != 3), 0);
-    r22 = [(id)arg0 setAlpha:0.62];
-    r23 = [(id)arg0 setClipsToBounds:1];
-    r24 = [NSNumber numberWithInteger:((r8 < 4) ? r8 : 0)];
-    r25 = DY_SDK_CALL(objc_setAssociatedObject, arg0, 0x88bc79, r24, 1);
+    r19 = DYMsg(objc_getClass("UIBlurEffect"), @selector(effectWithStyle:), ((((r8 < 4) ? DYVal(r8 ) : DYVal(0)) != 3) ? ((((r8 < 4) ? DYVal(r8 ) : DYVal(0)) != 2) ? 16 : (16 + 1)) : 11));
+    r20 = DYMsg(arg0, @selector(setEffect:), r19);
+    r21 = hook_or_fn_0x45f55c(arg0, (((r8 < 4) ? DYVal(r8 ) : DYVal(0)) != 3), 0);
+    r22 = DYMsg(arg0, @selector(setAlpha:), 0.62);
+    r23 = DYMsg(arg0, @selector(setClipsToBounds:), 1);
+    r24 = DYMsg(objc_getClass("NSNumber"), @selector(numberWithInteger:), ((r8 < 4) ? DYVal(r8 ) : DYVal(0)));
+    r25 = DYCallSDK(objc_setAssociatedObject, arg0, 0x88bc79, r24, 1);
 
 label_0x3d82cc: ;
     return arg0;
@@ -279,29 +279,29 @@ label_0x3d82d8: ;
 
 label_0x3d82ec: ;
     if (r24 != 2) goto label_0x3d8328;
-    r26 = [UIColor colorWithRed:v2 green:v3 blue:v4 alpha:v5];
+    r26 = DYMsg(objc_getClass("UIColor"), @selector(colorWithRed:green:blue:alpha:), v2, v3, v4, v5);
     goto label_0x3d8344;
 
 label_0x3d8328: ;
 
 label_0x3d8338: ;
-    r27 = [(id)v0 colorWithWhite:v2 alpha:v3];
+    r27 = DYMsg(v0, @selector(colorWithWhite:alpha:), v2, v3);
 
 label_0x3d8344: ;
-    r28 = [(((r8 < 4) ? r8 : 0) != 3) setValue:v0 forKey:@"tintColor"];
-    r29 = [(((r8 < 4) ? r8 : 0) != 3) setValue:kCFBooleanTrue forKey:@"interactive"];
-    r30 = [(id)arg0 setEffect:(((r8 < 4) ? r8 : 0) != 3)];
-    r31 = [(id)arg0 setAlpha:1];
-    r32 = [(id)arg0 layer];
-    r33 = [(id)r32 setBorderWidth:1];
-    r34 = [UIColor colorWithWhite:(((r8 < 4) ? r8 : 0) != 3) alpha:@"interactive"];
-    r35 = [(id)r34 CGColor];
-    r36 = [(id)arg0 layer];
-    r37 = [(id)r36 setBorderColor:r35];
+    r28 = DYMsg((((r8 < 4) ? DYVal(r8 ) : DYVal(0)) != 3), @selector(setValue:forKey:), v0, @"tintColor");
+    r29 = DYMsg((((r8 < 4) ? DYVal(r8 ) : DYVal(0)) != 3), @selector(setValue:forKey:), kCFBooleanTrue, @"interactive");
+    r30 = DYMsg(arg0, @selector(setEffect:), (((r8 < 4) ? DYVal(r8 ) : DYVal(0)) != 3));
+    r31 = DYMsg(arg0, @selector(setAlpha:), 1);
+    r32 = DYMsg(arg0, @selector(layer));
+    r33 = DYMsg(r32, @selector(setBorderWidth:), 1);
+    r34 = DYMsg(objc_getClass("UIColor"), @selector(colorWithWhite:alpha:), (((r8 < 4) ? DYVal(r8 ) : DYVal(0)) != 3), @"interactive");
+    r35 = DYMsg(r34, @selector(CGColor));
+    r36 = DYMsg(arg0, @selector(layer));
+    r37 = DYMsg(r36, @selector(setBorderColor:), r35);
     goto label_0x3d82a0;
     if (w1 != 1) goto label_0x3d8408;
-    r38 = DY_SDK_CALL(objc_begin_catch, (((r8 < 4) ? r8 : 0) != 3), r35, @"interactive");
-    r39 = DY_SDK_CALL(objc_end_catch, r38, r35, @"interactive");
+    r38 = DYCallSDK(objc_begin_catch, (((r8 < 4) ? DYVal(r8 ) : DYVal(0)) != 3), r35, @"interactive");
+    r39 = DYCallSDK(objc_end_catch, r38, r35, @"interactive");
     goto label_0x3d836c;
 
 label_0x3d8408: ;
@@ -323,50 +323,50 @@ label_0x3d836c: ;
     DYVal r17, r18, r19, r20, r21, r22, r23, r24, r25, r26, r27, r28, r29, r30, r31, r32;
     DYVal r33, r34;
     double d1 = 0.0, d2 = 0.0, d3 = 0.0;
-    r1 = [super initWithFrame:CGRectMake(frame, d1, d2, d3)];
+    r1 = DYMsgSuper(self, class_getSuperclass(objc_getClass("DIInsTopBarOverlay")), @selector(initWithFrame:), CGRectMake(frame, d1, d2, d3));
     if (!r1) goto label_0x3d719c;
-    r2 = [UIColor clearColor];
-    r3 = [(id)r1 setBackgroundColor:r2];
-    r4 = [UIButton buttonWithType:0];
-    r1->_plusBtn = r4;
-    r5 = [r1->_plusBtn setAccessibilityLabel:@"拍摄"];
-    r6 = [UIColor whiteColor];
+    r2 = DYMsg(objc_getClass("UIColor"), @selector(clearColor));
+    r3 = DYMsg(r1, @selector(setBackgroundColor:), r2);
+    r4 = DYMsg(objc_getClass("UIButton"), @selector(buttonWithType:), 0);
+    ((DIInsTopBarOverlay *)(id)DYVal(r1))->_plusBtn = r4;
+    r5 = DYMsg(((DIInsTopBarOverlay *)(id)DYVal(r1))->_plusBtn, @selector(setAccessibilityLabel:), @"拍摄");
+    r6 = DYMsg(objc_getClass("UIColor"), @selector(whiteColor));
     if (!r6) goto label_0x3d6f80;
     goto label_0x3d6f94;
-    r7 = [UIColor whiteColor];
+    r7 = DYMsg(objc_getClass("UIColor"), @selector(whiteColor));
     r8 = hook_or_fn_0x41aee8(r7, @selector(initWithFrame:), @"拍摄");
-    r9 = [NSString stringWithFormat:@"plus|%@|%.1f"];
-    r10 = hook_or_fn_0x41afb8(r8, @selector(initWithFrame:), @"plus|%@|%.1f");
-    r11 = [(id)r10 objectForKey:r9];
+    r9 = DYMsg(objc_getClass("NSString"), @selector(stringWithFormat:), @"plus|%@|%.1.0f");
+    r10 = hook_or_fn_0x41afb8(r8, @selector(initWithFrame:), @"plus|%@|%.1.0f");
+    r11 = DYMsg(r10, @selector(objectForKey:), r9);
     if (!r11) goto label_0x3d7000;
     goto label_0x3d7050;
     r12 = hook_or_fn_0x41b148(/* Embedded Asset: Resources/asset_png_19_0x60d836.png */ &kAsset_0x60d836, 184, r9);
     r13 = hook_or_fn_0x41b1a4(r12, r7, 1);
     if (!r13) goto label_0x3d7050;
     r14 = hook_or_fn_0x41afb8(r12, r7, 1);
-    r15 = [(id)r14 setObject:r13 forKey:r9];
-    r16 = [r1->_plusBtn setImage:r13 forState:0];
-    r17 = [r1->_plusBtn addTarget:r1 action:@selector(handlePlusTap) forControlEvents:64];
-    r18 = [[UILongPressGestureRecognizer alloc] initWithTarget:r1 action:@selector(handlePlusLongPress:)];
-    r19 = [(id)r18 setMinimumPressDuration:r1];
-    r20 = [r1->_plusBtn addGestureRecognizer:r18];
-    r21 = [(id)r1 addSubview:r1->_plusBtn];
-    r22 = [UIView new];
-    r1->_titleGroupView = r22;
-    r23 = [UIColor clearColor];
-    r24 = [r1->_titleGroupView setBackgroundColor:r23];
-    r25 = [(id)r1 addSubview:r1->_titleGroupView];
-    r26 = hook_or_fn_0x4588b8(r25, r7, r1->_titleGroupView, @selector(handlePlusLongPress:));
-    r27 = [(id)r1 makeTitleButton:r26 action:@selector(handleReelsTap)];
-    r1->_reelsBtn = r27;
-    r28 = [r1->_titleGroupView addSubview:r1->_reelsBtn];
-    r29 = hook_or_fn_0x458964(r28, r7, r1->_reelsBtn, @selector(handleReelsTap));
-    r30 = [(id)r1 makeTitleButton:r29 action:@selector(handleFriendsTap)];
-    r1->_friendsBtn = r30;
-    r31 = [r1->_titleGroupView addSubview:r1->_friendsBtn];
-    r32 = [(id)r1 setTitlesHidden:g_data_0x88bedb animated:0];
-    r33 = NSNotificationCenter.defaultCenter;
-    r34 = [(id)r33 addObserver:r1 selector:@selector(handleRepostToastVisibility:) name:@"DIInsRepostToastVisibilityChanged" object:0];
+    r15 = DYMsg(r14, @selector(setObject:forKey:), r13, r9);
+    r16 = DYMsg(((DIInsTopBarOverlay *)(id)DYVal(r1))->_plusBtn, @selector(setImage:forState:), r13, 0);
+    r17 = DYMsg(((DIInsTopBarOverlay *)(id)DYVal(r1))->_plusBtn, @selector(addTarget:action:forControlEvents:), r1, @selector(handlePlusTap), 64);
+    r18 = DYMsg(DYMsg(objc_getClass("UILongPressGestureRecognizer"), @selector(alloc)), @selector(initWithTarget:action:), r1, @selector(handlePlusLongPress:));
+    r19 = DYMsg(r18, @selector(setMinimumPressDuration:), r1);
+    r20 = DYMsg(((DIInsTopBarOverlay *)(id)DYVal(r1))->_plusBtn, @selector(addGestureRecognizer:), r18);
+    r21 = DYMsg(r1, @selector(addSubview:), ((DIInsTopBarOverlay *)(id)DYVal(r1))->_plusBtn);
+    r22 = DYMsg(objc_getClass("UIView"), @selector(new));
+    ((DIInsTopBarOverlay *)(id)DYVal(r1))->_titleGroupView = r22;
+    r23 = DYMsg(objc_getClass("UIColor"), @selector(clearColor));
+    r24 = DYMsg(((DIInsTopBarOverlay *)(id)DYVal(r1))->_titleGroupView, @selector(setBackgroundColor:), r23);
+    r25 = DYMsg(r1, @selector(addSubview:), ((DIInsTopBarOverlay *)(id)DYVal(r1))->_titleGroupView);
+    r26 = hook_or_fn_0x4588b8(r25, r7, ((DIInsTopBarOverlay *)(id)DYVal(r1))->_titleGroupView, @selector(handlePlusLongPress:));
+    r27 = DYMsg(r1, @selector(makeTitleButton:action:), r26, @selector(handleReelsTap));
+    ((DIInsTopBarOverlay *)(id)DYVal(r1))->_reelsBtn = r27;
+    r28 = DYMsg(((DIInsTopBarOverlay *)(id)DYVal(r1))->_titleGroupView, @selector(addSubview:), ((DIInsTopBarOverlay *)(id)DYVal(r1))->_reelsBtn);
+    r29 = hook_or_fn_0x458964(r28, r7, ((DIInsTopBarOverlay *)(id)DYVal(r1))->_reelsBtn, @selector(handleReelsTap));
+    r30 = DYMsg(r1, @selector(makeTitleButton:action:), r29, @selector(handleFriendsTap));
+    ((DIInsTopBarOverlay *)(id)DYVal(r1))->_friendsBtn = r30;
+    r31 = DYMsg(((DIInsTopBarOverlay *)(id)DYVal(r1))->_titleGroupView, @selector(addSubview:), ((DIInsTopBarOverlay *)(id)DYVal(r1))->_friendsBtn);
+    r32 = DYMsg(r1, @selector(setTitlesHidden:animated:), g_data_0x88bedb, 0);
+    r33 = objc_getClass("NSNotificationCenter").defaultCenter;
+    r34 = DYMsg(r33, @selector(addObserver:selector:name:object:), r1, @selector(handleRepostToastVisibility:), @"DIInsRepostToastVisibilityChanged", 0);
 
 label_0x3d719c: ;
     return r1;
@@ -381,29 +381,29 @@ label_0x3d7050: ;
 // [0x3d71b4..0x3d7204]
 - (void)dealloc {
     DYVal r1, r2, r3;
-    r1 = NSNotificationCenter.defaultCenter;
-    r2 = [(id)r1 removeObserver:self];
-    r3 = [super dealloc];
+    r1 = objc_getClass("NSNotificationCenter").defaultCenter;
+    r2 = DYMsg(r1, @selector(removeObserver:), self);
+    r3 = DYMsgSuper(self, class_getSuperclass(objc_getClass("DIInsTopBarOverlay")), @selector(dealloc));
     return;
 }
 
 // [0x3d7204..0x3d724c]
 - (void)handleRepostToastVisibility:(id)handleRepostToastVisibility {
     DYVal r1, r2, r3, r4;
-    r1 = [handleRepostToastVisibility object];
-    r2 = [(id)r1 boolValue];
-    r3 = [self setToastCovering:r2];
-    r4 = [self titlesHidden];
-    [self setTitlesHidden:r4 animated:1];
+    r1 = DYMsg(handleRepostToastVisibility, @selector(object));
+    r2 = DYMsg(r1, @selector(boolValue));
+    r3 = DYMsg(self, @selector(setToastCovering:), r2);
+    r4 = DYMsg(self, @selector(titlesHidden));
+    DYMsg(self, @selector(setTitlesHidden:animated:), r4, 1);
     return;
 }
 
 // [0x3d724c..0x3d72cc]
 - (id)hitTest:(CGPoint)hitTest withEvent:(id)withEvent {
     DYVal r1, r2;
-    r1 = [super hitTest:hitTest withEvent:withEvent];
+    r1 = DYMsgSuper(self, class_getSuperclass(objc_getClass("DIInsTopBarOverlay")), @selector(hitTest:withEvent:), hitTest, withEvent);
     if (r1 == self) goto label_0x3d72b8;
-    r2 = [self titleGroupView];
+    r2 = DYMsg(self, @selector(titleGroupView));
     if (r1 == r2) goto label_0x3d72b8;
     goto label_0x3d72bc;
 
@@ -418,28 +418,28 @@ label_0x3d72bc: ;
 - (id)makeTitleButton:(id)makeTitleButton action:(SEL)action {
     DYVal r1, r2, r3, r4, r5, r6, r7, r8, r9, r10, r11, r12, r13, r14, r15, r16;
     DYVal r17, r18, r19, r20, r21, r22;
-    r1 = [UIButton buttonWithType:0];
-    r2 = [UIFont systemFontOfSize:0 weight:action];
-    r3 = [(id)r1 titleLabel];
-    r4 = [(id)r3 setFont:r2];
-    r5 = [(id)r1 setTitle:makeTitleButton forState:0];
-    r6 = [UIColor whiteColor];
-    r7 = [(id)r1 setTitleColor:r6 forState:0];
-    r8 = [UIColor blackColor];
-    r9 = [(id)r8 CGColor];
-    r10 = [(id)r1 titleLabel];
-    r11 = [(id)r10 layer];
-    r12 = [(id)r11 setShadowColor:r9];
-    r13 = [(id)r1 titleLabel];
-    r14 = [(id)r13 layer];
-    r15 = [(id)r14 setShadowOpacity:r9];
-    r16 = [(id)r1 titleLabel];
-    r17 = [(id)r16 layer];
-    r18 = [(id)r17 setShadowRadius:r9];
-    r19 = [(id)r1 titleLabel];
-    r20 = [(id)r19 layer];
-    r21 = [(id)r20 setShadowOffset:r9];
-    r22 = [(id)r1 addTarget:self action:action forControlEvents:64];
+    r1 = DYMsg(objc_getClass("UIButton"), @selector(buttonWithType:), 0);
+    r2 = DYMsg(objc_getClass("UIFont"), @selector(systemFontOfSize:weight:), 0, action);
+    r3 = DYMsg(r1, @selector(titleLabel));
+    r4 = DYMsg(r3, @selector(setFont:), r2);
+    r5 = DYMsg(r1, @selector(setTitle:forState:), makeTitleButton, 0);
+    r6 = DYMsg(objc_getClass("UIColor"), @selector(whiteColor));
+    r7 = DYMsg(r1, @selector(setTitleColor:forState:), r6, 0);
+    r8 = DYMsg(objc_getClass("UIColor"), @selector(blackColor));
+    r9 = DYMsg(r8, @selector(CGColor));
+    r10 = DYMsg(r1, @selector(titleLabel));
+    r11 = DYMsg(r10, @selector(layer));
+    r12 = DYMsg(r11, @selector(setShadowColor:), r9);
+    r13 = DYMsg(r1, @selector(titleLabel));
+    r14 = DYMsg(r13, @selector(layer));
+    r15 = DYMsg(r14, @selector(setShadowOpacity:), r9);
+    r16 = DYMsg(r1, @selector(titleLabel));
+    r17 = DYMsg(r16, @selector(layer));
+    r18 = DYMsg(r17, @selector(setShadowRadius:), r9);
+    r19 = DYMsg(r1, @selector(titleLabel));
+    r20 = DYMsg(r19, @selector(layer));
+    r21 = DYMsg(r20, @selector(setShadowOffset:), r9);
+    r22 = DYMsg(r1, @selector(addTarget:action:forControlEvents:), self, action, 64);
     return r1;
 }
 
@@ -450,20 +450,20 @@ label_0x3d72bc: ;
     DYVal v2, v5, v6;
     self->_titlesHidden = titlesHidden;
     if ((titlesHidden & 1)) goto label_0x3d749c;
-    r1 = [self toastCovering];
+    r1 = DYMsg(self, @selector(toastCovering));
 
 label_0x3d749c: ;
-    r2 = [self setUserInteractionEnabled:v2];
-    r3 = [self transform];
-    r4 = DY_SDK_CALL(CGAffineTransformIsIdentity, &local_0x30);
+    r2 = DYMsg(self, @selector(setUserInteractionEnabled:), v2);
+    r3 = DYMsg(self, @selector(transform));
+    r4 = DYCallSDK(CGAffineTransformIsIdentity, &local_0x30);
     if ((r4 & 1)) goto label_0x3d74c8;
-    r5 = [self setTransform:&local_0x30];
-    r6 = [self alpha];
+    r5 = DYMsg(self, @selector(setTransform:), &local_0x30);
+    r6 = DYMsg(self, @selector(alpha));
     if (CGAffineTransformIdentity[0x20] > 0.005) goto label_0x3d7524;
     if (!animated) goto label_0x3d7520;
-    r7 = [UIView animateWithDuration:6 delay:&local_0x0 options:0 animations:v5 completion:v6];
+    r7 = DYMsg(objc_getClass("UIView"), @selector(animateWithDuration:delay:options:animations:completion:), 6, &local_0x0, 0, v5, v6);
     goto label_0x3d7524;
-    r8 = [self setAlpha:0.24];
+    r8 = DYMsg(self, @selector(setAlpha:), 0.24);
 
 label_0x3d7524: ;
     return;
@@ -478,45 +478,45 @@ label_0x3d7520: ;
     DYVal r1, r2, r3, r4, r5, r6, r7, r8, r9, r10, r11, r12, r13, r14, r15;
     DYVal local_0x20, local_0x60, local_0xa0;
     DYVal stack_chk_guard, v29, v8;
-    r1 = [self hostContainer];
+    r1 = DYMsg(self, @selector(hostContainer));
     r2 = hook_or_fn_0x3cd778(r1, @"segmentControlView", findTopItemMatching);
     if (!r2) goto label_0x3d7584;
     goto label_0x3d75dc;
 
 label_0x3d7584: ;
-    r3 = [(id)r2 hostContainer];
+    r3 = DYMsg(r2, @selector(hostContainer));
     r4 = hook_or_fn_0x3cd778(r3, @"middleContainer");
     if (!r4) goto label_0x3d75c0;
     goto label_0x3d75d4;
 
 label_0x3d75c0: ;
-    r5 = [(id)r4 hostContainer];
-    r6 = [NSMutableArray array];
+    r5 = DYMsg(r4, @selector(hostContainer));
+    r6 = DYMsg(objc_getClass("NSMutableArray"), @selector(array));
     r7 = hook_or_fn_0x3d840c(r5, @"AWEHPTopTabItemView", 0, r6);
-    r8 = [findTopItemMatching countByEnumeratingWithState:&local_0x60 objects:(v29 - 0xe0) count:16];
+    r8 = DYMsg(findTopItemMatching, @selector(countByEnumeratingWithState:objects:count:), &local_0x60, (v29 - 0xe0), 16);
     if (!r8) goto label_0x3d76e4;
 
 label_0x3d7628: ;
-    if ((*v8) == @selector(iconOnlyMode)) goto label_0x3d7638;
-    r9 = DY_SDK_CALL(objc_enumerationMutation, findTopItemMatching);
+    if ((*DYVal(v8)) == @selector(iconOnlyMode)) goto label_0x3d7638;
+    r9 = DYCallSDK(objc_enumerationMutation, findTopItemMatching);
 
 label_0x3d7638: ;
-    r10 = [(id)r6 countByEnumeratingWithState:&local_0x20 objects:&local_0xa0 count:16];
+    r10 = DYMsg(r6, @selector(countByEnumeratingWithState:objects:count:), &local_0x20, &local_0xa0, 16);
     if (!r10) goto label_0x3d76a4;
 
 label_0x3d7658: ;
-    if ((*v8) == (*v8)) goto label_0x3d7668;
-    r11 = DY_SDK_CALL(objc_enumerationMutation, r6);
+    if ((*DYVal(v8)) == (*DYVal(v8))) goto label_0x3d7668;
+    r11 = DYCallSDK(objc_enumerationMutation, r6);
 
 label_0x3d7668: ;
-    r12 = [v8[0] accessibilityLabel];
-    r13 = [(id)r12 isEqualToString:v8[0]];
+    r12 = DYMsg(v8[0], @selector(accessibilityLabel));
+    r13 = DYMsg(r12, @selector(isEqualToString:), v8[0]);
     if ((r13 & 1)) goto label_0x3d76d4;
     if ((0 + 1) < r10) goto label_0x3d765c;
-    r14 = [(id)r6 countByEnumeratingWithState:&local_0x20 objects:&local_0xa0 count:16];
+    r14 = DYMsg(r6, @selector(countByEnumeratingWithState:objects:count:), &local_0x20, &local_0xa0, 16);
     if (r14) goto label_0x3d7658;
     if ((0 + 1) < r8) goto label_0x3d762c;
-    r15 = [findTopItemMatching countByEnumeratingWithState:&local_0x60 objects:(v29 - 0xe0) count:16];
+    r15 = DYMsg(findTopItemMatching, @selector(countByEnumeratingWithState:objects:count:), &local_0x60, (v29 - 0xe0), 16);
     if (r15) goto label_0x3d7628;
     goto label_0x3d76dc;
 
@@ -524,7 +524,7 @@ label_0x3d76dc: ;
     goto label_0x3d76e8;
 
 label_0x3d76e4: ;
-    if ((*stack_chk_guard) != v8) goto label_0x3d770c;
+    if (stack_chk_guard != v8) goto label_0x3d770c;
     return 0;
 
 label_0x3d770c: ;
@@ -548,10 +548,10 @@ label_0x3d76e8: ;
 // [0x3d7714..0x3d775c]
 - (void)handlePlusLongPress:(id)handlePlusLongPress {
     DYVal r1, r2;
-    r1 = [handlePlusLongPress state];
+    r1 = DYMsg(handlePlusLongPress, @selector(state));
     if (r1 != 1) goto label_0x3d7754;
-    if (!*0x88f6b0) goto label_0x3d7754;
-    r2 = hook_or_fn_0x3d3e80(*0x88f6b0, handlePlusLongPress);
+    if (!(*DYVal(0x88f6b0))) goto label_0x3d7754;
+    r2 = hook_or_fn_0x3d3e80((*DYVal(0x88f6b0)), handlePlusLongPress);
     return;
 
 label_0x3d7754: ;
@@ -562,28 +562,28 @@ label_0x3d7754: ;
 - (void)handleReelsTap {
     DYVal r1, r2, r3, r4, r5, r6;
     r1 = hook_or_fn_0x46a30c(self);
-    r2 = [self findTopItemMatching:@[@"推荐", @"首页"]];
+    r2 = DYMsg(self, @selector(findTopItemMatching:), @[@"推荐", @"首页"]);
     if (!r2) goto label_0x3d77c0;
-    r3 = DY_SDK_CALL(objc_opt_respondsToSelector, r2, @selector(singleTapAction:), @[@"推荐", @"首页"]);
+    r3 = DYCallSDK(objc_opt_respondsToSelector, r2, @selector(singleTapAction:), @[@"推荐", @"首页"]);
     if (!(r3 & 1)) goto label_0x3d77c0;
-    r4 = [(id)r2 singleTap];
-    r5 = [(id)r2 singleTapAction:r4];
+    r4 = DYMsg(r2, @selector(singleTap));
+    r5 = DYMsg(r2, @selector(singleTapAction:), r4);
 
 label_0x3d77c0: ;
-    r6 = [self updateSelectionHighlight];
+    r6 = DYMsg(self, @selector(updateSelectionHighlight));
     return;
 }
 
 // [0x3d77d4..0x3d784c]
 - (void)handleFriendsTap {
     DYVal r1, r2, r3, r4, r5, r6;
-    r1 = [self findTopItemMatching:@[@"朋友", @"关注"]];
+    r1 = DYMsg(self, @selector(findTopItemMatching:), @[@"朋友", @"关注"]);
     if (!r1) goto label_0x3d783c;
-    r2 = DY_SDK_CALL(objc_opt_respondsToSelector, r1, @selector(singleTapAction:), @[@"朋友", @"关注"]);
+    r2 = DYCallSDK(objc_opt_respondsToSelector, r1, @selector(singleTapAction:), @[@"朋友", @"关注"]);
     if (!(r2 & 1)) goto label_0x3d783c;
-    r3 = [(id)r1 singleTap];
-    r4 = [(id)r1 singleTapAction:r3];
-    r5 = [self updateSelectionHighlight];
+    r3 = DYMsg(r1, @selector(singleTap));
+    r4 = DYMsg(r1, @selector(singleTapAction:), r3);
+    r5 = DYMsg(self, @selector(updateSelectionHighlight));
     goto label_0x3d7840;
 
 label_0x3d783c: ;
@@ -597,10 +597,10 @@ label_0x3d7840: ;
 - (void)updateSelectionHighlight {
     DYVal r1, r2, r3, r4, r5, r6, r7, r8, r9, r10, r11;
     DYVal v2, v3;
-    r1 = [self findTopItemMatching:@[@"朋友", @"关注"]];
+    r1 = DYMsg(self, @selector(findTopItemMatching:), @[@"朋友", @"关注"]);
     if (!r1) goto label_0x3d78a4;
     r2 = hook_or_fn_0x3cd778(r1, @"selected", @[@"朋友", @"关注"]);
-    r3 = [(id)r2 boolValue];
+    r3 = DYMsg(r2, @selector(boolValue));
     goto label_0x3d78a8;
 
 label_0x3d78a4: ;
@@ -608,18 +608,18 @@ label_0x3d78a4: ;
 label_0x3d78a8: ;
     r4 = hook_or_fn_0x394ea0();
     if (!r4) goto label_0x3d78e4;
-    r5 = [(id)r4 colorWithAlphaComponent:v2];
+    r5 = DYMsg(r4, @selector(colorWithAlphaComponent:), v2);
     goto label_0x3d791c;
 
 label_0x3d78e4: ;
-    r6 = [UIColor whiteColor];
-    r7 = [UIColor colorWithWhite:v2 alpha:v3];
+    r6 = DYMsg(objc_getClass("UIColor"), @selector(whiteColor));
+    r7 = DYMsg(objc_getClass("UIColor"), @selector(colorWithWhite:alpha:), v2, v3);
 
 label_0x3d791c: ;
-    r8 = [self reelsBtn];
-    r9 = [(id)r8 setTitleColor:((0 != 0) ? r7 : r6) forState:0];
-    r10 = [self friendsBtn];
-    r11 = [(id)r10 setTitleColor:((0 != 0) ? r6 : r7) forState:0];
+    r8 = DYMsg(self, @selector(reelsBtn));
+    r9 = DYMsg(r8, @selector(setTitleColor:forState:), ((0 != 0) ? DYVal(r7 ) : DYVal(r6)), 0);
+    r10 = DYMsg(self, @selector(friendsBtn));
+    r11 = DYMsg(r10, @selector(setTitleColor:forState:), ((0 != 0) ? DYVal(r6 ) : DYVal(r7)), 0);
     return;
 }
 
@@ -632,119 +632,119 @@ label_0x3d791c: ;
     DYVal r65, r66, r67, r68, r69, r70, r71, r72, r73, r74, r75, r76, r77;
     DYVal v2, v30;
     double d0 = 0.0, d11 = 0.0, d2 = 0.0, d3 = 0.0, d8 = 0.0, d9 = 0.0;
-    r1 = [self setHostContainer:container];
+    r1 = DYMsg(self, @selector(setHostContainer:), container);
     r2 = container.bounds;
-    r3 = DY_SDK_CALL(CGRectGetMidX, container, v30, container);
-    r4 = DY_SDK_CALL(CGRectGetMidY, r3, v30, container);
-    r5 = [self bounds];
-    r6 = DY_SDK_CALL(CGRectEqualToRect, r5, v30, container);
+    r3 = DYCallSDK(CGRectGetMidX, container, v30, container);
+    r4 = DYCallSDK(CGRectGetMidY, r3, v30, container);
+    r5 = DYMsg(self, @selector(bounds));
+    r6 = DYCallSDK(CGRectEqualToRect, r5, v30, container);
     if ((r6 & 1)) goto label_0x3d79dc;
-    r7 = [self setBounds:container];
-    r8 = [self center];
+    r7 = DYMsg(self, @selector(setBounds:), container);
+    r8 = DYMsg(self, @selector(center));
     if (container > 0.25) goto label_0x3d7a00;
-    r9 = [self center];
+    r9 = DYMsg(self, @selector(center));
     if (container <= 0.25) goto label_0x3d7a08;
 
 label_0x3d7a00: ;
-    r10 = [self setCenter:v2];
-    r11 = [self bounds];
-    r12 = DY_SDK_CALL(CGRectGetWidth, r11);
+    r10 = DYMsg(self, @selector(setCenter:), v2);
+    r11 = DYMsg(self, @selector(bounds));
+    r12 = DYCallSDK(CGRectGetWidth, r11);
     r13 = hook_or_fn_0x02c590(@"DYInsTopBarSideBarMode");
     r14 = hook_or_fn_0x45ec6c(r13);
-    r15 = [self plusBtn];
-    r16 = [(id)r15 setFrame:CGRectMake(6, 3, 44, d3)];
+    r15 = DYMsg(self, @selector(plusBtn));
+    r16 = DYMsg(r15, @selector(setFrame:), CGRectMake(6, 3, 44, d3));
     if (r13 != 2) goto label_0x3d7a88;
-    r17 = [self plusBtn];
-    r18 = [(id)r17 setHidden:1];
-    r19 = [self plusBtn];
-    r20 = [(id)r19 setAlpha:0.0];
+    r17 = DYMsg(self, @selector(plusBtn));
+    r18 = DYMsg(r17, @selector(setHidden:), 1);
+    r19 = DYMsg(self, @selector(plusBtn));
+    r20 = DYMsg(r19, @selector(setAlpha:), 0.0);
     goto label_0x3d7adc;
 
 label_0x3d7a88: ;
     r21 = hook_or_fn_0x45ec6c();
-    r22 = [self plusBtn];
-    r23 = [(id)r22 setHidden:r21];
-    r24 = [self plusBtn];
-    r25 = [(id)r24 setAlpha:1];
+    r22 = DYMsg(self, @selector(plusBtn));
+    r23 = DYMsg(r22, @selector(setHidden:), r21);
+    r24 = DYMsg(self, @selector(plusBtn));
+    r25 = DYMsg(r24, @selector(setAlpha:), 1);
     r26 = hook_or_fn_0x45ec6c(r24, r21);
 
 label_0x3d7adc: ;
-    r27 = [self plusBtn];
-    r28 = [(id)r27 setUserInteractionEnabled:r24];
+    r27 = DYMsg(self, @selector(plusBtn));
+    r28 = DYMsg(r27, @selector(setUserInteractionEnabled:), r24);
     r29 = hook_or_fn_0x4588b8(r27, r24);
     r30 = hook_or_fn_0x458964(r29, r24);
-    r31 = [self reelsBtn];
-    r32 = [(id)r31 titleForState:0];
-    r33 = [(id)r32 isEqualToString:r29];
+    r31 = DYMsg(self, @selector(reelsBtn));
+    r32 = DYMsg(r31, @selector(titleForState:), 0);
+    r33 = DYMsg(r32, @selector(isEqualToString:), r29);
     if ((r33 & 1)) goto label_0x3d7b64;
-    r34 = [self reelsBtn];
-    r35 = [(id)r34 setTitle:r29 forState:0];
+    r34 = DYMsg(self, @selector(reelsBtn));
+    r35 = DYMsg(r34, @selector(setTitle:forState:), r29, 0);
 
 label_0x3d7b64: ;
-    r36 = [self friendsBtn];
-    r37 = [(id)r36 titleForState:0];
-    r38 = [(id)r37 isEqualToString:r30];
+    r36 = DYMsg(self, @selector(friendsBtn));
+    r37 = DYMsg(r36, @selector(titleForState:), 0);
+    r38 = DYMsg(r37, @selector(isEqualToString:), r30);
     if ((r38 & 1)) goto label_0x3d7bb0;
-    r39 = [self friendsBtn];
-    r40 = [(id)r39 setTitle:r30 forState:0];
+    r39 = DYMsg(self, @selector(friendsBtn));
+    r40 = DYMsg(r39, @selector(setTitle:forState:), r30, 0);
 
 label_0x3d7bb0: ;
-    r41 = [self reelsBtn];
-    r42 = [(id)r41 titleLabel];
-    r43 = [(id)r42 sizeThatFits:v2];
-    r44 = [self friendsBtn];
-    r45 = [(id)r44 titleLabel];
-    r46 = [(id)r45 sizeThatFits:v2];
+    r41 = DYMsg(self, @selector(reelsBtn));
+    r42 = DYMsg(r41, @selector(titleLabel));
+    r43 = DYMsg(r42, @selector(sizeThatFits:), v2);
+    r44 = DYMsg(self, @selector(friendsBtn));
+    r45 = DYMsg(r44, @selector(titleLabel));
+    r46 = DYMsg(r45, @selector(sizeThatFits:), v2);
     if (((d11 + 16) + 36) <= 120) goto label_0x3d7c98;
 
 label_0x3d7c98: ;
-    r47 = [self titleGroupView];
-    r48 = [(id)r47 setFrame:CGRectMake(((d8 - (d9 + d0)) * 0.5), 7, d2, d3)];
-    r49 = [self reelsBtn];
-    r50 = [(id)r49 setFrame:CGRectMake(0.0, 0.0, d2, d3)];
-    r51 = [self friendsBtn];
-    r52 = [(id)r51 setFrame:CGRectMake(0.0, 0.0, d2, d3)];
+    r47 = DYMsg(self, @selector(titleGroupView));
+    r48 = DYMsg(r47, @selector(setFrame:), CGRectMake(((d8 - (d9 + d0)) * 0.5), 7, d2, d3));
+    r49 = DYMsg(self, @selector(reelsBtn));
+    r50 = DYMsg(r49, @selector(setFrame:), CGRectMake(0.0, 0.0, d2, d3));
+    r51 = DYMsg(self, @selector(friendsBtn));
+    r52 = DYMsg(r51, @selector(setFrame:), CGRectMake(0.0, 0.0, d2, d3));
     r53 = hook_or_fn_0x45ecb0(r51);
-    r54 = [self channelGlassView];
+    r54 = DYMsg(self, @selector(channelGlassView));
     if (d9 <= 10) goto label_0x3d7d80;
     if (!r53) goto label_0x3d7d80;
     if (!r54) goto label_0x3d7d9c;
-    r55 = [self channelGlassView];
-    r56 = [(id)r55 superview];
+    r55 = DYMsg(self, @selector(channelGlassView));
+    r56 = DYMsg(r55, @selector(superview));
     if (r56 != self) goto label_0x3d7db4;
     goto label_0x3d7dec;
 
 label_0x3d7d80: ;
     if (!r56) goto label_0x3d7e90;
-    r57 = [self channelGlassView];
-    r58 = [(id)r57 setHidden:1];
+    r57 = DYMsg(self, @selector(channelGlassView));
+    r58 = DYMsg(r57, @selector(setHidden:), 1);
     goto label_0x3d7e8c;
 
 label_0x3d7d9c: ;
     r59 = hook_or_fn_0x3d807c();
-    r60 = [self setChannelGlassView:r59];
+    r60 = DYMsg(self, @selector(setChannelGlassView:), r59);
 
 label_0x3d7db4: ;
-    r61 = [self channelGlassView];
-    r62 = [self titleGroupView];
-    r63 = [self insertSubview:r61 belowSubview:r62];
+    r61 = DYMsg(self, @selector(channelGlassView));
+    r62 = DYMsg(self, @selector(titleGroupView));
+    r63 = DYMsg(self, @selector(insertSubview:belowSubview:), r61, r62);
 
 label_0x3d7dec: ;
-    r64 = [self titleGroupView];
-    r65 = [(id)r64 frame];
-    r66 = DY_SDK_CALL(CGRectGetMidX, r65);
-    r67 = [self titleGroupView];
-    r68 = [(id)r67 frame];
-    r69 = DY_SDK_CALL(CGRectGetMidY, r68);
-    r70 = [self channelGlassView];
-    r71 = [(id)r70 setHidden:0];
-    r72 = [self channelGlassView];
+    r64 = DYMsg(self, @selector(titleGroupView));
+    r65 = DYMsg(r64, @selector(frame));
+    r66 = DYCallSDK(CGRectGetMidX, r65);
+    r67 = DYMsg(self, @selector(titleGroupView));
+    r68 = DYMsg(r67, @selector(frame));
+    r69 = DYCallSDK(CGRectGetMidY, r68);
+    r70 = DYMsg(self, @selector(channelGlassView));
+    r71 = DYMsg(r70, @selector(setHidden:), 0);
+    r72 = DYMsg(self, @selector(channelGlassView));
     r73 = hook_or_fn_0x3d80c8(r72, 0);
-    r74 = [self setHidden:0];
-    r75 = [self updateSelectionHighlight];
-    r76 = [self titlesHidden];
+    r74 = DYMsg(self, @selector(setHidden:), 0);
+    r75 = DYMsg(self, @selector(updateSelectionHighlight));
+    r76 = DYMsg(self, @selector(titlesHidden));
     if (g_data_0x88bedb == r76) goto label_0x3d7ebc;
-    r77 = [self setTitlesHidden:g_data_0x88bedb animated:0];
+    r77 = DYMsg(self, @selector(setTitlesHidden:animated:), g_data_0x88bedb, 0);
     return;
 
 label_0x3d79dc: ;
@@ -843,10 +843,5 @@ label_0x3d7ebc: ;
     return;
 }
 
-// [0x3d8040..0x3d807c]
-- (void).cxx_destruct {
-    // Compiler-synthesized ARC ivar destructor (.cxx_destruct)
-    return;
-}
 
 @end

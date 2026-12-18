@@ -17,7 +17,7 @@
 DYVal hook_or_fn_0x14d7d8(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1;
     r1 = hook_or_fn_0x02c590(@"DYInsCommentSortMenuStyle", arg1, arg2, arg3);
-    return ((r1 != 1) ? ((r1 == 2) ? r1 : 0) : (0 + 1));
+    return ((r1 != 1) ? ((r1 == 2) ? DYVal(r1 ) : DYVal(0)) : (0 + 1));
 }
 
 // [0x14d800..0x14dad8] // Keys: DYInsCommentSortFrostBlur, DYInsCommentSortFrostTone | Refs: NSUserDefaults, UIBlurEffect, UIColor, UIGlassEffect
@@ -28,14 +28,14 @@ DYVal hook_or_fn_0x14d800(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal v0, v2, v3, v30, v4, v5, v8, v9;
     double d8 = 0.0;
     if (!arg0) goto label_0x14d8c0;
-    r1 = DY_SDK_CALL(NSSelectorFromString, @"effectWithStyle:", arg1, v30, arg3);
-    if (!DY_SDK_CALL(NSClassFromString, @"UIGlassEffect")) goto label_0x14d8a0;
-    r2 = DY_SDK_CALL(objc_opt_respondsToSelector, DY_SDK_CALL(NSClassFromString, @"UIGlassEffect"), r1, v30, arg3);
+    r1 = DYCallSDK(NSSelectorFromString, @"effectWithStyle:", arg1, v30, arg3);
+    if (!DYCallSDK(NSClassFromString, @"UIGlassEffect")) goto label_0x14d8a0;
+    r2 = DYCallSDK(objc_opt_respondsToSelector, DYCallSDK(NSClassFromString, @"UIGlassEffect"), r1, v30, arg3);
     if (!(r2 & 1)) goto label_0x14d8a0;
-    r3 = objc_msgSend(DY_SDK_CALL(NSClassFromString, @"UIGlassEffect"), r1, (arg0 == 2));
+    r3 = DYMsg(DYCallSDK(NSClassFromString, @"UIGlassEffect"), r1, (arg0 == 2));
     if (!r3) goto label_0x14d8a0;
-    r4 = DY_SDK_CALL(NSSelectorFromString, @"setTintColor:", r1, (arg0 == 2), arg3);
-    r5 = DY_SDK_CALL(objc_opt_respondsToSelector, r3, r4, (arg0 == 2), arg3);
+    r4 = DYCallSDK(NSSelectorFromString, @"setTintColor:", r1, (arg0 == 2), arg3);
+    r5 = DYCallSDK(objc_opt_respondsToSelector, r3, r4, (arg0 == 2), arg3);
     if (!(r5 & 1)) goto label_0x14d95c;
     if (arg0 != 2) goto label_0x14da6c;
     if (!arg1) goto label_0x14da9c;
@@ -45,39 +45,39 @@ label_0x14d8a0: ;
     if (arg0 != 2) goto label_0x14d93c;
     goto label_0x14d948;
     r6 = hook_or_fn_0x02c590(@"DYInsCommentSortFrostTone");
-    r7 = [UIBlurEffect effectWithStyle:((((r6 != 2) ? ((r6 == 1) ? 0 : arg1) : (0 + 1)) != 0) ? 17 : 13)];
-    r8 = NSUserDefaults.standardUserDefaults;
-    r9 = [(id)r8 objectForKey:@"DYInsCommentSortFrostBlur"];
+    r7 = DYMsg(objc_getClass("UIBlurEffect"), @selector(effectWithStyle:), ((((r6 != 2) ? ((r6 == 1) ? DYVal(0 ) : DYVal(arg1)) : (0 + 1)) != 0) ? 17 : 13));
+    r8 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r9 = DYMsg(r8, @selector(objectForKey:), @"DYInsCommentSortFrostBlur");
     if (!r9) goto label_0x14d970;
-    r10 = [(id)r9 integerValue];
+    r10 = DYMsg(r9, @selector(integerValue));
     goto label_0x14d978;
 
 label_0x14d93c: ;
 
 label_0x14d948: ;
-    r11 = [(id)v0 effectWithStyle:((r8 != 0) ? v9 : v8)];
-    r12 = [[UIVisualEffectView alloc] initWithEffect:r11];
+    r11 = DYMsg(v0, @selector(effectWithStyle:), ((r8 != 0) ? DYVal(v9 ) : DYVal(v8)));
+    r12 = DYMsg(DYMsg(objc_getClass("UIVisualEffectView"), @selector(alloc)), @selector(initWithEffect:), r11);
     goto label_0x14da5c;
 
 label_0x14d970: ;
     r13 = hook_or_fn_0x02c590(@"DYInsCommentSortFrostTone");
     if (d8 != 0.96) goto label_0x14d9d0;
-    r14 = [[UIVisualEffectView alloc] initWithEffect:r11];
-    if ((r13 - 1) hi 1) goto label_0x14da58;
-    r15 = [(id)r14 setOverrideUserInterfaceStyle:r13];
+    r14 = DYMsg(DYMsg(objc_getClass("UIVisualEffectView"), @selector(alloc)), @selector(initWithEffect:), r11);
+    if ((r13 - 1) > 1) goto label_0x14da58;
+    r15 = DYMsg(r14, @selector(setOverrideUserInterfaceStyle:), r13);
     goto label_0x14da58;
-    r16 = [(id)r15 initWithEffect:0];
-    r17 = [[UIViewPropertyAnimator alloc] initWithDuration:3 curve:&local_0x0 animations:v4];
-    r18 = [(id)r17 setPausesOnCompletion:1];
-    r19 = [(id)r17 setFractionComplete:1];
-    r20 = DY_SDK_CALL(objc_setAssociatedObject, r16, "di_sort_frost_anim", r17, 1);
-    if ((r13 - 1) hi 1) goto label_0x14da44;
-    r21 = [(id)r16 setOverrideUserInterfaceStyle:r13];
+    r16 = DYMsg(r15, @selector(initWithEffect:), 0);
+    r17 = DYMsg(DYMsg(objc_getClass("UIViewPropertyAnimator"), @selector(alloc)), @selector(initWithDuration:curve:animations:), 3, &local_0x0, v4);
+    r18 = DYMsg(r17, @selector(setPausesOnCompletion:), 1);
+    r19 = DYMsg(r17, @selector(setFractionComplete:), 1);
+    r20 = DYCallSDK(objc_setAssociatedObject, r16, "di_sort_frost_anim", r17, 1);
+    if ((r13 - 1) > 1) goto label_0x14da44;
+    r21 = DYMsg(r16, @selector(setOverrideUserInterfaceStyle:), r13);
     return r16;
 
 label_0x14da6c: ;
     if (!r16) goto label_0x14daa8;
-    r22 = [(id)v0 colorWithRed:v2 green:v3 blue:v4 alpha:v5];
+    r22 = DYMsg(v0, @selector(colorWithRed:green:blue:alpha:), v2, v3, v4, v5);
     goto label_0x14dac0;
 
 label_0x14da9c: ;
@@ -88,8 +88,8 @@ label_0x14daa8: ;
 label_0x14dab0: ;
 
 label_0x14dab4: ;
-    r23 = [(id)v0 colorWithWhite:v2 alpha:v3];
-    r24 = objc_msgSend(r11, r9, r23);
+    r23 = DYMsg(v0, @selector(colorWithWhite:alpha:), v2, v3);
+    r24 = DYMsg(r11, r9, r23);
     goto label_0x14d95c;
 
 label_0x14d8c0: ;
@@ -107,19 +107,19 @@ label_0x14dac0: ;
 DYVal hook_or_fn_0x14dad8(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2;
     DYVal local_0x0;
-    r1 = [arg0[0x20] setAlpha:1];
-    r2 = [arg0[0x28] setTransform:&local_0x0];
+    r1 = DYMsg(arg0[0x20], @selector(setAlpha:), 1);
+    r2 = DYMsg(arg0[0x28], @selector(setTransform:), &local_0x0);
     return r2;
 }
 
 // [0x14db00..0x14db08]
 DYVal hook_or_fn_0x14db00(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
-    return [arg0[0x20] becomeFirstResponder];
+    return DYMsg(arg0[0x20], @selector(becomeFirstResponder));
 }
 
 // [0x14db08..0x14db0c]
 DYVal hook_or_fn_0x14db08(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
-    return [(id)arg0 setEffect:arg2];
+    return DYMsg(arg0, @selector(setEffect:), arg2);
 }
 
 #pragma mark - @implementation DICommentSortMenuRow
@@ -130,14 +130,14 @@ DYVal hook_or_fn_0x14db08(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
 - (void)setHighlighted:(BOOL)highlighted {
     DYVal r1, r2, r3, r4;
     DYVal v0;
-    r1 = [super setHighlighted:highlighted];
+    r1 = DYMsgSuper(self, class_getSuperclass(objc_getClass("DICommentSortMenuRow")), @selector(setHighlighted:), highlighted);
     if (!highlighted) goto label_0x14db50;
-    r2 = [self highlightBg];
+    r2 = DYMsg(self, @selector(highlightBg));
     goto label_0x14db5c;
 
 label_0x14db50: ;
-    r3 = [(id)v0 normalBg];
-    r4 = [self setBackgroundColor:r3];
+    r3 = DYMsg(v0, @selector(normalBg));
+    r4 = DYMsg(self, @selector(setBackgroundColor:), r3);
     return;
 
 label_0x14db5c: ;
@@ -221,10 +221,5 @@ label_0x14db5c: ;
     return;
 }
 
-// [0x14dcd4..0x14dd10]
-- (void).cxx_destruct {
-    // Compiler-synthesized ARC ivar destructor (.cxx_destruct)
-    return;
-}
 
 @end

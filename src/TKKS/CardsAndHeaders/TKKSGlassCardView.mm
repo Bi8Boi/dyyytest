@@ -17,8 +17,8 @@
 DYVal hook_or_fn_0x138724(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2;
     DYVal local_0x0;
-    r1 = [arg0[0x20]->_dimView setAlpha:1];
-    r2 = [arg0[0x20]->_sheet setTransform:&local_0x0];
+    r1 = DYMsg(arg0[0x20]->_dimView, @selector(setAlpha:), 1);
+    r2 = DYMsg(arg0[0x20]->_sheet, @selector(setTransform:), &local_0x0);
     return r2;
 }
 
@@ -27,10 +27,10 @@ DYVal hook_or_fn_0x138758(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4;
     if (!*(arg0 + 0x20)) goto label_0x1387d4;
     *(arg0 + 0x20)->_blurPct = arg1;
-    r1 = [NSString stringWithFormat:@"%ld%%"];
-    r2 = [*(arg0 + 0x20)->_blurValLbl setText:r1];
-    r3 = [(id)*(arg0 + 0x20) targetCard];
-    r4 = [(id)r3 saveCardFrostBlurPct:arg1];
+    r1 = DYMsg(objc_getClass("NSString"), @selector(stringWithFormat:), @"%ld%%");
+    r2 = DYMsg(*(arg0 + 0x20)->_blurValLbl, @selector(setText:), r1);
+    r3 = DYMsg(*(arg0 + 0x20), @selector(targetCard));
+    r4 = DYMsg(r3, @selector(saveCardFrostBlurPct:), arg1);
 
 label_0x1387d4: ;
     return *(arg0 + 0x20);
@@ -43,23 +43,23 @@ label_0x1387d4: ;
 // [0x1387e0..0x1387f0]
 - (id)initWithFrame:(CGRect)frame {
     DYVal v3;
-    return [self initWithCornerRadius:frame tintAlpha:v3];
+    return DYMsg(self, @selector(initWithCornerRadius:tintAlpha:), frame, v3);
 }
 
 // [0x1387f0..0x138898]
 - (id)initWithCornerRadius:(double)cornerRadius tintAlpha:(double)tintAlpha {
     DYVal r1, r2, r3, r4;
     double d2 = 0.0, d3 = 0.0, d8 = 0.0, d9 = 0.0;
-    r1 = [super initWithFrame:CGRectMake(cornerRadius, tintAlpha, d2, d3)];
+    r1 = DYMsgSuper(self, class_getSuperclass(objc_getClass("TKKSGlassCardView")), @selector(initWithFrame:), CGRectMake(cornerRadius, tintAlpha, d2, d3));
     if (!r1) goto label_0x138884;
-    r1->_cornerRadius = d9;
-    r1->_tintAlpha = d8;
-    r1->_interactiveGlass = 0;
-    r1->_customBlurFraction = 0xbff0000000000000;
-    r1->_appliedCustomBlurFraction = 0xbff0000000000000;
-    r2 = [(id)r1 setupGlassLayers];
-    r3 = NSNotificationCenter.defaultCenter;
-    r4 = [(id)r3 addObserver:r1 selector:@selector(refreshGlassAppearance) name:@"TKKSConfigDidChangeNotification" object:0];
+    ((TKKSGlassCardView *)(id)DYVal(r1))->_cornerRadius = d9;
+    ((TKKSGlassCardView *)(id)DYVal(r1))->_tintAlpha = d8;
+    ((TKKSGlassCardView *)(id)DYVal(r1))->_interactiveGlass = 0;
+    ((TKKSGlassCardView *)(id)DYVal(r1))->_customBlurFraction = 0xbff0000000000000;
+    ((TKKSGlassCardView *)(id)DYVal(r1))->_appliedCustomBlurFraction = 0xbff0000000000000;
+    r2 = DYMsg(r1, @selector(setupGlassLayers));
+    r3 = objc_getClass("NSNotificationCenter").defaultCenter;
+    r4 = DYMsg(r3, @selector(addObserver:selector:name:object:), r1, @selector(refreshGlassAppearance), @"TKKSConfigDidChangeNotification", 0);
 
 label_0x138884: ;
     return r1;
@@ -68,12 +68,12 @@ label_0x138884: ;
 // [0x138898..0x138900]
 - (void)dealloc {
     DYVal r1, r2, r3, r4;
-    r1 = NSNotificationCenter.defaultCenter;
-    r2 = [(id)r1 removeObserver:self];
+    r1 = objc_getClass("NSNotificationCenter").defaultCenter;
+    r2 = DYMsg(r1, @selector(removeObserver:), self);
     if (!self->_frostAnimator) goto label_0x1388e4;
-    r3 = [self->_frostAnimator stopAnimation:1];
+    r3 = DYMsg(self->_frostAnimator, @selector(stopAnimation:), 1);
     self->_frostAnimator = 0;
-    r4 = [super dealloc];
+    r4 = DYMsgSuper(self, class_getSuperclass(objc_getClass("TKKSGlassCardView")), @selector(dealloc));
     return;
 
 label_0x1388e4: ;
@@ -84,30 +84,30 @@ label_0x1388e4: ;
 - (void)setCardMaterialKey:(id)cardMaterialKey {
     DYVal r1, r2, r3, r4, r5, r6, r7, r8, r9, r10;
     DYVal v2;
-    r1 = [self->_cardMaterialKey isEqualToString:cardMaterialKey];
+    r1 = DYMsg(self->_cardMaterialKey, @selector(isEqualToString:), cardMaterialKey);
     if ((r1 & 1)) goto label_0x1389bc;
     r2 = cardMaterialKey.copy;
     self->_cardMaterialKey = r2;
-    r3 = [self->_cardMaterialKey length];
+    r3 = DYMsg(self->_cardMaterialKey, @selector(length));
     if (!r3) goto label_0x13898c;
     if (self->_cardMatLongPress) goto label_0x1389a8;
-    r4 = [[UILongPressGestureRecognizer alloc] initWithTarget:self action:@selector(handleCardMaterialLongPress:)];
-    r5 = [(id)r4 setMinimumPressDuration:self];
-    r6 = [(id)r4 setDelegate:self];
-    r7 = [(id)r4 setCancelsTouchesInView:1];
-    r8 = [self addGestureRecognizer:r4];
+    r4 = DYMsg(DYMsg(objc_getClass("UILongPressGestureRecognizer"), @selector(alloc)), @selector(initWithTarget:action:), self, @selector(handleCardMaterialLongPress:));
+    r5 = DYMsg(r4, @selector(setMinimumPressDuration:), self);
+    r6 = DYMsg(r4, @selector(setDelegate:), self);
+    r7 = DYMsg(r4, @selector(setCancelsTouchesInView:), 1);
+    r8 = DYMsg(self, @selector(addGestureRecognizer:), r4);
     goto label_0x13899c;
 
 label_0x13898c: ;
     if (!v2) goto label_0x1389a8;
-    r9 = [self removeGestureRecognizer:v2];
+    r9 = DYMsg(self, @selector(removeGestureRecognizer:), v2);
 
 label_0x13899c: ;
     self->_cardMatLongPress = 0;
 
 label_0x1389a8: ;
     self->_hasAppliedGlass = 0;
-    r10 = [self refreshGlassAppearance];
+    r10 = DYMsg(self, @selector(refreshGlassAppearance));
 
 label_0x1389bc: ;
     return;
@@ -128,45 +128,45 @@ label_0x138a20: ;
     if (r1 == self) goto label_0x138b64;
     if (r1 == self[v8[0xe8]]) goto label_0x138b64;
     if (r1 == self[v9[0xec]]) goto label_0x138b64;
-    r2 = [self[v9[0xec]] contentView];
+    r2 = DYMsg(self[v9[0xec]], @selector(contentView));
     if (r1 == r2) goto label_0x138b88;
-    r3 = [UIButton class];
-    r4 = DY_SDK_CALL(objc_opt_isKindOfClass, r1, r3);
+    r3 = DYMsg(objc_getClass("UIButton"), @selector(class));
+    r4 = DYCallSDK(objc_opt_isKindOfClass, r1, r3);
     if ((r4 & 1)) goto label_0x138b60;
-    r5 = [UISlider class];
-    r6 = DY_SDK_CALL(objc_opt_isKindOfClass, r1, r5);
+    r5 = DYMsg(objc_getClass("UISlider"), @selector(class));
+    r6 = DYCallSDK(objc_opt_isKindOfClass, r1, r5);
     if ((r6 & 1)) goto label_0x138b60;
-    r7 = [UISwitch class];
-    r8 = DY_SDK_CALL(objc_opt_isKindOfClass, r1, r7);
+    r7 = DYMsg(objc_getClass("UISwitch"), @selector(class));
+    r8 = DYCallSDK(objc_opt_isKindOfClass, r1, r7);
     if ((r8 & 1)) goto label_0x138b60;
-    r9 = [UITextField class];
-    r10 = DY_SDK_CALL(objc_opt_isKindOfClass, r1, r9);
+    r9 = DYMsg(objc_getClass("UITextField"), @selector(class));
+    r10 = DYCallSDK(objc_opt_isKindOfClass, r1, r9);
     if ((r10 & 1)) goto label_0x138b60;
-    r11 = [UICollectionViewCell class];
-    r12 = DY_SDK_CALL(objc_opt_isKindOfClass, r1, r11);
+    r11 = DYMsg(objc_getClass("UICollectionViewCell"), @selector(class));
+    r12 = DYCallSDK(objc_opt_isKindOfClass, r1, r11);
     if ((r12 & 1)) goto label_0x138b60;
-    r13 = [UITableViewCell class];
-    r14 = DY_SDK_CALL(objc_opt_isKindOfClass, r1, r13);
+    r13 = DYMsg(objc_getClass("UITableViewCell"), @selector(class));
+    r14 = DYCallSDK(objc_opt_isKindOfClass, r1, r13);
     if ((r14 & 1)) goto label_0x138b60;
-    r15 = [(id)r1 gestureRecognizers];
-    r16 = [(id)r15 countByEnumeratingWithState:&local_0x10 objects:&local_0x50 count:16];
+    r15 = DYMsg(r1, @selector(gestureRecognizers));
+    r16 = DYMsg(r15, @selector(countByEnumeratingWithState:objects:count:), &local_0x10, &local_0x50, 16);
     if (!r16) goto label_0x138b38;
 
 label_0x138af4: ;
-    if ((*v8) == @selector(iconOnlyMode)) goto label_0x138b04;
-    r17 = DY_SDK_CALL(objc_enumerationMutation, r15);
-    r18 = [UILongPressGestureRecognizer class];
-    r19 = DY_SDK_CALL(objc_opt_isKindOfClass, (*v8)[0], r18);
+    if ((*DYVal(v8)) == @selector(iconOnlyMode)) goto label_0x138b04;
+    r17 = DYCallSDK(objc_enumerationMutation, r15);
+    r18 = DYMsg(objc_getClass("UILongPressGestureRecognizer"), @selector(class));
+    r19 = DYCallSDK(objc_opt_isKindOfClass, (*DYVal(v8))[0], r18);
     if (!(r19 & 1)) goto label_0x138b24;
-    if ((*v8)[0] != self->_cardMatLongPress) goto label_0x138b5c;
+    if ((*DYVal(v8))[0] != self->_cardMatLongPress) goto label_0x138b5c;
     if ((0 + 1) < r16) goto label_0x138af8;
-    r20 = [(id)r15 countByEnumeratingWithState:&local_0x10 objects:&local_0x50 count:16];
+    r20 = DYMsg(r15, @selector(countByEnumeratingWithState:objects:count:), &local_0x10, &local_0x50, 16);
     if (r20) goto label_0x138af4;
-    r21 = [(id)r1 superview];
+    r21 = DYMsg(r1, @selector(superview));
     goto label_0x138a20;
 
 label_0x138b60: ;
-    if ((*stack_chk_guard) != v8) goto label_0x138b90;
+    if (stack_chk_guard != v8) goto label_0x138b90;
     return 0;
 
 label_0x138b88: ;
@@ -189,8 +189,8 @@ label_0x138b6c: ;
 - (BOOL)gestureRecognizer:(id)gestureRecognizer shouldRecognizeSimultaneouslyWithGestureRecognizer:(id)shouldRecognizeSimultaneouslyWithGestureRecognizer {
     DYVal r1, r2;
     if (gestureRecognizer != self->_cardMatLongPress) goto label_0x138bdc;
-    r1 = [UIPanGestureRecognizer class];
-    r2 = DY_SDK_CALL(objc_opt_isKindOfClass, shouldRecognizeSimultaneouslyWithGestureRecognizer, r1, gestureRecognizer, shouldRecognizeSimultaneouslyWithGestureRecognizer);
+    r1 = DYMsg(objc_getClass("UIPanGestureRecognizer"), @selector(class));
+    r2 = DYCallSDK(objc_opt_isKindOfClass, shouldRecognizeSimultaneouslyWithGestureRecognizer, r1, gestureRecognizer, shouldRecognizeSimultaneouslyWithGestureRecognizer);
     if (!(r2 & 1)) goto label_0x138bdc;
     goto label_0x138be0;
 
@@ -204,11 +204,11 @@ label_0x138be0: ;
 // [0x138bf4..0x138c68] // Keys: DYInsCardMatMode_
 - (NSInteger)savedCardMaterialMode {
     DYVal r1, r2, r3, r4;
-    r1 = [self->_cardMaterialKey length];
+    r1 = DYMsg(self->_cardMaterialKey, @selector(length));
     if (!r1) goto label_0x138c58;
-    r2 = [@"DYInsCardMatMode_" stringByAppendingString:self->_cardMaterialKey];
-    r3 = NSUserDefaults.standardUserDefaults;
-    r4 = [(id)r3 integerForKey:r2];
+    r2 = DYMsg(@"DYInsCardMatMode_", @selector(stringByAppendingString:), self->_cardMaterialKey);
+    r3 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r4 = DYMsg(r3, @selector(integerForKey:), r2);
     goto label_0x138c5c;
 
 label_0x138c58: ;
@@ -220,11 +220,11 @@ label_0x138c5c: ;
 // [0x138c68..0x138cdc] // Keys: DYInsCardMatTone_
 - (NSInteger)savedCardFrostTone {
     DYVal r1, r2, r3, r4;
-    r1 = [self->_cardMaterialKey length];
+    r1 = DYMsg(self->_cardMaterialKey, @selector(length));
     if (!r1) goto label_0x138ccc;
-    r2 = [@"DYInsCardMatTone_" stringByAppendingString:self->_cardMaterialKey];
-    r3 = NSUserDefaults.standardUserDefaults;
-    r4 = [(id)r3 integerForKey:r2];
+    r2 = DYMsg(@"DYInsCardMatTone_", @selector(stringByAppendingString:), self->_cardMaterialKey);
+    r3 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r4 = DYMsg(r3, @selector(integerForKey:), r2);
     goto label_0x138cd0;
 
 label_0x138ccc: ;
@@ -236,13 +236,13 @@ label_0x138cd0: ;
 // [0x138cdc..0x138d7c] // Keys: DYInsCardMatBlur_
 - (NSInteger)savedCardFrostBlurPct {
     DYVal r1, r2, r3, r4, r5;
-    r1 = [self->_cardMaterialKey length];
+    r1 = DYMsg(self->_cardMaterialKey, @selector(length));
     if (!r1) goto label_0x138d5c;
-    r2 = [@"DYInsCardMatBlur_" stringByAppendingString:self->_cardMaterialKey];
-    r3 = NSUserDefaults.standardUserDefaults;
-    r4 = [(id)r3 objectForKey:r2];
+    r2 = DYMsg(@"DYInsCardMatBlur_", @selector(stringByAppendingString:), self->_cardMaterialKey);
+    r3 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r4 = DYMsg(r3, @selector(objectForKey:), r2);
     if (!r4) goto label_0x138d64;
-    r5 = [(id)r4 integerValue];
+    r5 = DYMsg(r4, @selector(integerValue));
     goto label_0x138d68;
 
 label_0x138d5c: ;
@@ -260,15 +260,15 @@ label_0x138d68: ;
 // [0x138d7c..0x138e0c] // Keys: DYInsCardMatMode_
 - (void)saveCardMaterialMode:(NSInteger)saveCardMaterialMode {
     DYVal r1, r2, r3, r4, r5, r6, r7, r8;
-    r1 = [self->_cardMaterialKey length];
+    r1 = DYMsg(self->_cardMaterialKey, @selector(length));
     if (!r1) goto label_0x138e04;
-    r2 = [@"DYInsCardMatMode_" stringByAppendingString:self->_cardMaterialKey];
-    r3 = NSUserDefaults.standardUserDefaults;
-    r4 = [(id)r3 setInteger:saveCardMaterialMode forKey:r2];
-    r5 = NSUserDefaults.standardUserDefaults;
-    r6 = [(id)r5 synchronize];
-    r7 = [TKKSConfig shared];
-    r8 = [(id)r7 notifyChange];
+    r2 = DYMsg(@"DYInsCardMatMode_", @selector(stringByAppendingString:), self->_cardMaterialKey);
+    r3 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r4 = DYMsg(r3, @selector(setInteger:forKey:), saveCardMaterialMode, r2);
+    r5 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r6 = DYMsg(r5, @selector(synchronize));
+    r7 = DYMsg(objc_getClass("TKKSConfig"), @selector(shared));
+    r8 = DYMsg(r7, @selector(notifyChange));
     return;
 
 label_0x138e04: ;
@@ -278,15 +278,15 @@ label_0x138e04: ;
 // [0x138e0c..0x138e9c] // Keys: DYInsCardMatTone_
 - (void)saveCardFrostTone:(NSInteger)saveCardFrostTone {
     DYVal r1, r2, r3, r4, r5, r6, r7, r8;
-    r1 = [self->_cardMaterialKey length];
+    r1 = DYMsg(self->_cardMaterialKey, @selector(length));
     if (!r1) goto label_0x138e94;
-    r2 = [@"DYInsCardMatTone_" stringByAppendingString:self->_cardMaterialKey];
-    r3 = NSUserDefaults.standardUserDefaults;
-    r4 = [(id)r3 setInteger:saveCardFrostTone forKey:r2];
-    r5 = NSUserDefaults.standardUserDefaults;
-    r6 = [(id)r5 synchronize];
-    r7 = [TKKSConfig shared];
-    r8 = [(id)r7 notifyChange];
+    r2 = DYMsg(@"DYInsCardMatTone_", @selector(stringByAppendingString:), self->_cardMaterialKey);
+    r3 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r4 = DYMsg(r3, @selector(setInteger:forKey:), saveCardFrostTone, r2);
+    r5 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r6 = DYMsg(r5, @selector(synchronize));
+    r7 = DYMsg(objc_getClass("TKKSConfig"), @selector(shared));
+    r8 = DYMsg(r7, @selector(notifyChange));
     return;
 
 label_0x138e94: ;
@@ -296,16 +296,16 @@ label_0x138e94: ;
 // [0x138e9c..0x138f44] // Keys: DYInsCardMatBlur_
 - (void)saveCardFrostBlurPct:(NSInteger)saveCardFrostBlurPct {
     DYVal r1, r2, r3, r5, r6, r7, r8, r9, tmp4;
-    r1 = [self->_cardMaterialKey length];
+    r1 = DYMsg(self->_cardMaterialKey, @selector(length));
     if (!r1) goto label_0x138f3c;
-    r2 = [@"DYInsCardMatBlur_" stringByAppendingString:self->_cardMaterialKey];
-    r3 = NSUserDefaults.standardUserDefaults;
-    tmp4 = ((((saveCardFrostBlurPct > 10) ? saveCardFrostBlurPct : 10) < 0x64) ? ((saveCardFrostBlurPct > 10) ? saveCardFrostBlurPct : 10) : 100);
-    r5 = [(id)r3 setInteger:tmp4 forKey:r2];
-    r6 = NSUserDefaults.standardUserDefaults;
-    r7 = [(id)r6 synchronize];
-    r8 = [TKKSConfig shared];
-    r9 = [(id)r8 notifyChange];
+    r2 = DYMsg(@"DYInsCardMatBlur_", @selector(stringByAppendingString:), self->_cardMaterialKey);
+    r3 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    tmp4 = ((((saveCardFrostBlurPct > 10) ? DYVal(saveCardFrostBlurPct ) : DYVal(10)) < 0x64) ? ((saveCardFrostBlurPct > 10) ? DYVal(saveCardFrostBlurPct ) : DYVal(10)) : 100);
+    r5 = DYMsg(r3, @selector(setInteger:forKey:), tmp4, r2);
+    r6 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r7 = DYMsg(r6, @selector(synchronize));
+    r8 = DYMsg(objc_getClass("TKKSConfig"), @selector(shared));
+    r9 = DYMsg(r8, @selector(notifyChange));
     return;
 
 label_0x138f3c: ;
@@ -315,34 +315,34 @@ label_0x138f3c: ;
 // [0x138f44..0x139074]
 - (id)topHostViewControllerForCardMenu {
     DYVal r1, r2, r3, r4, r5, r6, r7, r8, r9, r10, r11, r12, r13, r14;
-    r1 = [self nextResponder];
+    r1 = DYMsg(self, @selector(nextResponder));
     if (!r1) goto label_0x138fa0;
 
 label_0x138f74: ;
-    r2 = [UIViewController class];
-    r3 = DY_SDK_CALL(objc_opt_isKindOfClass, r1, r2);
+    r2 = DYMsg(objc_getClass("UIViewController"), @selector(class));
+    r3 = DYCallSDK(objc_opt_isKindOfClass, r1, r2);
     if ((r3 & 1)) goto label_0x13900c;
-    r4 = [(id)r1 nextResponder];
+    r4 = DYMsg(r1, @selector(nextResponder));
     if (r4) goto label_0x138f74;
 
 label_0x138fa0: ;
-    r5 = [self window];
-    r6 = [(id)r5 rootViewController];
-    r7 = [(id)r6 presentedViewController];
+    r5 = DYMsg(self, @selector(window));
+    r6 = DYMsg(r5, @selector(rootViewController));
+    r7 = DYMsg(r6, @selector(presentedViewController));
     if (!r7) goto label_0x139068;
-    r8 = [(id)r6 presentedViewController];
-    r9 = [(id)r8 isBeingDismissed];
+    r8 = DYMsg(r6, @selector(presentedViewController));
+    r9 = DYMsg(r8, @selector(isBeingDismissed));
     if ((r9 & 1)) goto label_0x139068;
-    r10 = [(id)r6 presentedViewController];
+    r10 = DYMsg(r6, @selector(presentedViewController));
     goto label_0x138fc0;
 
 label_0x139014: ;
-    r11 = [(id)r7 presentedViewController];
+    r11 = DYMsg(r7, @selector(presentedViewController));
     if (!r11) goto label_0x139064;
-    r12 = [(id)r7 presentedViewController];
-    r13 = [(id)r12 isBeingDismissed];
+    r12 = DYMsg(r7, @selector(presentedViewController));
+    r13 = DYMsg(r12, @selector(isBeingDismissed));
     if ((r13 & 1)) goto label_0x139064;
-    r14 = [(id)r7 presentedViewController];
+    r14 = DYMsg(r7, @selector(presentedViewController));
     goto label_0x139014;
 
 label_0x139068: ;
@@ -357,17 +357,17 @@ label_0x139064: ;
 // [0x139074..0x139100]
 - (void)presentCardMaterialSheet {
     DYVal r1, r2, r3, r4, r5, r6, r7, r8, r9;
-    r1 = [self->_cardMaterialKey length];
+    r1 = DYMsg(self->_cardMaterialKey, @selector(length));
     if (!r1) goto label_0x1390f8;
-    r2 = [self topHostViewControllerForCardMenu];
+    r2 = DYMsg(self, @selector(topHostViewControllerForCardMenu));
     if (!r2) goto label_0x1390ec;
-    r3 = [[UIImpactFeedbackGenerator alloc] initWithStyle:1];
-    r4 = [(id)r3 impactOccurred];
-    r5 = [[TKKSInsCardMaterialSheetVC alloc] init];
-    r6 = [(id)r5 setTargetCard:self];
-    r7 = [(id)r5 setModalPresentationStyle:5];
-    r8 = [(id)r5 setModalTransitionStyle:2];
-    r9 = [(id)r2 presentViewController:r5 animated:0 completion:0];
+    r3 = DYMsg(DYMsg(objc_getClass("UIImpactFeedbackGenerator"), @selector(alloc)), @selector(initWithStyle:), 1);
+    r4 = DYMsg(r3, @selector(impactOccurred));
+    r5 = DYMsg(DYMsg(objc_getClass("TKKSInsCardMaterialSheetVC"), @selector(alloc)), @selector(init));
+    r6 = DYMsg(r5, @selector(setTargetCard:), self);
+    r7 = DYMsg(r5, @selector(setModalPresentationStyle:), 5);
+    r8 = DYMsg(r5, @selector(setModalTransitionStyle:), 2);
+    r9 = DYMsg(r2, @selector(presentViewController:animated:completion:), r5, 0, 0);
 
 label_0x1390ec: ;
     return;
@@ -379,9 +379,9 @@ label_0x1390f8: ;
 // [0x139100..0x139130]
 - (void)handleCardMaterialLongPress:(id)handleCardMaterialLongPress {
     DYVal r1;
-    r1 = [handleCardMaterialLongPress state];
+    r1 = DYMsg(handleCardMaterialLongPress, @selector(state));
     if (r1 != 1) goto label_0x139128;
-    [self presentCardMaterialSheet];
+    DYMsg(self, @selector(presentCardMaterialSheet));
     return;
 
 label_0x139128: ;
@@ -396,69 +396,69 @@ label_0x139128: ;
     DYVal r49, r50, r51, r52, r53, r54, r55, r56, r57;
     DYVal local_0x0;
     DYVal stack_chk_guard, v3, v4, v5;
-    r1 = [UIColor clearColor];
-    r2 = [self setBackgroundColor:r1];
-    r3 = [UIColor colorWithRed:r1 green:v3 blue:v4 alpha:v5];
-    r4 = [(id)r3 CGColor];
-    r5 = [self layer];
-    r6 = [(id)r5 setShadowColor:r4];
-    r7 = [self layer];
-    r8 = [(id)r7 setShadowOpacity:r4];
-    r9 = [self layer];
-    r10 = [(id)r9 setShadowRadius:r4];
-    r11 = [self layer];
-    r12 = [(id)r11 setShadowOffset:r4];
-    r13 = [[UIVisualEffectView alloc] initWithEffect:0];
+    r1 = DYMsg(objc_getClass("UIColor"), @selector(clearColor));
+    r2 = DYMsg(self, @selector(setBackgroundColor:), r1);
+    r3 = DYMsg(objc_getClass("UIColor"), @selector(colorWithRed:green:blue:alpha:), r1, v3, v4, v5);
+    r4 = DYMsg(r3, @selector(CGColor));
+    r5 = DYMsg(self, @selector(layer));
+    r6 = DYMsg(r5, @selector(setShadowColor:), r4);
+    r7 = DYMsg(self, @selector(layer));
+    r8 = DYMsg(r7, @selector(setShadowOpacity:), r4);
+    r9 = DYMsg(self, @selector(layer));
+    r10 = DYMsg(r9, @selector(setShadowRadius:), r4);
+    r11 = DYMsg(self, @selector(layer));
+    r12 = DYMsg(r11, @selector(setShadowOffset:), r4);
+    r13 = DYMsg(DYMsg(objc_getClass("UIVisualEffectView"), @selector(alloc)), @selector(initWithEffect:), 0);
     self->_blurView = r13;
-    r14 = [self->_blurView layer];
-    r15 = [(id)r14 setCornerRadius:0.0];
-    r16 = [self->_blurView layer];
-    r17 = [(id)r16 setMasksToBounds:1];
-    r18 = [self->_blurView layer];
-    r19 = [(id)r18 setCornerCurve:(*kCACornerCurveContinuous)];
-    r20 = [self addSubview:self->_blurView];
-    r21 = [[UIView alloc] init];
+    r14 = DYMsg(self->_blurView, @selector(layer));
+    r15 = DYMsg(r14, @selector(setCornerRadius:), 0.0);
+    r16 = DYMsg(self->_blurView, @selector(layer));
+    r17 = DYMsg(r16, @selector(setMasksToBounds:), 1);
+    r18 = DYMsg(self->_blurView, @selector(layer));
+    r19 = DYMsg(r18, @selector(setCornerCurve:), DYVal(kCACornerCurveContinuous));
+    r20 = DYMsg(self, @selector(addSubview:), self->_blurView);
+    r21 = DYMsg(DYMsg(objc_getClass("UIView"), @selector(alloc)), @selector(init));
     self->_tintOverlayView = r21;
-    r22 = [self->_tintOverlayView setUserInteractionEnabled:0];
-    r23 = [self->_tintOverlayView layer];
-    r24 = [(id)r23 setCornerRadius:0.0];
-    r25 = [self->_tintOverlayView setClipsToBounds:1];
-    r26 = [self->_tintOverlayView layer];
-    r27 = [(id)r26 setCornerCurve:(*kCACornerCurveContinuous)];
-    r28 = [self->_blurView contentView];
-    r29 = [(id)r28 addSubview:self->_tintOverlayView];
-    r30 = [[UIView alloc] init];
+    r22 = DYMsg(self->_tintOverlayView, @selector(setUserInteractionEnabled:), 0);
+    r23 = DYMsg(self->_tintOverlayView, @selector(layer));
+    r24 = DYMsg(r23, @selector(setCornerRadius:), 0.0);
+    r25 = DYMsg(self->_tintOverlayView, @selector(setClipsToBounds:), 1);
+    r26 = DYMsg(self->_tintOverlayView, @selector(layer));
+    r27 = DYMsg(r26, @selector(setCornerCurve:), DYVal(kCACornerCurveContinuous));
+    r28 = DYMsg(self->_blurView, @selector(contentView));
+    r29 = DYMsg(r28, @selector(addSubview:), self->_tintOverlayView);
+    r30 = DYMsg(DYMsg(objc_getClass("UIView"), @selector(alloc)), @selector(init));
     self->_contentView = r30;
-    r31 = [UIColor clearColor];
-    r32 = [self->_contentView setBackgroundColor:r31];
-    r33 = [self->_blurView contentView];
-    r34 = [(id)r33 addSubview:self->_contentView];
-    r35 = CAGradientLayer.layer;
+    r31 = DYMsg(objc_getClass("UIColor"), @selector(clearColor));
+    r32 = DYMsg(self->_contentView, @selector(setBackgroundColor:), r31);
+    r33 = DYMsg(self->_blurView, @selector(contentView));
+    r34 = DYMsg(r33, @selector(addSubview:), self->_contentView);
+    r35 = objc_getClass("CAGradientLayer").layer;
     self->_rimBorderLayer = r35;
-    r36 = [UIColor colorWithWhite:self->_contentView alpha:v3];
-    r37 = [(id)r36 CGColor];
-    r38 = [UIColor colorWithWhite:self->_contentView alpha:v3];
-    r39 = [(id)r38 CGColor];
-    r40 = [UIColor colorWithWhite:self->_contentView alpha:v3];
-    r41 = [(id)r40 CGColor];
-    r42 = [NSArray arrayWithObjects:&local_0x0 count:3];
-    r43 = [self->_rimBorderLayer setColors:r42];
-    r44 = [self->_rimBorderLayer setStartPoint:r42];
-    r45 = [self->_rimBorderLayer setEndPoint:r42];
-    r46 = CAShapeLayer.layer;
+    r36 = DYMsg(objc_getClass("UIColor"), @selector(colorWithWhite:alpha:), self->_contentView, v3);
+    r37 = DYMsg(r36, @selector(CGColor));
+    r38 = DYMsg(objc_getClass("UIColor"), @selector(colorWithWhite:alpha:), self->_contentView, v3);
+    r39 = DYMsg(r38, @selector(CGColor));
+    r40 = DYMsg(objc_getClass("UIColor"), @selector(colorWithWhite:alpha:), self->_contentView, v3);
+    r41 = DYMsg(r40, @selector(CGColor));
+    r42 = DYMsg(objc_getClass("NSArray"), @selector(arrayWithObjects:count:), &local_0x0, 3);
+    r43 = DYMsg(self->_rimBorderLayer, @selector(setColors:), r42);
+    r44 = DYMsg(self->_rimBorderLayer, @selector(setStartPoint:), r42);
+    r45 = DYMsg(self->_rimBorderLayer, @selector(setEndPoint:), r42);
+    r46 = objc_getClass("CAShapeLayer").layer;
     self->_rimMaskLayer = r46;
-    r47 = [UIColor clearColor];
-    r48 = [(id)r47 CGColor];
-    r49 = [self->_rimMaskLayer setFillColor:r48];
-    r50 = [UIColor whiteColor];
-    r51 = [(id)r50 CGColor];
-    r52 = [self->_rimMaskLayer setStrokeColor:r51];
-    r53 = [self->_rimMaskLayer setLineWidth:r51];
-    r54 = [self->_rimBorderLayer setMask:self->_rimMaskLayer];
-    r55 = [self->_blurView layer];
-    r56 = [(id)r55 addSublayer:self->_rimBorderLayer];
-    r57 = [self refreshGlassAppearance];
-    if ((*stack_chk_guard) != (*stack_chk_guard)) goto label_0x139494;
+    r47 = DYMsg(objc_getClass("UIColor"), @selector(clearColor));
+    r48 = DYMsg(r47, @selector(CGColor));
+    r49 = DYMsg(self->_rimMaskLayer, @selector(setFillColor:), r48);
+    r50 = DYMsg(objc_getClass("UIColor"), @selector(whiteColor));
+    r51 = DYMsg(r50, @selector(CGColor));
+    r52 = DYMsg(self->_rimMaskLayer, @selector(setStrokeColor:), r51);
+    r53 = DYMsg(self->_rimMaskLayer, @selector(setLineWidth:), r51);
+    r54 = DYMsg(self->_rimBorderLayer, @selector(setMask:), self->_rimMaskLayer);
+    r55 = DYMsg(self->_blurView, @selector(layer));
+    r56 = DYMsg(r55, @selector(addSublayer:), self->_rimBorderLayer);
+    r57 = DYMsg(self, @selector(refreshGlassAppearance));
+    if (stack_chk_guard != stack_chk_guard) goto label_0x139494;
     return;
 
 label_0x139494: ;
@@ -478,10 +478,10 @@ label_0x139494: ;
     DYVal local_0x100, local_0x148, local_0x170, local_0x1b0, local_0x1e0, local_0x1e8, local_0x268, local_0x2e8, local_0x68, local_0x90, local_0xd0;
     DYVal stack_chk_guard, v10, v11, v2, v27, v3, v4, v8, v9, w8;
     double d0 = 0.0, d1 = 0.0, d2 = 0.0, d3 = 0.0, d9 = 0.0;
-    r1 = [self savedCardMaterialMode];
+    r1 = DYMsg(self, @selector(savedCardMaterialMode));
     if (r1 != 1) goto label_0x1394e0;
-    r2 = [self savedCardFrostTone];
-    r3 = [self savedCardFrostBlurPct];
+    r2 = DYMsg(self, @selector(savedCardFrostTone));
+    r3 = DYMsg(self, @selector(savedCardFrostBlurPct));
     goto label_0x1394ec;
 
 label_0x1394e0: ;
@@ -489,8 +489,8 @@ label_0x1394e0: ;
 label_0x1394ec: ;
     if (!(self->_prefersClearGlass & 1)) goto label_0x139504;
     goto label_0x139520;
-    r4 = [TKKSConfig shared];
-    r5 = [(id)r4 liquidGlassMode];
+    r4 = DYMsg(objc_getClass("TKKSConfig"), @selector(shared));
+    r5 = DYMsg(r4, @selector(liquidGlassMode));
 
 label_0x139520: ;
     if (r1 != 1) goto label_0x139544;
@@ -510,8 +510,8 @@ label_0x13956c: ;
     if (v8) goto label_0x1395d0;
     if (!(self->_usesUntintedClearGlass & 1)) goto label_0x139554;
     if (self[v9[0x108]] != 1) goto label_0x139e34;
-    if (self[v11[0x40]] != self[(*v11)]) goto label_0x139e34;
-    r6 = [self->_blurView effect];
+    if (self[v11[0x40]] != self[(*DYVal(v11))]) goto label_0x139e34;
+    r6 = DYMsg(self->_blurView, @selector(effect));
     goto label_0x139e38;
 
 label_0x1395d0: ;
@@ -519,23 +519,23 @@ label_0x1395d0: ;
     if (!r7) goto label_0x139658;
     if ((v27 & 1)) goto label_0x139658;
     if ((0 & 1)) goto label_0x139658;
-    r8 = [self window];
+    r8 = DYMsg(self, @selector(window));
     if (!r8) goto label_0x139630;
-    r9 = [self bounds];
-    r10 = DY_SDK_CALL(CGRectIsEmpty, r9, 26, 0, 0);
+    r9 = DYMsg(self, @selector(bounds));
+    r10 = DYCallSDK(CGRectIsEmpty, r9, 26, 0, 0);
     if (!r10) goto label_0x139640;
 
 label_0x139634: ;
     self->_hasAppliedGlass = 0;
     goto label_0x13a300;
-    r11 = [self->_blurView frame];
-    r12 = [self bounds];
-    r13 = DY_SDK_CALL(CGRectEqualToRect, r12);
+    r11 = DYMsg(self->_blurView, @selector(frame));
+    r12 = DYMsg(self, @selector(bounds));
+    r13 = DYCallSDK(CGRectEqualToRect, r12);
     if (!(r13 & 1)) goto label_0x139634;
 
 label_0x139658: ;
     if (self->_appliedGlassTintColor == self[v10[0x104]]) goto label_0x13967c;
-    r14 = [self->_appliedGlassTintColor isEqual:self[v10[0x104]]];
+    r14 = DYMsg(self->_appliedGlassTintColor, @selector(isEqual:), self[v10[0x104]]);
     goto label_0x139680;
 
 label_0x13967c: ;
@@ -544,7 +544,7 @@ label_0x139680: ;
     if (self->_hasAppliedGlass != 1) goto label_0x1397f8;
     if (r1 == 4) goto label_0x1396c4;
     if (self->_customBlurFraction < 0.0) goto label_0x1399d0;
-    if (self->_customBlurFraction hi 0.02) goto label_0x1399d0;
+    if (self->_customBlurFraction > 0.02) goto label_0x1399d0;
 
 label_0x1396c4: ;
 
@@ -584,36 +584,36 @@ label_0x1397f8: ;
     self->_appliedUntintedClearGlass = self[1];
     self->_appliedGlassTintColor = self[v10[0x104]];
     if (!self->_frostAnimator) goto label_0x1398b0;
-    r15 = [self->_frostAnimator stopAnimation:1];
+    r15 = DYMsg(self->_frostAnimator, @selector(stopAnimation:), 1);
     self->_frostAnimator = 0;
 
 label_0x1398b0: ;
-    r16 = [self->_blurView setOverrideUserInterfaceStyle:0];
+    r16 = DYMsg(self->_blurView, @selector(setOverrideUserInterfaceStyle:), 0);
     if (r1 != 4) goto label_0x139914;
     self->_mountedUntintedClearEffect = 0;
-    r17 = [self->_blurView setEffect:0];
-    r18 = [self->_tintOverlayView setHidden:1];
-    r19 = [self->_rimBorderLayer setOpacity:1];
-    r20 = [self layer];
-    r21 = [(id)r20 setShadowOpacity:1];
+    r17 = DYMsg(self->_blurView, @selector(setEffect:), 0);
+    r18 = DYMsg(self->_tintOverlayView, @selector(setHidden:), 1);
+    r19 = DYMsg(self->_rimBorderLayer, @selector(setOpacity:), 1);
+    r20 = DYMsg(self, @selector(layer));
+    r21 = DYMsg(r20, @selector(setShadowOpacity:), 1);
     goto label_0x13a300;
 
 label_0x139914: ;
     if (r1 != 1) goto label_0x139994;
-    r20->_mountedUntintedClearEffect = 0;
-    tmp22 = (*((r20[self[v10[0x104]]] != 0) ? kCACornerCurveCircular : kCACornerCurveContinuous));
-    r23 = [r20->_blurView layer];
-    r24 = [(id)r23 setCornerCurve:tmp22];
-    r25 = [r20->_tintOverlayView layer];
-    r26 = [(id)r25 setCornerCurve:tmp22];
+    ((TKKSGlassCardView *)(id)DYVal(r20))->_mountedUntintedClearEffect = 0;
+    tmp22 = (*((r20[self[v10[0x104]]] != 0) ? DYVal(kCACornerCurveCircular ) : DYVal(kCACornerCurveContinuous)));
+    r23 = DYMsg(((TKKSGlassCardView *)(id)DYVal(r20))->_blurView, @selector(layer));
+    r24 = DYMsg(r23, @selector(setCornerCurve:), tmp22);
+    r25 = DYMsg(((TKKSGlassCardView *)(id)DYVal(r20))->_tintOverlayView, @selector(layer));
+    r26 = DYMsg(r25, @selector(setCornerCurve:), tmp22);
     if (0 != 1) goto label_0x1399ec;
     goto label_0x1399fc;
     r27 = hook_or_fn_0x038560(r25, 26, 0, 0);
     if (!r27) goto label_0x139bd4;
     if (!(r20[tmp22] & 1)) goto label_0x139b84;
-    r28 = [UICornerConfiguration capsuleConfigurationWithMaximumRadius:0];
+    r28 = DYMsg(UICornerConfiguration, @selector(capsuleConfigurationWithMaximumRadius:), 0);
     goto label_0x139bb4;
-    r29 = [r20->_blurView effect];
+    r29 = DYMsg(((TKKSGlassCardView *)(id)DYVal(r20))->_blurView, @selector(effect));
     if (!r29) goto label_0x1397f4;
     goto label_0x1396c8;
 
@@ -621,73 +621,73 @@ label_0x1399ec: ;
     if (0 != 2) goto label_0x139a04;
 
 label_0x1399fc: ;
-    r30 = [r20->_blurView setOverrideUserInterfaceStyle:v2];
-    r31 = [r20->_blurView layer];
-    r32 = [(id)r31 setCornerRadius:d0];
-    r33 = [r20->_blurView layer];
-    r34 = [(id)r33 setMasksToBounds:1];
-    tmp35 = ((0 == 1) ? 13 : ((0 == 2) ? 18 : 8));
-    r36 = [UIBlurEffect effectWithStyle:tmp35];
-    if (r20->_cornerRadius <= 0.96) goto label_0x139b3c;
-    r37 = [r20->_blurView setEffect:0];
-    *&local_0x1e0 = /* weak */ r20->_blurView;
-    r38 = [[UIViewPropertyAnimator alloc] initWithDuration:3 curve:&local_0x1b0 animations:v4];
-    r39 = [(id)r38 setPausesOnCompletion:1];
-    r40 = [(id)r38 setFractionComplete:1];
+    r30 = DYMsg(((TKKSGlassCardView *)(id)DYVal(r20))->_blurView, @selector(setOverrideUserInterfaceStyle:), v2);
+    r31 = DYMsg(((TKKSGlassCardView *)(id)DYVal(r20))->_blurView, @selector(layer));
+    r32 = DYMsg(r31, @selector(setCornerRadius:), d0);
+    r33 = DYMsg(((TKKSGlassCardView *)(id)DYVal(r20))->_blurView, @selector(layer));
+    r34 = DYMsg(r33, @selector(setMasksToBounds:), 1);
+    tmp35 = ((0 == 1) ? 13 : ((0 == 2) ? DYVal(18 ) : DYVal(8)));
+    r36 = DYMsg(objc_getClass("UIBlurEffect"), @selector(effectWithStyle:), tmp35);
+    if (((TKKSGlassCardView *)(id)DYVal(r20))->_cornerRadius <= 0.96) goto label_0x139b3c;
+    r37 = DYMsg(((TKKSGlassCardView *)(id)DYVal(r20))->_blurView, @selector(setEffect:), 0);
+    *&local_0x1e0 = /* weak */ ((TKKSGlassCardView *)(id)DYVal(r20))->_blurView;
+    r38 = DYMsg(DYMsg(objc_getClass("UIViewPropertyAnimator"), @selector(alloc)), @selector(initWithDuration:curve:animations:), 3, &local_0x1b0, v4);
+    r39 = DYMsg(r38, @selector(setPausesOnCompletion:), 1);
+    r40 = DYMsg(r38, @selector(setFractionComplete:), 1);
     r20[UICornerConfiguration] = r38;
     goto label_0x139b40;
-    r41 = [&local_0x1e0 setEffect:r36];
+    r41 = DYMsg(&local_0x1e0, @selector(setEffect:), r36);
 
 label_0x139b40: ;
-    r42 = [r20->_tintOverlayView setHidden:1];
-    r43 = [r20->_rimBorderLayer setOpacity:1];
-    r44 = [(id)r20 layer];
-    r45 = [(id)r44 setShadowOpacity:1];
+    r42 = DYMsg(((TKKSGlassCardView *)(id)DYVal(r20))->_tintOverlayView, @selector(setHidden:), 1);
+    r43 = DYMsg(((TKKSGlassCardView *)(id)DYVal(r20))->_rimBorderLayer, @selector(setOpacity:), 1);
+    r44 = DYMsg(r20, @selector(layer));
+    r45 = DYMsg(r44, @selector(setShadowOpacity:), 1);
     goto label_0x13a300;
 
 label_0x139b84: ;
-    r46 = [UICornerRadius fixedRadius:v2];
-    r47 = [UICornerConfiguration configurationWithRadius:r46];
+    r46 = DYMsg(UICornerRadius, @selector(fixedRadius:), v2);
+    r47 = DYMsg(UICornerConfiguration, @selector(configurationWithRadius:), r46);
 
 label_0x139bb4: ;
     if (v8 != 2) goto label_0x139e24;
-    r48 = [r44->_blurView setCornerConfiguration:r47];
+    r48 = DYMsg(((TKKSGlassCardView *)(id)DYVal(r44))->_blurView, @selector(setCornerConfiguration:), r47);
     r44[&local_0x1b0[0x18]] = 0;
-    r49 = [r44->_blurView layer];
-    r50 = [(id)r49 setCornerCurve:(*((r44[r36] != 0) ? kCACornerCurveCircular : kCACornerCurveContinuous))];
-    r51 = [r44[(*&local_0x1b0)] layer];
-    r52 = [(id)r51 setCornerCurve:(*((r44[r36] != 0) ? kCACornerCurveCircular : kCACornerCurveContinuous))];
-    r53 = [r44->_blurView layer];
-    r54 = [(id)r53 setCornerRadius:d0];
-    r55 = [r44->_blurView layer];
-    r56 = [(id)r55 setMasksToBounds:1];
-    if (r44->_tintOverlayView >= 0.0) goto label_0x139dbc;
-    r57 = [r44->_blurView subviews];
-    r58 = [(id)r57 countByEnumeratingWithState:&local_0x90 objects:&local_0x1e8 count:16];
+    r49 = DYMsg(((TKKSGlassCardView *)(id)DYVal(r44))->_blurView, @selector(layer));
+    r50 = DYMsg(r49, @selector(setCornerCurve:), (*((r44[r36] != 0) ? DYVal(kCACornerCurveCircular ) : DYVal(kCACornerCurveContinuous))));
+    r51 = DYMsg(r44[(*&local_0x1b0)], @selector(layer));
+    r52 = DYMsg(r51, @selector(setCornerCurve:), (*((r44[r36] != 0) ? DYVal(kCACornerCurveCircular ) : DYVal(kCACornerCurveContinuous))));
+    r53 = DYMsg(((TKKSGlassCardView *)(id)DYVal(r44))->_blurView, @selector(layer));
+    r54 = DYMsg(r53, @selector(setCornerRadius:), d0);
+    r55 = DYMsg(((TKKSGlassCardView *)(id)DYVal(r44))->_blurView, @selector(layer));
+    r56 = DYMsg(r55, @selector(setMasksToBounds:), 1);
+    if (((TKKSGlassCardView *)(id)DYVal(r44))->_tintOverlayView >= 0.0) goto label_0x139dbc;
+    r57 = DYMsg(((TKKSGlassCardView *)(id)DYVal(r44))->_blurView, @selector(subviews));
+    r58 = DYMsg(r57, @selector(countByEnumeratingWithState:objects:count:), &local_0x90, &local_0x1e8, 16);
     if (!r58) goto label_0x139cf4;
 
 label_0x139c9c: ;
-    if ((*v8) == (*((r44[r36] != 0) ? kCACornerCurveCircular : kCACornerCurveContinuous))) goto label_0x139cac;
-    r59 = DY_SDK_CALL(objc_enumerationMutation, r57);
+    if ((*DYVal(v8)) == (*((r44[r36] != 0) ? DYVal(kCACornerCurveCircular ) : DYVal(kCACornerCurveContinuous)))) goto label_0x139cac;
+    r59 = DYCallSDK(objc_enumerationMutation, r57);
 
 label_0x139cac: ;
-    r60 = [r44->_blurView contentView];
+    r60 = DYMsg(((TKKSGlassCardView *)(id)DYVal(r44))->_blurView, @selector(contentView));
     if (((v8[0] == r60) & 1)) goto label_0x139cd8;
-    r61 = [v8[0] setAlpha:1];
+    r61 = DYMsg(v8[0], @selector(setAlpha:), 1);
     if ((0 + 1) < r58) goto label_0x139ca0;
-    r62 = [(id)r57 countByEnumeratingWithState:&local_0x90 objects:&local_0x1e8 count:16];
+    r62 = DYMsg(r57, @selector(countByEnumeratingWithState:objects:count:), &local_0x90, &local_0x1e8, 16);
     if (r62) goto label_0x139c9c;
-    r63 = [UIBlurEffect effectWithStyle:7];
-    r64 = [r44->_blurView setEffect:r63];
-    r65 = [r44[(*&local_0x1b0)] setHidden:0];
-    r66 = [UIColor colorWithDynamicProvider:&local_0x68];
-    r67 = [r44[(*&local_0x1b0)] setBackgroundColor:r66];
-    r68 = [r44->_rimBorderLayer setOpacity:r66];
-    r69 = [(id)r44 layer];
-    r70 = [(id)r69 setShadowOpacity:r66];
+    r63 = DYMsg(objc_getClass("UIBlurEffect"), @selector(effectWithStyle:), 7);
+    r64 = DYMsg(((TKKSGlassCardView *)(id)DYVal(r44))->_blurView, @selector(setEffect:), r63);
+    r65 = DYMsg(r44[(*&local_0x1b0)], @selector(setHidden:), 0);
+    r66 = DYMsg(objc_getClass("UIColor"), @selector(colorWithDynamicProvider:), &local_0x68);
+    r67 = DYMsg(r44[(*&local_0x1b0)], @selector(setBackgroundColor:), r66);
+    r68 = DYMsg(((TKKSGlassCardView *)(id)DYVal(r44))->_rimBorderLayer, @selector(setOpacity:), r66);
+    r69 = DYMsg(r44, @selector(layer));
+    r70 = DYMsg(r69, @selector(setShadowOpacity:), r66);
     goto label_0x13a300;
     if (1 <= 0.02) goto label_0x139e4c;
-    r71 = [UIBlurEffect effectWithStyle:((1 > 0.35) ? 6 : ((1 > 0.72) ? 7 : 8))];
+    r71 = DYMsg(objc_getClass("UIBlurEffect"), @selector(effectWithStyle:), ((1 > 0.35) ? 6 : ((1 > 0.72) ? DYVal(7 ) : DYVal(8))));
     goto label_0x139e50;
 
 label_0x139e24: ;
@@ -700,103 +700,103 @@ label_0x139e34: ;
 label_0x139e4c: ;
 
 label_0x139e50: ;
-    r72 = [r69[1] setEffect:0];
-    if (d0 ls d9) goto label_0x139e84;
-    r73 = [r69[1] subviews];
-    r74 = [(id)r73 countByEnumeratingWithState:&local_0x100 objects:&local_0x268 count:16];
+    r72 = DYMsg(r69[1], @selector(setEffect:), 0);
+    if (d0 <= d9) goto label_0x139e84;
+    r73 = DYMsg(r69[1], @selector(subviews));
+    r74 = DYMsg(r73, @selector(countByEnumeratingWithState:objects:count:), &local_0x100, &local_0x268, 16);
     if (!r74) goto label_0x139f14;
 
 label_0x139eb8: ;
 
 label_0x139ebc: ;
-    if ((*v8) == (*&local_0xd0)) goto label_0x139ecc;
-    r75 = DY_SDK_CALL(objc_enumerationMutation, r73);
+    if ((*DYVal(v8)) == (*&local_0xd0)) goto label_0x139ecc;
+    r75 = DYCallSDK(objc_enumerationMutation, r73);
 
 label_0x139ecc: ;
-    r76 = [r69[1] contentView];
+    r76 = DYMsg(r69[1], @selector(contentView));
     if (((v8[0] == r76) & 1)) goto label_0x139efc;
-    r77 = [v8[0] setAlpha:d0];
+    r77 = DYMsg(v8[0], @selector(setAlpha:), d0);
     if ((0 + 1) < r74) goto label_0x139ebc;
-    r78 = [(id)r73 countByEnumeratingWithState:&local_0x100 objects:&local_0x268 count:16];
+    r78 = DYMsg(r73, @selector(countByEnumeratingWithState:objects:count:), &local_0x100, &local_0x268, 16);
     if (r78) goto label_0x139eb8;
-    r79 = [r69[(*&local_0x1b0)] setHidden:0];
-    r80 = [UIColor colorWithDynamicProvider:&local_0xd0];
-    r81 = [r69[(*&local_0x1b0)] setBackgroundColor:r80];
-    r82 = [r69->_rimBorderLayer setOpacity:r80];
-    r83 = [(id)r69 layer];
-    r84 = [(id)r83 setShadowOpacity:r80];
+    r79 = DYMsg(r69[(*&local_0x1b0)], @selector(setHidden:), 0);
+    r80 = DYMsg(objc_getClass("UIColor"), @selector(colorWithDynamicProvider:), &local_0xd0);
+    r81 = DYMsg(r69[(*&local_0x1b0)], @selector(setBackgroundColor:), r80);
+    r82 = DYMsg(((TKKSGlassCardView *)(id)DYVal(r69))->_rimBorderLayer, @selector(setOpacity:), r80);
+    r83 = DYMsg(r69, @selector(layer));
+    r84 = DYMsg(r83, @selector(setShadowOpacity:), r80);
     goto label_0x13a300;
 
 label_0x139ff4: ;
-    r85 = [UIGlassEffect effectWithStyle:0];
-    r86 = [(id)r85 setInteractive:r83[r80]];
+    r85 = DYMsg(UIGlassEffect, @selector(effectWithStyle:), 0);
+    r86 = DYMsg(r85, @selector(setInteractive:), r83[r80]);
     if (!(0 & 1)) goto label_0x13a144;
-    r87 = [[UIVisualEffectView alloc] initWithEffect:r85];
-    r88 = [(id)r83 bounds];
-    r89 = [(id)r87 setFrame:CGRectMake(d0, d1, d2, d3)];
-    r90 = [(id)r83 insertSubview:r87 belowSubview:r83[1]];
-    r91 = [r83[1] contentView];
-    r92 = [(id)r91 subviews];
-    r93 = [(id)r92 countByEnumeratingWithState:&local_0x170 objects:&local_0x2e8 count:16];
+    r87 = DYMsg(DYMsg(objc_getClass("UIVisualEffectView"), @selector(alloc)), @selector(initWithEffect:), r85);
+    r88 = DYMsg(r83, @selector(bounds));
+    r89 = DYMsg(r87, @selector(setFrame:), CGRectMake(d0, d1, d2, d3));
+    r90 = DYMsg(r83, @selector(insertSubview:belowSubview:), r87, r83[1]);
+    r91 = DYMsg(r83[1], @selector(contentView));
+    r92 = DYMsg(r91, @selector(subviews));
+    r93 = DYMsg(r92, @selector(countByEnumeratingWithState:objects:count:), &local_0x170, &local_0x2e8, 16);
     if (!r93) goto label_0x13a0f0;
 
 label_0x13a09c: ;
 
 label_0x13a0a0: ;
-    if ((*v8) == (*&local_0xd0)) goto label_0x13a0b0;
-    r94 = DY_SDK_CALL(objc_enumerationMutation, r92);
+    if ((*DYVal(v8)) == (*&local_0xd0)) goto label_0x13a0b0;
+    r94 = DYCallSDK(objc_enumerationMutation, r92);
 
 label_0x13a0b0: ;
-    r95 = [(id)r87 contentView];
-    r96 = [(id)r95 addSubview:v8[0]];
+    r95 = DYMsg(r87, @selector(contentView));
+    r96 = DYMsg(r95, @selector(addSubview:), v8[0]);
     if ((0 + 1) < r93) goto label_0x13a0a0;
-    r97 = [(id)r92 countByEnumeratingWithState:&local_0x170 objects:&local_0x2e8 count:16];
+    r97 = DYMsg(r92, @selector(countByEnumeratingWithState:objects:count:), &local_0x170, &local_0x2e8, 16);
     if (r97) goto label_0x13a09c;
-    r98 = [(id)r87 layer];
-    r99 = [(id)r98 addSublayer:r83->_rimBorderLayer];
+    r98 = DYMsg(r87, @selector(layer));
+    r99 = DYMsg(r98, @selector(addSublayer:), ((TKKSGlassCardView *)(id)DYVal(r83))->_rimBorderLayer);
     r83[1] = r87;
-    r100 = [r83[1] removeFromSuperview];
+    r100 = DYMsg(r83[1], @selector(removeFromSuperview));
     goto label_0x13a194;
 
 label_0x13a144: ;
-    if (!r83->_glassTintColor) goto label_0x13a160;
-    r101 = [(id)r85 setTintColor:r83->_glassTintColor];
+    if (!((TKKSGlassCardView *)(id)DYVal(r83))->_glassTintColor) goto label_0x13a160;
+    r101 = DYMsg(r85, @selector(setTintColor:), ((TKKSGlassCardView *)(id)DYVal(r83))->_glassTintColor);
     goto label_0x13a18c;
 
 label_0x13a160: ;
     if (!(*&local_0xd0)) goto label_0x13a18c;
-    r102 = [UIColor colorWithWhite:v2 alpha:v3];
-    r103 = [(id)r85 setTintColor:r102];
+    r102 = DYMsg(objc_getClass("UIColor"), @selector(colorWithWhite:alpha:), v2, v3);
+    r103 = DYMsg(r85, @selector(setTintColor:), r102);
 
 label_0x13a198: ;
-    r83->_mountedUntintedClearEffect = 1;
-    r104 = [r83[1] layer];
-    r105 = [(id)r104 setMasksToBounds:0];
-    r106 = [r83[1] layer];
-    r107 = [(id)r106 setCornerRadius:0.0];
-    r108 = [r83[1] setCornerConfiguration:r47];
+    ((TKKSGlassCardView *)(id)DYVal(r83))->_mountedUntintedClearEffect = 1;
+    r104 = DYMsg(r83[1], @selector(layer));
+    r105 = DYMsg(r104, @selector(setMasksToBounds:), 0);
+    r106 = DYMsg(r83[1], @selector(layer));
+    r107 = DYMsg(r106, @selector(setCornerRadius:), 0.0);
+    r108 = DYMsg(r83[1], @selector(setCornerConfiguration:), r47);
     if (!r85) goto label_0x13a1fc;
-    r109 = [r83[1] setEffect:r85];
+    r109 = DYMsg(r83[1], @selector(setEffect:), r85);
 
 label_0x13a1fc: ;
     if ((0 & 1)) goto label_0x13a274;
-    r110 = [r83[1] effect];
-    r111 = [TKKSRuntime safeIntegerFrom:r110 selectors:@[@"style"] defaultValue:-1];
-    r112 = [r83[1] bounds];
-    r113 = DY_SDK_CALL(NSStringFromCGSize, r112, r110, @[@"style"]);
-    r114 = [TKKSRuntime log:@"[ChatDockMaterial r72] requested=%ld mountedStyle=%ld size=%@"];
+    r110 = DYMsg(r83[1], @selector(effect));
+    r111 = DYMsg(objc_getClass("TKKSRuntime"), @selector(safeIntegerFrom:selectors:defaultValue:), r110, @[@"style"], -1);
+    r112 = DYMsg(r83[1], @selector(bounds));
+    r113 = DYCallSDK(NSStringFromCGSize, r112, r110, @[@"style"]);
+    r114 = DYMsg(objc_getClass("TKKSRuntime"), @selector(log:), @"DYMsg(ChatDockMaterial, @selector(r72)) requested=%ld mountedStyle=%ld size=%@");
 
 label_0x13a274: ;
-    r115 = [r83->_tintOverlayView setHidden:1];
-    r116 = [r83->_rimBorderLayer setOpacity:1];
-    r117 = [(id)r83 layer];
-    r118 = [(id)r117 setShadowOpacity:1];
+    r115 = DYMsg(((TKKSGlassCardView *)(id)DYVal(r83))->_tintOverlayView, @selector(setHidden:), 1);
+    r116 = DYMsg(((TKKSGlassCardView *)(id)DYVal(r83))->_rimBorderLayer, @selector(setOpacity:), 1);
+    r117 = DYMsg(r83, @selector(layer));
+    r118 = DYMsg(r117, @selector(setShadowOpacity:), 1);
     if (g_data_0x88b9c0 != -1) goto label_0x13a31c;
-    if ((*stack_chk_guard) != g_data_0x88b9c0) goto label_0x13a330;
+    if (stack_chk_guard != g_data_0x88b9c0) goto label_0x13a330;
     return;
 
 label_0x13a31c: ;
-    r119 = DY_SDK_CALL(dispatch_once, 0x88b9c0, &local_0x148);
+    r119 = DYCallSDK(dispatch_once, 0x88b9c0, &local_0x148);
     goto label_0x13a2f8;
 
 label_0x13a330: ;
@@ -836,8 +836,8 @@ label_0x13a35c: ;
 - (void)setCornerRadius:(double)cornerRadius {
     DYVal r1;
     self->_cornerRadius = cornerRadius;
-    r1 = [self refreshGlassAppearance];
-    [self setNeedsLayout];
+    r1 = DYMsg(self, @selector(refreshGlassAppearance));
+    DYMsg(self, @selector(setNeedsLayout));
     return;
 }
 
@@ -850,8 +850,8 @@ label_0x13a35c: ;
 
 label_0x13a3a4: ;
     v0[v8] = w2;
-    r1 = [(id)v0 refreshGlassAppearance];
-    [(id)v0 setNeedsLayout];
+    r1 = DYMsg(v0, @selector(refreshGlassAppearance));
+    DYMsg(v0, @selector(setNeedsLayout));
     return;
 }
 
@@ -882,14 +882,14 @@ label_0x13a3a4: ;
 
 label_0x13a44c: ;
     v0[v8] = d0;
-    [(id)v0 refreshGlassAppearance];
+    DYMsg(v0, @selector(refreshGlassAppearance));
     return;
 }
 
 // [0x13a454..0x13a488]
 - (void)setGlassTintColor:(id)glassTintColor {
     self->_glassTintColor = glassTintColor;
-    [self refreshGlassAppearance];
+    DYMsg(self, @selector(refreshGlassAppearance));
     return;
 }
 
@@ -909,16 +909,16 @@ label_0x13a44c: ;
 
 label_0x13a4dc: ;
     if (self->_readabilityFillView) goto label_0x13a580;
-    r1 = [self->_blurView bounds];
-    r2 = [[UIView alloc] initWithFrame:CGRectMake(d0, d1, d2, d3)];
+    r1 = DYMsg(self->_blurView, @selector(bounds));
+    r2 = DYMsg(DYMsg(objc_getClass("UIView"), @selector(alloc)), @selector(initWithFrame:), CGRectMake(d0, d1, d2, d3));
     self->_readabilityFillView = r2;
-    r3 = [self->_readabilityFillView setUserInteractionEnabled:0];
-    r4 = [self->_readabilityFillView layer];
-    r5 = [(id)r4 setCornerCurve:(*kCACornerCurveContinuous)];
-    r6 = [self->_readabilityFillView layer];
-    r7 = [(id)r6 setCornerRadius:d0];
-    r8 = [self->_blurView contentView];
-    r9 = [(id)r8 insertSubview:self->_readabilityFillView belowSubview:self->_contentView];
+    r3 = DYMsg(self->_readabilityFillView, @selector(setUserInteractionEnabled:), 0);
+    r4 = DYMsg(self->_readabilityFillView, @selector(layer));
+    r5 = DYMsg(r4, @selector(setCornerCurve:), DYVal(kCACornerCurveContinuous));
+    r6 = DYMsg(self->_readabilityFillView, @selector(layer));
+    r7 = DYMsg(r6, @selector(setCornerRadius:), d0);
+    r8 = DYMsg(self->_blurView, @selector(contentView));
+    r9 = DYMsg(r8, @selector(insertSubview:belowSubview:), self->_readabilityFillView, self->_contentView);
     goto label_0x13a580;
 
 label_0x13a578: ;
@@ -930,29 +930,29 @@ label_0x13a580: ;
 
 label_0x13a598: ;
     return;
-    r10 = [UIColor clearColor];
-    r11 = [self->_readabilityFillView setBackgroundColor:r10];
+    r10 = DYMsg(objc_getClass("UIColor"), @selector(clearColor));
+    r11 = DYMsg(self->_readabilityFillView, @selector(setBackgroundColor:), r10);
     if (self->_readabilityFillColor) goto label_0x13a5c0;
 
 label_0x13a5c0: ;
-    r12 = [self->_readabilityFillView layer];
-    r13 = [(id)r12 setBorderWidth:1];
+    r12 = DYMsg(self->_readabilityFillView, @selector(layer));
+    r13 = DYMsg(r12, @selector(setBorderWidth:), 1);
     if (!self->_readabilityBorderColor) goto label_0x13a608;
-    r14 = [self->_readabilityBorderColor CGColor];
+    r14 = DYMsg(self->_readabilityBorderColor, @selector(CGColor));
     goto label_0x13a60c;
 
 label_0x13a608: ;
 
 label_0x13a60c: ;
-    r15 = [self->_readabilityFillView layer];
-    r16 = [(id)r15 setBorderColor:0];
+    r15 = DYMsg(self->_readabilityFillView, @selector(layer));
+    r16 = DYMsg(r15, @selector(setBorderColor:), 0);
     if (!self->_readabilityFillColor) goto label_0x13a634;
     goto label_0x13a640;
 
 label_0x13a634: ;
 
 label_0x13a640: ;
-    [self->_readabilityFillView setHidden:v2];
+    DYMsg(self->_readabilityFillView, @selector(setHidden:), v2);
     return;
 
 label_0x13a5a0: ;
@@ -964,10 +964,10 @@ label_0x13a5b4: ;
 - (void)setReadabilityFillColor:(id)readabilityFillColor {
     DYVal r1, r2;
     if (self->_readabilityFillColor == readabilityFillColor) goto label_0x13a69c;
-    r1 = [self->_readabilityFillColor isEqual:readabilityFillColor];
+    r1 = DYMsg(self->_readabilityFillColor, @selector(isEqual:), readabilityFillColor);
     if ((r1 & 1)) goto label_0x13a69c;
     self->_readabilityFillColor = readabilityFillColor;
-    r2 = [self ensureReadabilityFillViewIfNeeded];
+    r2 = DYMsg(self, @selector(ensureReadabilityFillViewIfNeeded));
 
 label_0x13a69c: ;
     return;
@@ -977,10 +977,10 @@ label_0x13a69c: ;
 - (void)setReadabilityBorderColor:(id)readabilityBorderColor {
     DYVal r1, r2;
     if (self->_readabilityBorderColor == readabilityBorderColor) goto label_0x13a6ec;
-    r1 = [self->_readabilityBorderColor isEqual:readabilityBorderColor];
+    r1 = DYMsg(self->_readabilityBorderColor, @selector(isEqual:), readabilityBorderColor);
     if ((r1 & 1)) goto label_0x13a6ec;
     self->_readabilityBorderColor = readabilityBorderColor;
-    r2 = [self ensureReadabilityFillViewIfNeeded];
+    r2 = DYMsg(self, @selector(ensureReadabilityFillViewIfNeeded));
 
 label_0x13a6ec: ;
     return;
@@ -996,26 +996,26 @@ label_0x13a6ec: ;
 label_0x13a710: ;
     v0[v8] = w2;
     if (!w2) goto label_0x13a778;
-    if (v0->_orbitalRim) goto label_0x13a778;
-    r1 = [[TKKSOrbitalRimGlowView alloc] initWithCornerRadius:v2];
-    v0->_orbitalRim = r1;
-    r2 = [v0->_orbitalRim setAlpha:0.92];
-    r3 = [v0->_orbitalRim setUserInteractionEnabled:0];
-    r4 = [v0->_orbitalRim setAccessibilityElementsHidden:1];
-    r5 = [(id)v0 addSubview:v0->_orbitalRim];
+    if (((TKKSGlassCardView *)(id)DYVal(v0))->_orbitalRim) goto label_0x13a778;
+    r1 = DYMsg(DYMsg(objc_getClass("TKKSOrbitalRimGlowView"), @selector(alloc)), @selector(initWithCornerRadius:), v2);
+    ((TKKSGlassCardView *)(id)DYVal(v0))->_orbitalRim = r1;
+    r2 = DYMsg(((TKKSGlassCardView *)(id)DYVal(v0))->_orbitalRim, @selector(setAlpha:), 0.92);
+    r3 = DYMsg(((TKKSGlassCardView *)(id)DYVal(v0))->_orbitalRim, @selector(setUserInteractionEnabled:), 0);
+    r4 = DYMsg(((TKKSGlassCardView *)(id)DYVal(v0))->_orbitalRim, @selector(setAccessibilityElementsHidden:), 1);
+    r5 = DYMsg(v0, @selector(addSubview:), ((TKKSGlassCardView *)(id)DYVal(v0))->_orbitalRim);
 
 label_0x13a778: ;
-    [(id)v0 syncOrbitalRim];
+    DYMsg(v0, @selector(syncOrbitalRim));
     return;
 }
 
 // [0x13a788..0x13a7d0]
 - (void)setHidden:(BOOL)hidden {
     DYVal r1, r2, r3;
-    r1 = [self isHidden];
+    r1 = DYMsg(self, @selector(isHidden));
     if (hidden == r1) goto label_0x13a7c8;
-    r2 = [super setHidden:hidden];
-    r3 = [self syncOrbitalRim];
+    r2 = DYMsgSuper(self, class_getSuperclass(objc_getClass("TKKSGlassCardView")), @selector(setHidden:), hidden);
+    r3 = DYMsg(self, @selector(syncOrbitalRim));
 
 label_0x13a7c8: ;
     return;
@@ -1027,32 +1027,32 @@ label_0x13a7c8: ;
     DYVal v30, v4;
     double d0 = 0.0, d1 = 0.0, d2 = 0.0, d3 = 0.0;
     if (!self->_orbitalRim) goto label_0x13a898;
-    r1 = [self->_orbitalRim frame];
-    r2 = [self bounds];
-    r3 = DY_SDK_CALL(CGRectEqualToRect, r2, v30);
+    r1 = DYMsg(self->_orbitalRim, @selector(frame));
+    r2 = DYMsg(self, @selector(bounds));
+    r3 = DYCallSDK(CGRectEqualToRect, r2, v30);
     if ((r3 & 1)) goto label_0x13a814;
-    r4 = [self bounds];
-    r5 = [self->_orbitalRim setFrame:CGRectMake(d0, d1, d2, d3)];
+    r4 = DYMsg(self, @selector(bounds));
+    r5 = DYMsg(self->_orbitalRim, @selector(setFrame:), CGRectMake(d0, d1, d2, d3));
 
 label_0x13a814: ;
     if (self->_capsuleShape != 1) goto label_0x13a834;
-    r6 = [self bounds];
-    r7 = DY_SDK_CALL(CGRectGetHeight, r6);
+    r6 = DYMsg(self, @selector(bounds));
+    r7 = DYCallSDK(CGRectGetHeight, r6);
     goto label_0x13a840;
 
 label_0x13a834: ;
-    r8 = [self->_orbitalRim setCornerRadius:self->_cornerRadius];
-    r9 = [self bringSubviewToFront:self->_orbitalRim];
+    r8 = DYMsg(self->_orbitalRim, @selector(setCornerRadius:), self->_cornerRadius);
+    r9 = DYMsg(self, @selector(bringSubviewToFront:), self->_orbitalRim);
     if (self->_orbitalRimEnabled != 1) goto label_0x13a864;
-    r10 = [self isHidden];
+    r10 = DYMsg(self, @selector(isHidden));
     goto label_0x13a868;
 
 label_0x13a864: ;
 
 label_0x13a868: ;
-    r11 = [self traitCollection];
-    r12 = [(id)r11 userInterfaceStyle];
-    r13 = [self->_orbitalRim syncWithEnabled:0 speed:(r12 == 1) lightBackdrop:v4];
+    r11 = DYMsg(self, @selector(traitCollection));
+    r12 = DYMsg(r11, @selector(userInterfaceStyle));
+    r13 = DYMsg(self->_orbitalRim, @selector(syncWithEnabled:speed:lightBackdrop:), 0, (r12 == 1), v4);
 
 label_0x13a898: ;
     return;
@@ -1064,13 +1064,13 @@ label_0x13a840: ;
 // [0x13a8a4..0x13a918]
 - (void)didMoveToWindow {
     DYVal r1, r2, r3;
-    r1 = [super didMoveToWindow];
+    r1 = DYMsgSuper(self, class_getSuperclass(objc_getClass("TKKSGlassCardView")), @selector(didMoveToWindow));
     if (self->_usesUntintedClearGlass != 1) goto label_0x13a910;
     self->_mountedUntintedClearEffect = 0;
     self->_hasAppliedGlass = 0;
-    r2 = [self window];
+    r2 = DYMsg(self, @selector(window));
     if (!r2) goto label_0x13a910;
-    r3 = [self setNeedsLayout];
+    r3 = DYMsg(self, @selector(setNeedsLayout));
 
 label_0x13a910: ;
     return;
@@ -1084,57 +1084,57 @@ label_0x13a910: ;
     DYVal local_0x0, local_0x58;
     DYVal stack_chk_guard, v8;
     double d0 = 0.0, d1 = 0.0, d10 = 0.0, d2 = 0.0, d3 = 0.0, d9 = 0.0;
-    r1 = [super layoutSubviews];
-    r2 = [self bounds];
-    r3 = [self->_blurView setFrame:CGRectMake(d0, d1, d2, d3)];
+    r1 = DYMsgSuper(self, class_getSuperclass(objc_getClass("TKKSGlassCardView")), @selector(layoutSubviews));
+    r2 = DYMsg(self, @selector(bounds));
+    r3 = DYMsg(self->_blurView, @selector(setFrame:), CGRectMake(d0, d1, d2, d3));
     if (self->_usesUntintedClearGlass != 1) goto label_0x13a978;
     if ((self->_hasAppliedGlass & 1)) goto label_0x13a978;
-    r4 = [self refreshGlassAppearance];
+    r4 = DYMsg(self, @selector(refreshGlassAppearance));
 
 label_0x13a978: ;
     if (self->_customBlurFraction < 0.0) goto label_0x13aa74;
-    if (DY_SDK_CALL(NSClassFromString, @"UIGlassEffect")) goto label_0x13aa74;
-    if (self->_customBlurFraction ls 0.02) goto label_0x13a9dc;
-    r5 = [self->_blurView subviews];
-    r6 = [(id)r5 countByEnumeratingWithState:&local_0x0 objects:&local_0x58 count:16];
+    if (DYCallSDK(NSClassFromString, @"UIGlassEffect")) goto label_0x13aa74;
+    if (self->_customBlurFraction <= 0.02) goto label_0x13a9dc;
+    r5 = DYMsg(self->_blurView, @selector(subviews));
+    r6 = DYMsg(r5, @selector(countByEnumeratingWithState:objects:count:), &local_0x0, &local_0x58, 16);
     if (!r6) goto label_0x13aa70;
 
 label_0x13aa08: ;
-    if ((*v8) == g_data_0x5c0000) goto label_0x13aa18;
-    r7 = DY_SDK_CALL(objc_enumerationMutation, r5);
-    r8 = [self->_blurView contentView];
-    if ((*v8)[0] == r8) goto label_0x13aa54;
-    r9 = [(*v8)[0] alpha];
+    if ((*DYVal(v8)) == g_data_0x5c0000) goto label_0x13aa18;
+    r7 = DYCallSDK(objc_enumerationMutation, r5);
+    r8 = DYMsg(self->_blurView, @selector(contentView));
+    if ((*DYVal(v8))[0] == r8) goto label_0x13aa54;
+    r9 = DYMsg((*DYVal(v8))[0], @selector(alpha));
     if (d10 <= d9) goto label_0x13aa58;
-    r10 = [(*v8)[0] setAlpha:d0];
+    r10 = DYMsg((*DYVal(v8))[0], @selector(setAlpha:), d0);
     goto label_0x13aa58;
     if ((0 + 1) < r6) goto label_0x13aa0c;
-    r11 = [(id)r5 countByEnumeratingWithState:&local_0x0 objects:&local_0x58 count:16];
+    r11 = DYMsg(r5, @selector(countByEnumeratingWithState:objects:count:), &local_0x0, &local_0x58, 16);
     if (r11) goto label_0x13aa08;
-    r12 = [self->_blurView bounds];
-    r13 = [self->_tintOverlayView setFrame:CGRectMake(d0, d1, d2, d3)];
-    r14 = [self->_tintOverlayView layer];
-    r15 = [(id)r14 setCornerRadius:d0];
-    r16 = [self->_blurView bounds];
-    r17 = [self->_readabilityFillView setFrame:CGRectMake(d0, d1, d2, d3)];
-    r18 = [self->_readabilityFillView layer];
-    r19 = [(id)r18 setCornerRadius:d0];
-    r20 = [self->_blurView bounds];
-    r21 = [self->_contentView setFrame:CGRectMake(d0, d1, d2, d3)];
-    r22 = [self->_blurView bounds];
-    r23 = [self->_rimBorderLayer setFrame:CGRectMake(d0, d1, d2, d3)];
-    r24 = [self->_blurView bounds];
-    r25 = DY_SDK_CALL(CGRectInset, r24, &local_0x0, &local_0x58);
-    r26 = [UIBezierPath bezierPathWithRoundedRect:&local_0x0 cornerRadius:&local_0x58];
-    r27 = [(id)r26 CGPath];
-    r28 = [self->_rimMaskLayer setPath:r27];
-    r29 = [self syncOrbitalRim];
-    r30 = [self bounds];
-    r31 = [UIBezierPath bezierPathWithRoundedRect:r27 cornerRadius:&local_0x58];
-    r32 = [(id)r31 CGPath];
-    r33 = [self layer];
-    r34 = [(id)r33 setShadowPath:r32];
-    if ((*stack_chk_guard) != 0) goto label_0x13ab98;
+    r12 = DYMsg(self->_blurView, @selector(bounds));
+    r13 = DYMsg(self->_tintOverlayView, @selector(setFrame:), CGRectMake(d0, d1, d2, d3));
+    r14 = DYMsg(self->_tintOverlayView, @selector(layer));
+    r15 = DYMsg(r14, @selector(setCornerRadius:), d0);
+    r16 = DYMsg(self->_blurView, @selector(bounds));
+    r17 = DYMsg(self->_readabilityFillView, @selector(setFrame:), CGRectMake(d0, d1, d2, d3));
+    r18 = DYMsg(self->_readabilityFillView, @selector(layer));
+    r19 = DYMsg(r18, @selector(setCornerRadius:), d0);
+    r20 = DYMsg(self->_blurView, @selector(bounds));
+    r21 = DYMsg(self->_contentView, @selector(setFrame:), CGRectMake(d0, d1, d2, d3));
+    r22 = DYMsg(self->_blurView, @selector(bounds));
+    r23 = DYMsg(self->_rimBorderLayer, @selector(setFrame:), CGRectMake(d0, d1, d2, d3));
+    r24 = DYMsg(self->_blurView, @selector(bounds));
+    r25 = DYCallSDK(CGRectInset, r24, &local_0x0, &local_0x58);
+    r26 = DYMsg(objc_getClass("UIBezierPath"), @selector(bezierPathWithRoundedRect:cornerRadius:), &local_0x0, &local_0x58);
+    r27 = DYMsg(r26, @selector(CGPath));
+    r28 = DYMsg(self->_rimMaskLayer, @selector(setPath:), r27);
+    r29 = DYMsg(self, @selector(syncOrbitalRim));
+    r30 = DYMsg(self, @selector(bounds));
+    r31 = DYMsg(objc_getClass("UIBezierPath"), @selector(bezierPathWithRoundedRect:cornerRadius:), r27, &local_0x58);
+    r32 = DYMsg(r31, @selector(CGPath));
+    r33 = DYMsg(self, @selector(layer));
+    r34 = DYMsg(r33, @selector(setShadowPath:), r32);
+    if (stack_chk_guard != 0) goto label_0x13ab98;
     return;
 
 label_0x13ab98: ;
@@ -1451,10 +1451,5 @@ label_0x13aa74: ;
     return;
 }
 
-// [0x13af7c..0x13afd8]
-- (void).cxx_destruct {
-    // Compiler-synthesized ARC ivar destructor (.cxx_destruct)
-    return;
-}
 
 @end

@@ -15,7 +15,7 @@
 // [0x33391c..0x333940]
 DYVal hook_or_fn_0x33391c(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1;
-    r1 = [arg0[0x20] new];
+    r1 = DYMsg(arg0[0x20], @selector(new));
     g_data_0x88ebb0 = r1;
     return g_data_0x88ebb0;
 }
@@ -26,20 +26,20 @@ DYVal hook_or_fn_0x334994(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal local_0x0, local_0x28;
     DYVal v30;
     r1 = hook_or_fn_0x191df0(arg0, v30, arg2, arg3);
-    r2 = [arg0[0x20] isEqual:((r1 == 0) ? @"" : r1)];
+    r2 = DYMsg(arg0[0x20], @selector(isEqual:), ((r1 == 0) ? DYVal(@"" ) : DYVal(r1)));
     if (!(r2 & 1)) goto label_0x334ad0;
-    r3 = [DY778RECoordinator shared];
-    r4 = [(id)r3 records];
-    r5 = [(id)r4 indexesOfObjectsPassingTest:&local_0x28];
-    r6 = [(id)r5 enumerateIndexesUsingBlock:&local_0x0];
-    r7 = [(id)r3 records];
-    r8 = [(id)r7 removeObjectsAtIndexes:r5];
-    r9 = NSUserDefaults.standardUserDefaults;
-    r10 = [(id)r3 records];
-    r11 = [(id)r9 setObject:r10 forKey:@"redEnvelope.records"];
-    r12 = [(id)*(arg0 + 0x28) reload];
+    r3 = DYMsg(objc_getClass("DY778RECoordinator"), @selector(shared));
+    r4 = DYMsg(r3, @selector(records));
+    r5 = DYMsg(r4, @selector(indexesOfObjectsPassingTest:), &local_0x28);
+    r6 = DYMsg(r5, @selector(enumerateIndexesUsingBlock:), &local_0x0);
+    r7 = DYMsg(r3, @selector(records));
+    r8 = DYMsg(r7, @selector(removeObjectsAtIndexes:), r5);
+    r9 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r10 = DYMsg(r3, @selector(records));
+    r11 = DYMsg(r9, @selector(setObject:forKey:), r10, @"redEnvelope.records");
+    r12 = DYMsg(*(arg0 + 0x28), @selector(reload));
     goto label_0x334ad8;
-    r13 = [(id)*(*(arg0 + 0x28) + 0x28) reload];
+    r13 = DYMsg(*(*(arg0 + 0x28) + 0x28), @selector(reload));
 
 label_0x334ad8: ;
     return *(*(arg0 + 0x28) + 0x28);
@@ -51,31 +51,31 @@ label_0x334ad0: ;
 // [0x334af4..0x334b30]
 DYVal hook_or_fn_0x334af4(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2;
-    r1 = [(id)arg1 objectForKeyedSubscript:@"account"];
-    r2 = [(id)r1 isEqual:arg0[0x20]];
+    r1 = DYMsg(arg1, @selector(objectForKeyedSubscript:), @"account");
+    r2 = DYMsg(r1, @selector(isEqual:), arg0[0x20]);
     return r2;
 }
 
 // [0x334b30..0x334c1c] // Refs: NSString
 DYVal hook_or_fn_0x334b30(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4, r5, r6, r7, r8;
-    r1 = [arg0[0x20] records];
-    r2 = [(id)r1 objectAtIndexedSubscript:arg1];
-    r3 = [arg0[0x20] recordObservations];
-    r4 = [(id)r2 objectForKeyedSubscript:@"account"];
-    r5 = [(id)r2 objectForKeyedSubscript:@"room"];
-    r6 = [(id)r2 objectForKeyedSubscript:@"box"];
-    r7 = [NSString stringWithFormat:@"%@/%@/%@"];
-    r8 = [(id)r3 setObject:r2 forKeyedSubscript:r7];
+    r1 = DYMsg(arg0[0x20], @selector(records));
+    r2 = DYMsg(r1, @selector(objectAtIndexedSubscript:), arg1);
+    r3 = DYMsg(arg0[0x20], @selector(recordObservations));
+    r4 = DYMsg(r2, @selector(objectForKeyedSubscript:), @"account");
+    r5 = DYMsg(r2, @selector(objectForKeyedSubscript:), @"room");
+    r6 = DYMsg(r2, @selector(objectForKeyedSubscript:), @"box");
+    r7 = DYMsg(objc_getClass("NSString"), @selector(stringWithFormat:), @"%@/%@/%@");
+    r8 = DYMsg(r3, @selector(setObject:forKeyedSubscript:), r2, r7);
     return r2;
 }
 
 // [0x334c1c..0x334c7c] // GlobalBlock struct @ 0x7479f8
 DYVal __global_block_invoke_0x334c1c(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3;
-    r1 = [(id)arg2 objectForKeyedSubscript:@"updated"];
-    r2 = [(id)arg1 objectForKeyedSubscript:@"updated"];
-    r3 = [(id)r1 compare:r2];
+    r1 = DYMsg(arg2, @selector(objectForKeyedSubscript:), @"updated");
+    r2 = DYMsg(arg1, @selector(objectForKeyedSubscript:), @"updated");
+    r3 = DYMsg(r1, @selector(compare:), r2);
     return r3;
 }
 
@@ -86,18 +86,18 @@ DYVal __global_block_invoke_0x334c7c(DYVal arg0, DYVal arg1, DYVal arg2, DYVal a
     DYVal r33, r34, r35, r36, r37, r38, r39, r40, r41, r42, r43, r44, r45, r46, r47, r48;
     DYVal r49, r50, r51, r52, r53, r54, r55, r56, r57, r58, r59, r60, r61, r62, r63;
     DYVal v10, w8;
-    r1 = [NSThread isMainThread];
+    r1 = DYMsg(objc_getClass("NSThread"), @selector(isMainThread));
     if (!r1) goto label_0x334e70;
-    r2 = DY_SDK_CALL(object_getClass, DY_SDK_CALL(NSClassFromString, @"BDXPopupViewController"), arg1, arg2, arg3);
+    r2 = DYCallSDK(object_getClass, DYCallSDK(NSClassFromString, @"BDXPopupViewController"), arg1, arg2, arg3);
     r3 = hook_or_fn_0x33c3c0(r2, @"openWithConfiguration:context:completion:", "@", "@@@");
     r4 = hook_or_fn_0x33c3c0(r2, @"createWithConfiguration:context:url:completion:", "@", "@@@@");
     r5 = hook_or_fn_0x33c3c0(r2, @"showContainerWithContext:config:vc:completion:", "v", "@@@@");
-    r6 = hook_or_fn_0x33c3c0(DY_SDK_CALL(NSClassFromString, @"BDXPopupViewController"), @"showContainerVc", "v", "");
-    r7 = hook_or_fn_0x33c3c0(DY_SDK_CALL(NSClassFromString, @"BDXPopupViewController"), @"dismissWithAnimated:completion:", "v", "B@");
-    r8 = hook_or_fn_0x33c3c0(DY_SDK_CALL(NSClassFromString, @"AnnieLiveBizRouter"), @"makeTransitionForSchema:controller:fromVC:context:completion:error:", "v", "@@@@@^");
-    r9 = hook_or_fn_0x33c3c0(DY_SDK_CALL(NSClassFromString, @"IESLiveAioLinkRouterImpl"), @"openHybridDialog:", "@", "@");
-    r10 = hook_or_fn_0x33c3c0(DY_SDK_CALL(NSClassFromString, @"IESLiveSchemeRedirectManager"), @"resolveRedirectSchemeWith:completion:", "v", "@@");
-    r11 = hook_or_fn_0x33c3c0(DY_SDK_CALL(NSClassFromString, @"IESLiveLuckyBoxServiceManager"), @"openGrabLuckyBoxView", "v", "");
+    r6 = hook_or_fn_0x33c3c0(DYCallSDK(NSClassFromString, @"BDXPopupViewController"), @"showContainerVc", "v", "");
+    r7 = hook_or_fn_0x33c3c0(DYCallSDK(NSClassFromString, @"BDXPopupViewController"), @"dismissWithAnimated:completion:", "v", "B@");
+    r8 = hook_or_fn_0x33c3c0(DYCallSDK(NSClassFromString, @"AnnieLiveBizRouter"), @"makeTransitionForSchema:controller:fromVC:context:completion:error:", "v", "@@@@@^");
+    r9 = hook_or_fn_0x33c3c0(DYCallSDK(NSClassFromString, @"IESLiveAioLinkRouterImpl"), @"openHybridDialog:", "@", "@");
+    r10 = hook_or_fn_0x33c3c0(DYCallSDK(NSClassFromString, @"IESLiveSchemeRedirectManager"), @"resolveRedirectSchemeWith:completion:", "v", "@@");
+    r11 = hook_or_fn_0x33c3c0(DYCallSDK(NSClassFromString, @"IESLiveLuckyBoxServiceManager"), @"openGrabLuckyBoxView", "v", "");
     if (!g_data_0x88ed00) goto label_0x334e48;
     if (!g_data_0x88ed08) goto label_0x334e48;
     if (!g_data_0x88ed10) goto label_0x334e48;
@@ -110,10 +110,10 @@ label_0x334e48: ;
 
 label_0x334e70: ;
     if (g_data_0x88ebd0) goto label_0x334ed0;
-    r12 = DY_SDK_CALL(NSSelectorFromString, @"dispatchTouchEvent:");
-    r13 = hook_or_fn_0x32e4fc(DY_SDK_CALL(NSClassFromString, @"LynxEventEmitter"), r12, "Bc", "@");
+    r12 = DYCallSDK(NSSelectorFromString, @"dispatchTouchEvent:");
+    r13 = hook_or_fn_0x32e4fc(DYCallSDK(NSClassFromString, @"LynxEventEmitter"), r12, "Bc", "@");
     if (!r13) goto label_0x334ec0;
-    r14 = hook_or_fn_0x190c48(DY_SDK_CALL(NSClassFromString, @"LynxEventEmitter"), r12, &hook_or_fn_0x3353dc, 0x88ebd0);
+    r14 = hook_or_fn_0x190c48(DYCallSDK(NSClassFromString, @"LynxEventEmitter"), r12, &hook_or_fn_0x3353dc, 0x88ebd0);
     goto label_0x334ec4;
 
 label_0x334ec0: ;
@@ -142,10 +142,10 @@ label_0x334ee0: ;
     r30 = hook_or_fn_0x33557c(@"HTSRedEnvelopeStore", @"fetchAllRedEnvelopesInRoom", "", &hook_or_fn_0x335cac);
     r31 = hook_or_fn_0x33557c(@"HTSRedEnvelopeStore", @"setResultArray:", "@", &hook_or_fn_0x335d40);
     if (g_data_0x88ec60) goto label_0x335118;
-    r32 = DY_SDK_CALL(NSSelectorFromString, @"getLynxRedenvelopViwParms:isShowResult:", @"setResultArray:", "@", &hook_or_fn_0x335d40);
-    r33 = hook_or_fn_0x32e4fc(DY_SDK_CALL(NSClassFromString, @"IESLiveRedEnvelopeFragment"), r32, "@", "@B");
+    r32 = DYCallSDK(NSSelectorFromString, @"getLynxRedenvelopViwParms:isShowResult:", @"setResultArray:", "@", &hook_or_fn_0x335d40);
+    r33 = hook_or_fn_0x32e4fc(DYCallSDK(NSClassFromString, @"IESLiveRedEnvelopeFragment"), r32, "@", "@B");
     if (!r33) goto label_0x335108;
-    r34 = hook_or_fn_0x190c48(DY_SDK_CALL(NSClassFromString, @"IESLiveRedEnvelopeFragment"), r32, &hook_or_fn_0x335d8c, 0x88ec60);
+    r34 = hook_or_fn_0x190c48(DYCallSDK(NSClassFromString, @"IESLiveRedEnvelopeFragment"), r32, &hook_or_fn_0x335d8c, 0x88ec60);
     goto label_0x33510c;
 
 label_0x335108: ;
@@ -155,10 +155,10 @@ label_0x33510c: ;
 
 label_0x335118: ;
     if (g_data_0x88ec68) goto label_0x335174;
-    r36 = DY_SDK_CALL(NSSelectorFromString, @"fetchAllRedEnvelopesWithRoomId:");
-    r37 = hook_or_fn_0x32e4fc(DY_SDK_CALL(NSClassFromString, @"IESLiveRevenuePlayRedEnvelopeAPIImpl"), r36, "@", "@");
+    r36 = DYCallSDK(NSSelectorFromString, @"fetchAllRedEnvelopesWithRoomId:");
+    r37 = hook_or_fn_0x32e4fc(DYCallSDK(NSClassFromString, @"IESLiveRevenuePlayRedEnvelopeAPIImpl"), r36, "@", "@");
     if (!r37) goto label_0x335164;
-    r38 = hook_or_fn_0x190c48(DY_SDK_CALL(NSClassFromString, @"IESLiveRevenuePlayRedEnvelopeAPIImpl"), r36, &hook_or_fn_0x335e9c, 0x88ec68);
+    r38 = hook_or_fn_0x190c48(DYCallSDK(NSClassFromString, @"IESLiveRevenuePlayRedEnvelopeAPIImpl"), r36, &hook_or_fn_0x335e9c, 0x88ec68);
     goto label_0x335168;
 
 label_0x335164: ;
@@ -183,25 +183,25 @@ label_0x335174: ;
     r53 = hook_or_fn_0x33557c(@"IESLiveRedEnvelopeFragment", @"showRedEnvelopeView", "", &hook_or_fn_0x3365b0);
     r54 = hook_or_fn_0x33557c(@"IESLiveRedEnvelopeFragment", @"showLynxRedEnvelopeView:", "@", &hook_or_fn_0x336640);
     if (g_data_0x88ecd8) goto label_0x335384;
-    r55 = DY_SDK_CALL(NSSelectorFromString, @"openHybridWithScheme:eventParams:customGlobalProps:playCompleteWithStats:", @"showLynxRedEnvelopeView:", "@", &hook_or_fn_0x336640);
-    r56 = hook_or_fn_0x32e4fc(DY_SDK_CALL(NSClassFromString, @"IESLiveInternalRouterImpl"), r55, "@", "@@@@");
+    r55 = DYCallSDK(NSSelectorFromString, @"openHybridWithScheme:eventParams:customGlobalProps:playCompleteWithStats:", @"showLynxRedEnvelopeView:", "@", &hook_or_fn_0x336640);
+    r56 = hook_or_fn_0x32e4fc(DYCallSDK(NSClassFromString, @"IESLiveInternalRouterImpl"), r55, "@", "@@@@");
     if (!r56) goto label_0x335374;
-    r57 = hook_or_fn_0x190c48(DY_SDK_CALL(NSClassFromString, @"IESLiveInternalRouterImpl"), r55, &hook_or_fn_0x336734, 0x88ecd8);
+    r57 = hook_or_fn_0x190c48(DYCallSDK(NSClassFromString, @"IESLiveInternalRouterImpl"), r55, &hook_or_fn_0x336734, 0x88ecd8);
     goto label_0x335378;
 
 label_0x335374: ;
 
 label_0x335378: ;
     r58 = hook_or_fn_0x19213c(@"红包 / 官方面板容器");
-    r59 = [DY778RECoordinator shared];
-    r60 = [(id)r59 host];
+    r59 = DYMsg(objc_getClass("DY778RECoordinator"), @selector(shared));
+    r60 = DYMsg(r59, @selector(host));
     if (r60) goto label_0x3353b4;
-    r61 = [(id)r59 discoverHost];
-    r62 = [(id)r59 refresh];
+    r61 = DYMsg(r59, @selector(discoverHost));
+    r62 = DYMsg(r59, @selector(refresh));
     return r59;
 
 label_0x3353c4: ;
-    r63 = DY_SDK_CALL(dispatch_once, 0x88ebd8, __global_block_0x336a90);
+    r63 = DYCallSDK(dispatch_once, 0x88ebd8, __global_block_0x336a90);
     goto label_0x334ee0;
 
 label_0x335384: ;
@@ -212,13 +212,13 @@ label_0x3353b4: ;
 // [0x3353dc..0x33546c] // Refs: DY778RECoordinator, NSThread
 DYVal hook_or_fn_0x3353dc(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4, r5, r6, r7, r8;
-    r1 = [NSThread isMainThread];
+    r1 = DYMsg(objc_getClass("NSThread"), @selector(isMainThread));
     if (!r1) goto label_0x335428;
-    r2 = [DY778RECoordinator shared];
+    r2 = DYMsg(objc_getClass("DY778RECoordinator"), @selector(shared));
     if (!r2) goto label_0x33542c;
     r3 = hook_or_fn_0x190cc4(@"redEnvelope.enabled", arg1, arg2, arg3);
     if (!r3) goto label_0x33542c;
-    r4 = [(id)r2 officialTouch:arg2];
+    r4 = DYMsg(r2, @selector(officialTouch:), arg2);
     goto label_0x33542c;
 
 label_0x335428: ;
@@ -227,8 +227,8 @@ label_0x33542c: ;
     r5 = (g_data_0x88ebd0)(arg0, arg1, arg2);
     return r5;
     if (arg1 != 1) goto label_0x335468;
-    r6 = DY_SDK_CALL(objc_begin_catch, r5, arg1, arg2);
-    r7 = DY_SDK_CALL(objc_end_catch, r6, arg1, arg2);
+    r6 = DYCallSDK(objc_begin_catch, r5, arg1, arg2);
+    r7 = DYCallSDK(objc_end_catch, r6, arg1, arg2);
     goto label_0x33542c;
 
 label_0x335468: ;
@@ -241,36 +241,36 @@ DYVal hook_or_fn_0x33546c(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4, r5, r6, r7, r8, r9, r10, r11, r12, r13;
     DYVal local_0x0;
     DYVal v0;
-    r1 = [DY778RECoordinator shared];
-    r2 = [(id)r1 modernSource];
+    r1 = DYMsg(objc_getClass("DY778RECoordinator"), @selector(shared));
+    r2 = DYMsg(r1, @selector(modernSource));
     if (!(r2 & 1)) goto label_0x3354b4;
-    r3 = [(id)r1 manager];
+    r3 = DYMsg(r1, @selector(manager));
     goto label_0x3354c4;
 
 label_0x3354b4: ;
-    r4 = [(id)r1 fragment];
+    r4 = DYMsg(r1, @selector(fragment));
 
 label_0x3354c4: ;
-    r5 = [NSThread isMainThread];
+    r5 = DYMsg(objc_getClass("NSThread"), @selector(isMainThread));
     if (!r5) goto label_0x335524;
-    r6 = [(id)r1 callingOpen];
+    r6 = DYMsg(r1, @selector(callingOpen));
     if ((r6 & 1)) goto label_0x335524;
     r7 = hook_or_fn_0x336af8(v0, @"smallRedEnvelopeView");
     if (r7 == arg0) goto label_0x335500;
     goto label_0x335524;
 
 label_0x335500: ;
-    r8 = [(id)r1 nativeEntranceAttached];
+    r8 = DYMsg(r1, @selector(nativeEntranceAttached));
     if (!(r8 & 1)) goto label_0x335524;
-    r9 = [(id)r1 modernSource];
+    r9 = DYMsg(r1, @selector(modernSource));
     if (!r9) goto label_0x335548;
-    r10 = [(id)r1 modernOpenedManually:v0];
+    r10 = DYMsg(r1, @selector(modernOpenedManually:), v0);
     goto label_0x335550;
 
 label_0x335524: ;
     r11 = (g_data_0x88ebe0)(arg0, arg1);
     return arg0;
-    r12 = [(id)r1 manualOpen:v0];
+    r12 = DYMsg(r1, @selector(manualOpen:), v0);
     r13 = hook_or_fn_0x33c168(&local_0x0, arg1, v0);
     goto label_0x335534;
 
@@ -284,15 +284,15 @@ label_0x335550: ;
 DYVal hook_or_fn_0x33557c(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4, r5;
     DYVal v4;
-    if ((*v4)) goto label_0x335604;
-    r1 = DY_SDK_CALL(NSSelectorFromString, arg1, arg1, arg2, arg3);
-    r2 = hook_or_fn_0x32e4fc(DY_SDK_CALL(NSClassFromString, arg0), r1, "v", arg2);
+    if ((*DYVal(v4))) goto label_0x335604;
+    r1 = DYCallSDK(NSSelectorFromString, arg1, arg1, arg2, arg3);
+    r2 = hook_or_fn_0x32e4fc(DYCallSDK(NSClassFromString, arg0), r1, "v", arg2);
     if (!r2) goto label_0x3355dc;
-    r3 = hook_or_fn_0x190c48(DY_SDK_CALL(NSClassFromString, arg0), r1, arg3, v4);
+    r3 = hook_or_fn_0x190c48(DYCallSDK(NSClassFromString, arg0), r1, arg3, v4);
     goto label_0x3355e0;
 
 label_0x3355dc: ;
-    r4 = [NSString stringWithFormat:@"红包 / %@.%@"];
+    r4 = DYMsg(objc_getClass("NSString"), @selector(stringWithFormat:), @"红包 / %@.%@");
     r5 = hook_or_fn_0x19213c(r4, 0, @"红包 / %@.%@");
     return arg0;
 
@@ -305,8 +305,8 @@ label_0x335604: ;
 DYVal hook_or_fn_0x335614(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3;
     r1 = (g_data_0x88ebe8)(arg0, arg1, arg2, arg3);
-    r2 = [DY778RECoordinator shared];
-    r3 = [(id)r2 nativeBoxChanged:arg0];
+    r2 = DYMsg(objc_getClass("DY778RECoordinator"), @selector(shared));
+    r3 = DYMsg(r2, @selector(nativeBoxChanged:), arg0);
     return r2;
 }
 
@@ -314,8 +314,8 @@ DYVal hook_or_fn_0x335614(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
 DYVal hook_or_fn_0x335678(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3;
     r1 = (g_data_0x88ebf0)(arg0, arg1, arg2, arg3);
-    r2 = [DY778RECoordinator shared];
-    r3 = [(id)r2 nativeBoxChanged:arg0];
+    r2 = DYMsg(objc_getClass("DY778RECoordinator"), @selector(shared));
+    r3 = DYMsg(r2, @selector(nativeBoxChanged:), arg0);
     return r2;
 }
 
@@ -323,11 +323,11 @@ DYVal hook_or_fn_0x335678(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
 DYVal hook_or_fn_0x3356c8(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4;
     r1 = (g_data_0x88ebf8)(arg0, arg1, arg2, arg3);
-    if (!DY_SDK_CALL(NSClassFromString, @"HTSLiveLuckyBoxMessage")) goto label_0x335724;
-    r2 = DY_SDK_CALL(objc_opt_isKindOfClass, arg2, DY_SDK_CALL(NSClassFromString, @"HTSLiveLuckyBoxMessage"), arg2, arg3);
+    if (!DYCallSDK(NSClassFromString, @"HTSLiveLuckyBoxMessage")) goto label_0x335724;
+    r2 = DYCallSDK(objc_opt_isKindOfClass, arg2, DYCallSDK(NSClassFromString, @"HTSLiveLuckyBoxMessage"), arg2, arg3);
     if (!(r2 & 1)) goto label_0x335724;
-    r3 = [DY778RECoordinator shared];
-    r4 = [(id)r3 nativeBoxChanged:arg0];
+    r3 = DYMsg(objc_getClass("DY778RECoordinator"), @selector(shared));
+    r4 = DYMsg(r3, @selector(nativeBoxChanged:), arg0);
     return arg0;
 
 label_0x335724: ;
@@ -338,12 +338,12 @@ label_0x335724: ;
 DYVal hook_or_fn_0x335734(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4, r5, r6;
     DYVal local_0x0;
-    r1 = [DY778RECoordinator shared];
-    r2 = [(id)r1 callingOpen];
+    r1 = DYMsg(objc_getClass("DY778RECoordinator"), @selector(shared));
+    r2 = DYMsg(r1, @selector(callingOpen));
     if ((r2 & 1)) goto label_0x3357a4;
-    r3 = [NSThread isMainThread];
+    r3 = DYMsg(objc_getClass("NSThread"), @selector(isMainThread));
     if (!(r3 & 1)) goto label_0x3357a4;
-    r4 = [(id)r1 modernOpenedManually:arg0];
+    r4 = DYMsg(r1, @selector(modernOpenedManually:), arg0);
     r5 = hook_or_fn_0x33c168(&local_0x0, arg1, arg0, arg3);
     goto label_0x3357b4;
 
@@ -363,8 +363,8 @@ DYVal hook_or_fn_0x3357c4(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     if (!r1) goto label_0x335838;
     r2 = hook_or_fn_0x336af8(arg0, @"smallRedEnvelopeView", arg2, arg3);
     if (r2) goto label_0x335838;
-    r3 = [DY778RECoordinator shared];
-    r4 = [(id)r3 entranceRemoved:arg0];
+    r3 = DYMsg(objc_getClass("DY778RECoordinator"), @selector(shared));
+    r4 = DYMsg(r3, @selector(entranceRemoved:), arg0);
 
 label_0x335838: ;
     return arg0;
@@ -374,8 +374,8 @@ label_0x335838: ;
 DYVal hook_or_fn_0x335844(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3;
     r1 = (g_data_0x88ec10)(arg0, arg1, arg2, arg3);
-    r2 = [DY778RECoordinator shared];
-    r3 = [(id)r2 registerManager:arg0 reset:1];
+    r2 = DYMsg(objc_getClass("DY778RECoordinator"), @selector(shared));
+    r3 = DYMsg(r2, @selector(registerManager:reset:), arg0, 1);
     return r2;
 }
 
@@ -383,27 +383,27 @@ DYVal hook_or_fn_0x335844(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
 DYVal hook_or_fn_0x335898(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2;
     return (g_data_0x88ec18)(arg0, arg1, arg2, arg3);
-    r1 = [DY778RECoordinator shared];
-    r2 = [(id)r1 registerManager:arg0 reset:0];
+    r1 = DYMsg(objc_getClass("DY778RECoordinator"), @selector(shared));
+    r2 = DYMsg(r1, @selector(registerManager:reset:), arg0, 0);
     return r1;
 }
 
 // [0x3358e4..0x33596c] // Refs: DY778RECoordinator
 DYVal hook_or_fn_0x3358e4(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4, r5, r6, r7, r8;
-    r1 = [DY778RECoordinator shared];
-    r2 = [(id)r1 registerManager:arg0 reset:0];
+    r1 = DYMsg(objc_getClass("DY778RECoordinator"), @selector(shared));
+    r2 = DYMsg(r1, @selector(registerManager:reset:), arg0, 0);
     return (g_data_0x88b720)(0x88b720, arg1, arg0, 0);
     g_data_0x88b720 = arg0;
     r3 = (g_data_0x88ec20)(arg0, arg1, arg0, 0);
     g_data_0x88b720 = g_data_0x88b720;
     return arg0;
-    r4 = DY_SDK_CALL(objc_begin_catch, arg0, arg1, arg0, 0);
+    r4 = DYCallSDK(objc_begin_catch, arg0, arg1, arg0, 0);
     g_data_0x88b720 = g_data_0x88b720;
-    r5 = DY_SDK_CALL(objc_exception_rethrow, r4, arg1, arg0, 0);
-    r6 = DY_SDK_CALL(objc_end_catch, r5, arg1, arg0, 0);
+    r5 = DYCallSDK(objc_exception_rethrow, r4, arg1, arg0, 0);
+    r6 = DYCallSDK(objc_end_catch, r5, arg1, arg0, 0);
     r7 = __Unwind_Resume(r5, arg1, arg0, 0);
-    r8 = DY_SDK_CALL(objc_terminate, r7, arg1, arg0, 0);
+    r8 = DYCallSDK(objc_terminate, r7, arg1, arg0, 0);
     return (DYVal)DYVal();
 }
 
@@ -412,18 +412,18 @@ DYVal hook_or_fn_0x33596c(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4, r5, r6, r7, r8, r9, r10, r11;
     DYVal local_0x58, local_0x8;
     DYVal v0, v30;
-    r1 = [(id)arg2 copy];
+    r1 = DYMsg(arg2, @selector(copy));
     return (g_data_0x88b720)(0x88b720, arg1, arg2, v30);
     if (!g_data_0x88b720) goto label_0x335ab0;
     *&local_0x58 = /* weak */ g_data_0x88b720;
     r2 = hook_or_fn_0x336af8(g_data_0x88b720, @"roomModel", arg2, v30);
     r3 = hook_or_fn_0x2f7764(r2, @"roomModel", arg2, v30);
-    r4 = [(id)r3 copy];
-    r5 = DY_SDK_CALL(objc_getAssociatedObject, g_data_0x88b720, 0x88be90, arg2, v30);
-    r6 = [(id)r5 copy];
-    r7 = DY_SDK_CALL(objc_getAssociatedObject, g_data_0x88b720, 0x88be94, arg2, v30);
+    r4 = DYMsg(r3, @selector(copy));
+    r5 = DYCallSDK(objc_getAssociatedObject, g_data_0x88b720, 0x88be90, arg2, v30);
+    r6 = DYMsg(r5, @selector(copy));
+    r7 = DYCallSDK(objc_getAssociatedObject, g_data_0x88b720, 0x88be94, arg2, v30);
     r8 = hook_or_fn_0x2dad14(r4, 0x88be94, arg2, v30);
-    r9 = [&local_0x8 copy];
+    r9 = DYMsg(&local_0x8, @selector(copy));
     return (g_data_0x88ec28)(arg0, arg1, r9, v30);
     goto label_0x335ac0;
 
@@ -451,8 +451,8 @@ DYVal hook_or_fn_0x335b00(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4;
     DYVal local_0x8;
     return (g_data_0x88ec30)(arg0, arg1, arg2, arg3);
-    r1 = DY_SDK_CALL(objc_getAssociatedObject, arg0, 0x88be97, arg2, arg3);
-    r2 = [(id)r1 boolValue];
+    r1 = DYCallSDK(objc_getAssociatedObject, arg0, 0x88be97, arg2, arg3);
+    r2 = DYMsg(r1, @selector(boolValue));
     if (!(r2 & 1)) goto label_0x335b4c;
     goto label_0x335b84;
 
@@ -471,13 +471,13 @@ label_0x335b88: ;
 // [0x335b94..0x335c14] // Refs: DY778RECoordinator, NSObject
 DYVal hook_or_fn_0x335b94(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4, r5, r6;
-    r1 = [NSObject new];
-    r2 = DY_SDK_CALL(objc_setAssociatedObject, arg0, 0x88be8e, r1, 769);
-    r3 = DY_SDK_CALL(objc_setAssociatedObject, arg0, 0x88be91, 0, 1);
-    r4 = DY_SDK_CALL(objc_setAssociatedObject, arg0, 0x88be92, 0, 1);
+    r1 = DYMsg(objc_getClass("NSObject"), @selector(new));
+    r2 = DYCallSDK(objc_setAssociatedObject, arg0, 0x88be8e, r1, 769);
+    r3 = DYCallSDK(objc_setAssociatedObject, arg0, 0x88be91, 0, 1);
+    r4 = DYCallSDK(objc_setAssociatedObject, arg0, 0x88be92, 0, 1);
     return (g_data_0x88ec38)(arg0, arg1, 0, 1);
-    r5 = [DY778RECoordinator shared];
-    r6 = [(id)r5 registerStore:arg0];
+    r5 = DYMsg(objc_getClass("DY778RECoordinator"), @selector(shared));
+    r6 = DYMsg(r5, @selector(registerStore:), arg0);
     return r5;
 }
 
@@ -485,8 +485,8 @@ DYVal hook_or_fn_0x335b94(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
 DYVal hook_or_fn_0x335c14(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2;
     return (g_data_0x88ec40)(arg0, arg1, arg2, arg3);
-    r1 = [DY778RECoordinator shared];
-    r2 = [(id)r1 registerStore:arg0];
+    r1 = DYMsg(objc_getClass("DY778RECoordinator"), @selector(shared));
+    r2 = DYMsg(r1, @selector(registerStore:), arg0);
     return r1;
 }
 
@@ -494,28 +494,28 @@ DYVal hook_or_fn_0x335c14(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
 DYVal hook_or_fn_0x335c60(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2;
     return (g_data_0x88ec48)(arg0, arg1, arg2, arg3);
-    r1 = [DY778RECoordinator shared];
-    r2 = [(id)r1 registerStore:arg0];
+    r1 = DYMsg(objc_getClass("DY778RECoordinator"), @selector(shared));
+    r2 = DYMsg(r1, @selector(registerStore:), arg0);
     return r1;
 }
 
 // [0x335cac..0x335d40] // Refs: DY778RECoordinator
 DYVal hook_or_fn_0x335cac(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4, r5, r6, r7, r8, r9;
-    r1 = [DY778RECoordinator shared];
-    r2 = [(id)r1 registerStore:arg0];
-    r3 = DY_SDK_CALL(objc_setAssociatedObject, arg0, 0x88be92, kCFBooleanTrue, 1);
+    r1 = DYMsg(objc_getClass("DY778RECoordinator"), @selector(shared));
+    r2 = DYMsg(r1, @selector(registerStore:), arg0);
+    r3 = DYCallSDK(objc_setAssociatedObject, arg0, 0x88be92, kCFBooleanTrue, 1);
     return (g_data_0x88b738)(0x88b738, 0x88be92, kCFBooleanTrue, 1);
     g_data_0x88b738 = arg0;
     r4 = (g_data_0x88ec50)(arg0, arg1, kCFBooleanTrue, 1);
     g_data_0x88b738 = g_data_0x88b738;
     return arg0;
-    r5 = DY_SDK_CALL(objc_begin_catch, arg0, arg1, kCFBooleanTrue, 1);
+    r5 = DYCallSDK(objc_begin_catch, arg0, arg1, kCFBooleanTrue, 1);
     g_data_0x88b738 = g_data_0x88b738;
-    r6 = DY_SDK_CALL(objc_exception_rethrow, r5, arg1, kCFBooleanTrue, 1);
-    r7 = DY_SDK_CALL(objc_end_catch, r6, arg1, kCFBooleanTrue, 1);
+    r6 = DYCallSDK(objc_exception_rethrow, r5, arg1, kCFBooleanTrue, 1);
+    r7 = DYCallSDK(objc_end_catch, r6, arg1, kCFBooleanTrue, 1);
     r8 = __Unwind_Resume(r6, arg1, kCFBooleanTrue, 1);
-    r9 = DY_SDK_CALL(objc_terminate, r8, arg1, kCFBooleanTrue, 1);
+    r9 = DYCallSDK(objc_terminate, r8, arg1, kCFBooleanTrue, 1);
     return (DYVal)DYVal();
 }
 
@@ -523,8 +523,8 @@ DYVal hook_or_fn_0x335cac(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
 DYVal hook_or_fn_0x335d40(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2;
     return (g_data_0x88ec58)(arg0, arg1, arg2, arg3);
-    r1 = [DY778RECoordinator shared];
-    r2 = [(id)r1 registerStore:arg0];
+    r1 = DYMsg(objc_getClass("DY778RECoordinator"), @selector(shared));
+    r2 = DYMsg(r1, @selector(registerStore:), arg0);
     return r1;
 }
 
@@ -532,14 +532,14 @@ DYVal hook_or_fn_0x335d40(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
 DYVal hook_or_fn_0x335d8c(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4, r5, r6, r7, r8, r9;
     r1 = (g_data_0x88ec60)(arg0, arg1, arg2, arg3);
-    r2 = [DY778RECoordinator shared];
-    r3 = [(id)r2 registerFragment:arg0];
+    r2 = DYMsg(objc_getClass("DY778RECoordinator"), @selector(shared));
+    r3 = DYMsg(r2, @selector(registerFragment:), arg0);
     r4 = hook_or_fn_0x336af8(arg0, @"store", arg0, arg3);
-    r5 = [DY778RECoordinator shared];
+    r5 = DYMsg(objc_getClass("DY778RECoordinator"), @selector(shared));
     r6 = hook_or_fn_0x32fe00(arg0, @"store", arg0, arg3);
-    r7 = DY_SDK_CALL(objc_getAssociatedObject, arg0, 0x88be90, arg0, arg3);
-    r8 = DY_SDK_CALL(objc_getAssociatedObject, r4, 0x88be8e, arg0, arg3);
-    r9 = [(id)r5 receiveList:arg2 store:r4 room:r6 account:r7 session:r8];
+    r7 = DYCallSDK(objc_getAssociatedObject, arg0, 0x88be90, arg0, arg3);
+    r8 = DYCallSDK(objc_getAssociatedObject, r4, 0x88be8e, arg0, arg3);
+    r9 = DYMsg(r5, @selector(receiveList:store:room:account:session:), arg2, r4, r6, r7, r8);
     return r1;
 }
 
@@ -551,22 +551,22 @@ DYVal hook_or_fn_0x335e9c(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     r1 = (g_data_0x88ec68)(arg0, arg1, arg2, v30);
     return (g_data_0x88b738)(0x88b738, arg1, arg2, v30);
     if (!g_data_0x88b738) goto label_0x336024;
-    if (!DY_SDK_CALL(NSClassFromString, @"RACSignal")) goto label_0x336024;
-    r2 = DY_SDK_CALL(objc_opt_isKindOfClass, r1, DY_SDK_CALL(NSClassFromString, @"RACSignal"), arg2, v30);
+    if (!DYCallSDK(NSClassFromString, @"RACSignal")) goto label_0x336024;
+    r2 = DYCallSDK(objc_opt_isKindOfClass, r1, DYCallSDK(NSClassFromString, @"RACSignal"), arg2, v30);
     if (!(r2 & 1)) goto label_0x336024;
     r3 = hook_or_fn_0x32c4e4(r1, @"doNext:", "@", "@");
     if (!(r3 & 1)) goto label_0x336024;
     r4 = hook_or_fn_0x2f7764(arg2, @"doNext:", "@", "@");
     r5 = hook_or_fn_0x191df0(r4, @"doNext:", "@", "@");
-    r6 = [(id)r5 copy];
-    r7 = [(id)r4 length];
+    r6 = DYMsg(r5, @selector(copy));
+    r7 = DYMsg(r4, @selector(length));
     if (!r7) goto label_0x336048;
-    r8 = [(id)r6 length];
+    r8 = DYMsg(r6, @selector(length));
     if (!r8) goto label_0x336048;
     *&local_0x48 = /* weak */ g_data_0x88b738;
-    r9 = DY_SDK_CALL(objc_getAssociatedObject, g_data_0x88b738, 0x88be8e, "@", "@");
-    r10 = DY_SDK_CALL(NSSelectorFromString, @"doNext:", 0x88be8e, "@", "@");
-    r11 = objc_msgSend(r1, r10, &local_0x8);
+    r9 = DYCallSDK(objc_getAssociatedObject, g_data_0x88b738, 0x88be8e, "@", "@");
+    r10 = DYCallSDK(NSSelectorFromString, @"doNext:", 0x88be8e, "@", "@");
+    r11 = DYMsg(r1, r10, &local_0x8);
     goto label_0x336050;
     return r1;
     goto label_0x33602c;
@@ -574,8 +574,8 @@ DYVal hook_or_fn_0x335e9c(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
 
 label_0x336070: ;
     if (r10 != 1) goto label_0x336090;
-    r12 = DY_SDK_CALL(objc_begin_catch, (&local_0x8 + 0x38));
-    r13 = DY_SDK_CALL(objc_end_catch, r1);
+    r12 = DYCallSDK(objc_begin_catch, (&local_0x8 + 0x38));
+    r13 = DYCallSDK(objc_end_catch, r1);
     goto label_0x336018;
     r14 = __Unwind_Resume(r13);
 
@@ -609,8 +609,8 @@ DYVal hook_or_fn_0x3360f8(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
 // [0x336154..0x3361b8] // Refs: DY778RECoordinator
 DYVal hook_or_fn_0x336154(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2;
-    r1 = [DY778RECoordinator shared];
-    r2 = [(id)r1 leave:arg0];
+    r1 = DYMsg(objc_getClass("DY778RECoordinator"), @selector(shared));
+    r2 = DYMsg(r1, @selector(leave:), arg0);
     return (g_data_0x88ec80)(arg0, arg1, arg2, arg3);
     return arg0;
 }
@@ -646,8 +646,8 @@ DYVal hook_or_fn_0x336268(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
 DYVal hook_or_fn_0x3362c4(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2;
     return (g_data_0x88eca0)(arg0, arg1, arg2, arg3);
-    r1 = [DY778RECoordinator shared];
-    r2 = [(id)r1 registerFragment:arg0];
+    r1 = DYMsg(objc_getClass("DY778RECoordinator"), @selector(shared));
+    r2 = DYMsg(r1, @selector(registerFragment:), arg0);
     return r1;
 }
 
@@ -655,8 +655,8 @@ DYVal hook_or_fn_0x3362c4(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
 DYVal hook_or_fn_0x336324(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2;
     return (g_data_0x88eca8)(arg0, arg1, arg2, arg3);
-    r1 = [DY778RECoordinator shared];
-    r2 = [(id)r1 registerFragment:arg0];
+    r1 = DYMsg(objc_getClass("DY778RECoordinator"), @selector(shared));
+    r2 = DYMsg(r1, @selector(registerFragment:), arg0);
     return r1;
 }
 
@@ -665,13 +665,13 @@ DYVal hook_or_fn_0x336370(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4, r5, r6, r7;
     double d0 = 0.0;
     r1 = hook_or_fn_0x191df0(arg0, arg1, arg2, arg3);
-    r2 = DY_SDK_CALL(objc_setAssociatedObject, arg0, 0x88be90, ((r1 == 0) ? @"" : r1), 3);
-    r3 = DY_SDK_CALL(CACurrentMediaTime, r1, 0x88be90, ((r1 == 0) ? @"" : r1), 3);
-    r4 = [NSNumber numberWithDouble:d0];
-    r5 = DY_SDK_CALL(objc_setAssociatedObject, arg0, 0x88be96, r4, 1);
+    r2 = DYCallSDK(objc_setAssociatedObject, arg0, 0x88be90, ((r1 == 0) ? DYVal(@"" ) : DYVal(r1)), 3);
+    r3 = DYCallSDK(CACurrentMediaTime, r1, 0x88be90, ((r1 == 0) ? DYVal(@"" ) : DYVal(r1)), 3);
+    r4 = DYMsg(objc_getClass("NSNumber"), @selector(numberWithDouble:), d0);
+    r5 = DYCallSDK(objc_setAssociatedObject, arg0, 0x88be96, r4, 1);
     return (g_data_0x88ecb0)(arg0, arg1, r4, 1);
-    r6 = [DY778RECoordinator shared];
-    r7 = [(id)r6 registerFragment:arg0];
+    r6 = DYMsg(objc_getClass("DY778RECoordinator"), @selector(shared));
+    r7 = DYMsg(r6, @selector(registerFragment:), arg0);
     return r6;
 }
 
@@ -679,16 +679,16 @@ DYVal hook_or_fn_0x336370(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
 DYVal hook_or_fn_0x336408(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3;
     r1 = (g_data_0x88ecb8)(arg0, arg1, arg2, arg3);
-    r2 = [DY778RECoordinator shared];
-    r3 = [(id)r2 registerFragment:arg0];
+    r2 = DYMsg(objc_getClass("DY778RECoordinator"), @selector(shared));
+    r3 = DYMsg(r2, @selector(registerFragment:), arg0);
     return r2;
 }
 
 // [0x336458..0x3364ac] // Refs: DY778RECoordinator
 DYVal hook_or_fn_0x336458(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2;
-    r1 = [DY778RECoordinator shared];
-    r2 = [(id)r1 unregisterFragment:arg0];
+    r1 = DYMsg(objc_getClass("DY778RECoordinator"), @selector(shared));
+    r2 = DYMsg(r1, @selector(unregisterFragment:), arg0);
     return (g_data_0x88ecc0)(arg0, arg1, arg0, arg3);
     return arg0;
 }
@@ -697,8 +697,8 @@ DYVal hook_or_fn_0x336458(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
 DYVal hook_or_fn_0x3364ac(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2;
     return (g_data_0x88ecc8)(arg0, arg1, arg2, arg3);
-    r1 = [DY778RECoordinator shared];
-    r2 = [(id)r1 registerFragment:arg0];
+    r1 = DYMsg(objc_getClass("DY778RECoordinator"), @selector(shared));
+    r2 = DYMsg(r1, @selector(registerFragment:), arg0);
     return r1;
 }
 
@@ -706,13 +706,13 @@ DYVal hook_or_fn_0x3364ac(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
 DYVal hook_or_fn_0x3364f8(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4, r5, r6, r7;
     DYVal local_0x8;
-    r1 = [DY778RECoordinator shared];
-    r2 = [(id)r1 registerFragment:arg0];
-    r3 = [(id)r1 callingOpen];
+    r1 = DYMsg(objc_getClass("DY778RECoordinator"), @selector(shared));
+    r2 = DYMsg(r1, @selector(registerFragment:), arg0);
+    r3 = DYMsg(r1, @selector(callingOpen));
     if ((r3 & 1)) goto label_0x33658c;
-    r4 = [NSThread isMainThread];
+    r4 = DYMsg(objc_getClass("NSThread"), @selector(isMainThread));
     if (!(r4 & 1)) goto label_0x33658c;
-    r5 = [(id)r1 manualOpen:arg0];
+    r5 = DYMsg(r1, @selector(manualOpen:), arg0);
     r6 = hook_or_fn_0x33c168(&local_0x8, arg1, arg0, arg3);
     goto label_0x33659c;
 
@@ -728,12 +728,12 @@ label_0x33659c: ;
 DYVal hook_or_fn_0x3365b0(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4, r5, r6;
     DYVal local_0x0;
-    r1 = [DY778RECoordinator shared];
-    r2 = [(id)r1 callingOpen];
+    r1 = DYMsg(objc_getClass("DY778RECoordinator"), @selector(shared));
+    r2 = DYMsg(r1, @selector(callingOpen));
     if ((r2 & 1)) goto label_0x336620;
-    r3 = [NSThread isMainThread];
+    r3 = DYMsg(objc_getClass("NSThread"), @selector(isMainThread));
     if (!(r3 & 1)) goto label_0x336620;
-    r4 = [(id)r1 manualOpen:arg0];
+    r4 = DYMsg(r1, @selector(manualOpen:), arg0);
     r5 = hook_or_fn_0x33c168(&local_0x0, arg1, arg0, arg3);
     goto label_0x336630;
 
@@ -748,37 +748,37 @@ label_0x336630: ;
 // [0x336640..0x336734] // Refs: DY778RECoordinator, NSThread
 DYVal hook_or_fn_0x336640(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4, r5, r6, r7, r8, r9, r10, r11, r12;
-    r1 = [DY778RECoordinator shared];
-    r2 = [(id)r1 registerFragment:arg0];
-    r3 = [DY778RECoordinator shared];
-    r4 = [(id)r3 allowLynx:arg0];
+    r1 = DYMsg(objc_getClass("DY778RECoordinator"), @selector(shared));
+    r2 = DYMsg(r1, @selector(registerFragment:), arg0);
+    r3 = DYMsg(objc_getClass("DY778RECoordinator"), @selector(shared));
+    r4 = DYMsg(r3, @selector(allowLynx:), arg0);
     if (!r4) goto label_0x3366f4;
-    r5 = [NSThread isMainThread];
+    r5 = DYMsg(objc_getClass("NSThread"), @selector(isMainThread));
     if (!r5) goto label_0x3366c0;
-    *0x88ece0 = /* weak */ arg0;
+    (*DYVal(0x88ece0)) = /* weak */ arg0;
 
 label_0x3366c0: ;
     r6 = (g_data_0x88ebc8)(arg0, arg1, arg2);
 
 label_0x3366d4: ;
-    r7 = [NSThread isMainThread];
+    r7 = DYMsg(objc_getClass("NSThread"), @selector(isMainThread));
     if (!r7) goto label_0x3366ec;
-    *0x88ece0 = /* weak */ *0x88ece0;
+    (*DYVal(0x88ece0)) = /* weak */ (*DYVal(0x88ece0));
 
 label_0x3366ec: ;
     if (0) goto label_0x336704;
     return arg0;
 
 label_0x336704: ;
-    r8 = DY_SDK_CALL(objc_exception_rethrow);
+    r8 = DYCallSDK(objc_exception_rethrow);
     goto label_0x33671c;
     if (!(0 & 1)) goto label_0x336720;
 
 label_0x33671c: ;
-    r9 = DY_SDK_CALL(objc_end_catch);
+    r9 = DYCallSDK(objc_end_catch);
     r10 = __Unwind_Resume(r8);
-    r11 = DY_SDK_CALL(objc_terminate, r10);
-    r12 = DY_SDK_CALL(objc_begin_catch, r11);
+    r11 = DYCallSDK(objc_terminate, r10);
+    r12 = DYCallSDK(objc_begin_catch, r11);
     goto label_0x3366d4;
 
 label_0x3366f4: ;
@@ -790,22 +790,22 @@ label_0x336720: ;
 DYVal hook_or_fn_0x336734(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4, r5, r6, r7, r8, r9;
     r1 = (g_data_0x88ecd8)(arg0, arg1, arg2, arg3);
-    r2 = [NSThread isMainThread];
+    r2 = DYMsg(objc_getClass("NSThread"), @selector(isMainThread));
     if (!r2) goto label_0x33680c;
-    if (!*0x88ece0) goto label_0x33680c;
+    if (!(*DYVal(0x88ece0))) goto label_0x33680c;
     if (!r1) goto label_0x33680c;
-    r3 = DY_SDK_CALL(objc_getAssociatedObject, *0x88ece0, 0x88be98, arg2, arg3);
-    r4 = [(id)r3 delivered];
+    r3 = DYCallSDK(objc_getAssociatedObject, (*DYVal(0x88ece0)), 0x88be98, arg2, arg3);
+    r4 = DYMsg(r3, @selector(delivered));
     if (!r4) goto label_0x336808;
-    r5 = [(id)r3 cancelled];
+    r5 = DYMsg(r3, @selector(cancelled));
     if ((r5 & 1)) goto label_0x336808;
-    r6 = [(id)r3 fragment];
-    if (r6 == *0x88ece0) goto label_0x3367d8;
+    r6 = DYMsg(r3, @selector(fragment));
+    if (r6 == (*DYVal(0x88ece0))) goto label_0x3367d8;
     goto label_0x336808;
-    r7 = [DY778RECoordinator shared];
-    r8 = [(id)r7 matches:r3];
+    r7 = DYMsg(objc_getClass("DY778RECoordinator"), @selector(shared));
+    r8 = DYMsg(r7, @selector(matches:), r3);
     if (!r8) goto label_0x336808;
-    r9 = [(id)r3 setContainer:r1];
+    r9 = DYMsg(r3, @selector(setContainer:), r1);
 
 label_0x33680c: ;
     return r1;
@@ -828,40 +828,40 @@ DYVal hook_or_fn_0x336828(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
 // [0x33683c..0x336870] // Refs: DY778RECoordinator
 DYVal hook_or_fn_0x33683c(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2;
-    r1 = [DY778RECoordinator shared];
-    r2 = [(id)r1 enter:arg0[0x20]];
+    r1 = DYMsg(objc_getClass("DY778RECoordinator"), @selector(shared));
+    r2 = DYMsg(r1, @selector(enter:), arg0[0x20]);
     return r1;
 }
 
 // [0x336870..0x3368a4] // Refs: DY778RECoordinator
 DYVal hook_or_fn_0x336870(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2;
-    r1 = [DY778RECoordinator shared];
-    r2 = [(id)r1 suspend:arg0[0x20]];
+    r1 = DYMsg(objc_getClass("DY778RECoordinator"), @selector(shared));
+    r2 = DYMsg(r1, @selector(suspend:), arg0[0x20]);
     return r1;
 }
 
 // [0x3368a4..0x3368d8] // Refs: DY778RECoordinator
 DYVal hook_or_fn_0x3368a4(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2;
-    r1 = [DY778RECoordinator shared];
-    r2 = [(id)r1 leave:arg0[0x20]];
+    r1 = DYMsg(objc_getClass("DY778RECoordinator"), @selector(shared));
+    r2 = DYMsg(r1, @selector(leave:), arg0[0x20]);
     return r1;
 }
 
 // [0x3368d8..0x33690c] // Refs: DY778RECoordinator
 DYVal hook_or_fn_0x3368d8(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2;
-    r1 = [DY778RECoordinator shared];
-    r2 = [(id)r1 enter:arg0[0x20]];
+    r1 = DYMsg(objc_getClass("DY778RECoordinator"), @selector(shared));
+    r2 = DYMsg(r1, @selector(enter:), arg0[0x20]);
     return r1;
 }
 
 // [0x33690c..0x336940] // Refs: DY778RECoordinator
 DYVal hook_or_fn_0x33690c(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2;
-    r1 = [DY778RECoordinator shared];
-    r2 = [(id)r1 enter:arg0[0x20]];
+    r1 = DYMsg(objc_getClass("DY778RECoordinator"), @selector(shared));
+    r2 = DYMsg(r1, @selector(enter:), arg0[0x20]);
     return r1;
 }
 
@@ -869,16 +869,16 @@ DYVal hook_or_fn_0x33690c(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
 DYVal hook_or_fn_0x336940(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2;
     DYVal v4, v5;
-    r1 = [DY778RECoordinator shared];
-    r2 = [(id)r1 receiveList:arg1 store:*(arg0 + 0x38) room:v4 account:v5 session:arg0[0x30]];
+    r1 = DYMsg(objc_getClass("DY778RECoordinator"), @selector(shared));
+    r2 = DYMsg(r1, @selector(receiveList:store:room:account:session:), arg1, *(arg0 + 0x38), v4, v5, arg0[0x30]);
     return r1;
 }
 
 // [0x3369a0..0x3369d4] // Refs: DY778RECoordinator
 DYVal hook_or_fn_0x3369a0(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2;
-    r1 = [DY778RECoordinator shared];
-    r2 = [(id)r1 enter:arg0[0x20]];
+    r1 = DYMsg(objc_getClass("DY778RECoordinator"), @selector(shared));
+    r2 = DYMsg(r1, @selector(enter:), arg0[0x20]);
     return r1;
 }
 
@@ -892,8 +892,8 @@ DYVal hook_or_fn_0x3369d4(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
 label_0x336a18: ;
     if (!arg1) goto label_0x336a60;
     if ((arg0[0x48] & 1)) goto label_0x336a60;
-    r2 = [DY778RECoordinator shared];
-    r3 = [(id)r2 receiveBackend:arg2 manager:*(arg0 + 0x40) room:v4 account:v5 session:arg0[0x30] now:v4];
+    r2 = DYMsg(objc_getClass("DY778RECoordinator"), @selector(shared));
+    r3 = DYMsg(r2, @selector(receiveBackend:manager:room:account:session:now:), arg2, *(arg0 + 0x40), v4, v5, arg0[0x30], v4);
     return arg2;
 
 label_0x336a60: ;
@@ -913,15 +913,15 @@ DYVal hook_or_fn_0x336a80(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
 // [0x336a90..0x336ac8] // GlobalBlock struct @ 0x747a38 | Refs: NSUserDefaults
 DYVal __global_block_invoke_0x336a90(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2;
-    r1 = NSUserDefaults.standardUserDefaults;
-    r2 = [(id)r1 registerDefaults:@{@"redEnvelope.autoClaim": 0x0001ef, @"redEnvelope.cardX": @(1.0), @"redEnvelope.cardY": @(0.45), @"redEnvelope.enabled": 0x0001ef, @"redEnvelope.showEntry": 0x0001f0}];
+    r1 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r2 = DYMsg(r1, @selector(registerDefaults:), @{@"redEnvelope.autoClaim": @(0x0001ef), @"redEnvelope.cardX": @(1.0), @"redEnvelope.cardY": @(0.45), @"redEnvelope.enabled": @(0x0001ef), @"redEnvelope.showEntry": @(0x0001f0)});
     return r1;
 }
 
 // [0x336ac8..0x336af8] // Refs: DY778RedEnvelopeHistoryController
 DYVal hook_or_fn_0x336ac8(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2;
-    r1 = [DY778RedEnvelopeHistoryController new];
+    r1 = DYMsg(objc_getClass("DY778RedEnvelopeHistoryController"), @selector(new));
     r2 = hook_or_fn_0x1912a8(arg0[0x20], r1, arg2, arg3);
     return r1;
 }
@@ -931,19 +931,19 @@ DYVal hook_or_fn_0x336af8(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4, r5, r6, r7;
     DYVal w1;
     if (!arg0) goto label_0x336b78;
-    r1 = [NSNull null];
+    r1 = DYMsg(objc_getClass("NSNull"), @selector(null));
     if (arg0 == r1) goto label_0x336b74;
-    r2 = [(id)arg1 length];
+    r2 = DYMsg(arg1, @selector(length));
     if (!r2) goto label_0x336b78;
-    r3 = [(id)arg0 valueForKey:arg1];
-    r4 = [NSNull null];
+    r3 = DYMsg(arg0, @selector(valueForKey:), arg1);
+    r4 = DYMsg(objc_getClass("NSNull"), @selector(null));
     goto label_0x336b7c;
 
 label_0x336b78: ;
     return 0;
     if (w1 != 1) goto label_0x336ba4;
-    r5 = DY_SDK_CALL(objc_begin_catch, 0);
-    r6 = DY_SDK_CALL(objc_end_catch, r5);
+    r5 = DYCallSDK(objc_begin_catch, 0);
+    r6 = DYCallSDK(objc_end_catch, r5);
     goto label_0x336b78;
 
 label_0x336ba4: ;
@@ -959,9 +959,9 @@ DYVal hook_or_fn_0x336ba8(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3;
     DYVal cond;
     r1 = hook_or_fn_0x336af8(arg0, arg1, arg2, arg3);
-    r2 = [NSNumber class];
-    r3 = DY_SDK_CALL(objc_opt_isKindOfClass, r1, r2, arg2, arg3);
-    return ((cond != 0) ? r1 : 0);
+    r2 = DYMsg(objc_getClass("NSNumber"), @selector(class));
+    r3 = DYCallSDK(objc_opt_isKindOfClass, r1, r2, arg2, arg3);
+    return ((cond != 0) ? DYVal(r1 ) : DYVal(0));
 }
 
 // [0x336be0..0x336c88]
@@ -973,7 +973,7 @@ DYVal hook_or_fn_0x336be0(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     r4 = hook_or_fn_0x336c88(r3, @"boxId", arg2, arg3);
     if (!r2) goto label_0x336c60;
     if (!r4) goto label_0x336c60;
-    r5 = [(id)r2 isEqualToString:r4];
+    r5 = DYMsg(r2, @selector(isEqualToString:), r4);
     if (!r5) goto label_0x336c70;
 
 label_0x336c60: ;
@@ -989,19 +989,19 @@ label_0x336c74: ;
 // [0x336c88..0x336d00] // Refs: NSNumber, NSString
 DYVal hook_or_fn_0x336c88(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4, r5, r6, r7;
-    r1 = [NSString class];
-    r2 = DY_SDK_CALL(objc_opt_isKindOfClass, arg0, r1, arg2, arg3);
+    r1 = DYMsg(objc_getClass("NSString"), @selector(class));
+    r2 = DYCallSDK(objc_opt_isKindOfClass, arg0, r1, arg2, arg3);
     if ((r2 & 1)) goto label_0x336cd4;
-    r3 = [NSNumber class];
-    r4 = DY_SDK_CALL(objc_opt_isKindOfClass, arg0, r3, arg2, arg3);
+    r3 = DYMsg(objc_getClass("NSNumber"), @selector(class));
+    r4 = DYCallSDK(objc_opt_isKindOfClass, arg0, r3, arg2, arg3);
     if (!(r4 & 1)) goto label_0x336cd0;
-    r5 = [(id)arg0 stringValue];
+    r5 = DYMsg(arg0, @selector(stringValue));
     goto label_0x336cd8;
 
 label_0x336cd0: ;
-    r6 = [0 UTF8String];
+    r6 = DYMsg(0, @selector(UTF8String));
     r7 = hook_or_fn_0x336d00(r6);
-    return ((r7 != 0) ? 0 : 0);
+    return ((r7 != 0) ? DYVal(0 ) : DYVal(0));
 
 label_0x336cd4: ;
 label_0x336cd8: ;
@@ -1012,7 +1012,7 @@ label_0x336cd8: ;
 DYVal hook_or_fn_0x336d00(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal v0, v10;
     if (!arg0) goto label_0x336d3c;
-    if (!(*arg0)) goto label_0x336d3c;
+    if (!(*DYVal(arg0))) goto label_0x336d3c;
 
 label_0x336d10: ;
     if (v10 == 0x60) goto label_0x336d3c;
@@ -1037,8 +1037,8 @@ DYVal hook_or_fn_0x336d54(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r17, r18;
     DYVal local_0x0, local_0x48;
     DYVal stack_chk_guard, v8, w1;
-    r1 = [NSArray class];
-    r2 = DY_SDK_CALL(objc_opt_isKindOfClass, arg0, r1, arg2, arg3);
+    r1 = DYMsg(objc_getClass("NSArray"), @selector(class));
+    r2 = DYCallSDK(objc_opt_isKindOfClass, arg0, r1, arg2, arg3);
     if (!(r2 & 1)) goto label_0x336d90;
     goto label_0x336dac;
 
@@ -1046,38 +1046,38 @@ label_0x336d90: ;
     r3 = hook_or_fn_0x336af8(arg0, @"dataArray");
 
 label_0x336dac: ;
-    r4 = [NSArray class];
-    r5 = DY_SDK_CALL(objc_opt_isKindOfClass, r3, r4);
+    r4 = DYMsg(objc_getClass("NSArray"), @selector(class));
+    r5 = DYCallSDK(objc_opt_isKindOfClass, r3, r4);
     if (!(r5 & 1)) goto label_0x336dcc;
-    r6 = [(id)r3 count];
-    if (r6 ls 0x100) goto label_0x336dd4;
+    r6 = DYMsg(r3, @selector(count));
+    if (r6 <= 0x100) goto label_0x336dd4;
 
 label_0x336dcc: ;
     goto label_0x336e78;
-    r7 = [NSMutableArray array];
-    r8 = [(id)r3 countByEnumeratingWithState:&local_0x0 objects:&local_0x48 count:16];
+    r7 = DYMsg(objc_getClass("NSMutableArray"), @selector(array));
+    r8 = DYMsg(r3, @selector(countByEnumeratingWithState:objects:count:), &local_0x0, &local_0x48, 16);
     if (!r8) goto label_0x336e40;
 
 label_0x336dfc: ;
-    if ((*v8) == @selector(iconOnlyMode)) goto label_0x336e0c;
-    r9 = DY_SDK_CALL(objc_enumerationMutation, r3);
-    r10 = hook_or_fn_0x336be0((*v8)[0]);
+    if ((*DYVal(v8)) == @selector(iconOnlyMode)) goto label_0x336e0c;
+    r9 = DYCallSDK(objc_enumerationMutation, r3);
+    r10 = hook_or_fn_0x336be0((*DYVal(v8))[0]);
     if (!r10) goto label_0x336e2c;
-    r11 = [(id)r7 addObject:(*v8)[0]];
+    r11 = DYMsg(r7, @selector(addObject:), (*DYVal(v8))[0]);
     if ((0 + 1) < r8) goto label_0x336e00;
-    r12 = [(id)r3 countByEnumeratingWithState:&local_0x0 objects:&local_0x48 count:16];
+    r12 = DYMsg(r3, @selector(countByEnumeratingWithState:objects:count:), &local_0x0, &local_0x48, 16);
     if (r12) goto label_0x336dfc;
-    r13 = [(id)r3 count];
+    r13 = DYMsg(r3, @selector(count));
     if (!r13) goto label_0x336e54;
-    r14 = [(id)r7 count];
+    r14 = DYMsg(r7, @selector(count));
     if (!r14) goto label_0x336e70;
 
 label_0x336e54: ;
-    r15 = [NSArray arrayWithArray:r7];
+    r15 = DYMsg(objc_getClass("NSArray"), @selector(arrayWithArray:), r7);
     goto label_0x336e74;
 
 label_0x336e70: ;
-    if ((*stack_chk_guard) != v8) goto label_0x336e94;
+    if (stack_chk_guard != v8) goto label_0x336e94;
     return 0;
 
 label_0x336e94: ;
@@ -1091,8 +1091,8 @@ label_0x336ea8: ;
 
 label_0x336eac: ;
     if (w1 != 1) goto label_0x336ea8;
-    r17 = DY_SDK_CALL(objc_begin_catch);
-    r18 = DY_SDK_CALL(objc_end_catch, r17);
+    r17 = DYCallSDK(objc_begin_catch);
+    r18 = DYCallSDK(objc_end_catch, r17);
     goto label_0x336e7c;
 
 label_0x336dd4: ;
@@ -1113,7 +1113,7 @@ label_0x336e7c: ;
 // [0x333940..0x333964]
 - (id)init {
     DYVal r1;
-    r1 = [super initWithStyle:2];
+    r1 = DYMsgSuper(self, class_getSuperclass(objc_getClass("DY778RedEnvelopeHistoryController")), @selector(initWithStyle:), 2);
     return r1;
 }
 
@@ -1121,27 +1121,27 @@ label_0x336e7c: ;
 - (void)viewDidLoad {
     DYVal r1, r2, r3, r4, r5, r6, r7, r8, r9, r10, r11, r12, r13, r14, r15, r16;
     DYVal r17, r18, r19, r20;
-    r1 = [super viewDidLoad];
-    r2 = [self setTitle:@"最近参与记录"];
+    r1 = DYMsgSuper(self, class_getSuperclass(objc_getClass("DY778RedEnvelopeHistoryController")), @selector(viewDidLoad));
+    r2 = DYMsg(self, @selector(setTitle:), @"最近参与记录");
     if (!self) goto label_0x3339a8;
-    r3 = [DAITheme applyAmberStyleToViewController:self];
-    r4 = [self tableView];
-    r5 = [(id)r4 setRowHeight:self];
-    r6 = [self tableView];
-    r7 = [(id)r6 setEstimatedRowHeight:self];
-    r8 = [DAITheme canvasBg];
-    r9 = [self tableView];
-    r10 = [(id)r9 setBackgroundColor:r8];
-    r11 = [self tableView];
-    r12 = [(id)r11 setShowsVerticalScrollIndicator:0];
-    r13 = [[UIBarButtonItem alloc] initWithTitle:@"清空" style:0 target:self action:@selector(clear)];
-    r14 = [self navigationItem];
-    r15 = [(id)r14 setRightBarButtonItem:r13];
-    r16 = [DAITheme monoAccentBg];
-    r17 = [self navigationItem];
-    r18 = [(id)r17 rightBarButtonItem];
-    r19 = [(id)r18 setTintColor:r16];
-    r20 = [self reload];
+    r3 = DYMsg(objc_getClass("DAITheme"), @selector(applyAmberStyleToViewController:), self);
+    r4 = DYMsg(self, @selector(tableView));
+    r5 = DYMsg(r4, @selector(setRowHeight:), self);
+    r6 = DYMsg(self, @selector(tableView));
+    r7 = DYMsg(r6, @selector(setEstimatedRowHeight:), self);
+    r8 = DYMsg(objc_getClass("DAITheme"), @selector(canvasBg));
+    r9 = DYMsg(self, @selector(tableView));
+    r10 = DYMsg(r9, @selector(setBackgroundColor:), r8);
+    r11 = DYMsg(self, @selector(tableView));
+    r12 = DYMsg(r11, @selector(setShowsVerticalScrollIndicator:), 0);
+    r13 = DYMsg(DYMsg(objc_getClass("UIBarButtonItem"), @selector(alloc)), @selector(initWithTitle:style:target:action:), @"清空", 0, self, @selector(clear));
+    r14 = DYMsg(self, @selector(navigationItem));
+    r15 = DYMsg(r14, @selector(setRightBarButtonItem:), r13);
+    r16 = DYMsg(objc_getClass("DAITheme"), @selector(monoAccentBg));
+    r17 = DYMsg(self, @selector(navigationItem));
+    r18 = DYMsg(r17, @selector(rightBarButtonItem));
+    r19 = DYMsg(r18, @selector(setTintColor:), r16);
+    r20 = DYMsg(self, @selector(reload));
     return;
 
 label_0x3339a8: ;
@@ -1151,10 +1151,10 @@ label_0x3339a8: ;
 // [0x333ab4..0x333aec]
 - (void)viewWillAppear:(BOOL)viewWillAppear {
     DYVal r1, r2, r3;
-    r1 = [super viewWillAppear:viewWillAppear];
+    r1 = DYMsgSuper(self, class_getSuperclass(objc_getClass("DY778RedEnvelopeHistoryController")), @selector(viewWillAppear:), viewWillAppear);
     if (!self) goto label_0x333ae0;
-    r2 = [DAITheme applyAmberStyleToViewController:self];
-    r3 = [self reload];
+    r2 = DYMsg(objc_getClass("DAITheme"), @selector(applyAmberStyleToViewController:), self);
+    r3 = DYMsg(self, @selector(reload));
     return;
 
 label_0x333ae0: ;
@@ -1170,48 +1170,48 @@ label_0x333ae0: ;
     DYVal stack_chk_guard, v30, v8;
     double d0 = 0.0, d1 = 0.0, d2 = 0.0, d3 = 0.0;
     r1 = hook_or_fn_0x191df0(self, v30);
-    r2 = [NSMutableArray new];
-    r3 = [DY778RECoordinator shared];
-    r4 = [(id)r3 records];
-    r5 = [NSDate date];
-    r6 = [(id)r5 timeIntervalSince1970];
+    r2 = DYMsg(objc_getClass("NSMutableArray"), @selector(new));
+    r3 = DYMsg(objc_getClass("DY778RECoordinator"), @selector(shared));
+    r4 = DYMsg(r3, @selector(records));
+    r5 = DYMsg(objc_getClass("NSDate"), @selector(date));
+    r6 = DYMsg(r5, @selector(timeIntervalSince1970));
     r7 = hook_or_fn_0x338f04(r4, v30);
-    r8 = [(id)r7 countByEnumeratingWithState:&local_0x10 objects:&local_0x50 count:16];
+    r8 = DYMsg(r7, @selector(countByEnumeratingWithState:objects:count:), &local_0x10, &local_0x50, 16);
     if (!r8) goto label_0x333be0;
 
 label_0x333b94: ;
-    if ((*v8) == @selector(iconOnlyMode)) goto label_0x333ba4;
-    r9 = DY_SDK_CALL(objc_enumerationMutation, r7);
-    r10 = [(*v8)[0] objectForKeyedSubscript:@"account"];
-    r11 = [(id)r10 isEqual:((r1 == 0) ? @"" : r1)];
+    if ((*DYVal(v8)) == @selector(iconOnlyMode)) goto label_0x333ba4;
+    r9 = DYCallSDK(objc_enumerationMutation, r7);
+    r10 = DYMsg((*DYVal(v8))[0], @selector(objectForKeyedSubscript:), @"account");
+    r11 = DYMsg(r10, @selector(isEqual:), ((r1 == 0) ? DYVal(@"" ) : DYVal(r1)));
     if (!r11) goto label_0x333bcc;
-    r12 = [(id)r2 addObject:(*v8)[0]];
+    r12 = DYMsg(r2, @selector(addObject:), (*DYVal(v8))[0]);
     if ((0 + 1) < r8) goto label_0x333b98;
-    r13 = [(id)r7 countByEnumeratingWithState:&local_0x10 objects:&local_0x50 count:16];
+    r13 = DYMsg(r7, @selector(countByEnumeratingWithState:objects:count:), &local_0x10, &local_0x50, 16);
     if (r13) goto label_0x333b94;
-    r14 = [(id)r2 sortUsingComparator:__global_block_0x334c1c];
-    r15 = [self setItems:r2];
-    r16 = [[UILabel alloc] initWithFrame:CGRectMake(d0, d1, d2, d3)];
-    r17 = [(id)r16 setNumberOfLines:0];
-    r18 = [(id)r16 setTextAlignment:1];
-    r19 = [UIColor secondaryLabelColor];
-    r20 = [(id)r16 setTextColor:r19];
-    r21 = [UIFont preferredFontForTextStyle:(*UIFontTextStyleBody)];
-    r22 = [(id)r16 setFont:r21];
-    r23 = [(id)r16 setAdjustsFontForContentSizeCategory:1];
-    r24 = [(id)r16 setText:@"还没有红包记录\n\n开启红包助手并进入直播间后，\n自动参与和官方结果会保存在这里。"];
-    r25 = [self items];
-    r26 = [(id)r25 count];
-    r27 = [self tableView];
-    r28 = [(id)r27 setBackgroundView:((r26 == 0) ? r16 : 0)];
-    r29 = [self items];
-    r30 = [(id)r29 count];
-    r31 = [self navigationItem];
-    r32 = [(id)r31 rightBarButtonItem];
-    r33 = [(id)r32 setEnabled:(r30 != 0)];
-    r34 = [self tableView];
-    r35 = [(id)r34 reloadData];
-    if ((*stack_chk_guard) != UIFontTextStyleBody) goto label_0x333d1c;
+    r14 = DYMsg(r2, @selector(sortUsingComparator:), __global_block_0x334c1c);
+    r15 = DYMsg(self, @selector(setItems:), r2);
+    r16 = DYMsg(DYMsg(objc_getClass("UILabel"), @selector(alloc)), @selector(initWithFrame:), CGRectMake(d0, d1, d2, d3));
+    r17 = DYMsg(r16, @selector(setNumberOfLines:), 0);
+    r18 = DYMsg(r16, @selector(setTextAlignment:), 1);
+    r19 = DYMsg(objc_getClass("UIColor"), @selector(secondaryLabelColor));
+    r20 = DYMsg(r16, @selector(setTextColor:), r19);
+    r21 = DYMsg(objc_getClass("UIFont"), @selector(preferredFontForTextStyle:), DYVal(UIFontTextStyleBody));
+    r22 = DYMsg(r16, @selector(setFont:), r21);
+    r23 = DYMsg(r16, @selector(setAdjustsFontForContentSizeCategory:), 1);
+    r24 = DYMsg(r16, @selector(setText:), @"还没有红包记录\n\n开启红包助手并进入直播间后，\n自动参与和官方结果会保存在这里。");
+    r25 = DYMsg(self, @selector(items));
+    r26 = DYMsg(r25, @selector(count));
+    r27 = DYMsg(self, @selector(tableView));
+    r28 = DYMsg(r27, @selector(setBackgroundView:), ((r26 == 0) ? DYVal(r16 ) : DYVal(0)));
+    r29 = DYMsg(self, @selector(items));
+    r30 = DYMsg(r29, @selector(count));
+    r31 = DYMsg(self, @selector(navigationItem));
+    r32 = DYMsg(r31, @selector(rightBarButtonItem));
+    r33 = DYMsg(r32, @selector(setEnabled:), (r30 != 0));
+    r34 = DYMsg(self, @selector(tableView));
+    r35 = DYMsg(r34, @selector(reloadData));
+    if (stack_chk_guard != UIFontTextStyleBody) goto label_0x333d1c;
     return;
 
 label_0x333d1c: ;
@@ -1226,54 +1226,54 @@ label_0x333be0: ;
 // [0x333d20..0x333d9c]
 - (id)dateText:(id)dateText {
     DYVal r1, r2, r3, r4, r5;
-    r1 = [NSDateFormatter new];
-    r2 = [(id)r1 setDateFormat:@"MM-dd HH:mm:ss"];
+    r1 = DYMsg(objc_getClass("NSDateFormatter"), @selector(new));
+    r2 = DYMsg(r1, @selector(setDateFormat:), @"MM-dd HH:mm:ss");
     r3 = dateText.doubleValue;
-    r4 = [NSDate dateWithTimeIntervalSince1970:@"MM-dd HH:mm:ss"];
-    r5 = [(id)r1 stringFromDate:r4];
+    r4 = DYMsg(objc_getClass("NSDate"), @selector(dateWithTimeIntervalSince1970:), @"MM-dd HH:mm:ss");
+    r5 = DYMsg(r1, @selector(stringFromDate:), r4);
     return r5;
 }
 
 // [0x333d9c..0x333eec]
 - (id)statusText:(id)statusText {
     DYVal r1, r2, r3, r4, r5, r6, r7, r8, r9, r10, r11, r12, r13, r14, r15;
-    r1 = [statusText objectForKeyedSubscript:@"statusText"];
-    r2 = [statusText objectForKeyedSubscript:@"status"];
-    r3 = [(id)r2 isEqual:@"submitted"];
+    r1 = DYMsg(statusText, @selector(objectForKeyedSubscript:), @"statusText");
+    r2 = DYMsg(statusText, @selector(objectForKeyedSubscript:), @"status");
+    r3 = DYMsg(r2, @selector(isEqual:), @"submitted");
     if (!r3) goto label_0x333e74;
-    r4 = [NSString class];
-    r5 = DY_SDK_CALL(objc_opt_isKindOfClass, r1, r4, @"submitted");
+    r4 = DYMsg(objc_getClass("NSString"), @selector(class));
+    r5 = DYCallSDK(objc_opt_isKindOfClass, r1, r4, @"submitted");
     if (!(r5 & 1)) goto label_0x333e20;
-    r6 = [(id)r1 length];
+    r6 = DYMsg(r1, @selector(length));
     if (!r6) goto label_0x333e20;
-    r7 = [(id)r1 containsString:@"未确认"];
+    r7 = DYMsg(r1, @selector(containsString:), @"未确认");
     if (!(r7 & 1)) goto label_0x333e2c;
 
 label_0x333e20: ;
     goto label_0x333ed8;
 
 label_0x333e2c: ;
-    r8 = [(id)r1 containsString:@"已发送参与"];
+    r8 = DYMsg(r1, @selector(containsString:), @"已发送参与");
     if ((r8 & 1)) goto label_0x333e4c;
-    r9 = [(id)r1 containsString:@"已触发红包"];
+    r9 = DYMsg(r1, @selector(containsString:), @"已触发红包");
     if (!(r9 & 1)) goto label_0x333e58;
 
 label_0x333e4c: ;
     goto label_0x333ed8;
 
 label_0x333e58: ;
-    r10 = [(id)r1 containsString:@"提交"];
+    r10 = DYMsg(r1, @selector(containsString:), @"提交");
     if (!(r10 & 1)) goto label_0x333e74;
     goto label_0x333ed8;
-    r11 = [(id)g_data_0x7b1050 class];
-    r12 = DY_SDK_CALL(objc_opt_isKindOfClass, r1, r11, @"提交");
+    r11 = DYMsg(g_data_0x7b1050, @selector(class));
+    r12 = DYCallSDK(objc_opt_isKindOfClass, r1, r11, @"提交");
     if (!(r12 & 1)) goto label_0x333e94;
-    r13 = [(id)r1 length];
+    r13 = DYMsg(r1, @selector(length));
     if (!r13) goto label_0x333e94;
     goto label_0x333ed8;
-    r14 = [statusText objectForKeyedSubscript:@"status"];
-    r15 = [@{@"condition": @"存在参与条件，未自动操作", @"ended": @"红包已结束", @"missed": @"本次未中奖", @"pageWaiting": @"页面显示等待开奖", @"result": @"已收到官方结果", @"skipped": @"本次未自动操作", @"submitted": @"已抢 · 等待开奖", @"waiting": @"等待倒计时或官方领取时间", @"won": @"已中奖"} objectForKeyedSubscript:r14];
-    return ((r15 == 0) ? @"状态待确认" : r15);
+    r14 = DYMsg(statusText, @selector(objectForKeyedSubscript:), @"status");
+    r15 = DYMsg(@{@"condition": @"存在参与条件，未自动操作", @"ended": @"红包已结束", @"missed": @"本次未中奖", @"pageWaiting": @"页面显示等待开奖", @"result": @"已收到官方结果", @"skipped": @"本次未自动操作", @"submitted": @"已抢 · 等待开奖", @"waiting": @"等待倒计时或官方领取时间", @"won": @"已中奖"}, @selector(objectForKeyedSubscript:), r14);
+    return ((r15 == 0) ? DYVal(@"状态待确认" ) : DYVal(r15));
 
 label_0x333e74: ;
 label_0x333e94: ;
@@ -1284,8 +1284,8 @@ label_0x333ed8: ;
 // [0x333eec..0x333f18]
 - (NSInteger)tableView:(id)tableView numberOfRowsInSection:(NSInteger)numberOfRowsInSection {
     DYVal r1, r2;
-    r1 = [self items];
-    r2 = [(id)r1 count];
+    r1 = DYMsg(self, @selector(items));
+    r2 = DYMsg(r1, @selector(count));
     return r2;
 }
 
@@ -1300,62 +1300,62 @@ label_0x333ed8: ;
     DYVal r17, r18, r19, r20, r21, r22, r23, r24, r25, r26, r27, r28, r29, r30, r31, r32;
     DYVal r33, r34, r35, r36, r37, r38, r39, r40, r41, r42, r43, r44, r45, r46, r47, r48;
     DYVal v30;
-    r1 = [self items];
-    r2 = [cellForRowAtIndexPath row];
-    r3 = [(id)r1 objectAtIndexedSubscript:r2];
-    r4 = [[UITableViewCell alloc] initWithStyle:3 reuseIdentifier:0];
-    r5 = [DAITheme cardBg];
-    r6 = [(id)r4 setBackgroundColor:r5];
-    r7 = [(id)r3 objectForKeyedSubscript:@"title"];
-    r8 = [(id)r4 textLabel];
-    r9 = [(id)r8 setText:((r7 == 0) ? @"红包" : r7)];
-    r10 = [(id)r4 textLabel];
-    r11 = [(id)r10 setNumberOfLines:0];
-    r12 = [UIFont preferredFontForTextStyle:(*UIFontTextStyleHeadline)];
-    r13 = [(id)r4 textLabel];
-    r14 = [(id)r13 setFont:r12];
-    r15 = [(id)r4 textLabel];
-    r16 = [(id)r15 setAdjustsFontForContentSizeCategory:1];
-    r17 = [(id)r3 objectForKeyedSubscript:@"roomTitle"];
-    r18 = [(id)r3 objectForKeyedSubscript:@"updated"];
-    r19 = [self dateText:r18];
-    r20 = [self statusText:r3];
-    r21 = [NSString stringWithFormat:@"%@ · %@\n%@"];
-    r22 = [(id)r4 detailTextLabel];
-    r23 = [(id)r22 setText:r21];
-    r24 = [(id)r4 detailTextLabel];
-    r25 = [(id)r24 setNumberOfLines:0];
-    r26 = [UIColor secondaryLabelColor];
-    r27 = [(id)r4 detailTextLabel];
-    r28 = [(id)r27 setTextColor:r26];
-    r29 = [UIFont preferredFontForTextStyle:(*UIFontTextStyleFootnote)];
-    r30 = [(id)r4 detailTextLabel];
-    r31 = [(id)r30 setFont:r29];
-    r32 = [(id)r4 detailTextLabel];
-    r33 = [(id)r32 setAdjustsFontForContentSizeCategory:1];
-    r34 = [(id)r3 objectForKeyedSubscript:@"succeed"];
-    r35 = [(id)r34 boolValue];
+    r1 = DYMsg(self, @selector(items));
+    r2 = DYMsg(cellForRowAtIndexPath, @selector(row));
+    r3 = DYMsg(r1, @selector(objectAtIndexedSubscript:), r2);
+    r4 = DYMsg(DYMsg(objc_getClass("UITableViewCell"), @selector(alloc)), @selector(initWithStyle:reuseIdentifier:), 3, 0);
+    r5 = DYMsg(objc_getClass("DAITheme"), @selector(cardBg));
+    r6 = DYMsg(r4, @selector(setBackgroundColor:), r5);
+    r7 = DYMsg(r3, @selector(objectForKeyedSubscript:), @"title");
+    r8 = DYMsg(r4, @selector(textLabel));
+    r9 = DYMsg(r8, @selector(setText:), ((r7 == 0) ? DYVal(@"红包" ) : DYVal(r7)));
+    r10 = DYMsg(r4, @selector(textLabel));
+    r11 = DYMsg(r10, @selector(setNumberOfLines:), 0);
+    r12 = DYMsg(objc_getClass("UIFont"), @selector(preferredFontForTextStyle:), DYVal(UIFontTextStyleHeadline));
+    r13 = DYMsg(r4, @selector(textLabel));
+    r14 = DYMsg(r13, @selector(setFont:), r12);
+    r15 = DYMsg(r4, @selector(textLabel));
+    r16 = DYMsg(r15, @selector(setAdjustsFontForContentSizeCategory:), 1);
+    r17 = DYMsg(r3, @selector(objectForKeyedSubscript:), @"roomTitle");
+    r18 = DYMsg(r3, @selector(objectForKeyedSubscript:), @"updated");
+    r19 = DYMsg(self, @selector(dateText:), r18);
+    r20 = DYMsg(self, @selector(statusText:), r3);
+    r21 = DYMsg(objc_getClass("NSString"), @selector(stringWithFormat:), @"%@ · %@\n%@");
+    r22 = DYMsg(r4, @selector(detailTextLabel));
+    r23 = DYMsg(r22, @selector(setText:), r21);
+    r24 = DYMsg(r4, @selector(detailTextLabel));
+    r25 = DYMsg(r24, @selector(setNumberOfLines:), 0);
+    r26 = DYMsg(objc_getClass("UIColor"), @selector(secondaryLabelColor));
+    r27 = DYMsg(r4, @selector(detailTextLabel));
+    r28 = DYMsg(r27, @selector(setTextColor:), r26);
+    r29 = DYMsg(objc_getClass("UIFont"), @selector(preferredFontForTextStyle:), DYVal(UIFontTextStyleFootnote));
+    r30 = DYMsg(r4, @selector(detailTextLabel));
+    r31 = DYMsg(r30, @selector(setFont:), r29);
+    r32 = DYMsg(r4, @selector(detailTextLabel));
+    r33 = DYMsg(r32, @selector(setAdjustsFontForContentSizeCategory:), 1);
+    r34 = DYMsg(r3, @selector(objectForKeyedSubscript:), @"succeed");
+    r35 = DYMsg(r34, @selector(boolValue));
     if (!r35) goto label_0x3341f0;
     r36 = hook_or_fn_0x19226c(@"checkmark.seal.fill", v30, @"succeed", 0);
-    r37 = [(id)r4 imageView];
-    r38 = [(id)r37 setImage:r36];
+    r37 = DYMsg(r4, @selector(imageView));
+    r38 = DYMsg(r37, @selector(setImage:), r36);
     goto label_0x33425c;
-    r39 = [(id)r3 objectForKeyedSubscript:@"status"];
-    r40 = [(id)r39 isEqual:@"won"];
-    r41 = hook_or_fn_0x19226c(((r17 != 0) ? @"checkmark.seal.fill" : @"dy778.redEnvelope"), v30, @"won", 0);
-    r42 = [(id)r4 imageView];
-    r43 = [(id)r42 setImage:r41];
+    r39 = DYMsg(r3, @selector(objectForKeyedSubscript:), @"status");
+    r40 = DYMsg(r39, @selector(isEqual:), @"won");
+    r41 = hook_or_fn_0x19226c(((r17 != 0) ? DYVal(@"checkmark.seal.fill" ) : DYVal(@"dy778.redEnvelope")), v30, @"won", 0);
+    r42 = DYMsg(r4, @selector(imageView));
+    r43 = DYMsg(r42, @selector(setImage:), r41);
     if (!(r40 & 1)) goto label_0x334270;
 
 label_0x33425c: ;
-    r44 = [UIColor systemGreenColor];
+    r44 = DYMsg(objc_getClass("UIColor"), @selector(systemGreenColor));
     goto label_0x334280;
 
 label_0x334270: ;
-    r45 = [DAITheme monoAccentBg];
-    r46 = [(id)r4 imageView];
-    r47 = [(id)r46 setTintColor:r45];
-    r48 = [(id)r4 setAccessoryType:1];
+    r45 = DYMsg(objc_getClass("DAITheme"), @selector(monoAccentBg));
+    r46 = DYMsg(r4, @selector(imageView));
+    r47 = DYMsg(r46, @selector(setTintColor:), r45);
+    r48 = DYMsg(r4, @selector(setAccessoryType:), 1);
     return r4;
 
 label_0x3341f0: ;
@@ -1371,97 +1371,97 @@ label_0x334280: ;
     DYVal r49, r50, r51, r52, r53, r54, r55, r56, r57, r58, r59, r60, r61, r62, r63, r64;
     DYVal r65, r66, r67, r68, r69, r70;
     DYVal stack_chk_guard, v2, v29;
-    r1 = [tableView deselectRowAtIndexPath:didSelectRowAtIndexPath animated:1];
-    r2 = [self items];
-    r3 = [didSelectRowAtIndexPath row];
-    r4 = [(id)r2 objectAtIndexedSubscript:r3];
-    r5 = [UIViewController new];
-    r6 = [(id)r5 setTitle:@"红包记录"];
+    r1 = DYMsg(tableView, @selector(deselectRowAtIndexPath:animated:), didSelectRowAtIndexPath, 1);
+    r2 = DYMsg(self, @selector(items));
+    r3 = DYMsg(didSelectRowAtIndexPath, @selector(row));
+    r4 = DYMsg(r2, @selector(objectAtIndexedSubscript:), r3);
+    r5 = DYMsg(objc_getClass("UIViewController"), @selector(new));
+    r6 = DYMsg(r5, @selector(setTitle:), @"红包记录");
     if (!r5) goto label_0x334334;
-    r7 = [DAITheme applyAmberStyleToViewController:r5];
+    r7 = DYMsg(objc_getClass("DAITheme"), @selector(applyAmberStyleToViewController:), r5);
 
 label_0x334334: ;
-    r8 = [UITextView new];
-    r9 = [(id)r8 setTranslatesAutoresizingMaskIntoConstraints:0];
-    r10 = [(id)r8 setEditable:0];
-    r11 = [(id)r8 setSelectable:1];
-    r12 = [DAITheme canvasBg];
-    r13 = [(id)r8 setBackgroundColor:r12];
-    r14 = [UIColor labelColor];
-    r15 = [(id)r8 setTextColor:r14];
-    r16 = [UIFont preferredFontForTextStyle:(*UIFontTextStyleBody)];
-    r17 = [(id)r8 setFont:r16];
-    r18 = [(id)r8 setAdjustsFontForContentSizeCategory:1];
-    r19 = [(id)r8 setTextContainerInset:1];
-    r20 = [(id)r5 view];
-    r21 = [(id)r20 addSubview:r8];
-    r22 = [(id)r4 objectForKeyedSubscript:@"title"];
-    r23 = [(id)r4 objectForKeyedSubscript:@"roomTitle"];
-    r24 = [self statusText:r4];
-    r25 = [(id)r4 objectForKeyedSubscript:@"condition"];
-    r26 = [(id)r4 objectForKeyedSubscript:@"updated"];
-    r27 = [self dateText:r26];
-    r28 = [(id)r4 objectForKeyedSubscript:@"room"];
-    r29 = [(id)r4 objectForKeyedSubscript:@"box"];
-    r30 = [(id)r29 stringWithFormat:@"%@\n%@\n\n状态\n%@\n\n参与条件\n%@\n\n时间\n%@\n\n房间：%@\n红包 ID：%@"];
-    r31 = [(id)r4 objectForKeyedSubscript:@"text"];
-    r32 = [(id)r31 length];
+    r8 = DYMsg(objc_getClass("UITextView"), @selector(new));
+    r9 = DYMsg(r8, @selector(setTranslatesAutoresizingMaskIntoConstraints:), 0);
+    r10 = DYMsg(r8, @selector(setEditable:), 0);
+    r11 = DYMsg(r8, @selector(setSelectable:), 1);
+    r12 = DYMsg(objc_getClass("DAITheme"), @selector(canvasBg));
+    r13 = DYMsg(r8, @selector(setBackgroundColor:), r12);
+    r14 = DYMsg(objc_getClass("UIColor"), @selector(labelColor));
+    r15 = DYMsg(r8, @selector(setTextColor:), r14);
+    r16 = DYMsg(objc_getClass("UIFont"), @selector(preferredFontForTextStyle:), DYVal(UIFontTextStyleBody));
+    r17 = DYMsg(r8, @selector(setFont:), r16);
+    r18 = DYMsg(r8, @selector(setAdjustsFontForContentSizeCategory:), 1);
+    r19 = DYMsg(r8, @selector(setTextContainerInset:), 1);
+    r20 = DYMsg(r5, @selector(view));
+    r21 = DYMsg(r20, @selector(addSubview:), r8);
+    r22 = DYMsg(r4, @selector(objectForKeyedSubscript:), @"title");
+    r23 = DYMsg(r4, @selector(objectForKeyedSubscript:), @"roomTitle");
+    r24 = DYMsg(self, @selector(statusText:), r4);
+    r25 = DYMsg(r4, @selector(objectForKeyedSubscript:), @"condition");
+    r26 = DYMsg(r4, @selector(objectForKeyedSubscript:), @"updated");
+    r27 = DYMsg(self, @selector(dateText:), r26);
+    r28 = DYMsg(r4, @selector(objectForKeyedSubscript:), @"room");
+    r29 = DYMsg(r4, @selector(objectForKeyedSubscript:), @"box");
+    r30 = DYMsg(r29, @selector(stringWithFormat:), @"%@\n%@\n\n状态\n%@\n\n参与条件\n%@\n\n时间\n%@\n\n房间：%@\n红包 ID：%@");
+    r31 = DYMsg(r4, @selector(objectForKeyedSubscript:), @"text");
+    r32 = DYMsg(r31, @selector(length));
     if (!r32) goto label_0x3345a4;
-    r33 = [(id)r4 objectForKeyedSubscript:@"text"];
-    r34 = [(id)r30 appendFormat:@"\n\n官方说明：%@"];
-    r35 = [(id)r4 objectForKeyedSubscript:@"succeed"];
-    r36 = [(id)r35 boolValue];
+    r33 = DYMsg(r4, @selector(objectForKeyedSubscript:), @"text");
+    r34 = DYMsg(r30, @selector(appendFormat:), @"\n\n官方说明：%@");
+    r35 = DYMsg(r4, @selector(objectForKeyedSubscript:), @"succeed");
+    r36 = DYMsg(r35, @selector(boolValue));
     if (!r36) goto label_0x33467c;
-    r37 = [(id)r4 objectForKeyedSubscript:@"giftName"];
-    r38 = [(id)r37 length];
+    r37 = DYMsg(r4, @selector(objectForKeyedSubscript:), @"giftName");
+    r38 = DYMsg(r37, @selector(length));
     if (!r38) goto label_0x334610;
-    r39 = [(id)r4 objectForKeyedSubscript:@"giftName"];
-    r40 = [(id)r30 appendFormat:@"\n本次获得：%@"];
+    r39 = DYMsg(r4, @selector(objectForKeyedSubscript:), @"giftName");
+    r40 = DYMsg(r30, @selector(appendFormat:), @"\n本次获得：%@");
     goto label_0x33467c;
 
 label_0x334610: ;
-    r41 = [(id)r4 objectForKeyedSubscript:@"giftId"];
-    r42 = [(id)r41 longLongValue];
+    r41 = DYMsg(r4, @selector(objectForKeyedSubscript:), @"giftId");
+    r42 = DYMsg(r41, @selector(longLongValue));
     if (r42 < 1) goto label_0x334644;
     goto label_0x334674;
 
 label_0x334644: ;
-    r43 = [(id)r4 objectForKeyedSubscript:@"cashCount"];
-    r44 = [(id)r43 longLongValue];
+    r43 = DYMsg(r4, @selector(objectForKeyedSubscript:), @"cashCount");
+    r44 = DYMsg(r43, @selector(longLongValue));
     if (r44 < 1) goto label_0x33488c;
 
 label_0x334674: ;
-    r45 = [(id)r30 appendString:v2];
+    r45 = DYMsg(r30, @selector(appendString:), v2);
 
 label_0x33467c: ;
-    r46 = [(id)r30 topAnchor];
-    r47 = [@"" view];
-    r48 = [(id)r47 safeAreaLayoutGuide];
-    r49 = [(id)r48 topAnchor];
-    r50 = [(id)r46 constraintEqualToAnchor:r49];
-    r51 = [(id)r30 bottomAnchor];
-    r52 = [@"" view];
-    r53 = [(id)r52 bottomAnchor];
-    r54 = [(id)r51 constraintEqualToAnchor:r53];
-    r55 = [(id)r30 leadingAnchor];
-    r56 = [@"" view];
-    r57 = [(id)r56 leadingAnchor];
-    r58 = [(id)r55 constraintEqualToAnchor:r57];
-    r59 = [(id)r30 trailingAnchor];
-    r60 = [@"" view];
-    r61 = [(id)r60 trailingAnchor];
-    r62 = [(id)r59 constraintEqualToAnchor:r61];
-    r63 = [NSArray arrayWithObjects:(v29 - 0x80) count:4];
-    r64 = [NSLayoutConstraint activateConstraints:r63];
-    r65 = [(id)r30 setText:r30];
-    r66 = [(id)r65 navigationController];
-    r67 = [(id)r66 pushViewController:@"" animated:1];
-    if ((*stack_chk_guard) != @selector(iconOnlyMode)) goto label_0x3348d4;
+    r46 = DYMsg(r30, @selector(topAnchor));
+    r47 = DYMsg(@"", @selector(view));
+    r48 = DYMsg(r47, @selector(safeAreaLayoutGuide));
+    r49 = DYMsg(r48, @selector(topAnchor));
+    r50 = DYMsg(r46, @selector(constraintEqualToAnchor:), r49);
+    r51 = DYMsg(r30, @selector(bottomAnchor));
+    r52 = DYMsg(@"", @selector(view));
+    r53 = DYMsg(r52, @selector(bottomAnchor));
+    r54 = DYMsg(r51, @selector(constraintEqualToAnchor:), r53);
+    r55 = DYMsg(r30, @selector(leadingAnchor));
+    r56 = DYMsg(@"", @selector(view));
+    r57 = DYMsg(r56, @selector(leadingAnchor));
+    r58 = DYMsg(r55, @selector(constraintEqualToAnchor:), r57);
+    r59 = DYMsg(r30, @selector(trailingAnchor));
+    r60 = DYMsg(@"", @selector(view));
+    r61 = DYMsg(r60, @selector(trailingAnchor));
+    r62 = DYMsg(r59, @selector(constraintEqualToAnchor:), r61);
+    r63 = DYMsg(objc_getClass("NSArray"), @selector(arrayWithObjects:count:), (v29 - 0x80), 4);
+    r64 = DYMsg(objc_getClass("NSLayoutConstraint"), @selector(activateConstraints:), r63);
+    r65 = DYMsg(r30, @selector(setText:), r30);
+    r66 = DYMsg(r65, @selector(navigationController));
+    r67 = DYMsg(r66, @selector(pushViewController:animated:), @"", 1);
+    if (stack_chk_guard != @selector(iconOnlyMode)) goto label_0x3348d4;
     return;
-    r68 = [(id)r61 objectForKeyedSubscript:@"diamondCount"];
-    r69 = [(id)r68 longLongValue];
+    r68 = DYMsg(r61, @selector(objectForKeyedSubscript:), @"diamondCount");
+    r69 = DYMsg(r68, @selector(longLongValue));
     if (r69 < 1) goto label_0x33467c;
-    r70 = [(id)r61 objectForKeyedSubscript:@"diamondCount"];
+    r70 = DYMsg(r61, @selector(objectForKeyedSubscript:), @"diamondCount");
     goto label_0x334604;
 
 label_0x3348d4: ;
@@ -1493,10 +1493,5 @@ label_0x33488c: ;
     return;
 }
 
-// [0x334988..0x334994]
-- (void).cxx_destruct {
-    // Compiler-synthesized ARC ivar destructor (.cxx_destruct)
-    return;
-}
 
 @end

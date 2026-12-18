@@ -19,10 +19,10 @@ DYVal hook_or_fn_0x1813fc(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal v6;
     if (!arg1) goto label_0x181484;
     if (!*(arg0 + 0x20)) goto label_0x181484;
-    r1 = [(id)*(arg0 + 0x20) setLoadedCoverImage:arg1];
-    r2 = [(id)*(arg0 + 0x20) ambientImageView];
-    r3 = [UIView transitionWithView:r2 duration:0x500002 options:&local_0x0 animations:0 completion:v6];
-    r4 = [(id)*(arg0 + 0x20) evaluateLuminanceForImage:arg1 isFallback:0];
+    r1 = DYMsg(*(arg0 + 0x20), @selector(setLoadedCoverImage:), arg1);
+    r2 = DYMsg(*(arg0 + 0x20), @selector(ambientImageView));
+    r3 = DYMsg(objc_getClass("UIView"), @selector(transitionWithView:duration:options:animations:completion:), r2, 0x500002, &local_0x0, 0, v6);
+    r4 = DYMsg(*(arg0 + 0x20), @selector(evaluateLuminanceForImage:isFallback:), arg1, 0);
     return arg1;
 
 label_0x181484: ;
@@ -37,13 +37,13 @@ label_0x181484: ;
 - (id)initWithFrame:(CGRect)frame {
     DYVal r1, r2, r3, r4;
     double d1 = 0.0, d2 = 0.0, d3 = 0.0;
-    r1 = [super initWithFrame:CGRectMake(frame, d1, d2, d3)];
+    r1 = DYMsgSuper(self, class_getSuperclass(objc_getClass("TKKSUserDetailBackdropView")), @selector(initWithFrame:), CGRectMake(frame, d1, d2, d3));
     if (!r1) goto label_0x180214;
-    r2 = [(id)r1 setUserInteractionEnabled:0];
-    r3 = [(id)r1 setClipsToBounds:1];
-    r1->_detailStyle = 1;
-    r1->_lastSafeTop = 0x404b000000000000;
-    r4 = [(id)r1 setupLayers];
+    r2 = DYMsg(r1, @selector(setUserInteractionEnabled:), 0);
+    r3 = DYMsg(r1, @selector(setClipsToBounds:), 1);
+    ((TKKSUserDetailBackdropView *)(id)DYVal(r1))->_detailStyle = 1;
+    ((TKKSUserDetailBackdropView *)(id)DYVal(r1))->_lastSafeTop = 0x404b000000000000;
+    r4 = DYMsg(r1, @selector(setupLayers));
 
 label_0x180214: ;
     return r1;
@@ -58,66 +58,66 @@ label_0x180214: ;
     DYVal local_0x0;
     DYVal stack_chk_guard, v2, v3, v4, v5;
     double d0 = 0.0, d1 = 0.0;
-    r1 = [UIColor colorWithRed:v2 green:v3 blue:v4 alpha:v5];
-    r2 = [self setBackgroundColor:r1];
-    r3 = [self bounds];
-    r4 = [[UIImageView alloc] initWithFrame:CGRectMake(d0, d1, 0.09, 1)];
+    r1 = DYMsg(objc_getClass("UIColor"), @selector(colorWithRed:green:blue:alpha:), v2, v3, v4, v5);
+    r2 = DYMsg(self, @selector(setBackgroundColor:), r1);
+    r3 = DYMsg(self, @selector(bounds));
+    r4 = DYMsg(DYMsg(objc_getClass("UIImageView"), @selector(alloc)), @selector(initWithFrame:), CGRectMake(d0, d1, 0.09, 1));
     self->_ambientImageView = r4;
-    r5 = [self->_ambientImageView setContentMode:2];
-    r6 = [self->_ambientImageView setClipsToBounds:1];
-    r7 = [self->_ambientImageView setAlpha:0.72];
-    r8 = [self->_ambientImageView setAutoresizingMask:18];
-    r9 = [self addSubview:self->_ambientImageView];
-    r10 = [UIBlurEffect effectWithStyle:16];
-    r11 = [[UIVisualEffectView alloc] initWithEffect:r10];
+    r5 = DYMsg(self->_ambientImageView, @selector(setContentMode:), 2);
+    r6 = DYMsg(self->_ambientImageView, @selector(setClipsToBounds:), 1);
+    r7 = DYMsg(self->_ambientImageView, @selector(setAlpha:), 0.72);
+    r8 = DYMsg(self->_ambientImageView, @selector(setAutoresizingMask:), 18);
+    r9 = DYMsg(self, @selector(addSubview:), self->_ambientImageView);
+    r10 = DYMsg(objc_getClass("UIBlurEffect"), @selector(effectWithStyle:), 16);
+    r11 = DYMsg(DYMsg(objc_getClass("UIVisualEffectView"), @selector(alloc)), @selector(initWithEffect:), r10);
     self->_ambientBlurView = r11;
-    r12 = [self bounds];
-    r13 = [self->_ambientBlurView setFrame:CGRectMake(0.72, d1, 0.09, 1)];
-    r14 = [self->_ambientBlurView setAutoresizingMask:18];
-    r15 = [self addSubview:self->_ambientBlurView];
-    r16 = [self bounds];
-    r17 = [[UIView alloc] initWithFrame:CGRectMake(0.72, d1, 0.09, 1)];
+    r12 = DYMsg(self, @selector(bounds));
+    r13 = DYMsg(self->_ambientBlurView, @selector(setFrame:), CGRectMake(0.72, d1, 0.09, 1));
+    r14 = DYMsg(self->_ambientBlurView, @selector(setAutoresizingMask:), 18);
+    r15 = DYMsg(self, @selector(addSubview:), self->_ambientBlurView);
+    r16 = DYMsg(self, @selector(bounds));
+    r17 = DYMsg(DYMsg(objc_getClass("UIView"), @selector(alloc)), @selector(initWithFrame:), CGRectMake(0.72, d1, 0.09, 1));
     self->_ambientScrimView = r17;
-    r18 = [self->_ambientScrimView setAutoresizingMask:18];
-    r19 = [UIColor colorWithRed:18 green:v3 blue:v4 alpha:v5];
-    r20 = [self->_ambientScrimView setBackgroundColor:r19];
-    r21 = [self addSubview:self->_ambientScrimView];
-    r22 = [[UIView alloc] initWithFrame:CGRectMake(0.72, d1, 0.1, 0.36)];
+    r18 = DYMsg(self->_ambientScrimView, @selector(setAutoresizingMask:), 18);
+    r19 = DYMsg(objc_getClass("UIColor"), @selector(colorWithRed:green:blue:alpha:), 18, v3, v4, v5);
+    r20 = DYMsg(self->_ambientScrimView, @selector(setBackgroundColor:), r19);
+    r21 = DYMsg(self, @selector(addSubview:), self->_ambientScrimView);
+    r22 = DYMsg(DYMsg(objc_getClass("UIView"), @selector(alloc)), @selector(initWithFrame:), CGRectMake(0.72, d1, 0.1, 0.36));
     self->_heroContainerView = r22;
-    r23 = [self->_heroContainerView setClipsToBounds:1];
-    r24 = [self addSubview:self->_heroContainerView];
-    r25 = [[UIImageView alloc] initWithFrame:CGRectMake(0.72, d1, 0.1, 0.36)];
+    r23 = DYMsg(self->_heroContainerView, @selector(setClipsToBounds:), 1);
+    r24 = DYMsg(self, @selector(addSubview:), self->_heroContainerView);
+    r25 = DYMsg(DYMsg(objc_getClass("UIImageView"), @selector(alloc)), @selector(initWithFrame:), CGRectMake(0.72, d1, 0.1, 0.36));
     self->_heroCoverImageView = r25;
-    r26 = [self->_heroCoverImageView setContentMode:2];
-    r27 = [self->_heroCoverImageView setClipsToBounds:1];
-    r28 = [self->_heroContainerView addSubview:self->_heroCoverImageView];
-    r29 = CAGradientLayer.layer;
+    r26 = DYMsg(self->_heroCoverImageView, @selector(setContentMode:), 2);
+    r27 = DYMsg(self->_heroCoverImageView, @selector(setClipsToBounds:), 1);
+    r28 = DYMsg(self->_heroContainerView, @selector(addSubview:), self->_heroCoverImageView);
+    r29 = objc_getClass("CAGradientLayer").layer;
     self->_heroMaskLayer = r29;
-    r30 = [UIColor colorWithWhite:self->_heroCoverImageView alpha:v3];
-    r31 = [(id)r30 CGColor];
-    r32 = [UIColor colorWithWhite:self->_heroCoverImageView alpha:v3];
-    r33 = [(id)r32 CGColor];
-    r34 = [UIColor colorWithWhite:self->_heroCoverImageView alpha:v3];
-    r35 = [(id)r34 CGColor];
-    r36 = [UIColor colorWithWhite:self->_heroCoverImageView alpha:v3];
-    r37 = [(id)r36 CGColor];
-    r38 = [UIColor colorWithWhite:self->_heroCoverImageView alpha:v3];
-    r39 = [(id)r38 CGColor];
-    r40 = [NSArray arrayWithObjects:&local_0x0 count:5];
-    r41 = [self->_heroMaskLayer setColors:r40];
-    r42 = [self->_heroMaskLayer setLocations:@[@(0.0), @(0.38), @(0.64), @(0.84), @(1.0)]];
-    r43 = [self->_heroMaskLayer setStartPoint:@[@(0.0), @(0.38), @(0.64), @(0.84), @(1.0)]];
-    r44 = [self->_heroMaskLayer setEndPoint:@[@(0.0), @(0.38), @(0.64), @(0.84), @(1.0)]];
-    r45 = [self->_heroContainerView layer];
-    r46 = [(id)r45 setMask:self->_heroMaskLayer];
-    r47 = CAGradientLayer.layer;
+    r30 = DYMsg(objc_getClass("UIColor"), @selector(colorWithWhite:alpha:), self->_heroCoverImageView, v3);
+    r31 = DYMsg(r30, @selector(CGColor));
+    r32 = DYMsg(objc_getClass("UIColor"), @selector(colorWithWhite:alpha:), self->_heroCoverImageView, v3);
+    r33 = DYMsg(r32, @selector(CGColor));
+    r34 = DYMsg(objc_getClass("UIColor"), @selector(colorWithWhite:alpha:), self->_heroCoverImageView, v3);
+    r35 = DYMsg(r34, @selector(CGColor));
+    r36 = DYMsg(objc_getClass("UIColor"), @selector(colorWithWhite:alpha:), self->_heroCoverImageView, v3);
+    r37 = DYMsg(r36, @selector(CGColor));
+    r38 = DYMsg(objc_getClass("UIColor"), @selector(colorWithWhite:alpha:), self->_heroCoverImageView, v3);
+    r39 = DYMsg(r38, @selector(CGColor));
+    r40 = DYMsg(objc_getClass("NSArray"), @selector(arrayWithObjects:count:), &local_0x0, 5);
+    r41 = DYMsg(self->_heroMaskLayer, @selector(setColors:), r40);
+    r42 = DYMsg(self->_heroMaskLayer, @selector(setLocations:), @[@(0.0), @(0.38), @(0.64), @(0.84), @(1.0)]);
+    r43 = DYMsg(self->_heroMaskLayer, @selector(setStartPoint:), @[@(0.0), @(0.38), @(0.64), @(0.84), @(1.0)]);
+    r44 = DYMsg(self->_heroMaskLayer, @selector(setEndPoint:), @[@(0.0), @(0.38), @(0.64), @(0.84), @(1.0)]);
+    r45 = DYMsg(self->_heroContainerView, @selector(layer));
+    r46 = DYMsg(r45, @selector(setMask:), self->_heroMaskLayer);
+    r47 = objc_getClass("CAGradientLayer").layer;
     self->_heroLegibilityLayer = r47;
-    r48 = [self->_heroLegibilityLayer setStartPoint:self->_heroMaskLayer];
-    r49 = [self->_heroLegibilityLayer setEndPoint:self->_heroMaskLayer];
-    r50 = [self layer];
-    r51 = [(id)r50 addSublayer:self->_heroLegibilityLayer];
-    r52 = [self applyFallbackAura];
-    if ((*stack_chk_guard) != (*stack_chk_guard)) goto label_0x180540;
+    r48 = DYMsg(self->_heroLegibilityLayer, @selector(setStartPoint:), self->_heroMaskLayer);
+    r49 = DYMsg(self->_heroLegibilityLayer, @selector(setEndPoint:), self->_heroMaskLayer);
+    r50 = DYMsg(self, @selector(layer));
+    r51 = DYMsg(r50, @selector(addSublayer:), self->_heroLegibilityLayer);
+    r52 = DYMsg(self, @selector(applyFallbackAura));
+    if (stack_chk_guard != stack_chk_guard) goto label_0x180540;
     return;
 
 label_0x180540: ;
@@ -130,39 +130,39 @@ label_0x180540: ;
     DYVal r17, r18, r19, r20, r21, r22, r23, r24, r25, r26;
     DYVal local_0x0, local_0x20;
     DYVal stack_chk_guard, v0, v2, v3, v30, v4, v5;
-    r1 = [TKKSConfig shared];
-    r2 = [self traitCollection];
-    r3 = [(id)r1 isDarkActiveForTraitCollection:r2];
-    r4 = DY_SDK_CALL(UIGraphicsBeginImageContextWithOptions, 1, v30, r2);
-    r5 = DY_SDK_CALL(UIGraphicsGetCurrentContext, r4, v30, r2);
-    r6 = DY_SDK_CALL(CGColorSpaceCreateDeviceRGB, r5, v30, r2);
+    r1 = DYMsg(objc_getClass("TKKSConfig"), @selector(shared));
+    r2 = DYMsg(self, @selector(traitCollection));
+    r3 = DYMsg(r1, @selector(isDarkActiveForTraitCollection:), r2);
+    r4 = DYCallSDK(UIGraphicsBeginImageContextWithOptions, 1, v30, r2);
+    r5 = DYCallSDK(UIGraphicsGetCurrentContext, r4, v30, r2);
+    r6 = DYCallSDK(CGColorSpaceCreateDeviceRGB, r5, v30, r2);
     if (!(r3 & 1)) goto label_0x180640;
-    r7 = [UIColor colorWithRed:r2 green:v3 blue:v4 alpha:v5];
-    r8 = [(id)r7 CGColor];
-    r9 = [UIColor colorWithRed:r2 green:v3 blue:v4 alpha:v5];
-    r10 = [(id)r9 CGColor];
+    r7 = DYMsg(objc_getClass("UIColor"), @selector(colorWithRed:green:blue:alpha:), r2, v3, v4, v5);
+    r8 = DYMsg(r7, @selector(CGColor));
+    r9 = DYMsg(objc_getClass("UIColor"), @selector(colorWithRed:green:blue:alpha:), r2, v3, v4, v5);
+    r10 = DYMsg(r9, @selector(CGColor));
     goto label_0x1806c0;
 
 label_0x180640: ;
-    r11 = [(id)v0 colorWithRed:v2 green:v3 blue:v4 alpha:v5];
-    r12 = [(id)r11 CGColor];
-    r13 = [UIColor colorWithRed:v2 green:v3 blue:v4 alpha:v5];
-    r14 = [(id)r13 CGColor];
+    r11 = DYMsg(v0, @selector(colorWithRed:green:blue:alpha:), v2, v3, v4, v5);
+    r12 = DYMsg(r11, @selector(CGColor));
+    r13 = DYMsg(objc_getClass("UIColor"), @selector(colorWithRed:green:blue:alpha:), v2, v3, v4, v5);
+    r14 = DYMsg(r13, @selector(CGColor));
 
 label_0x1806c0: ;
-    r15 = [(id)v0 colorWithRed:v2 green:v3 blue:v4 alpha:v5];
-    r16 = [(id)r15 CGColor];
-    r17 = [NSArray arrayWithObjects:&local_0x20 count:3];
-    r18 = DY_SDK_CALL(CGGradientCreateWithColors, r6, r17, &local_0x0, 3);
-    r19 = DY_SDK_CALL(CGContextDrawLinearGradient, r5, r18, 0, 3);
-    r20 = DY_SDK_CALL(CGGradientRelease, r18, r18, 0, 3);
-    r21 = DY_SDK_CALL(CGColorSpaceRelease, r6, r18, 0, 3);
-    r22 = DY_SDK_CALL(UIGraphicsGetImageFromCurrentImageContext, r21, r18, 0, 3);
-    r23 = DY_SDK_CALL(UIGraphicsEndImageContext, r22, r18, 0, 3);
-    r24 = [self->_ambientImageView setImage:r22];
-    r25 = [self->_heroCoverImageView setImage:r22];
-    r26 = [self evaluateLuminanceForImage:r22 isFallback:1];
-    if ((*stack_chk_guard) != (*stack_chk_guard)) goto label_0x180780;
+    r15 = DYMsg(v0, @selector(colorWithRed:green:blue:alpha:), v2, v3, v4, v5);
+    r16 = DYMsg(r15, @selector(CGColor));
+    r17 = DYMsg(objc_getClass("NSArray"), @selector(arrayWithObjects:count:), &local_0x20, 3);
+    r18 = DYCallSDK(CGGradientCreateWithColors, r6, r17, &local_0x0, 3);
+    r19 = DYCallSDK(CGContextDrawLinearGradient, r5, r18, 0, 3);
+    r20 = DYCallSDK(CGGradientRelease, r18, r18, 0, 3);
+    r21 = DYCallSDK(CGColorSpaceRelease, r6, r18, 0, 3);
+    r22 = DYCallSDK(UIGraphicsGetImageFromCurrentImageContext, r21, r18, 0, 3);
+    r23 = DYCallSDK(UIGraphicsEndImageContext, r22, r18, 0, 3);
+    r24 = DYMsg(self->_ambientImageView, @selector(setImage:), r22);
+    r25 = DYMsg(self->_heroCoverImageView, @selector(setImage:), r22);
+    r26 = DYMsg(self, @selector(evaluateLuminanceForImage:isFallback:), r22, 1);
+    if (stack_chk_guard != stack_chk_guard) goto label_0x180780;
     return;
 
 label_0x180780: ;
@@ -178,15 +178,15 @@ label_0x180780: ;
 
 label_0x18079c: ;
     v0[v8] = v2;
-    r1 = [(id)v0 setNeedsLayout];
-    [(id)v0 updateScrollOffset:v2 safeAreaTop:v3];
+    r1 = DYMsg(v0, @selector(setNeedsLayout));
+    DYMsg(v0, @selector(updateScrollOffset:safeAreaTop:), v2, v3);
     return;
 }
 
 // [0x1807c0..0x1807fc]
 - (double)baseHeroHeightForSafeTop:(double)baseHeroHeightForSafeTop {
     double ftmp1 = 0.0;
-    ftmp1 = (baseHeroHeightForSafeTop + 0x610ee0[((self->_detailStyle == 3) ? 8 : 0)]);
+    ftmp1 = (baseHeroHeightForSafeTop + DYVal(0x610ee0)[((self->_detailStyle == 3) ? DYVal(8 ) : DYVal(0))]);
     return ftmp1;
 }
 
@@ -194,8 +194,8 @@ label_0x18079c: ;
 - (void)layoutSubviews {
     DYVal r1, r2;
     DYVal v2, v3;
-    r1 = [super layoutSubviews];
-    r2 = [self layoutHeroForOffset:v2 safeTop:v3];
+    r1 = DYMsgSuper(self, class_getSuperclass(objc_getClass("TKKSUserDetailBackdropView")), @selector(layoutSubviews));
+    r2 = DYMsg(self, @selector(layoutHeroForOffset:safeTop:), v2, v3);
     return;
 }
 
@@ -204,13 +204,13 @@ label_0x18079c: ;
     DYVal r1, r2, r3, r4, r5, r6, r7, r8, r9, r10, r11, r13, r14, tmp12;
     DYVal v2;
     double d1 = 0.0, d12 = 0.0, d2 = 0.0, d3 = 0.0;
-    r1 = [self bounds];
+    r1 = DYMsg(self, @selector(bounds));
     if (d2 <= 10) goto label_0x180868;
     return;
 
 label_0x180868: ;
-    r2 = [self baseHeroHeightForSafeTop:v2];
-    r3 = DY_SDK_CALL(UIAccessibilityIsReduceMotionEnabled, r2);
+    r2 = DYMsg(self, @selector(baseHeroHeightForSafeTop:), v2);
+    r3 = DYCallSDK(UIAccessibilityIsReduceMotionEnabled, r2);
     if (d12 <= 0.0) goto label_0x1808b0;
     goto label_0x180928;
 
@@ -221,18 +221,18 @@ label_0x1808b0: ;
 label_0x180924: ;
 
 label_0x180928: ;
-    r4 = [CATransaction begin];
-    r5 = [CATransaction setDisableActions:1];
-    r6 = [self->_heroContainerView setFrame:CGRectMake(0.0, d1, d2, d3)];
-    r7 = [self->_heroContainerView bounds];
-    r8 = [self->_heroCoverImageView setFrame:CGRectMake(0.0, d1, d2, d3)];
-    r9 = [self->_heroContainerView setAlpha:0.0];
-    r10 = [self->_heroContainerView bounds];
-    r11 = [self->_heroMaskLayer setFrame:CGRectMake(0.0, d1, d2, d3)];
+    r4 = DYMsg(objc_getClass("CATransaction"), @selector(begin));
+    r5 = DYMsg(objc_getClass("CATransaction"), @selector(setDisableActions:), 1);
+    r6 = DYMsg(self->_heroContainerView, @selector(setFrame:), CGRectMake(0.0, d1, d2, d3));
+    r7 = DYMsg(self->_heroContainerView, @selector(bounds));
+    r8 = DYMsg(self->_heroCoverImageView, @selector(setFrame:), CGRectMake(0.0, d1, d2, d3));
+    r9 = DYMsg(self->_heroContainerView, @selector(setAlpha:), 0.0);
+    r10 = DYMsg(self->_heroContainerView, @selector(bounds));
+    r11 = DYMsg(self->_heroMaskLayer, @selector(setFrame:), CGRectMake(0.0, d1, d2, d3));
     tmp12 = ((self->_detailStyle == 2) ? @[@(0.0), @(0.34), @(0.6), @(0.82), @(1.0)] : @[@(0.0), @(0.4), @(0.66), @(0.86), @(1.0)]);
-    r13 = [self->_heroMaskLayer setLocations:((self->_detailStyle == 3) ? @[@(0.0), @(0.46), @(0.7), @(0.88), @(1.0)] : tmp12)];
-    r14 = [self->_heroLegibilityLayer setFrame:CGRectMake(0.0, 0.0, d2, d3)];
-    [CATransaction commit];
+    r13 = DYMsg(self->_heroMaskLayer, @selector(setLocations:), ((self->_detailStyle == 3) ? @[@(0.0), @(0.46), @(0.7), @(0.88), @(1.0)] : tmp12));
+    r14 = DYMsg(self->_heroLegibilityLayer, @selector(setFrame:), CGRectMake(0.0, 0.0, d2, d3));
+    DYMsg(objc_getClass("CATransaction"), @selector(commit));
     return;
 }
 
@@ -242,11 +242,11 @@ label_0x180928: ;
     self->_currentScrollOffset = updateScrollOffset;
     if (safeAreaTop <= 10) goto label_0x180a18;
     self->_lastSafeTop = safeAreaTop;
-    [self layoutHeroForOffset:updateScrollOffset safeTop:safeAreaTop];
+    DYMsg(self, @selector(layoutHeroForOffset:safeTop:), updateScrollOffset, safeAreaTop);
     return;
 
 label_0x180a18: ;
-    [(id)v0 layoutHeroForOffset:v2 safeTop:v3];
+    DYMsg(v0, @selector(layoutHeroForOffset:safeTop:), v2, v3);
     return;
 }
 
@@ -259,9 +259,9 @@ label_0x180a18: ;
     if (self->_loadedCoverImage == applyDirectCoverImage) goto label_0x180adc;
     self->_loadedCoverImage = applyDirectCoverImage;
     self->_appliedImageURL = @"__direct_native_banner__";
-    r1 = [self->_heroCoverImageView setImage:applyDirectCoverImage];
-    r2 = [UIView transitionWithView:self->_ambientImageView duration:0x500002 options:&local_0x0 animations:0 completion:v6];
-    r3 = [self evaluateLuminanceForImage:applyDirectCoverImage isFallback:0];
+    r1 = DYMsg(self->_heroCoverImageView, @selector(setImage:), applyDirectCoverImage);
+    r2 = DYMsg(objc_getClass("UIView"), @selector(transitionWithView:duration:options:animations:completion:), self->_ambientImageView, 0x500002, &local_0x0, 0, v6);
+    r3 = DYMsg(self, @selector(evaluateLuminanceForImage:isFallback:), applyDirectCoverImage, 0);
     return;
 
 label_0x180adc: ;
@@ -272,7 +272,7 @@ label_0x180adc: ;
 - (void)applyCoverURL:(id)applyCoverURL fallbackAvatarURL:(id)fallbackAvatarURL {
     DYVal r1, r2, r3, r4, r5, r6, r7, r8, r9, r10;
     DYVal local_0x0, local_0x28;
-    r1 = [self->_appliedImageURL isEqualToString:@"__direct_native_banner__"];
+    r1 = DYMsg(self->_appliedImageURL, @selector(isEqualToString:), @"__direct_native_banner__");
     if (!r1) goto label_0x180b38;
     if (!self->_loadedCoverImage) goto label_0x180b38;
     r2 = applyCoverURL.length;
@@ -282,19 +282,19 @@ label_0x180adc: ;
     r4 = fallbackAvatarURL.length;
     if (!r4) goto label_0x180c04;
     if (!fallbackAvatarURL) goto label_0x180c04;
-    r5 = [self->_appliedImageURL isEqualToString:fallbackAvatarURL];
+    r5 = DYMsg(self->_appliedImageURL, @selector(isEqualToString:), fallbackAvatarURL);
     if (!r5) goto label_0x180b70;
     if (self->_loadedCoverImage) goto label_0x180c1c;
     r6 = fallbackAvatarURL.copy;
     self->_appliedImageURL = r6;
     *&local_0x28 = /* weak */ self;
-    r7 = [TKKSImageLoader shared];
-    r8 = [(id)r7 loadURL:fallbackAvatarURL placeholder:self->_loadedCoverImage title:@"" intoImageView:self->_heroCoverImageView completion:&local_0x0];
+    r7 = DYMsg(objc_getClass("TKKSImageLoader"), @selector(shared));
+    r8 = DYMsg(r7, @selector(loadURL:placeholder:title:intoImageView:completion:), fallbackAvatarURL, self->_loadedCoverImage, @"", self->_heroCoverImageView, &local_0x0);
     goto label_0x180c1c;
 
 label_0x180c04: ;
     if (self->_heroCoverImageView[self->_loadedCoverImage[0x768]]) goto label_0x180c18;
-    r9 = [self->_heroCoverImageView applyFallbackAura];
+    r9 = DYMsg(self->_heroCoverImageView, @selector(applyFallbackAura));
 
 label_0x180c18: ;
     return;
@@ -320,8 +320,8 @@ label_0x180c3c: ;
     double d8 = 0.0, d9 = 0.0;
     r1 = hook_or_fn_0x13f624(evaluateLuminanceForImage, 0, evaluateLuminanceForImage, isFallback);
     r2 = hook_or_fn_0x13f624(evaluateLuminanceForImage, 1, evaluateLuminanceForImage, isFallback);
-    r3 = [TKKSConfig shared];
-    r4 = [(id)r3 appearanceMode];
+    r3 = DYMsg(objc_getClass("TKKSConfig"), @selector(shared));
+    r4 = DYMsg(r3, @selector(appearanceMode));
     if (r4 == 1) goto label_0x180cc0;
 
 label_0x180cc0: ;
@@ -332,51 +332,51 @@ label_0x180cf0: ;
 
 label_0x180cf4: ;
     if (!(d9 != 0.58)) goto label_0x180e8c;
-    r5 = [UIColor colorWithRed:v2 green:v3 blue:v4 alpha:v5];
-    r6 = [self setBackgroundColor:r5];
-    r7 = [self->_ambientImageView setAlpha:0.62];
-    r8 = [UIBlurEffect effectWithStyle:11];
-    r9 = [self->_ambientBlurView setEffect:r8];
-    r10 = [UIColor colorWithRed:r8 green:v3 blue:v4 alpha:v5];
-    r11 = [self->_ambientScrimView setBackgroundColor:r10];
-    r12 = [UIColor colorWithWhite:r10 alpha:v3];
-    r13 = [(id)r12 CGColor];
-    r14 = [UIColor colorWithWhite:r10 alpha:v3];
-    r15 = [(id)r14 CGColor];
-    r16 = [UIColor colorWithRed:r10 green:v3 blue:v4 alpha:v5];
-    r17 = [(id)r16 CGColor];
-    r18 = [UIColor colorWithRed:r10 green:v3 blue:v4 alpha:v5];
-    r19 = [(id)r18 CGColor];
-    r20 = [NSArray arrayWithObjects:&local_0x28 count:4];
+    r5 = DYMsg(objc_getClass("UIColor"), @selector(colorWithRed:green:blue:alpha:), v2, v3, v4, v5);
+    r6 = DYMsg(self, @selector(setBackgroundColor:), r5);
+    r7 = DYMsg(self->_ambientImageView, @selector(setAlpha:), 0.62);
+    r8 = DYMsg(objc_getClass("UIBlurEffect"), @selector(effectWithStyle:), 11);
+    r9 = DYMsg(self->_ambientBlurView, @selector(setEffect:), r8);
+    r10 = DYMsg(objc_getClass("UIColor"), @selector(colorWithRed:green:blue:alpha:), r8, v3, v4, v5);
+    r11 = DYMsg(self->_ambientScrimView, @selector(setBackgroundColor:), r10);
+    r12 = DYMsg(objc_getClass("UIColor"), @selector(colorWithWhite:alpha:), r10, v3);
+    r13 = DYMsg(r12, @selector(CGColor));
+    r14 = DYMsg(objc_getClass("UIColor"), @selector(colorWithWhite:alpha:), r10, v3);
+    r15 = DYMsg(r14, @selector(CGColor));
+    r16 = DYMsg(objc_getClass("UIColor"), @selector(colorWithRed:green:blue:alpha:), r10, v3, v4, v5);
+    r17 = DYMsg(r16, @selector(CGColor));
+    r18 = DYMsg(objc_getClass("UIColor"), @selector(colorWithRed:green:blue:alpha:), r10, v3, v4, v5);
+    r19 = DYMsg(r18, @selector(CGColor));
+    r20 = DYMsg(objc_getClass("NSArray"), @selector(arrayWithObjects:count:), &local_0x28, 4);
     goto label_0x181040;
 
 label_0x180e8c: ;
-    r21 = [(id)v0 colorWithRed:v2 green:v3 blue:v4 alpha:v5];
-    r22 = [self setBackgroundColor:r21];
-    r23 = [self->_ambientImageView setAlpha:0.78];
-    r24 = [UIBlurEffect effectWithStyle:16];
-    r25 = [self->_ambientBlurView setEffect:r24];
+    r21 = DYMsg(v0, @selector(colorWithRed:green:blue:alpha:), v2, v3, v4, v5);
+    r22 = DYMsg(self, @selector(setBackgroundColor:), r21);
+    r23 = DYMsg(self->_ambientImageView, @selector(setAlpha:), 0.78);
+    r24 = DYMsg(objc_getClass("UIBlurEffect"), @selector(effectWithStyle:), 16);
+    r25 = DYMsg(self->_ambientBlurView, @selector(setEffect:), r24);
     if (!(r12 & 1)) goto label_0x180f18;
     goto label_0x180f34;
 
 label_0x180f18: ;
 
 label_0x180f34: ;
-    r26 = [r18[0xbb0] colorWithRed:v2 green:v3 blue:v4 alpha:v5];
-    r27 = [self->_ambientScrimView setBackgroundColor:r26];
-    r28 = [r18[0xbb0] colorWithRed:r26 green:v3 blue:v4 alpha:v5];
-    r29 = [(id)r28 CGColor];
-    r30 = [r18[0xbb0] colorWithRed:r26 green:v3 blue:v4 alpha:v5];
-    r31 = [(id)r30 CGColor];
-    r32 = [r18[0xbb0] colorWithRed:r26 green:v3 blue:v4 alpha:v5];
-    r33 = [(id)r32 CGColor];
-    r34 = [r18[0xbb0] colorWithRed:r26 green:v3 blue:v4 alpha:v5];
-    r35 = [(id)r34 CGColor];
-    r36 = [NSArray arrayWithObjects:&local_0x8 count:4];
+    r26 = DYMsg(r18[0xbb0], @selector(colorWithRed:green:blue:alpha:), v2, v3, v4, v5);
+    r27 = DYMsg(self->_ambientScrimView, @selector(setBackgroundColor:), r26);
+    r28 = DYMsg(r18[0xbb0], @selector(colorWithRed:green:blue:alpha:), r26, v3, v4, v5);
+    r29 = DYMsg(r28, @selector(CGColor));
+    r30 = DYMsg(r18[0xbb0], @selector(colorWithRed:green:blue:alpha:), r26, v3, v4, v5);
+    r31 = DYMsg(r30, @selector(CGColor));
+    r32 = DYMsg(r18[0xbb0], @selector(colorWithRed:green:blue:alpha:), r26, v3, v4, v5);
+    r33 = DYMsg(r32, @selector(CGColor));
+    r34 = DYMsg(r18[0xbb0], @selector(colorWithRed:green:blue:alpha:), r26, v3, v4, v5);
+    r35 = DYMsg(r34, @selector(CGColor));
+    r36 = DYMsg(objc_getClass("NSArray"), @selector(arrayWithObjects:count:), &local_0x8, 4);
 
 label_0x181040: ;
-    r37 = [self->_heroLegibilityLayer setColors:r36];
-    r38 = [self->_heroLegibilityLayer setLocations:@[@(0.0), @(0.3), @(0.76), @(1.0)]];
+    r37 = DYMsg(self->_heroLegibilityLayer, @selector(setColors:), r36);
+    r38 = DYMsg(self->_heroLegibilityLayer, @selector(setLocations:), @[@(0.0), @(0.3), @(0.76), @(1.0)]);
     if (self[v8] != 1) goto label_0x1810b4;
     if (self[v9] != (d9 != 0.58)) goto label_0x1810b4;
     self->_isTopLightBackdrop = 1;
@@ -390,11 +390,11 @@ label_0x1810b4: ;
     self[v8] = 1;
 
 label_0x1810cc: ;
-    r39 = [self onBackdropLuminanceChanged];
+    r39 = DYMsg(self, @selector(onBackdropLuminanceChanged));
     if (!r39) goto label_0x181108;
-    r40 = [self onBackdropLuminanceChanged];
+    r40 = DYMsg(self, @selector(onBackdropLuminanceChanged));
     r41 = (r40[0x10])(r40, (d9 != 0.58), 1);
-    if ((*stack_chk_guard) != (*stack_chk_guard)) goto label_0x181118;
+    if (stack_chk_guard != stack_chk_guard) goto label_0x181118;
     return;
 
 label_0x181118: ;
@@ -407,11 +407,11 @@ label_0x181108: ;
 - (void)refreshAppearance {
     DYVal v0;
     if (!self->_loadedCoverImage) goto label_0x181134;
-    [self evaluateLuminanceForImage:self->_loadedCoverImage isFallback:0];
+    DYMsg(self, @selector(evaluateLuminanceForImage:isFallback:), self->_loadedCoverImage, 0);
     return;
 
 label_0x181134: ;
-    [(id)v0 applyFallbackAura];
+    DYMsg(v0, @selector(applyFallbackAura));
     return;
 }
 
@@ -585,10 +585,5 @@ label_0x181134: ;
     return;
 }
 
-// [0x1813ac..0x1813fc]
-- (void).cxx_destruct {
-    // Compiler-synthesized ARC ivar destructor (.cxx_destruct)
-    return;
-}
 
 @end

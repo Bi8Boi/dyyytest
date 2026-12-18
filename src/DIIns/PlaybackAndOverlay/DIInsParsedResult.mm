@@ -79,10 +79,5 @@
     return;
 }
 
-// [0x3a6c84..0x3a6cb0]
-- (void).cxx_destruct {
-    // Compiler-synthesized ARC ivar destructor (.cxx_destruct)
-    return;
-}
 
 @end

@@ -24,7 +24,7 @@
 #import <AudioToolbox/AudioToolbox.h>
 #import <UniformTypeIdentifiers/UniformTypeIdentifiers.h>
 // Auto-verified Complete Forward Declarations (Zero Unknown Types)
-@protocol AVAudioPlayerDelegate, DKSettingsStore, DY778PreviewHostNode, DY778PreviewMount, DYVal, NSCopying, NSObject, NSURLSessionDataDelegate;
+@protocol AVAudioPlayerDelegate, DKSettingsStore, DY778PreviewHostNode, DY778PreviewMount, NSCopying, NSObject, NSURLSessionDataDelegate;
 @protocol NSURLSessionWebSocketDelegate, NSXMLParserDelegate, OS_dispatch_queue, OS_dispatch_source, PHPickerViewControllerDelegate, TKKSMessageOverlayDelegate, TKKSProfileEditorialHeaderDelegate, TKKSProfileNavBarDelegate;
 @protocol TKKSProfileTabPillBarDelegate, TKKSUserDetailHeaderDelegate, TKKSUserDetailNavBarDelegate, UICollectionViewDataSource, UICollectionViewDelegate, UICollectionViewDelegateFlowLayout, UIColorPickerViewControllerDelegate, UIDocumentPickerDelegate;
 @protocol UIGestureRecognizerDelegate, UIImagePickerControllerDelegate, UINavigationControllerDelegate, UIScrollViewDelegate, UISearchResultsUpdating, UITabBarDelegate, UITableViewDataSource, UITableViewDelegate;
@@ -49,7 +49,7 @@
 @class NSData, NSDate, NSDateFormatter, NSDictionary, NSError, NSFileHandle, NSHashTable, NSIndexPath;
 @class NSLayoutConstraint, NSMapTable, NSMutableArray, NSMutableData, NSMutableDictionary, NSMutableOrderedSet, NSMutableSet, NSMutableString;
 @class NSNumber, NSObject, NSOperationQueue, NSPointerArray, NSSet, NSString, NSTimer, NSURL;
-@class NSURLSession, NSURLSessionDataTask, NSURLSessionTask, NSURLSessionWebSocketTask, NSUserDefaults, T, TKKSBackgroundView, TKKSBentoPolaroidHeaderView;
+@class NSURLSession, NSURLSessionDataTask, NSURLSessionTask, NSURLSessionWebSocketTask, NSUserDefaults, TKKSBackgroundView, TKKSBentoPolaroidHeaderView;
 @class TKKSBubbleWallView, TKKSCalendarDiaryHeaderView, TKKSCardTemplate, TKKSCardWebSlotView, TKKSChannelGroupCardView, TKKSChatEditorialNavBar, TKKSChatItem, TKKSChatTelegramOverlayView;
 @class TKKSConversationRow, TKKSCountdownBarView, TKKSCoupleCardView, TKKSCoverFlowHeaderView, TKKSDailySkylightCardView, TKKSDockPresentationView, TKKSFeatherMistView, TKKSFilterPillBar;
 @class TKKSGlassCardView, TKKSHomeNativePresentation, TKKSInsRulerSlider, TKKSLetterGroup, TKKSLetterGroupCardView, TKKSMessageOverlayView, TKKSMessageStore, TKKSMusicPlayerCardView;

@@ -26,12 +26,12 @@
 // [0x31adec..0x31ae38]
 - (void)touchesBegan:(id)touchesBegan withEvent:(id)withEvent {
     DYVal r1, r2;
-    r1 = [self touched];
+    r1 = DYMsg(self, @selector(touched));
     if (!r1) goto label_0x31ae28;
-    r2 = [self touched];
+    r2 = DYMsg(self, @selector(touched));
     (r2[0x10])(r2, _cmd, touchesBegan, withEvent);
     return;
-    [self setState:5];
+    DYMsg(self, @selector(setState:), 5);
     return;
 
 label_0x31ae28: ;
@@ -49,10 +49,5 @@ label_0x31ae28: ;
     return;
 }
 
-// [0x31ae50..0x31ae5c]
-- (void).cxx_destruct {
-    // Compiler-synthesized ARC ivar destructor (.cxx_destruct)
-    return;
-}
 
 @end

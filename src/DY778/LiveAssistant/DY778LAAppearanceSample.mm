@@ -17,15 +17,15 @@
 // [0x27b054..0x27b11c]
 - (void)viewDidLoad {
     DYVal r1, r2, r3, r4, r5, r6, r7, r8, r9;
-    r1 = [super viewDidLoad];
-    r2 = [self heading];
-    r3 = [(id)r2 setText:@"直播数据分析"];
-    r4 = [self subtitle];
-    r5 = [(id)r4 setText:@"样式预览 · 示例数据"];
-    r6 = [self actions];
+    r1 = DYMsgSuper(self, class_getSuperclass(objc_getClass("DY778LAAppearanceSample")), @selector(viewDidLoad));
+    r2 = DYMsg(self, @selector(heading));
+    r3 = DYMsg(r2, @selector(setText:), @"直播数据分析");
+    r4 = DYMsg(self, @selector(subtitle));
+    r5 = DYMsg(r4, @selector(setText:), @"样式预览 · 示例数据");
+    r6 = DYMsg(self, @selector(actions));
     r7 = hook_or_fn_0x2c24e4(@"全部刷新", @"arrow.clockwise", 0, 0);
-    r8 = [(id)r6 addArrangedSubview:r7];
-    r9 = [self addCloseAction];
+    r8 = DYMsg(r6, @selector(addArrangedSubview:), r7);
+    r9 = DYMsg(self, @selector(addCloseAction));
     return;
 }
 
@@ -49,12 +49,12 @@
     DYVal r1, r2, r3, r4, r5;
     DYVal local_0x60, local_0x8;
     DYVal stack_chk_guard;
-    r1 = [[DY778LAAnchorCell alloc] initWithStyle:0 reuseIdentifier:0];
-    r2 = [cellForRowAtIndexPath row];
-    r3 = [NSDictionary dictionaryWithObjects:&local_0x60 forKeys:&local_0x8 count:11];
-    r4 = [cellForRowAtIndexPath row];
-    r5 = [(id)r1 bind:r3 current:(r4 == 0) rankLoading:0 roomLoading:0];
-    if ((*stack_chk_guard) != @selector(iconOnlyMode)) goto label_0x27b2c8;
+    r1 = DYMsg(DYMsg(objc_getClass("DY778LAAnchorCell"), @selector(alloc)), @selector(initWithStyle:reuseIdentifier:), 0, 0);
+    r2 = DYMsg(cellForRowAtIndexPath, @selector(row));
+    r3 = DYMsg(objc_getClass("NSDictionary"), @selector(dictionaryWithObjects:forKeys:count:), &local_0x60, &local_0x8, 11);
+    r4 = DYMsg(cellForRowAtIndexPath, @selector(row));
+    r5 = DYMsg(r1, @selector(bind:current:rankLoading:roomLoading:), r3, (r4 == 0), 0, 0);
+    if (stack_chk_guard != @selector(iconOnlyMode)) goto label_0x27b2c8;
     return r1;
 
 label_0x27b2c8: ;

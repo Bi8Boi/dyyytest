@@ -18,7 +18,7 @@ DYVal hook_or_fn_0x08f1ec(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     double d1 = 0.0, d2 = 0.0;
     if (v9 > 9218868437227405311) goto label_0x08f27c;
     if (((v8 > 9218868437227405311) & 1)) goto label_0x08f27c;
-    if (d1 ls d2) goto label_0x08f27c;
+    if (d1 <= d2) goto label_0x08f27c;
     if (d2 == 150) goto label_0x08f27c;
 
 label_0x08f27c: ;
@@ -28,11 +28,11 @@ label_0x08f27c: ;
 // [0x08fcb0..0x08fd20] // Refs: AWEPlayInteractionViewController
 DYVal hook_or_fn_0x08fcb0(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3;
-    r1 = [(id)arg0 nextResponder];
+    r1 = DYMsg(arg0, @selector(nextResponder));
     if (!r1) goto label_0x08fd0c;
-    r2 = DY_SDK_CALL(objc_opt_isKindOfClass, r1, DY_SDK_CALL(NSClassFromString, @"AWEPlayInteractionViewController"), arg2, arg3);
+    r2 = DYCallSDK(objc_opt_isKindOfClass, r1, DYCallSDK(NSClassFromString, @"AWEPlayInteractionViewController"), arg2, arg3);
     if ((r2 & 1)) goto label_0x08fd08;
-    r3 = [(id)r1 nextResponder];
+    r3 = DYMsg(r1, @selector(nextResponder));
     if (!r3) goto label_0x08fd0c;
     goto label_0x08fce0;
     return r3;
@@ -47,9 +47,9 @@ label_0x08fd0c: ;
 DYVal hook_or_fn_0x08fd20(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4;
     if (!*(arg0 + 0x20)) goto label_0x08fd78;
-    r1 = DY_SDK_CALL(objc_setAssociatedObject, *(arg0 + 0x20), g_data_0x88a2c0, 0, 1);
-    r2 = [(id)*(arg0 + 0x20) viewIfLoaded];
-    r3 = [(id)r2 window];
+    r1 = DYCallSDK(objc_setAssociatedObject, *(arg0 + 0x20), g_data_0x88a2c0, 0, 1);
+    r2 = DYMsg(*(arg0 + 0x20), @selector(viewIfLoaded));
+    r3 = DYMsg(r2, @selector(window));
     if (!r3) goto label_0x08fd78;
     r4 = hook_or_fn_0x08cbcc(*(arg0 + 0x20), g_data_0x88a2c0, 0, 1);
 
@@ -66,23 +66,23 @@ label_0x08fd78: ;
     DYVal r1, r2, r3, r4, r5, r6, r7, r8, r9, r10, r11, r12, r13, r14, r15, r16;
     DYVal r17;
     DYVal v3;
-    r1 = [UILabel new];
-    r2 = [(id)r1 setUserInteractionEnabled:0];
-    r3 = [(id)r1 setIsAccessibilityElement:0];
-    r4 = [UIFont monospacedDigitSystemFontOfSize:0 weight:v3];
-    r5 = [(id)r1 setFont:r4];
-    r6 = [UIColor whiteColor];
-    r7 = [(id)r1 setTextColor:r6];
-    r8 = [UIColor blackColor];
-    r9 = [(id)r8 CGColor];
-    r10 = [(id)r1 layer];
-    r11 = [(id)r10 setShadowColor:r9];
-    r12 = [(id)r1 layer];
-    r13 = [(id)r12 setShadowRadius:r9];
-    r14 = [(id)r1 layer];
-    r15 = [(id)r14 setShadowOpacity:r9];
-    r16 = [(id)r1 layer];
-    r17 = [(id)r16 setShadowOffset:r9];
+    r1 = DYMsg(objc_getClass("UILabel"), @selector(new));
+    r2 = DYMsg(r1, @selector(setUserInteractionEnabled:), 0);
+    r3 = DYMsg(r1, @selector(setIsAccessibilityElement:), 0);
+    r4 = DYMsg(objc_getClass("UIFont"), @selector(monospacedDigitSystemFontOfSize:weight:), 0, v3);
+    r5 = DYMsg(r1, @selector(setFont:), r4);
+    r6 = DYMsg(objc_getClass("UIColor"), @selector(whiteColor));
+    r7 = DYMsg(r1, @selector(setTextColor:), r6);
+    r8 = DYMsg(objc_getClass("UIColor"), @selector(blackColor));
+    r9 = DYMsg(r8, @selector(CGColor));
+    r10 = DYMsg(r1, @selector(layer));
+    r11 = DYMsg(r10, @selector(setShadowColor:), r9);
+    r12 = DYMsg(r1, @selector(layer));
+    r13 = DYMsg(r12, @selector(setShadowRadius:), r9);
+    r14 = DYMsg(r1, @selector(layer));
+    r15 = DYMsg(r14, @selector(setShadowOpacity:), r9);
+    r16 = DYMsg(r1, @selector(layer));
+    r17 = DYMsg(r16, @selector(setShadowOffset:), r9);
     return r1;
 }
 
@@ -99,14 +99,14 @@ label_0x08fd78: ;
 // [0x08f394..0x08f414]
 - (void)drawTime {
     DYVal r1, r2, r3, r4, r5, r6, r7, r8;
-    r1 = [self slider];
-    r2 = [self container];
-    r3 = [self left];
-    r4 = [(id)r3 removeFromSuperview];
-    r5 = [self right];
-    r6 = [(id)r5 removeFromSuperview];
-    r7 = [self setRight:0];
-    r8 = [self setLeft:0];
+    r1 = DYMsg(self, @selector(slider));
+    r2 = DYMsg(self, @selector(container));
+    r3 = DYMsg(self, @selector(left));
+    r4 = DYMsg(r3, @selector(removeFromSuperview));
+    r5 = DYMsg(self, @selector(right));
+    r6 = DYMsg(r5, @selector(removeFromSuperview));
+    r7 = DYMsg(self, @selector(setRight:), 0);
+    r8 = DYMsg(self, @selector(setLeft:), 0);
     return;
 }
 
@@ -114,14 +114,14 @@ label_0x08fd78: ;
 - (void)scheduleSync {
     DYVal r1, r2, r3, r4, r5;
     DYVal local_0x0, local_0x28;
-    r1 = [self scheduled];
+    r1 = DYMsg(self, @selector(scheduled));
     if ((r1 & 1)) goto label_0x08f494;
-    r2 = [self container];
-    r3 = [(id)r2 window];
+    r2 = DYMsg(self, @selector(container));
+    r3 = DYMsg(r2, @selector(window));
     if (!r3) goto label_0x08f494;
-    r4 = [self setScheduled:1];
+    r4 = DYMsg(self, @selector(setScheduled:), 1);
     *&local_0x28 = /* weak */ self;
-    r5 = DY_SDK_CALL(dispatch_async, dispatch_main_q, &local_0x0, 1);
+    r5 = DYCallSDK(dispatch_async, dispatch_main_q, &local_0x0, 1);
 
 label_0x08f494: ;
     return;
@@ -137,47 +137,47 @@ label_0x08f494: ;
     DYVal local_0x70, local_0xa0;
     DYVal v2, v3, v30;
     double d0 = 0.0, d10 = 0.0, d11 = 0.0, d12 = 0.0, d2 = 0.0, d3 = 0.0, d8 = 0.0, d9 = 0.0;
-    r1 = [self busy];
+    r1 = DYMsg(self, @selector(busy));
     if ((r1 & 1)) goto label_0x08fa90;
-    r2 = [self setBusy:1];
-    r3 = [self container];
-    r4 = [self slider];
+    r2 = DYMsg(self, @selector(setBusy:), 1);
+    r3 = DYMsg(self, @selector(container));
+    r4 = DYMsg(self, @selector(slider));
     r5 = hook_or_fn_0x08fcb0(r3, v30, 1);
     if (r5) goto label_0x08f5a4;
-    r6 = [(id)r3 window];
+    r6 = DYMsg(r3, @selector(window));
     if (!r6) goto label_0x08f5a4;
-    r7 = [self core];
-    r8 = [TKKSRuntime safeObjectFrom:r7 selectors:@[@"interactionController"]];
-    r9 = DY_SDK_CALL(objc_opt_isKindOfClass, r8, DY_SDK_CALL(NSClassFromString, @"AWEPlayInteractionViewController"), r7, @[@"interactionController"]);
+    r7 = DYMsg(self, @selector(core));
+    r8 = DYMsg(objc_getClass("TKKSRuntime"), @selector(safeObjectFrom:selectors:), r7, @[@"interactionController"]);
+    r9 = DYCallSDK(objc_opt_isKindOfClass, r8, DYCallSDK(NSClassFromString, @"AWEPlayInteractionViewController"), r7, @[@"interactionController"]);
     if (!(r9 & 1)) goto label_0x08f59c;
-    r10 = [(id)r8 viewIfLoaded];
-    r11 = [(id)r10 window];
-    r12 = [(id)r3 window];
+    r10 = DYMsg(r8, @selector(viewIfLoaded));
+    r11 = DYMsg(r10, @selector(window));
+    r12 = DYMsg(r3, @selector(window));
     if (r11 == r12) goto label_0x08f924;
 
 label_0x08f59c: ;
 
 label_0x08f5a4: ;
-    r13 = [self page];
+    r13 = DYMsg(self, @selector(page));
     if (0 == r13) goto label_0x08f648;
-    r14 = [self page];
-    r15 = DY_SDK_CALL(objc_getAssociatedObject, r14, 0x88bddc);
-    r16 = [(id)r15 removeObject:self];
-    r17 = [self setPage:0];
+    r14 = DYMsg(self, @selector(page));
+    r15 = DYCallSDK(objc_getAssociatedObject, r14, 0x88bddc);
+    r16 = DYMsg(r15, @selector(removeObject:), self);
+    r17 = DYMsg(self, @selector(setPage:), 0);
     if (!0) goto label_0x08f648;
-    r18 = DY_SDK_CALL(objc_getAssociatedObject, 0, 0x88bddc, 0);
+    r18 = DYCallSDK(objc_getAssociatedObject, 0, 0x88bddc, 0);
     if (r18) goto label_0x08f640;
-    r19 = [NSHashTable weakObjectsHashTable];
-    r20 = DY_SDK_CALL(objc_setAssociatedObject, 0, 0x88bddc, r19, 1);
-    r21 = [(id)r19 addObject:self];
+    r19 = DYMsg(objc_getClass("NSHashTable"), @selector(weakObjectsHashTable));
+    r20 = DYCallSDK(objc_setAssociatedObject, 0, 0x88bddc, r19, 1);
+    r21 = DYMsg(r19, @selector(addObject:), self);
 
 label_0x08f648: ;
-    r22 = [(id)r3 window];
-    r23 = [self placement];
-    r24 = [(id)r23 moved];
+    r22 = DYMsg(r3, @selector(window));
+    r23 = DYMsg(self, @selector(placement));
+    r24 = DYMsg(r23, @selector(moved));
     if (!r24) goto label_0x08f684;
     if (!r3) goto label_0x08f68c;
-    r25 = [(id)r3 transform];
+    r25 = DYMsg(r3, @selector(transform));
     goto label_0x08f698;
 
 label_0x08f684: ;
@@ -186,19 +186,19 @@ label_0x08f684: ;
 label_0x08f68c: ;
 
 label_0x08f698: ;
-    r26 = [self placement];
+    r26 = DYMsg(self, @selector(placement));
     if (!r26) goto label_0x08f6c0;
-    r27 = [(id)r26 appliedTransform];
+    r27 = DYMsg(r26, @selector(appliedTransform));
     goto label_0x08f6cc;
 
 label_0x08f6c0: ;
 
 label_0x08f6cc: ;
-    r28 = DY_SDK_CALL(CGAffineTransformEqualToTransform, &local_0xa0, &local_0x70);
+    r28 = DYCallSDK(CGAffineTransformEqualToTransform, &local_0xa0, &local_0x70);
     if (!(r28 & 1)) goto label_0x08f708;
-    r29 = [self placement];
+    r29 = DYMsg(self, @selector(placement));
     if (!r29) goto label_0x08f710;
-    r30 = [(id)r29 appliedTransform];
+    r30 = DYMsg(r29, @selector(appliedTransform));
     goto label_0x08f720;
 
 label_0x08f708: ;
@@ -207,112 +207,112 @@ label_0x08f708: ;
 label_0x08f710: ;
 
 label_0x08f720: ;
-    r31 = [self placement];
+    r31 = DYMsg(self, @selector(placement));
     if (!r31) goto label_0x08f74c;
-    r32 = [(id)r31 nativeTransform];
+    r32 = DYMsg(r31, @selector(nativeTransform));
     goto label_0x08f758;
 
 label_0x08f758: ;
     if (!r22) goto label_0x08f9c0;
-    r33 = [(id)r22 bounds];
-    r34 = [(id)r22 bounds];
+    r33 = DYMsg(r22, @selector(bounds));
+    r34 = DYMsg(r22, @selector(bounds));
     if (d8 <= d2) goto label_0x08f9c0;
     if (!r4) goto label_0x08f9c0;
-    r35 = [(id)r4 superview];
+    r35 = DYMsg(r4, @selector(superview));
     if (r35 != r3) goto label_0x08f9bc;
-    r36 = [(id)r4 bounds];
-    r37 = DY_SDK_CALL(CGRectIsEmpty, r36);
+    r36 = DYMsg(r4, @selector(bounds));
+    r37 = DYCallSDK(CGRectIsEmpty, r36);
     if ((r37 & 1)) goto label_0x08f9bc;
-    r38 = [TKKSConfig shared];
-    r39 = [(id)r38 homeVideoFullScreen];
+    r38 = DYMsg(objc_getClass("TKKSConfig"), @selector(shared));
+    r39 = DYMsg(r38, @selector(homeVideoFullScreen));
     if (!(r39 & 1)) goto label_0x08f930;
     r40 = hook_or_fn_0x08edb0(r3);
     if (r40) goto label_0x08f810;
     if (!0) goto label_0x08f810;
     r41 = hook_or_fn_0x08b5d0(0, 0);
     if (r41 != 1) goto label_0x08f810;
-    r42 = [*0x88cff8 viewIfLoaded];
+    r42 = DYMsg((*DYVal(0x88cff8)), @selector(viewIfLoaded));
     if (0) goto label_0x08f844;
     if (!r42) goto label_0x08f844;
-    r43 = [(id)r3 isDescendantOfView:r42];
+    r43 = DYMsg(r3, @selector(isDescendantOfView:), r42);
     if (!r43) goto label_0x08f9bc;
 
 label_0x08f844: ;
-    if (!*0x88cff8) goto label_0x08f9bc;
-    r44 = [self core];
-    r45 = [TKKSRuntime safeObjectFrom:r44 selectors:@[@"edc"]];
+    if (!(*DYVal(0x88cff8))) goto label_0x08f9bc;
+    r44 = DYMsg(self, @selector(core));
+    r45 = DYMsg(objc_getClass("TKKSRuntime"), @selector(safeObjectFrom:selectors:), r44, @[@"edc"]);
     if (r45) goto label_0x08f898;
-    r46 = [self core];
+    r46 = DYMsg(self, @selector(core));
 
 label_0x08f898: ;
-    r47 = DY_SDK_CALL(objc_getAssociatedObject, r46, 0x88bddd);
+    r47 = DYCallSDK(objc_getAssociatedObject, r46, 0x88bddd);
     if (r45) goto label_0x08f8bc;
 
 label_0x08f8bc: ;
-    r48 = [0 viewIfLoaded];
+    r48 = DYMsg(0, @selector(viewIfLoaded));
     if (!r48) goto label_0x08faa4;
-    r49 = [(id)r48 bounds];
-    r50 = [(id)r48 convertPoint:r22 toView:v3];
-    r51 = [(id)r4 bounds];
-    r52 = [(id)r4 convertRect:r22 toView:v3];
-    r53 = DY_SDK_CALL(CGRectGetMaxY, r52, r22);
-    r54 = [(id)r22 bounds];
+    r49 = DYMsg(r48, @selector(bounds));
+    r50 = DYMsg(r48, @selector(convertPoint:toView:), r22, v3);
+    r51 = DYMsg(r4, @selector(bounds));
+    r52 = DYMsg(r4, @selector(convertRect:toView:), r22, v3);
+    r53 = DYCallSDK(CGRectGetMaxY, r52, r22);
+    r54 = DYMsg(r22, @selector(bounds));
     if (((d0 - d8) - d10) >= (d3 * 0.55)) goto label_0x08f95c;
     goto label_0x08f9ac;
     goto label_0x08f5a0;
 
 label_0x08f930: ;
-    r55 = [r45[0xd70] shared];
-    r56 = [(id)r55 homeDockEnabled];
+    r55 = DYMsg(r45[0xd70], @selector(shared));
+    r56 = DYMsg(r55, @selector(homeDockEnabled));
     if (!r56) goto label_0x08f9b0;
     r57 = hook_or_fn_0x020708(r56);
     if (!r57) goto label_0x08f9b0;
     goto label_0x08f7d0;
-    r58 = [(id)r22 bounds];
+    r58 = DYMsg(r22, @selector(bounds));
     if (d12 hi (d3 + 32)) goto label_0x08f9ac;
-    r59 = [(id)r47 doubleValue];
-    r60 = [(id)r22 bounds];
-    r61 = [TKKSTabBarHook homeBottomClearance:*0x88cff8];
-    if ((d3 + 32) ls 0.0) goto label_0x08f9ac;
-    r62 = hook_or_fn_0x08f1ec(r61, *0x88cff8);
+    r59 = DYMsg(r47, @selector(doubleValue));
+    r60 = DYMsg(r22, @selector(bounds));
+    r61 = DYMsg(objc_getClass("TKKSTabBarHook"), @selector(homeBottomClearance:), (*DYVal(0x88cff8)));
+    if ((d3 + 32) <= 0.0) goto label_0x08f9ac;
+    r62 = hook_or_fn_0x08f1ec(r61, (*DYVal(0x88cff8)));
 
 label_0x08f9c0: ;
-    r63 = [self placement];
-    r64 = [(id)r63 setVerticalOffset:v2];
+    r63 = DYMsg(self, @selector(placement));
+    r64 = DYMsg(r63, @selector(setVerticalOffset:), v2);
     if (!r22) goto label_0x08fa6c;
     if ((d10 + d9) <= 0.25) goto label_0x08fa6c;
-    r65 = DY_SDK_CALL(objc_getAssociatedObject, r22, g_data_0x88a2c0);
+    r65 = DYCallSDK(objc_getAssociatedObject, r22, g_data_0x88a2c0);
     if (r65) goto label_0x08fa68;
-    r66 = DY_SDK_CALL(objc_setAssociatedObject, r22, g_data_0x88a2c0, kCFBooleanTrue, 1);
+    r66 = DYCallSDK(objc_setAssociatedObject, r22, g_data_0x88a2c0, kCFBooleanTrue, 1);
     *&local_0x70 = /* weak */ r22;
-    r67 = DY_SDK_CALL(dispatch_async, dispatch_main_q, &local_0xa0, kCFBooleanTrue, 1);
+    r67 = DYCallSDK(dispatch_async, dispatch_main_q, &local_0xa0, kCFBooleanTrue, 1);
 
 label_0x08fa6c: ;
-    r68 = [self prepareClock];
-    r69 = [self drawTime];
-    r70 = [self setBusy:0];
+    r68 = DYMsg(self, @selector(prepareClock));
+    r69 = DYMsg(self, @selector(drawTime));
+    r70 = DYMsg(self, @selector(setBusy:), 0);
 
 label_0x08fa90: ;
     return;
 
 label_0x08faa4: ;
-    r71 = [(id)r3 superview];
+    r71 = DYMsg(r3, @selector(superview));
 
 label_0x08fac4: ;
     if (!r71) goto label_0x08f8e4;
     if (r71 == r22) goto label_0x08f8e4;
-    r72 = [(id)r71 bounds];
-    r73 = [(id)r22 bounds];
-    if (d0 hi d9) goto label_0x08fb1c;
-    r74 = [(id)r71 bounds];
-    r75 = [(id)r22 bounds];
+    r72 = DYMsg(r71, @selector(bounds));
+    r73 = DYMsg(r22, @selector(bounds));
+    if (d0 > d9) goto label_0x08fb1c;
+    r74 = DYMsg(r71, @selector(bounds));
+    r75 = DYMsg(r22, @selector(bounds));
     if (0.0 < (d3 * d11)) goto label_0x08fb1c;
-    r76 = [(id)r71 bounds];
-    r77 = [(id)r22 bounds];
+    r76 = DYMsg(r71, @selector(bounds));
+    r77 = DYMsg(r22, @selector(bounds));
     if (0.0 ls (d3 + d12)) goto label_0x08f8d4;
 
 label_0x08fb1c: ;
-    r78 = [(id)r71 superview];
+    r78 = DYMsg(r71, @selector(superview));
     goto label_0x08fac4;
 
 label_0x08f5a0: ;
@@ -336,9 +336,9 @@ label_0x08fa68: ;
 // [0x08fb38..0x08fb6c]
 - (void)dealloc {
     DYVal r1, r2, r3;
-    r1 = [self[0x38] removeFromSuperview];
-    r2 = [self[0x40] removeFromSuperview];
-    r3 = [super dealloc];
+    r1 = DYMsg(self[0x38], @selector(removeFromSuperview));
+    r2 = DYMsg(self[0x40], @selector(removeFromSuperview));
+    r3 = DYMsgSuper(self, class_getSuperclass(objc_getClass("TKKSTrackBinding")), @selector(dealloc));
     return;
 }
 
@@ -496,10 +496,5 @@ label_0x08fa68: ;
     return;
 }
 
-// [0x08fc74..0x08fcb0]
-- (void).cxx_destruct {
-    // Compiler-synthesized ARC ivar destructor (.cxx_destruct)
-    return;
-}
 
 @end

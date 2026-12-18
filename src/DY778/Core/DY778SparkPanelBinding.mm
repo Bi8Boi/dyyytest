@@ -26,46 +26,46 @@ DYVal hook_or_fn_0x1926d4(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     goto label_0x192754;
 
 label_0x1926f4: ;
-    r1 = [(id)arg0 isEqualToString:@"spark"];
+    r1 = DYMsg(arg0, @selector(isEqualToString:), @"spark");
     if (!(r1 & 1)) goto label_0x192710;
     goto label_0x192754;
 
 label_0x192710: ;
-    r2 = [(id)arg0 isEqualToString:@"redEnvelope"];
+    r2 = DYMsg(arg0, @selector(isEqualToString:), @"redEnvelope");
     if (!(r2 & 1)) goto label_0x19272c;
     goto label_0x192754;
 
 label_0x19272c: ;
-    r3 = [(id)arg0 isEqualToString:@"superLucky"];
+    r3 = DYMsg(arg0, @selector(isEqualToString:), @"superLucky");
     if ((r3 & 1)) goto label_0x19274c;
-    r4 = [(id)arg0 isEqualToString:@"lucky"];
+    r4 = DYMsg(arg0, @selector(isEqualToString:), @"lucky");
     if (!(r4 & 1)) goto label_0x19277c;
 
 label_0x19274c: ;
 
 label_0x192754: ;
-    r5 = [UIImage systemImageNamed:@"gift.fill"];
+    r5 = DYMsg(objc_getClass("UIImage"), @selector(systemImageNamed:), @"gift.fill");
     return r5;
 
 label_0x19277c: ;
-    r6 = [(id)arg0 isEqualToString:@"lamp"];
+    r6 = DYMsg(arg0, @selector(isEqualToString:), @"lamp");
     if (!(r6 & 1)) goto label_0x192798;
     goto label_0x192754;
 
 label_0x192798: ;
-    r7 = [(id)arg0 isEqualToString:@"fansCheckin"];
+    r7 = DYMsg(arg0, @selector(isEqualToString:), @"fansCheckin");
     if (!(r7 & 1)) goto label_0x1927b4;
     goto label_0x192754;
 
 label_0x1927b4: ;
-    r8 = [(id)arg0 isEqualToString:@"livePoints"];
+    r8 = DYMsg(arg0, @selector(isEqualToString:), @"livePoints");
     if (!(r8 & 1)) goto label_0x1927d0;
     goto label_0x192754;
 
 label_0x1927d0: ;
-    r9 = [(id)arg0 isEqualToString:@"listClear"];
+    r9 = DYMsg(arg0, @selector(isEqualToString:), @"listClear");
     if ((r9 & 1)) goto label_0x192754;
-    r10 = [(id)arg0 isEqualToString:@"followClear"];
+    r10 = DYMsg(arg0, @selector(isEqualToString:), @"followClear");
     goto label_0x192754;
     return (DYVal)DYVal();
 }
@@ -73,9 +73,9 @@ label_0x1927d0: ;
 // [0x192808..0x192874]
 DYVal hook_or_fn_0x192808(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3;
-    r1 = [(id)arg0 length];
+    r1 = DYMsg(arg0, @selector(length));
     if (!r1) goto label_0x19283c;
-    r2 = [(id)arg0 hasPrefix:@"dyins."];
+    r2 = DYMsg(arg0, @selector(hasPrefix:), @"dyins.");
     if (!r2) goto label_0x192848;
     goto label_0x192864;
 
@@ -83,7 +83,7 @@ label_0x19283c: ;
     goto label_0x192864;
 
 label_0x192848: ;
-    r3 = [@"dyins." stringByAppendingString:arg0];
+    r3 = DYMsg(@"dyins.", @selector(stringByAppendingString:), arg0);
     return r3;
 
 label_0x192864: ;
@@ -107,14 +107,14 @@ DYVal hook_or_fn_0x1928a4(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
 
 // [0x1928c0..0x1928e4]
 DYVal hook_or_fn_0x1928c0(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
-    return hook_or_fn_0x1924b0(((arg0 == 0) ? @"live" : arg0), arg1, 0, arg2);
+    return hook_or_fn_0x1924b0(((arg0 == 0) ? DYVal(@"live" ) : DYVal(arg0)), arg1, 0, arg2);
 }
 
 // [0x1928e4..0x192924]
 DYVal hook_or_fn_0x1928e4(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1;
     DYVal local_0x8;
-    r1 = DY_SDK_CALL(dispatch_async, dispatch_main_q, &local_0x8, arg2, arg3);
+    r1 = DYCallSDK(dispatch_async, dispatch_main_q, &local_0x8, arg2, arg3);
     return arg0;
 }
 
@@ -130,7 +130,7 @@ DYVal hook_or_fn_0x192924(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
 DYVal hook_or_fn_0x192958(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1;
     DYVal local_0x0;
-    r1 = DY_SDK_CALL(dispatch_async, dispatch_main_q, &local_0x0, arg2, arg3);
+    r1 = DYCallSDK(dispatch_async, dispatch_main_q, &local_0x0, arg2, arg3);
     return 0;
 }
 
@@ -145,9 +145,9 @@ DYVal hook_or_fn_0x192a04(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
 label_0x192a2c: ;
     r1 = hook_or_fn_0x192b84();
     r2 = hook_or_fn_0x192bcc(r1);
-    r3 = [(id)r2 objectForKeyedSubscript:r1];
+    r3 = DYMsg(r2, @selector(objectForKeyedSubscript:), r1);
     if (!r3) goto label_0x192a68;
-    r4 = [(id)r3 dismiss];
+    r4 = DYMsg(r3, @selector(dismiss));
 
 label_0x192a68: ;
     if (!arg0[0x30]) goto label_0x192a80;
@@ -158,18 +158,18 @@ label_0x192a78: ;
 
 label_0x192a80: ;
     r5 = hook_or_fn_0x1916ec();
-    r6 = [DKPromptContent new];
-    r7 = [(id)r6 setTone:0];
-    r8 = [(id)r6 setProgressMode:2];
+    r6 = DYMsg(objc_getClass("DKPromptContent"), @selector(new));
+    r7 = DYMsg(r6, @selector(setTone:), 0);
+    r8 = DYMsg(r6, @selector(setProgressMode:), 2);
     r9 = hook_or_fn_0x1926d4(arg0[0x20], 0, 2);
-    r10 = [(id)r6 setIcon:r9];
-    r11 = [(id)r6 setTitle:((arg0[0x38] == 0) ? @"处理中…" : arg0[0x38])];
-    r12 = [(id)r5 windowScene];
-    r13 = hook_or_fn_0x192808(arg0[0x20], 0, ((arg0[0x38] == 0) ? @"处理中…" : arg0[0x38]));
+    r10 = DYMsg(r6, @selector(setIcon:), r9);
+    r11 = DYMsg(r6, @selector(setTitle:), ((arg0[0x38] == 0) ? DYVal(@"处理中…" ) : DYVal(arg0[0x38])));
+    r12 = DYMsg(r5, @selector(windowScene));
+    r13 = hook_or_fn_0x192808(arg0[0x20], 0, ((arg0[0x38] == 0) ? DYVal(@"处理中…" ) : DYVal(arg0[0x38])));
     r14 = hook_or_fn_0x02dd28(r6, r12, r13);
     if (!r14) goto label_0x192b34;
     r15 = hook_or_fn_0x192bcc(r12, r12, r13);
-    r16 = [(id)r15 setObject:r14 forKeyedSubscript:r1];
+    r16 = DYMsg(r15, @selector(setObject:forKeyedSubscript:), r14, r1);
     return r1;
 
 label_0x192a90: ;
@@ -187,7 +187,7 @@ DYVal hook_or_fn_0x192b50(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
 // [0x192b84..0x192bcc] // Refs: NSString
 DYVal hook_or_fn_0x192b84(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1;
-    r1 = [NSString stringWithFormat:@"%@::%@"];
+    r1 = DYMsg(objc_getClass("NSString"), @selector(stringWithFormat:), @"%@::%@");
     return r1;
 }
 
@@ -200,7 +200,7 @@ label_0x192be8: ;
     return g_data_0x88d440;
 
 label_0x192c00: ;
-    r1 = DY_SDK_CALL(dispatch_once, 0x88d460, __global_block_0x192c18);
+    r1 = DYCallSDK(dispatch_once, 0x88d460, __global_block_0x192c18);
     goto label_0x192be8;
     return (DYVal)DYVal();
 }
@@ -208,7 +208,7 @@ label_0x192c00: ;
 // [0x192c18..0x192c4c] // GlobalBlock struct @ 0x73f5b0 | Refs: NSMutableDictionary
 DYVal __global_block_invoke_0x192c18(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1;
-    r1 = [NSMutableDictionary dictionary];
+    r1 = DYMsg(objc_getClass("NSMutableDictionary"), @selector(dictionary));
     g_data_0x88d440 = r1;
     return g_data_0x88d440;
 }
@@ -219,31 +219,31 @@ DYVal hook_or_fn_0x192c4c(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r17;
     r1 = hook_or_fn_0x192b84(arg0[0x20], arg0[0x28], arg2, arg3);
     r2 = hook_or_fn_0x192bcc(r1, arg0[0x28], arg2, arg3);
-    r3 = [(id)r2 objectForKeyedSubscript:r1];
+    r3 = DYMsg(r2, @selector(objectForKeyedSubscript:), r1);
     r4 = hook_or_fn_0x192bcc(r2, arg0[0x28], r1, arg3);
-    r5 = [(id)r4 removeObjectForKey:r1];
+    r5 = DYMsg(r4, @selector(removeObjectForKey:), r1);
     if (!arg0[0x40]) goto label_0x192cc0;
     return (arg0[0x40][0x10])(arg0[0x40], arg0[0x28], r1, arg3);
     if (!(arg0[0x40] & 1)) goto label_0x192d54;
 
 label_0x192cc0: ;
     if (!r3) goto label_0x192d28;
-    r6 = [arg0[0x30] length];
+    r6 = DYMsg(arg0[0x30], @selector(length));
     if (!r6) goto label_0x192d28;
-    r7 = [DKPromptContent new];
-    r8 = [(id)r7 setTone:((arg0[0x48] == 0) ? 1 : (1 + 1))];
-    r9 = [(id)r7 setProgressMode:0];
+    r7 = DYMsg(objc_getClass("DKPromptContent"), @selector(new));
+    r8 = DYMsg(r7, @selector(setTone:), ((arg0[0x48] == 0) ? 1 : (1 + 1)));
+    r9 = DYMsg(r7, @selector(setProgressMode:), 0);
     r10 = hook_or_fn_0x1926d4(arg0[0x20], arg0[0x48], 0);
-    r11 = [(id)r7 setIcon:r10];
-    r12 = [(id)r7 setTitle:arg0[0x30]];
-    r13 = [(id)r3 finish:r7];
+    r11 = DYMsg(r7, @selector(setIcon:), r10);
+    r12 = DYMsg(r7, @selector(setTitle:), arg0[0x30]);
+    r13 = DYMsg(r3, @selector(finish:), r7);
     goto label_0x192d58;
-    r14 = [(id)r3 dismiss];
-    r15 = [arg0[0x30] length];
+    r14 = DYMsg(r3, @selector(dismiss));
+    r15 = DYMsg(arg0[0x30], @selector(length));
     if (!r15) goto label_0x192d58;
     r16 = hook_or_fn_0x1924b0(arg0[0x20], arg0[0x48], 0, arg0[0x48]);
     goto label_0x192d58;
-    r17 = [(id)r3 dismiss];
+    r17 = DYMsg(r3, @selector(dismiss));
     return r1;
 
 label_0x192d28: ;
@@ -261,7 +261,7 @@ DYVal hook_or_fn_0x192d68(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
 DYVal hook_or_fn_0x192d90(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1;
     DYVal local_0x0;
-    r1 = DY_SDK_CALL(dispatch_async, dispatch_main_q, &local_0x0, arg2, arg3);
+    r1 = DYCallSDK(dispatch_async, dispatch_main_q, &local_0x0, arg2, arg3);
     return arg0;
 }
 
@@ -269,7 +269,7 @@ DYVal hook_or_fn_0x192d90(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
 DYVal hook_or_fn_0x192e34(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1;
     DYVal local_0x0;
-    r1 = DY_SDK_CALL(dispatch_async, dispatch_main_q, &local_0x0, arg2, arg3);
+    r1 = DYCallSDK(dispatch_async, dispatch_main_q, &local_0x0, arg2, arg3);
     return arg0;
 }
 
@@ -279,10 +279,10 @@ DYVal hook_or_fn_0x192e8c(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal v8;
     r1 = hook_or_fn_0x192b84(v8, arg1, arg2, arg3);
     r2 = hook_or_fn_0x192bcc(r1, arg1, arg2, arg3);
-    r3 = [(id)r2 objectForKeyedSubscript:r1];
+    r3 = DYMsg(r2, @selector(objectForKeyedSubscript:), r1);
     r4 = hook_or_fn_0x192bcc(r2, arg1, r1, arg3);
-    r5 = [(id)r4 removeObjectForKey:r1];
-    r6 = [(id)r3 dismiss];
+    r5 = DYMsg(r4, @selector(removeObjectForKey:), r1);
+    r6 = DYMsg(r3, @selector(dismiss));
     return r1;
 }
 
@@ -290,7 +290,7 @@ DYVal hook_or_fn_0x192e8c(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
 DYVal hook_or_fn_0x192f04(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1;
     DYVal local_0x8;
-    r1 = DY_SDK_CALL(dispatch_async, dispatch_main_q, &local_0x8, arg2, arg3);
+    r1 = DYCallSDK(dispatch_async, dispatch_main_q, &local_0x8, arg2, arg3);
     return arg0;
 }
 
@@ -304,7 +304,7 @@ DYVal hook_or_fn_0x192f74(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
 label_0x192f94: ;
     r1 = hook_or_fn_0x19161c();
     if (!r1) goto label_0x192fdc;
-    r2 = [DAITheme presentInsDialogFromViewController:r1 symbolName:@"info.circle" title:((v9 == 0) ? @"提示" : v9) message:((v10 == 0) ? @"" : v10) primaryButtonTitle:@"知道了" secondaryButtonTitle:0 onPrimary:@"" onSecondary:v9];
+    r2 = DYMsg(objc_getClass("DAITheme"), @selector(presentInsDialogFromViewController:symbolName:title:message:primaryButtonTitle:secondaryButtonTitle:onPrimary:onSecondary:), r1, @"info.circle", ((v9 == 0) ? DYVal(@"提示" ) : DYVal(v9)), ((v10 == 0) ? DYVal(@"" ) : DYVal(v10)), @"知道了", 0, @"", v9);
     return r1;
 
 label_0x192fdc: ;
@@ -318,7 +318,7 @@ label_0x192fa8: ;
 DYVal hook_or_fn_0x192fe4(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1;
     DYVal local_0x0;
-    r1 = DY_SDK_CALL(dispatch_async, dispatch_main_q, &local_0x0, arg2, arg3);
+    r1 = DYCallSDK(dispatch_async, dispatch_main_q, &local_0x0, arg2, arg3);
     return arg0;
 }
 
@@ -332,7 +332,7 @@ DYVal hook_or_fn_0x193090(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
 label_0x1930b0: ;
     r1 = hook_or_fn_0x19161c();
     if (!r1) goto label_0x193124;
-    r2 = [DAITheme presentInsDialogFromViewController:r1 symbolName:((arg0[0x48] != 0) ? @"exclamationmark.triangle.fill" : @"checkmark.circle") title:((@"checkmark.circle" == 0) ? @"确认操作" : @"checkmark.circle") message:((@"exclamationmark.triangle.fill" == 0) ? @"" : @"exclamationmark.triangle.fill") primaryButtonTitle:((@"checkmark.circle" == 0) ? @"确定" : @"checkmark.circle") secondaryButtonTitle:@"取消" onPrimary:@"确定" onSecondary:@"checkmark.circle"];
+    r2 = DYMsg(objc_getClass("DAITheme"), @selector(presentInsDialogFromViewController:symbolName:title:message:primaryButtonTitle:secondaryButtonTitle:onPrimary:onSecondary:), r1, ((arg0[0x48] != 0) ? DYVal(@"exclamationmark.triangle.fill" ) : DYVal(@"checkmark.circle")), ((@"checkmark.circle" == 0) ? DYVal(@"确认操作" ) : DYVal(@"checkmark.circle")), ((@"exclamationmark.triangle.fill" == 0) ? DYVal(@"" ) : DYVal(@"exclamationmark.triangle.fill")), ((@"checkmark.circle" == 0) ? DYVal(@"确定" ) : DYVal(@"checkmark.circle")), @"取消", @"确定", @"checkmark.circle");
     return r1;
 
 label_0x193124: ;
@@ -445,10 +445,5 @@ label_0x1930c4: ;
     return;
 }
 
-// [0x1931b4..0x1931ec]
-- (void).cxx_destruct {
-    // Compiler-synthesized ARC ivar destructor (.cxx_destruct)
-    return;
-}
 
 @end

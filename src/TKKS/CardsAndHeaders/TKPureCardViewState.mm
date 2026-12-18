@@ -21,7 +21,7 @@ label_0x18f3d0: ;
     return g_data_0x88d428;
 
 label_0x18f3e8: ;
-    r1 = DY_SDK_CALL(dispatch_once, 0x88d430, __global_block_0x18f400);
+    r1 = DYCallSDK(dispatch_once, 0x88d430, __global_block_0x18f400);
     goto label_0x18f3d0;
     return (DYVal)DYVal();
 }
@@ -35,50 +35,50 @@ label_0x18f3e8: ;
     DYVal r1, r2, r3, r4, r5, r6, r7, r8, r9, r10, r11, r12, r13, r14, r15, r16;
     DYVal r17, r18, r19, r20, r21, r22, r23, r24, r25;
     double d0 = 0.0, d8 = 0.0;
-    r1 = [self layer];
+    r1 = DYMsg(self, @selector(layer));
     if (!r1) goto label_0x18ee5c;
-    r2 = [self view];
+    r2 = DYMsg(self, @selector(view));
     if (!r2) goto label_0x18ee5c;
-    r3 = [self applying];
+    r3 = DYMsg(self, @selector(applying));
     if ((r3 & 1)) goto label_0x18ee5c;
-    r4 = [(id)r1 masksToBounds];
+    r4 = DYMsg(r1, @selector(masksToBounds));
     if (!r4) goto label_0x18edb4;
-    r5 = [(id)r1 maskedCorners];
+    r5 = DYMsg(r1, @selector(maskedCorners));
     if (r5 != 15) goto label_0x18edb4;
-    r6 = [(id)r1 cornerRadius];
-    r7 = [self radius];
+    r6 = DYMsg(r1, @selector(cornerRadius));
+    r7 = DYMsg(self, @selector(radius));
     if (d8 != d0) goto label_0x18edb4;
-    r8 = [(id)r1 cornerCurve];
-    r9 = [(id)r8 isEqualToString:(*kCACornerCurveContinuous)];
+    r8 = DYMsg(r1, @selector(cornerCurve));
+    r9 = DYMsg(r8, @selector(isEqualToString:), DYVal(kCACornerCurveContinuous));
     if ((r9 & 1)) goto label_0x18ee5c;
-    r10 = [self setApplying:1];
-    r11 = [CATransaction begin];
-    r12 = [CATransaction setDisableActions:1];
-    r13 = [(id)r1 cornerRadius];
-    r14 = [self radius];
+    r10 = DYMsg(self, @selector(setApplying:), 1);
+    r11 = DYMsg(objc_getClass("CATransaction"), @selector(begin));
+    r12 = DYMsg(objc_getClass("CATransaction"), @selector(setDisableActions:), 1);
+    r13 = DYMsg(r1, @selector(cornerRadius));
+    r14 = DYMsg(self, @selector(radius));
     if (d8 == d0) goto label_0x18edf4;
-    r15 = [self radius];
-    r16 = [(id)r1 setCornerRadius:d0];
+    r15 = DYMsg(self, @selector(radius));
+    r16 = DYMsg(r1, @selector(setCornerRadius:), d0);
 
 label_0x18edf4: ;
-    r17 = [(id)r1 maskedCorners];
+    r17 = DYMsg(r1, @selector(maskedCorners));
     if (r17 == 15) goto label_0x18ee0c;
-    r18 = [(id)r1 setMaskedCorners:15];
+    r18 = DYMsg(r1, @selector(setMaskedCorners:), 15);
 
 label_0x18ee0c: ;
-    r19 = [(id)r1 cornerCurve];
-    r20 = [(id)r19 isEqualToString:(*kCACornerCurveContinuous)];
+    r19 = DYMsg(r1, @selector(cornerCurve));
+    r20 = DYMsg(r19, @selector(isEqualToString:), DYVal(kCACornerCurveContinuous));
     if ((r20 & 1)) goto label_0x18ee38;
-    r21 = [(id)r1 setCornerCurve:(*kCACornerCurveContinuous)];
+    r21 = DYMsg(r1, @selector(setCornerCurve:), DYVal(kCACornerCurveContinuous));
 
 label_0x18ee38: ;
-    r22 = [(id)r1 masksToBounds];
+    r22 = DYMsg(r1, @selector(masksToBounds));
     if ((r22 & 1)) goto label_0x18ee4c;
-    r23 = [(id)r1 setMasksToBounds:1];
+    r23 = DYMsg(r1, @selector(setMasksToBounds:), 1);
 
 label_0x18ee4c: ;
-    r24 = [CATransaction commit];
-    r25 = [self setApplying:0];
+    r24 = DYMsg(objc_getClass("CATransaction"), @selector(commit));
+    r25 = DYMsg(self, @selector(setApplying:), 0);
 
 label_0x18ee5c: ;
     return;
@@ -92,19 +92,19 @@ label_0x18edb4: ;
     DYVal r1, r2, r3, r4, r5, r6;
     DYVal local_0x8;
     if (context == g_data_0x88a680) goto label_0x18eec8;
-    r1 = [super observeValueForKeyPath:observeValueForKeyPath ofObject:ofObject change:change context:context];
+    r1 = DYMsgSuper(self, class_getSuperclass(objc_getClass("TKPureCardViewState")), @selector(observeValueForKeyPath:ofObject:change:context:), observeValueForKeyPath, ofObject, change, context);
     goto label_0x18ef28;
 
 label_0x18eec8: ;
-    r2 = [self applying];
+    r2 = DYMsg(self, @selector(applying));
     if ((r2 & 1)) goto label_0x18ef28;
-    r3 = [self layer];
+    r3 = DYMsg(self, @selector(layer));
     if (ofObject != r3) goto label_0x18ef28;
-    r4 = [NSThread isMainThread];
+    r4 = DYMsg(objc_getClass("NSThread"), @selector(isMainThread));
     if (!r4) goto label_0x18ef0c;
-    r5 = [self applyCorners];
+    r5 = DYMsg(self, @selector(applyCorners));
     goto label_0x18ef28;
-    r6 = DY_SDK_CALL(dispatch_async, dispatch_main_q, &local_0x8);
+    r6 = DYCallSDK(dispatch_async, dispatch_main_q, &local_0x8);
     return;
 
 label_0x18ef0c: ;
@@ -118,36 +118,36 @@ label_0x18ef28: ;
     DYVal r17, r18, r19, r20;
     DYVal local_0x0, local_0x48;
     DYVal stack_chk_guard, v30, v8;
-    r1 = [self setRounding:1];
-    r2 = [self layer];
+    r1 = DYMsg(self, @selector(setRounding:), 1);
+    r2 = DYMsg(self, @selector(layer));
     if (r2) goto label_0x18f04c;
-    r3 = [self view];
-    r4 = [(id)r3 layer];
-    r5 = [(id)r4 cornerRadius];
-    r6 = [self setOriginalRadius:1];
-    r7 = [(id)r4 cornerCurve];
-    r8 = [self setOriginalCurve:r7];
-    r9 = [(id)r4 maskedCorners];
-    r10 = [self setOriginalCorners:r9];
-    r11 = [(id)r4 masksToBounds];
-    r12 = [self setOriginalClips:r11];
-    r13 = [self setLayer:r4];
+    r3 = DYMsg(self, @selector(view));
+    r4 = DYMsg(r3, @selector(layer));
+    r5 = DYMsg(r4, @selector(cornerRadius));
+    r6 = DYMsg(self, @selector(setOriginalRadius:), 1);
+    r7 = DYMsg(r4, @selector(cornerCurve));
+    r8 = DYMsg(self, @selector(setOriginalCurve:), r7);
+    r9 = DYMsg(r4, @selector(maskedCorners));
+    r10 = DYMsg(self, @selector(setOriginalCorners:), r9);
+    r11 = DYMsg(r4, @selector(masksToBounds));
+    r12 = DYMsg(self, @selector(setOriginalClips:), r11);
+    r13 = DYMsg(self, @selector(setLayer:), r4);
     r14 = hook_or_fn_0x18f3b4(r13, v30, r4);
-    r15 = [(id)r14 countByEnumeratingWithState:&local_0x0 objects:&local_0x48 count:16];
+    r15 = DYMsg(r14, @selector(countByEnumeratingWithState:objects:count:), &local_0x0, &local_0x48, 16);
     if (!r15) goto label_0x18f044;
 
 label_0x18f008: ;
-    if ((*v8) == (*(*stack_chk_guard))) goto label_0x18f018;
-    r16 = DY_SDK_CALL(objc_enumerationMutation, r14);
+    if ((*DYVal(v8)) == (*stack_chk_guard)) goto label_0x18f018;
+    r16 = DYCallSDK(objc_enumerationMutation, r14);
 
 label_0x18f018: ;
-    r17 = [(id)r4 addObserver:self forKeyPath:v8[0] options:0 context:g_data_0x88a680];
+    r17 = DYMsg(r4, @selector(addObserver:forKeyPath:options:context:), self, v8[0], 0, g_data_0x88a680);
     if ((0 + 1) < r15) goto label_0x18f00c;
-    r18 = [(id)r14 countByEnumeratingWithState:&local_0x0 objects:&local_0x48 count:16];
+    r18 = DYMsg(r14, @selector(countByEnumeratingWithState:objects:count:), &local_0x0, &local_0x48, 16);
     if (r18) goto label_0x18f008;
-    r19 = [self setRadius:&local_0x0];
-    r20 = [self applyCorners];
-    if ((*stack_chk_guard) != v8) goto label_0x18f06c;
+    r19 = DYMsg(self, @selector(setRadius:), &local_0x0);
+    r20 = DYMsg(self, @selector(applyCorners));
+    if (stack_chk_guard != v8) goto label_0x18f06c;
     return;
 
 label_0x18f06c: ;
@@ -165,20 +165,20 @@ label_0x18f04c: ;
     DYVal stack_chk_guard, v30, v8;
     if (!self[0x18]) goto label_0x18f0f8;
     r1 = hook_or_fn_0x18f3b4(self, v30);
-    r2 = [(id)r1 countByEnumeratingWithState:&local_0x0 objects:&local_0x48 count:16];
+    r2 = DYMsg(r1, @selector(countByEnumeratingWithState:objects:count:), &local_0x0, &local_0x48, 16);
     if (!r2) goto label_0x18f0f0;
 
 label_0x18f0b4: ;
-    if ((*v8) == (*self[0x18])) goto label_0x18f0c4;
-    r3 = DY_SDK_CALL(objc_enumerationMutation, r1);
+    if ((*DYVal(v8)) == (*self[0x18])) goto label_0x18f0c4;
+    r3 = DYCallSDK(objc_enumerationMutation, r1);
 
 label_0x18f0c4: ;
-    r4 = [self[0x18] removeObserver:self forKeyPath:v8[0] context:g_data_0x88a680];
+    r4 = DYMsg(self[0x18], @selector(removeObserver:forKeyPath:context:), self, v8[0], g_data_0x88a680);
     if ((0 + 1) < r2) goto label_0x18f0b8;
-    r5 = [(id)r1 countByEnumeratingWithState:&local_0x0 objects:&local_0x48 count:16];
+    r5 = DYMsg(r1, @selector(countByEnumeratingWithState:objects:count:), &local_0x0, &local_0x48, 16);
     if (r5) goto label_0x18f0b4;
     *(self + 0x18) = 0;
-    if ((*stack_chk_guard) != v8) goto label_0x18f108;
+    if (stack_chk_guard != v8) goto label_0x18f108;
     return;
 
 label_0x18f108: ;
@@ -194,47 +194,47 @@ label_0x18f0f8: ;
     DYVal r1, r2, r3, r4, r5, r6, r7, r8, r9, r10, r11, r12, r13, r14, r15, r16;
     DYVal r17, r18, r19, r20, r21, r22, r23, r24, r25, r26, r27, r28;
     double d0 = 0.0, d1 = 0.0, d2 = 0.0, d3 = 0.0;
-    r1 = [self layer];
+    r1 = DYMsg(self, @selector(layer));
     if (!r1) goto label_0x18f194;
-    r2 = [self rounding];
+    r2 = DYMsg(self, @selector(rounding));
     if ((r2 & 1)) goto label_0x18f194;
-    r3 = [self stopObserving];
-    r4 = [self originalRadius];
-    r5 = [(id)r1 setCornerRadius:d0];
-    r6 = [self originalCurve];
-    r7 = [(id)r1 setCornerCurve:r6];
-    r8 = [self originalCorners];
-    r9 = [(id)r1 setMaskedCorners:r8];
-    r10 = [self originalClips];
-    r11 = [(id)r1 setMasksToBounds:r10];
+    r3 = DYMsg(self, @selector(stopObserving));
+    r4 = DYMsg(self, @selector(originalRadius));
+    r5 = DYMsg(r1, @selector(setCornerRadius:), d0);
+    r6 = DYMsg(self, @selector(originalCurve));
+    r7 = DYMsg(r1, @selector(setCornerCurve:), r6);
+    r8 = DYMsg(self, @selector(originalCorners));
+    r9 = DYMsg(r1, @selector(setMaskedCorners:), r8);
+    r10 = DYMsg(self, @selector(originalClips));
+    r11 = DYMsg(r1, @selector(setMasksToBounds:), r10);
 
 label_0x18f194: ;
-    r12 = [self view];
-    r13 = [self moved];
+    r12 = DYMsg(self, @selector(view));
+    r13 = DYMsg(self, @selector(moved));
     if (!r13) goto label_0x18f1e8;
-    r14 = [self positioning];
+    r14 = DYMsg(self, @selector(positioning));
     if ((r14 & 1)) goto label_0x18f1e8;
     if (!r12) goto label_0x18f1e0;
-    r15 = [(id)r12 frame];
-    r16 = [self appliedFrame];
-    r17 = DY_SDK_CALL(CGRectEqualToRect, r16);
+    r15 = DYMsg(r12, @selector(frame));
+    r16 = DYMsg(self, @selector(appliedFrame));
+    r17 = DYCallSDK(CGRectEqualToRect, r16);
     if (!r17) goto label_0x18f1e0;
-    r18 = [self originalFrame];
-    r19 = [(id)r12 setFrame:CGRectMake(d0, d1, d2, d3)];
-    r20 = [self setMoved:0];
+    r18 = DYMsg(self, @selector(originalFrame));
+    r19 = DYMsg(r12, @selector(setFrame:), CGRectMake(d0, d1, d2, d3));
+    r20 = DYMsg(self, @selector(setMoved:), 0);
 
 label_0x18f1e8: ;
-    r21 = [self appliedColor];
+    r21 = DYMsg(self, @selector(appliedColor));
     if (!r21) goto label_0x18f25c;
-    r22 = [self coloring];
+    r22 = DYMsg(self, @selector(coloring));
     if ((r22 & 1)) goto label_0x18f25c;
-    r23 = [(id)r12 backgroundColor];
-    r24 = [self appliedColor];
-    r25 = [(id)r23 isEqual:r24];
+    r23 = DYMsg(r12, @selector(backgroundColor));
+    r24 = DYMsg(self, @selector(appliedColor));
+    r25 = DYMsg(r23, @selector(isEqual:), r24);
     if (!r25) goto label_0x18f254;
-    r26 = [self originalColor];
-    r27 = [(id)r12 setBackgroundColor:r26];
-    r28 = [self setAppliedColor:0];
+    r26 = DYMsg(self, @selector(originalColor));
+    r27 = DYMsg(r12, @selector(setBackgroundColor:), r26);
+    r28 = DYMsg(self, @selector(setAppliedColor:), 0);
     return;
 
 label_0x18f1e0: ;
@@ -246,8 +246,8 @@ label_0x18f25c: ;
 // [0x18f26c..0x18f2a4]
 - (void)dealloc {
     DYVal r1, r2;
-    r1 = [self stopObserving];
-    r2 = [super dealloc];
+    r1 = DYMsg(self, @selector(stopObserving));
+    r2 = DYMsgSuper(self, class_getSuperclass(objc_getClass("TKPureCardViewState")), @selector(dealloc));
     return;
 }
 
@@ -427,10 +427,5 @@ label_0x18f25c: ;
     return;
 }
 
-// [0x18f38c..0x18f3b4]
-- (void).cxx_destruct {
-    // Compiler-synthesized ARC ivar destructor (.cxx_destruct)
-    return;
-}
 
 @end

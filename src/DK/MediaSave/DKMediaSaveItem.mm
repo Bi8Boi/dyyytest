@@ -16,22 +16,22 @@
 DYVal hook_or_fn_0x4e50c4(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4, r5, r6, r7, r8, r9;
     if (!arg0) goto label_0x4e5178;
-    r1 = DY_SDK_CALL(class_getInstanceMethod, arg0, arg1, arg2, arg3);
+    r1 = DYCallSDK(class_getInstanceMethod, arg0, arg1, arg2, arg3);
     if (!arg2) goto label_0x4e517c;
     if (!r1) goto label_0x4e517c;
-    if (!(*arg2)) goto label_0x4e5178;
-    r2 = DY_SDK_CALL(method_getTypeEncoding, r1, arg1, arg2, arg3);
-    r3 = [NSMethodSignature signatureWithObjCTypes:r2];
-    r4 = [(id)r3 numberOfArguments];
-    r5 = DY_SDK_CALL(strlen, arg2, arg1, r2, arg3);
+    if (!(*DYVal(arg2))) goto label_0x4e5178;
+    r2 = DYCallSDK(method_getTypeEncoding, r1, arg1, arg2, arg3);
+    r3 = DYMsg(NSMethodSignature, @selector(signatureWithObjCTypes:), r2);
+    r4 = DYMsg(r3, @selector(numberOfArguments));
+    r5 = DYCallSDK(strlen, arg2, arg1, r2, arg3);
     if (r4 != (r5 + 1)) goto label_0x4e516c;
-    r6 = [(id)r3 methodReturnType];
+    r6 = DYMsg(r3, @selector(methodReturnType));
     r7 = hook_or_fn_0x4e5190(r6, arg1, r2, arg3);
     if (r4 != (r5 + 1)) goto label_0x4e516c;
 
 label_0x4e5144: ;
     if (!arg2[1]) goto label_0x4e5188;
-    r8 = [(id)r3 getArgumentTypeAtIndex:(1 + 1)];
+    r8 = DYMsg(r3, @selector(getArgumentTypeAtIndex:), (1 + 1));
     r9 = hook_or_fn_0x4e5190(r8, (1 + 1));
     if (r4 == (r5 + 1)) goto label_0x4e5144;
 
@@ -56,8 +56,8 @@ DYVal hook_or_fn_0x4e5190(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal v0;
 
 label_0x4e51a4: ;
-    if (!(*arg0)) goto label_0x4e51c4;
-    r1 = DY_SDK_CALL(memchr, "rnNoORV", (*arg0), 8);
+    if (!(*DYVal(arg0))) goto label_0x4e51c4;
+    r1 = DYCallSDK(memchr, "rnNoORV", (*DYVal(arg0)), 8);
     if (r1) goto label_0x4e51a4;
     goto label_0x4e51c8;
 
@@ -70,11 +70,11 @@ label_0x4e51c8: ;
 // [0x4e51d4..0x4e522c]
 DYVal hook_or_fn_0x4e51d4(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4;
-    r1 = [(id)arg1 length];
+    r1 = DYMsg(arg1, @selector(length));
     if (!r1) goto label_0x4e5214;
-    r2 = [(id)arg0 class];
-    r3 = DY_SDK_CALL(NSStringFromClass, r2, arg1, arg2, arg3);
-    r4 = [(id)r3 hasPrefix:arg1];
+    r2 = DYMsg(arg0, @selector(class));
+    r3 = DYCallSDK(NSStringFromClass, r2, arg1, arg2, arg3);
+    r4 = DYMsg(r3, @selector(hasPrefix:), arg1);
     goto label_0x4e5218;
 
 label_0x4e5214: ;
@@ -90,14 +90,14 @@ DYVal hook_or_fn_0x4e522c(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     if (!arg0) goto label_0x4e5298;
 
 label_0x4e5258: ;
-    r1 = [UIViewController class];
-    r2 = DY_SDK_CALL(objc_opt_isKindOfClass, arg0, r1);
+    r1 = DYMsg(objc_getClass("UIViewController"), @selector(class));
+    r2 = DYCallSDK(objc_opt_isKindOfClass, arg0, r1);
     if (!(r2 & 1)) goto label_0x4e5274;
     r3 = hook_or_fn_0x4e51d4(arg0, arg1);
     if (r3) goto label_0x4e5294;
 
 label_0x4e5274: ;
-    r4 = [(id)arg0 nextResponder];
+    r4 = DYMsg(arg0, @selector(nextResponder));
     if (!r4) goto label_0x4e5298;
     goto label_0x4e5258;
     return r4;
@@ -114,11 +114,11 @@ label_0x4e5298: ;
 // [0x4e5024..0x4e5078]
 + (id)itemWithKind:(NSInteger)kind primary:(id)primary {
     DYVal r1, r2, r3, r4, r5;
-    r1 = [self new];
-    r2 = [(id)r1 setKind:kind];
-    r3 = [(id)r1 setPrimary:((primary == 0) ? NSArray0__struct : primary)];
-    r4 = [(id)r1 setPaired:NSArray0__struct];
-    r5 = [(id)r1 setMusic:NSArray0__struct];
+    r1 = DYMsg(self, @selector(new));
+    r2 = DYMsg(r1, @selector(setKind:), kind);
+    r3 = DYMsg(r1, @selector(setPrimary:), ((primary == 0) ? DYVal(NSArray0__struct ) : DYVal(primary)));
+    r4 = DYMsg(r1, @selector(setPaired:), NSArray0__struct);
+    r5 = DYMsg(r1, @selector(setMusic:), NSArray0__struct);
     return r1;
 }
 
@@ -177,10 +177,5 @@ label_0x4e5298: ;
     return;
 }
 
-// [0x4e50a0..0x4e50c4]
-- (void).cxx_destruct {
-    // Compiler-synthesized ARC ivar destructor (.cxx_destruct)
-    return;
-}
 
 @end

@@ -16,8 +16,8 @@
 // [0x375780..0x3757cc]
 - (id)hitTest:(CGPoint)hitTest withEvent:(id)withEvent {
     DYVal r1;
-    r1 = [super hitTest:hitTest withEvent:withEvent];
-    return ((r1 == self) ? 0 : r1);
+    r1 = DYMsgSuper(self, class_getSuperclass(objc_getClass("DIAuthorWrenchOverlayView")), @selector(hitTest:withEvent:), hitTest, withEvent);
+    return ((r1 == self) ? DYVal(0 ) : DYVal(r1));
 }
 
 @end

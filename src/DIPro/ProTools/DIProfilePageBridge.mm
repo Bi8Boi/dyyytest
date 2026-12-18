@@ -57,16 +57,16 @@ DYVal hook_or_fn_0x425e44(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     if ((r1 & 1)) goto label_0x425f00;
     r2 = hook_or_fn_0x3e60f4(r1, arg1, arg2, arg3);
     if ((r2 & 1)) goto label_0x425f00;
-    r3 = [UIGestureRecognizer class];
-    r4 = DY_SDK_CALL(objc_opt_isKindOfClass, arg3, r3, arg2, arg3);
+    r3 = DYMsg(objc_getClass("UIGestureRecognizer"), @selector(class));
+    r4 = DYCallSDK(objc_opt_isKindOfClass, arg3, r3, arg2, arg3);
     if (!(r4 & 1)) goto label_0x425ef4;
-    r5 = [(id)arg3 view];
-    r6 = [(id)r5 window];
+    r5 = DYMsg(arg3, @selector(view));
+    r6 = DYMsg(r5, @selector(window));
     if (!r6) goto label_0x425ee4;
     r7 = hook_or_fn_0x426888(r6, r3, arg2, arg3);
     if (!r7) goto label_0x425ee8;
-    r8 = [(id)arg3 locationInView:r6];
-    r9 = [(id)r7 isPointInAudioHotzoneInWindow:r6];
+    r8 = DYMsg(arg3, @selector(locationInView:), r6);
+    r9 = DYMsg(r7, @selector(isPointInAudioHotzoneInWindow:), r6);
     if (!(r9 & 1)) goto label_0x425ee8;
     goto label_0x425f00;
 
@@ -91,16 +91,16 @@ DYVal hook_or_fn_0x425f10(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
 
 label_0x425f38: ;
     goto label_0x425fd8;
-    r3 = [UIGestureRecognizer class];
-    r4 = DY_SDK_CALL(objc_opt_isKindOfClass, arg2, r3);
+    r3 = DYMsg(objc_getClass("UIGestureRecognizer"), @selector(class));
+    r4 = DYCallSDK(objc_opt_isKindOfClass, arg2, r3);
     if (!(r4 & 1)) goto label_0x425fc4;
-    r5 = [(id)arg2 view];
-    r6 = [(id)r5 window];
+    r5 = DYMsg(arg2, @selector(view));
+    r6 = DYMsg(r5, @selector(window));
     if (!r6) goto label_0x425fb4;
     r7 = hook_or_fn_0x426888(r6, r3);
     if (!r7) goto label_0x425fb8;
-    r8 = [(id)arg2 locationInView:r6];
-    r9 = [(id)r7 isPointInAudioHotzoneInWindow:r6];
+    r8 = DYMsg(arg2, @selector(locationInView:), r6);
+    r9 = DYMsg(r7, @selector(isPointInAudioHotzoneInWindow:), r6);
     if (!(r9 & 1)) goto label_0x425fb8;
     goto label_0x425f38;
 
@@ -122,7 +122,7 @@ DYVal hook_or_fn_0x425fe8(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     r1 = hook_or_fn_0x45ed64(arg2, arg1, arg2, arg3);
     if (!r1) goto label_0x42601c;
     if (!arg2) goto label_0x426018;
-    r2 = DY_SDK_CALL(objc_setAssociatedObject, arg0, 0x88bef9, arg2, 1);
+    r2 = DYCallSDK(objc_setAssociatedObject, arg0, 0x88bef9, arg2, 1);
 
 label_0x426018: ;
 
@@ -163,9 +163,9 @@ DYVal hook_or_fn_0x4260ac(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
 DYVal hook_or_fn_0x4260d4(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3;
     r1 = (g_data_0x88fe48)(arg0, arg1, arg2, arg3);
-    r2 = DY_SDK_CALL(objc_getAssociatedObject, arg0, 0x88bef8, arg2, arg3);
+    r2 = DYCallSDK(objc_getAssociatedObject, arg0, 0x88bef8, arg2, arg3);
     if (!r2) goto label_0x426110;
-    r3 = [(id)r2 setShown:0 animated:1];
+    r3 = DYMsg(r2, @selector(setShown:animated:), 0, 1);
 
 label_0x426110: ;
     return r2;
@@ -175,9 +175,9 @@ label_0x426110: ;
 DYVal hook_or_fn_0x42611c(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3;
     r1 = (g_data_0x88fe50)(arg0, arg1, arg2, arg3);
-    r2 = DY_SDK_CALL(objc_getAssociatedObject, arg0, 0x88bef8, arg2, arg3);
+    r2 = DYCallSDK(objc_getAssociatedObject, arg0, 0x88bef8, arg2, arg3);
     if (!r2) goto label_0x426158;
-    r3 = [(id)r2 setShown:0 animated:0];
+    r3 = DYMsg(r2, @selector(setShown:animated:), 0, 0);
 
 label_0x426158: ;
     return r2;
@@ -189,9 +189,9 @@ DYVal hook_or_fn_0x426164(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal v0;
     r1 = (g_data_0x88fe58)(arg0, arg1, arg2, arg3);
     if (!arg2) goto label_0x4261b0;
-    r2 = DY_SDK_CALL(objc_getAssociatedObject, arg0, 0x88bef8, arg2, arg3);
+    r2 = DYCallSDK(objc_getAssociatedObject, arg0, 0x88bef8, arg2, arg3);
     if (!r2) goto label_0x4261a4;
-    r3 = [(id)r2 setShown:0 animated:0];
+    r3 = DYMsg(r2, @selector(setShown:animated:), 0, 0);
 
 label_0x4261a4: ;
     return r2;
@@ -211,13 +211,13 @@ DYVal hook_or_fn_0x4261cc(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal v0;
     double d8 = 0.0;
     r1 = (g_data_0x88fe60)(arg0, arg1, arg2, arg3);
-    if (d8 ls 0.05) goto label_0x426218;
+    if (d8 <= 0.05) goto label_0x426218;
     r2 = hook_or_fn_0x45ed64(r1, arg1, arg2, arg3);
     if (!r2) goto label_0x426244;
     return hook_or_fn_0x42656c(arg0, 1, arg2, arg3);
-    r3 = DY_SDK_CALL(objc_getAssociatedObject, arg0, 0x88bef8, arg2, arg3);
+    r3 = DYCallSDK(objc_getAssociatedObject, arg0, 0x88bef8, arg2, arg3);
     if (!r3) goto label_0x426238;
-    r4 = [(id)r3 setShown:0 animated:1];
+    r4 = DYMsg(r3, @selector(setShown:animated:), 0, 1);
 
 label_0x426238: ;
     return r3;
@@ -256,7 +256,7 @@ DYVal hook_or_fn_0x42628c(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     if (!r2) goto label_0x4262f4;
     r3 = hook_or_fn_0x424f70(arg0, 1, arg2, arg3);
     *(v29 - 0x18) = /* weak */ arg0;
-    r4 = DY_SDK_CALL(dispatch_async, dispatch_main_q, &local_0x0, arg2, arg3);
+    r4 = DYCallSDK(dispatch_async, dispatch_main_q, &local_0x0, arg2, arg3);
 
 label_0x4262f4: ;
     return r1;
@@ -383,7 +383,7 @@ label_0x426538: ;
 DYVal hook_or_fn_0x426540(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1;
     double d0 = 0.0, d1 = 0.0;
-    r1 = DY_SDK_CALL(CACurrentMediaTime, arg0, arg1, arg2, arg3);
+    r1 = DYCallSDK(CACurrentMediaTime, arg0, arg1, arg2, arg3);
     return ((d0 - d1) > 0.3);
 }
 
@@ -395,57 +395,57 @@ DYVal hook_or_fn_0x42656c(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal local_0x8;
     DYVal v2;
     double d0 = 0.0;
-    r1 = [NSThread isMainThread];
+    r1 = DYMsg(objc_getClass("NSThread"), @selector(isMainThread));
     if (!arg0) goto label_0x426870;
     if (!r1) goto label_0x426870;
     if (g_data_0x88fdc0) goto label_0x4265cc;
-    r2 = [NSHashTable weakObjectsHashTable];
+    r2 = DYMsg(objc_getClass("NSHashTable"), @selector(weakObjectsHashTable));
     g_data_0x88fdc0 = r2;
-    r3 = [(id)g_data_0x88fdc0 addObject:arg0];
-    r4 = DY_SDK_CALL(objc_getAssociatedObject, arg0, 0x88bef8, arg0, arg3);
+    r3 = DYMsg(g_data_0x88fdc0, @selector(addObject:), arg0);
+    r4 = DYCallSDK(objc_getAssociatedObject, arg0, 0x88bef8, arg0, arg3);
     r5 = hook_or_fn_0x45ed64(r4, 0x88bef8, arg0, arg3);
     if (!(r5 & 1)) goto label_0x4266fc;
-    r6 = [(id)arg0 image];
+    r6 = DYMsg(arg0, @selector(image));
     if (!r6) goto label_0x426630;
-    r7 = [(id)arg0 image];
-    r8 = DY_SDK_CALL(objc_setAssociatedObject, arg0, 0x88bef9, r7, 1);
-    r9 = [(id)arg0 setImage:0];
+    r7 = DYMsg(arg0, @selector(image));
+    r8 = DYCallSDK(objc_setAssociatedObject, arg0, 0x88bef9, r7, 1);
+    r9 = DYMsg(arg0, @selector(setImage:), 0);
     r10 = hook_or_fn_0x4252b8(arg0, &local_0x8, 0, 1);
     if (!r10) goto label_0x426864;
     if (r4) goto label_0x42667c;
-    r11 = [[DIInsPlaybackToggleView alloc] initWithFrame:CGRectMake(0.0, 0.0, 64, 112)];
-    r12 = DY_SDK_CALL(objc_setAssociatedObject, arg0, 0x88bef8, r11, 1);
-    r13 = [(id)r11 setBoundPauseIcon:arg0];
+    r11 = DYMsg(DYMsg(objc_getClass("DIInsPlaybackToggleView"), @selector(alloc)), @selector(initWithFrame:), CGRectMake(0.0, 0.0, 64, 112));
+    r12 = DYCallSDK(objc_setAssociatedObject, arg0, 0x88bef8, r11, 1);
+    r13 = DYMsg(r11, @selector(setBoundPauseIcon:), arg0);
     r14 = hook_or_fn_0x424edc(arg0, 0x88bef8, arg0, 1);
-    r15 = [(id)r11 setBoundPlayerVC:r14];
-    r16 = [(id)r11 superview];
+    r15 = DYMsg(r11, @selector(setBoundPlayerVC:), r14);
+    r16 = DYMsg(r11, @selector(superview));
     if (r16 == r10) goto label_0x4266c4;
-    r17 = [(id)r10 addSubview:r11];
-    r18 = [(id)r10 bounds];
-    r19 = DY_SDK_CALL(CGRectGetWidth, r18, 0x88bef8, r11, 1);
-    r20 = [(id)r10 bounds];
-    r21 = DY_SDK_CALL(CGRectGetHeight, r20, 0x88bef8, r11, 1);
+    r17 = DYMsg(r10, @selector(addSubview:), r11);
+    r18 = DYMsg(r10, @selector(bounds));
+    r19 = DYCallSDK(CGRectGetWidth, r18, 0x88bef8, r11, 1);
+    r20 = DYMsg(r10, @selector(bounds));
+    r21 = DYCallSDK(CGRectGetHeight, r20, 0x88bef8, r11, 1);
     if (!r7) goto label_0x426770;
-    r22 = [(id)r7 frame];
-    r23 = DY_SDK_CALL(CGRectGetHeight, r22, 0x88bef8, r11, 1);
+    r22 = DYMsg(r7, @selector(frame));
+    r23 = DYCallSDK(CGRectGetHeight, r22, 0x88bef8, r11, 1);
     if (0.0 <= 200) goto label_0x426770;
-    r24 = [(id)r7 frame];
-    r25 = DY_SDK_CALL(CGRectGetHeight, r24, 0x88bef8, r11, 1);
+    r24 = DYMsg(r7, @selector(frame));
+    r25 = DYCallSDK(CGRectGetHeight, r24, 0x88bef8, r11, 1);
     goto label_0x426794;
 
 label_0x4266fc: ;
     if (!r11) goto label_0x42672c;
-    if (*0x88fdc8 != r11) goto label_0x42671c;
-    *0x88fdc8 = /* weak */ 0;
-    r26 = [(id)r11 removeFromSuperview];
-    r27 = DY_SDK_CALL(objc_setAssociatedObject, arg0, 0x88bef8, 0, 1);
+    if ((*DYVal(0x88fdc8)) != r11) goto label_0x42671c;
+    (*DYVal(0x88fdc8)) = /* weak */ 0;
+    r26 = DYMsg(r11, @selector(removeFromSuperview));
+    r27 = DYCallSDK(objc_setAssociatedObject, arg0, 0x88bef8, 0, 1);
 
 label_0x42672c: ;
-    r28 = DY_SDK_CALL(objc_getAssociatedObject, arg0, 0x88bef9);
+    r28 = DYCallSDK(objc_getAssociatedObject, arg0, 0x88bef9);
     if (!r28) goto label_0x426868;
-    r29 = [(id)arg0 image];
+    r29 = DYMsg(arg0, @selector(image));
     if (r29) goto label_0x426868;
-    r30 = [(id)arg0 setImage:r28];
+    r30 = DYMsg(arg0, @selector(setImage:), r28);
     goto label_0x426868;
 
 label_0x426770: ;
@@ -457,30 +457,30 @@ label_0x426770: ;
 label_0x426780: ;
 
 label_0x426794: ;
-    r33 = [(id)r11 center];
+    r33 = DYMsg(r11, @selector(center));
     if (d0 > 0.5) goto label_0x4267c0;
-    r34 = [(id)r11 center];
+    r34 = DYMsg(r11, @selector(center));
     if (d0 <= 0.5) goto label_0x4267dc;
-    r35 = [(id)r11 setBounds:v2];
-    r36 = [(id)r11 setCenter:v2];
+    r35 = DYMsg(r11, @selector(setBounds:), v2);
+    r36 = DYMsg(r11, @selector(setCenter:), v2);
 
 label_0x4267dc: ;
     r37 = hook_or_fn_0x4253e8(arg0, @"isStatePaused");
-    r38 = DY_SDK_CALL(objc_opt_respondsToSelector, r37, @selector(boolValue));
+    r38 = DYCallSDK(objc_opt_respondsToSelector, r37, @selector(boolValue));
     if (!(r38 & 1)) goto label_0x42684c;
-    r39 = [(id)r37 boolValue];
+    r39 = DYMsg(r37, @selector(boolValue));
     if (!r39) goto label_0x42684c;
-    r40 = [(id)arg0 isHidden];
+    r40 = DYMsg(arg0, @selector(isHidden));
     if ((r40 & 1)) goto label_0x42684c;
-    r41 = [(id)arg0 alpha];
+    r41 = DYMsg(arg0, @selector(alpha));
     if (d0 <= 0.05) goto label_0x42684c;
-    r42 = [(id)arg0 window];
+    r42 = DYMsg(arg0, @selector(window));
     goto label_0x426850;
 
 label_0x42684c: ;
 
 label_0x426850: ;
-    r43 = [(id)r11 setShown:0 animated:r29];
+    r43 = DYMsg(r11, @selector(setShown:animated:), 0, r29);
 
 label_0x426870: ;
     return arg0;
@@ -501,27 +501,27 @@ DYVal hook_or_fn_0x426888(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4, r5, r6, r7;
     DYVal local_0x0, local_0x48;
     DYVal stack_chk_guard, v8;
-    if (!*0x88fdc8) goto label_0x4268c8;
-    r1 = [*0x88fdc8 isVisiblyActiveInWindow:arg0];
+    if (!(*DYVal(0x88fdc8))) goto label_0x4268c8;
+    r1 = DYMsg((*DYVal(0x88fdc8)), @selector(isVisiblyActiveInWindow:), arg0);
     if (!r1) goto label_0x4268c8;
     goto label_0x42695c;
-    r2 = [(id)g_data_0x88fdc0 allObjects];
-    r3 = [(id)r2 countByEnumeratingWithState:&local_0x0 objects:&local_0x48 count:16];
+    r2 = DYMsg(g_data_0x88fdc0, @selector(allObjects));
+    r3 = DYMsg(r2, @selector(countByEnumeratingWithState:objects:count:), &local_0x0, &local_0x48, 16);
     if (!r3) goto label_0x426944;
 
 label_0x4268f4: ;
-    if ((*v8) == g_data_0x88f000) goto label_0x426904;
-    r4 = DY_SDK_CALL(objc_enumerationMutation, r2);
-    r5 = DY_SDK_CALL(objc_getAssociatedObject, (*v8)[0], 0x88bef8);
+    if ((*DYVal(v8)) == g_data_0x88f000) goto label_0x426904;
+    r4 = DYCallSDK(objc_enumerationMutation, r2);
+    r5 = DYCallSDK(objc_getAssociatedObject, (*DYVal(v8))[0], 0x88bef8);
     if (!r5) goto label_0x42692c;
-    r6 = [(id)r5 isVisiblyActiveInWindow:arg0];
+    r6 = DYMsg(r5, @selector(isVisiblyActiveInWindow:), arg0);
     if ((r6 & 1)) goto label_0x426950;
     if ((0 + 1) < r3) goto label_0x4268f8;
-    r7 = [(id)r2 countByEnumeratingWithState:&local_0x0 objects:&local_0x48 count:16];
+    r7 = DYMsg(r2, @selector(countByEnumeratingWithState:objects:count:), &local_0x0, &local_0x48, 16);
     if (r7) goto label_0x4268f4;
     goto label_0x42695c;
-    *0x88fdc8 = /* weak */ 0;
-    if ((*stack_chk_guard) != (*v8)) goto label_0x426978;
+    (*DYVal(0x88fdc8)) = /* weak */ 0;
+    if (stack_chk_guard != (*DYVal(v8))) goto label_0x426978;
     return 0;
 
 label_0x426978: ;
@@ -542,9 +542,9 @@ DYVal hook_or_fn_0x42697c(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     if (!arg0) goto label_0x4269d4;
     r1 = hook_or_fn_0x45ed64(arg0, arg1, arg2, arg3);
     if (!r1) goto label_0x4269d4;
-    r2 = [(id)arg0 view];
+    r2 = DYMsg(arg0, @selector(view));
     if (!r2) goto label_0x4269dc;
-    r3 = [(id)arg0 view];
+    r3 = DYMsg(arg0, @selector(view));
     r4 = hook_or_fn_0x426a44(r3, arg1, arg2, arg3);
     if (!(r4 & 1)) goto label_0x4269dc;
 
@@ -552,12 +552,12 @@ label_0x4269d4: ;
     goto label_0x426a34;
 
 label_0x4269dc: ;
-    r5 = [(id)arg0 window];
+    r5 = DYMsg(arg0, @selector(window));
     if (!r5) goto label_0x426a20;
     r6 = hook_or_fn_0x426888(r5);
     if (!r6) goto label_0x426a28;
-    r7 = [(id)arg0 locationInView:r5];
-    r8 = [(id)r6 isPointInAudioHotzoneInWindow:r5];
+    r7 = DYMsg(arg0, @selector(locationInView:), r5);
+    r8 = DYMsg(r6, @selector(isPointInAudioHotzoneInWindow:), r5);
     goto label_0x426a2c;
 
 label_0x426a20: ;
@@ -581,74 +581,74 @@ DYVal hook_or_fn_0x426a44(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     if (!arg0) goto label_0x426d00;
 
 label_0x426a9c: ;
-    r1 = [UIWindow class];
-    r2 = DY_SDK_CALL(objc_opt_isKindOfClass, arg0, r1);
+    r1 = DYMsg(objc_getClass("UIWindow"), @selector(class));
+    r2 = DYCallSDK(objc_opt_isKindOfClass, arg0, r1);
     if ((r2 & 1)) goto label_0x426d00;
-    r3 = [(id)arg0 class];
-    r4 = DY_SDK_CALL(NSStringFromClass, r3, r1);
-    r5 = [(id)r4 length];
+    r3 = DYMsg(arg0, @selector(class));
+    r4 = DYCallSDK(NSStringFromClass, r3, r1);
+    r5 = DYMsg(r4, @selector(length));
     if (!r5) goto label_0x426ce0;
-    r6 = [(id)r4 containsString:@"Comment"];
+    r6 = DYMsg(r4, @selector(containsString:), @"Comment");
     if ((r6 & 1)) goto label_0x426d0c;
-    r7 = [(id)r4 containsString:@"Share"];
+    r7 = DYMsg(r4, @selector(containsString:), @"Share");
     if ((r7 & 1)) goto label_0x426d0c;
-    r8 = [(id)r4 containsString:@"LongPress"];
+    r8 = DYMsg(r4, @selector(containsString:), @"LongPress");
     if ((r8 & 1)) goto label_0x426d0c;
-    r9 = [(id)r4 containsString:@"Setting"];
+    r9 = DYMsg(r4, @selector(containsString:), @"Setting");
     if ((r9 & 1)) goto label_0x426d0c;
-    r10 = [(id)r4 containsString:@"Alert"];
+    r10 = DYMsg(r4, @selector(containsString:), @"Alert");
     if ((r10 & 1)) goto label_0x426d0c;
-    r11 = [(id)r4 containsString:@"Sheet"];
+    r11 = DYMsg(r4, @selector(containsString:), @"Sheet");
     if ((r11 & 1)) goto label_0x426d0c;
-    r12 = [(id)r4 containsString:@"DUXVisualEffect"];
+    r12 = DYMsg(r4, @selector(containsString:), @"DUXVisualEffect");
     if ((r12 & 1)) goto label_0x426d0c;
-    r13 = [(id)r4 containsString:@"Popup"];
+    r13 = DYMsg(r4, @selector(containsString:), @"Popup");
     if ((r13 & 1)) goto label_0x426d0c;
-    r14 = [(id)r4 containsString:@"DISettings"];
+    r14 = DYMsg(r4, @selector(containsString:), @"DISettings");
     if ((r14 & 1)) goto label_0x426d0c;
-    r15 = [(id)r4 hasPrefix:@"DIInsLiquidGlass"];
+    r15 = DYMsg(r4, @selector(hasPrefix:), @"DIInsLiquidGlass");
     if ((r15 & 1)) goto label_0x426d0c;
-    r16 = [(id)r4 hasPrefix:@"DIInsIGTab"];
+    r16 = DYMsg(r4, @selector(hasPrefix:), @"DIInsIGTab");
     if ((r16 & 1)) goto label_0x426d0c;
-    r17 = [(id)r4 hasPrefix:@"DIInsHome"];
+    r17 = DYMsg(r4, @selector(hasPrefix:), @"DIInsHome");
     if ((r17 & 1)) goto label_0x426d0c;
-    r18 = [(id)r4 containsString:@"UserDetail"];
+    r18 = DYMsg(r4, @selector(containsString:), @"UserDetail");
     if ((r18 & 1)) goto label_0x426d0c;
-    r19 = [(id)r4 containsString:@"UserHome"];
+    r19 = DYMsg(r4, @selector(containsString:), @"UserHome");
     if ((r19 & 1)) goto label_0x426d0c;
-    r20 = [(id)r4 containsString:@"SearchViewController"];
+    r20 = DYMsg(r4, @selector(containsString:), @"SearchViewController");
     if ((r20 & 1)) goto label_0x426d0c;
-    r21 = [(id)r4 containsString:@"IMMessage"];
+    r21 = DYMsg(r4, @selector(containsString:), @"IMMessage");
     if ((r21 & 1)) goto label_0x426d0c;
-    r22 = [(id)r4 hasPrefix:@"DIInsPlaybackToggle"];
+    r22 = DYMsg(r4, @selector(hasPrefix:), @"DIInsPlaybackToggle");
     if ((r22 & 1)) goto label_0x426cdc;
-    r23 = [(id)r4 hasPrefix:@"AWEDPlayer"];
+    r23 = DYMsg(r4, @selector(hasPrefix:), @"AWEDPlayer");
     if ((r23 & 1)) goto label_0x426cdc;
-    r24 = [(id)r4 hasPrefix:@"AWEPlayInteraction"];
+    r24 = DYMsg(r4, @selector(hasPrefix:), @"AWEPlayInteraction");
     if ((r24 & 1)) goto label_0x426cdc;
-    r25 = [(id)r4 hasPrefix:@"AWEElementStack"];
+    r25 = DYMsg(r4, @selector(hasPrefix:), @"AWEElementStack");
     if ((r25 & 1)) goto label_0x426cdc;
-    r26 = [(id)r4 hasPrefix:@"AWEFeed"];
+    r26 = DYMsg(r4, @selector(hasPrefix:), @"AWEFeed");
     if ((r26 & 1)) goto label_0x426cdc;
-    r27 = [(id)r4 hasPrefix:@"AWEAwemePlay"];
+    r27 = DYMsg(r4, @selector(hasPrefix:), @"AWEAwemePlay");
     if ((r27 & 1)) goto label_0x426cdc;
-    r28 = [(id)r4 hasPrefix:@"AWEStoryContainer"];
+    r28 = DYMsg(r4, @selector(hasPrefix:), @"AWEStoryContainer");
     if ((r28 & 1)) goto label_0x426cdc;
-    r29 = [(id)r4 hasPrefix:@"AWEProgress"];
+    r29 = DYMsg(r4, @selector(hasPrefix:), @"AWEProgress");
     if ((r29 & 1)) goto label_0x426cdc;
-    r30 = [(id)r4 hasPrefix:@"TTPlayer"];
+    r30 = DYMsg(r4, @selector(hasPrefix:), @"TTPlayer");
     if ((r30 & 1)) goto label_0x426cdc;
-    r31 = [(id)r4 hasPrefix:@"TTMetal"];
+    r31 = DYMsg(r4, @selector(hasPrefix:), @"TTMetal");
     if ((r31 & 1)) goto label_0x426cdc;
-    r32 = [(id)r4 hasPrefix:@"AWEGradient"];
+    r32 = DYMsg(r4, @selector(hasPrefix:), @"AWEGradient");
     if ((r32 & 1)) goto label_0x426cdc;
-    r33 = [(id)r4 hasPrefix:@"DDanmaku"];
+    r33 = DYMsg(r4, @selector(hasPrefix:), @"DDanmaku");
     if ((r33 & 1)) goto label_0x426cdc;
-    r34 = [(id)r4 containsString:@"KnowledgeTouchCapture"];
+    r34 = DYMsg(r4, @selector(containsString:), @"KnowledgeTouchCapture");
     if (!r34) goto label_0x426ce0;
 
 label_0x426cdc: ;
-    r35 = [(id)arg0 nextResponder];
+    r35 = DYMsg(arg0, @selector(nextResponder));
     if (r35) goto label_0x426a9c;
     goto label_0x426d20;
     goto label_0x426d20;
@@ -986,10 +986,5 @@ label_0x426d20: ;
     return;
 }
 
-// [0x426f9c..0x427024]
-- (void).cxx_destruct {
-    // Compiler-synthesized ARC ivar destructor (.cxx_destruct)
-    return;
-}
 
 @end

@@ -14,12 +14,12 @@
 
 // [0x2fa170..0x2fa174]
 DYVal hook_or_fn_0x2fa170(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
-    return [arg0[0x20] setAlpha:0.0];
+    return DYMsg(arg0[0x20], @selector(setAlpha:), 0.0);
 }
 
 // [0x2fa174..0x2fa178]
 DYVal hook_or_fn_0x2fa174(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
-    return [arg0[0x20] removeFromSuperview];
+    return DYMsg(arg0[0x20], @selector(removeFromSuperview));
 }
 
 // [0x2fa47c..0x2fa594]
@@ -58,12 +58,12 @@ DYVal hook_or_fn_0x2fa594(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4, r5;
     r1 = hook_or_fn_0x2fa600(arg0, arg1, 64, arg3);
     if (!r1) goto label_0x2fa5e8;
-    r2 = DY_SDK_CALL(NSSelectorFromString, arg1, arg1, 64, arg3);
-    r3 = objc_msgSend(arg0, r2, 64);
+    r2 = DYCallSDK(NSSelectorFromString, arg1, arg1, 64, arg3);
+    r3 = DYMsg(arg0, r2, 64);
     *arg2 = r3;
     goto label_0x2fa5ec;
-    r4 = DY_SDK_CALL(objc_begin_catch, r3, r2, 64, arg3);
-    r5 = DY_SDK_CALL(objc_end_catch, r4, r2, 64, arg3);
+    r4 = DYCallSDK(objc_begin_catch, r3, r2, 64, arg3);
+    r5 = DYCallSDK(objc_end_catch, r4, r2, 64, arg3);
 
 label_0x2fa5e8: ;
     return 0;
@@ -78,25 +78,25 @@ DYVal hook_or_fn_0x2fa600(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal local_0x0;
     DYVal stack_chk_guard, v30, v8, w1;
     if (!arg0) goto label_0x2fa6f4;
-    r1 = DY_SDK_CALL(NSSelectorFromString, arg1, arg1, arg2, v30);
-    r2 = DY_SDK_CALL(object_getClass, arg0, arg1, arg2, v30);
-    r3 = DY_SDK_CALL(class_getInstanceMethod, r2, r1, arg2, v30);
+    r1 = DYCallSDK(NSSelectorFromString, arg1, arg1, arg2, v30);
+    r2 = DYCallSDK(object_getClass, arg0, arg1, arg2, v30);
+    r3 = DYCallSDK(class_getInstanceMethod, r2, r1, arg2, v30);
     if (!r3) goto label_0x2fa678;
-    r4 = DY_SDK_CALL(method_getNumberOfArguments, r3, r1, arg2, v30);
+    r4 = DYCallSDK(method_getNumberOfArguments, r3, r1, arg2, v30);
     if (r4 != 2) goto label_0x2fa6f4;
-    r5 = DY_SDK_CALL(method_getReturnType, r3, &local_0x0, 128, v30);
+    r5 = DYCallSDK(method_getReturnType, r3, &local_0x0, 128, v30);
     r6 = hook_or_fn_0x2fa728(&local_0x0, arg2, 128, v30);
     goto label_0x2fa6f8;
-    r7 = DY_SDK_CALL(objc_opt_respondsToSelector, arg0, r1, 128, v30);
+    r7 = DYCallSDK(objc_opt_respondsToSelector, arg0, r1, 128, v30);
     if (!(r7 & 1)) goto label_0x2fa6f4;
-    r8 = DY_SDK_CALL(object_getClass, arg0, r1, 128, v30);
-    r9 = DY_SDK_CALL(class_getInstanceMethod, r8, r1, 128, v30);
+    r8 = DYCallSDK(object_getClass, arg0, r1, 128, v30);
+    r9 = DYCallSDK(class_getInstanceMethod, r8, r1, 128, v30);
     if (r9) goto label_0x2fa640;
-    r10 = [(id)arg0 methodSignatureForSelector:r1];
+    r10 = DYMsg(arg0, @selector(methodSignatureForSelector:), r1);
     if (!r10) goto label_0x2fa6cc;
-    r11 = [(id)r10 numberOfArguments];
+    r11 = DYMsg(r10, @selector(numberOfArguments));
     if (r11 != 2) goto label_0x2fa6cc;
-    r12 = [(id)r10 methodReturnType];
+    r12 = DYMsg(r10, @selector(methodReturnType));
     r13 = hook_or_fn_0x2fa728(r12, r6, r1, v30);
     goto label_0x2fa6d0;
 
@@ -108,11 +108,11 @@ label_0x2fa6cc: ;
 
 label_0x2fa6e4: ;
     if (w1 != 1) goto label_0x2fa724;
-    r14 = DY_SDK_CALL(objc_begin_catch);
-    r15 = DY_SDK_CALL(objc_end_catch, r14);
+    r14 = DYCallSDK(objc_begin_catch);
+    r15 = DYCallSDK(objc_end_catch, r14);
 
 label_0x2fa6f4: ;
-    if ((*stack_chk_guard) != v8) goto label_0x2fa720;
+    if (stack_chk_guard != v8) goto label_0x2fa720;
     return 0;
 
 label_0x2fa720: ;
@@ -134,8 +134,8 @@ DYVal hook_or_fn_0x2fa728(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     if (!arg0) goto label_0x2fa7f8;
 
 label_0x2fa748: ;
-    if (!(*arg0)) goto label_0x2fa764;
-    r1 = DY_SDK_CALL(memchr, "rnNoORV", (*arg0), 8);
+    if (!(*DYVal(arg0))) goto label_0x2fa764;
+    r1 = DYCallSDK(memchr, "rnNoORV", (*DYVal(arg0)), 8);
     if (!r1) goto label_0x2fa76c;
     goto label_0x2fa748;
 
@@ -181,11 +181,11 @@ DYVal hook_or_fn_0x2fa7fc(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4, r5;
     r1 = hook_or_fn_0x2fa600(arg0, arg1, 64, arg3);
     if (!r1) goto label_0x2fa848;
-    r2 = DY_SDK_CALL(NSSelectorFromString, arg1, arg1, 64, arg3);
-    r3 = objc_msgSend(arg0, r2, 64);
+    r2 = DYCallSDK(NSSelectorFromString, arg1, arg1, 64, arg3);
+    r3 = DYMsg(arg0, r2, 64);
     goto label_0x2fa84c;
-    r4 = DY_SDK_CALL(objc_begin_catch, r3, r2, 64, arg3);
-    r5 = DY_SDK_CALL(objc_end_catch, r4, r2, 64, arg3);
+    r4 = DYCallSDK(objc_begin_catch, r3, r2, 64, arg3);
+    r5 = DYCallSDK(objc_end_catch, r4, r2, 64, arg3);
 
 label_0x2fa848: ;
     return 0;
@@ -207,12 +207,12 @@ DYVal hook_or_fn_0x2fa89c(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4, r5;
     r1 = hook_or_fn_0x2fa600(arg0, @"playbackState", 81, arg3);
     if (!r1) goto label_0x2fa8f0;
-    r2 = DY_SDK_CALL(NSSelectorFromString, @"playbackState", @"playbackState", 81, arg3);
-    r3 = objc_msgSend(arg0, r2, 81);
+    r2 = DYCallSDK(NSSelectorFromString, @"playbackState", @"playbackState", 81, arg3);
+    r3 = DYMsg(arg0, r2, 81);
     *arg1 = r3;
     goto label_0x2fa8f4;
-    r4 = DY_SDK_CALL(objc_begin_catch, r3, r2, 81, arg3);
-    r5 = DY_SDK_CALL(objc_end_catch, r4, r2, 81, arg3);
+    r4 = DYCallSDK(objc_begin_catch, r3, r2, 81, arg3);
+    r5 = DYCallSDK(objc_end_catch, r4, r2, 81, arg3);
 
 label_0x2fa8f0: ;
     return 0;
@@ -234,12 +234,12 @@ DYVal hook_or_fn_0x2fa904(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
 DYVal hook_or_fn_0x2fa964(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4, r5;
     r1 = hook_or_fn_0x2fa7fc(arg0, @"streamData", arg2, arg3);
-    r2 = [NSString class];
-    r3 = DY_SDK_CALL(objc_opt_isKindOfClass, r1, r2, arg2, arg3);
+    r2 = DYMsg(objc_getClass("NSString"), @selector(class));
+    r3 = DYCallSDK(objc_opt_isKindOfClass, r1, r2, arg2, arg3);
     if (!(r3 & 1)) goto label_0x2fa9b4;
-    r4 = [(id)r1 length];
+    r4 = DYMsg(r1, @selector(length));
     if (!r4) goto label_0x2fa9b4;
-    r5 = [(id)r1 length];
+    r5 = DYMsg(r1, @selector(length));
     goto label_0x2fa9b8;
 
 label_0x2fa9b4: ;
@@ -259,12 +259,12 @@ label_0x2fa9b8: ;
     DYVal r17, r18, r19, r20, r21;
     DYVal local_0x8;
     DYVal v30;
-    r1 = [NSThread isMainThread];
+    r1 = DYMsg(objc_getClass("NSThread"), @selector(isMainThread));
     if (!r1) goto label_0x2fa2b0;
     r2 = room.length;
     if (!r2) goto label_0x2fa2b0;
     r3 = hook_or_fn_0x2f7764(captureFromOwner, v30, captureFromOwner, room);
-    r4 = [room isEqual:r3];
+    r4 = DYMsg(room, @selector(isEqual:), r3);
     if (!r4) goto label_0x2fa2b0;
     r5 = hook_or_fn_0x2fa860(captureFromOwner, v30, r3, room);
     r6 = hook_or_fn_0x2fa7fc(r5, @"roomModel", r3, room);
@@ -272,23 +272,23 @@ label_0x2fa9b8: ;
     if (!r5) goto label_0x2fa2d8;
     if (!r7) goto label_0x2fa2d8;
     r8 = hook_or_fn_0x2f7764(r6, @"player", r3, room);
-    r9 = [room isEqual:r8];
+    r9 = DYMsg(room, @selector(isEqual:), r8);
     if (!r9) goto label_0x2fa2c8;
     r10 = hook_or_fn_0x2fa89c(r7, &local_0x8, r8, room);
     if (!r10) goto label_0x2fa2d4;
     r11 = hook_or_fn_0x2fa904(r7, &local_0x8, r8, room);
-    r12 = [(id)r11 length];
+    r12 = DYMsg(r11, @selector(length));
     if (!r12) goto label_0x2fa258;
-    r13 = [room isEqual:r11];
+    r13 = DYMsg(room, @selector(isEqual:), r11);
     if (!r13) goto label_0x2fa2c8;
-    r14 = [self new];
+    r14 = DYMsg(self, @selector(new));
     r15 = hook_or_fn_0x2fa47c(captureFromOwner, &local_0x8, r11, room);
-    r16 = [(id)r14 setGuard:r15];
-    r17 = [(id)r14 setStream:r5];
-    r18 = [(id)r14 setPlayer:r7];
-    r19 = [(id)r14 setRoomID:room];
+    r16 = DYMsg(r14, @selector(setGuard:), r15);
+    r17 = DYMsg(r14, @selector(setStream:), r5);
+    r18 = DYMsg(r14, @selector(setPlayer:), r7);
+    r19 = DYMsg(r14, @selector(setRoomID:), room);
     r20 = hook_or_fn_0x2fa964(r5, &local_0x8, room, room);
-    r21 = [(id)r14 setStreamData:r20];
+    r21 = DYMsg(r14, @selector(setStreamData:), r20);
     goto label_0x2fa2cc;
 
 label_0x2fa2b0: ;
@@ -313,14 +313,14 @@ label_0x2fa2d8: ;
     DYVal r17;
     DYVal local_0x10, local_0x18, local_0x8;
     DYVal v30;
-    r1 = [self captureFromOwner:captureForRetirementFromOwner room:room];
+    r1 = DYMsg(self, @selector(captureFromOwner:room:), captureForRetirementFromOwner, room);
     if (r1) goto label_0x2fa3d8;
-    r2 = [NSThread isMainThread];
+    r2 = DYMsg(objc_getClass("NSThread"), @selector(isMainThread));
     if (!r2) goto label_0x2fa3d4;
     r3 = room.length;
     if (!r3) goto label_0x2fa3d4;
     r4 = hook_or_fn_0x2f7764(captureForRetirementFromOwner, v30, captureForRetirementFromOwner, room);
-    r5 = [room isEqual:r4];
+    r5 = DYMsg(room, @selector(isEqual:), r4);
     if (!r5) goto label_0x2fa3d4;
     r6 = hook_or_fn_0x2fa47c(captureForRetirementFromOwner, v30, r4, room);
     r7 = hook_or_fn_0x2fa594(r6, @"streamPlayer", &local_0x18, room);
@@ -345,15 +345,15 @@ label_0x2fa3fc: ;
 
 label_0x2fa400: ;
     r10 = hook_or_fn_0x2f7764(0);
-    r11 = [(id)r10 length];
+    r11 = DYMsg(r10, @selector(length));
     if (!r11) goto label_0x2fa424;
-    r12 = [room isEqual:r10];
+    r12 = DYMsg(room, @selector(isEqual:), r10);
     if (!r12) goto label_0x2fa450;
-    r13 = [self new];
-    r14 = [(id)r13 setGuard:r6];
-    r15 = [(id)r13 setStream:0];
-    r16 = [(id)r13 setRoomID:room];
-    r17 = [(id)r13 setEmptyPreload:1];
+    r13 = DYMsg(self, @selector(new));
+    r14 = DYMsg(r13, @selector(setGuard:), r6);
+    r15 = DYMsg(r13, @selector(setStream:), 0);
+    r16 = DYMsg(r13, @selector(setRoomID:), room);
+    r17 = DYMsg(r13, @selector(setEmptyPreload:), 1);
     goto label_0x2fa454;
 
 label_0x2fa450: ;
@@ -375,20 +375,20 @@ label_0x2fa464: ;
     DYVal r17, r18, r19, r20, r21, r22, r23, r24, r25;
     DYVal local_0x18;
     DYVal v30;
-    r1 = [NSThread isMainThread];
+    r1 = DYMsg(objc_getClass("NSThread"), @selector(isMainThread));
     if (!r1) goto label_0x2faa7c;
-    r2 = [self roomID];
-    r3 = [room isEqual:r2];
+    r2 = DYMsg(self, @selector(roomID));
+    r3 = DYMsg(room, @selector(isEqual:), r2);
     if (!(r3 & 1)) goto label_0x2faa78;
     r4 = hook_or_fn_0x2f7764(matchesOwner, v30, r2, room);
-    r5 = [room isEqual:r4];
+    r5 = DYMsg(room, @selector(isEqual:), r4);
     if (!r5) goto label_0x2faa7c;
     r6 = hook_or_fn_0x2fa47c(matchesOwner, v30, r4, room);
-    r7 = [self guard];
+    r7 = DYMsg(self, @selector(guard));
     if (r6 != r7) goto label_0x2faa7c;
-    r8 = [self emptyPreload];
+    r8 = DYMsg(self, @selector(emptyPreload));
     if (!r8) goto label_0x2faa94;
-    r9 = [self emptyPreloadStillStopped];
+    r9 = DYMsg(self, @selector(emptyPreloadStillStopped));
     goto label_0x2faa80;
 
 label_0x2faa7c: ;
@@ -399,10 +399,10 @@ label_0x2faa94: ;
     r11 = hook_or_fn_0x2fa7fc(r10, @"player");
     r12 = hook_or_fn_0x2fa904(r11, @"player");
     if (!r10) goto label_0x2fab14;
-    r13 = [self stream];
+    r13 = DYMsg(self, @selector(stream));
     if (!r11) goto label_0x2fabd4;
     if (r10 != r13) goto label_0x2fabd4;
-    r14 = [self player];
+    r14 = DYMsg(self, @selector(player));
     if (r11 == r14) goto label_0x2fab1c;
     goto label_0x2fabd0;
 
@@ -410,22 +410,22 @@ label_0x2fab14: ;
     goto label_0x2fabd8;
     r15 = hook_or_fn_0x2fa7fc(r10, @"roomModel");
     r16 = hook_or_fn_0x2f7764(r15, @"roomModel");
-    r17 = [room isEqual:r16];
+    r17 = DYMsg(room, @selector(isEqual:), r16);
     if (!r17) goto label_0x2fabc0;
-    r18 = [(id)r12 length];
+    r18 = DYMsg(r12, @selector(length));
     if (!r18) goto label_0x2fab5c;
-    r19 = [room isEqual:r12];
+    r19 = DYMsg(room, @selector(isEqual:), r12);
     if (!r19) goto label_0x2fabc0;
 
 label_0x2fab5c: ;
     r20 = hook_or_fn_0x2fa89c(r11, &local_0x18);
     if (!r20) goto label_0x2fabc0;
-    r21 = [self streamData];
-    r22 = [(id)r21 length];
+    r21 = DYMsg(self, @selector(streamData));
+    r22 = DYMsg(r21, @selector(length));
     if (!r22) goto label_0x2fabe8;
-    r23 = [self streamData];
+    r23 = DYMsg(self, @selector(streamData));
     r24 = hook_or_fn_0x2fa964(r10, &local_0x18);
-    r25 = [(id)r23 isEqual:r24];
+    r25 = DYMsg(r23, @selector(isEqual:), r24);
     goto label_0x2fabec;
 
 label_0x2fabc0: ;
@@ -450,11 +450,11 @@ label_0x2fabd8: ;
 - (BOOL)emptyPreloadStillStopped {
     DYVal r1, r2, r3, r4, r5, r6, r7, r8, r9;
     DYVal local_0x10, local_0x18, local_0x8;
-    r1 = [self guard];
+    r1 = DYMsg(self, @selector(guard));
     if (!r1) goto label_0x2fac70;
     r2 = hook_or_fn_0x2fa594(r1, @"streamPlayer", &local_0x18);
     if (!r2) goto label_0x2fac60;
-    r3 = [self stream];
+    r3 = DYMsg(self, @selector(stream));
     if (0 == r3) goto label_0x2facac;
 
 label_0x2fac60: ;
@@ -473,10 +473,10 @@ label_0x2facac: ;
     r5 = hook_or_fn_0x2fa594(0, @"roomModel", &local_0x8);
     if (!r5) goto label_0x2fad38;
     r6 = hook_or_fn_0x2f7764(0, @"roomModel", &local_0x8);
-    r7 = [(id)r6 length];
+    r7 = DYMsg(r6, @selector(length));
     if (!r7) goto label_0x2fad30;
-    r8 = [self roomID];
-    r9 = [(id)r6 isEqual:r8];
+    r8 = DYMsg(self, @selector(roomID));
+    r9 = DYMsg(r6, @selector(isEqual:), r8);
     goto label_0x2fad34;
 
 label_0x2fad30: ;
@@ -494,19 +494,19 @@ label_0x2fad34: ;
     DYVal r1, r2, r3, r4, r5, r6, r7, r8, r9, r10, r11, r12, r13, r14, r15, r16;
     DYVal r17;
     DYVal local_0x0, local_0x8;
-    r1 = [NSThread isMainThread];
+    r1 = DYMsg(objc_getClass("NSThread"), @selector(isMainThread));
     if (!r1) goto label_0x2fad84;
-    r2 = [self emptyPreload];
+    r2 = DYMsg(self, @selector(emptyPreload));
     if (!r2) goto label_0x2fad8c;
-    return [self emptyPreloadStillStopped];
+    return DYMsg(self, @selector(emptyPreloadStillStopped));
 
 label_0x2fad84: ;
     goto label_0x2faef4;
 
 label_0x2fad8c: ;
-    r3 = [0 stream];
-    r4 = [0 player];
-    r5 = [0 guard];
+    r3 = DYMsg(0, @selector(stream));
+    r4 = DYMsg(0, @selector(player));
+    r5 = DYMsg(0, @selector(guard));
     if (!r5) goto label_0x2fadf4;
     r6 = hook_or_fn_0x2fa594(r5, @"streamPlayer", &local_0x8);
     if (!r6) goto label_0x2fadec;
@@ -522,19 +522,19 @@ label_0x2fadf4: ;
     r9 = hook_or_fn_0x2f7764(r8, @"roomModel");
     if (!r7) goto label_0x2fae44;
     if (r7 != r4) goto label_0x2faec4;
-    r10 = [(id)r9 length];
+    r10 = DYMsg(r9, @selector(length));
     if (!r10) goto label_0x2fae6c;
-    r11 = [0 roomID];
-    r12 = [(id)r11 isEqual:r9];
+    r11 = DYMsg(0, @selector(roomID));
+    r12 = DYMsg(r11, @selector(isEqual:), r9);
     if (!r12) goto label_0x2faec4;
 
 label_0x2fae6c: ;
     if (!r4) goto label_0x2faecc;
     r13 = hook_or_fn_0x2fa904(r4);
-    r14 = [(id)r13 length];
+    r14 = DYMsg(r13, @selector(length));
     if (!r14) goto label_0x2faea8;
-    r15 = [0 roomID];
-    r16 = [(id)r15 isEqual:r13];
+    r15 = DYMsg(0, @selector(roomID));
+    r16 = DYMsg(r15, @selector(isEqual:), r13);
     if (!r16) goto label_0x2faed4;
 
 label_0x2faea8: ;
@@ -563,20 +563,20 @@ label_0x2faee4: ;
 // [0x2faf00..0x2fafa8]
 - (id)rendered {
     DYVal r1, r2, r3, r4, r5, r6, r7, r8;
-    r1 = [NSThread isMainThread];
+    r1 = DYMsg(objc_getClass("NSThread"), @selector(isMainThread));
     if (!r1) goto label_0x2faf80;
-    r2 = [self player];
+    r2 = DYMsg(self, @selector(player));
     r3 = hook_or_fn_0x2fa600(r2, @"queryPlayerVideoFrameDidRender", 66);
     if (!r3) goto label_0x2faf90;
-    r4 = DY_SDK_CALL(NSSelectorFromString, @"queryPlayerVideoFrameDidRender", @"queryPlayerVideoFrameDidRender", 66);
-    r5 = objc_msgSend(r2, r4, 66);
-    r6 = [NSNumber numberWithBool:r5];
+    r4 = DYCallSDK(NSSelectorFromString, @"queryPlayerVideoFrameDidRender", @"queryPlayerVideoFrameDidRender", 66);
+    r5 = DYMsg(r2, r4, 66);
+    r6 = DYMsg(objc_getClass("NSNumber"), @selector(numberWithBool:), r5);
     goto label_0x2faf98;
 
 label_0x2faf80: ;
     goto label_0x2faf9c;
-    r7 = DY_SDK_CALL(objc_begin_catch);
-    r8 = DY_SDK_CALL(objc_end_catch, r7);
+    r7 = DYCallSDK(objc_begin_catch);
+    r8 = DYCallSDK(objc_end_catch, r7);
 
 label_0x2faf9c: ;
     return 0;
@@ -652,10 +652,5 @@ label_0x2faf98: ;
     return;
 }
 
-// [0x2fb008..0x2fb030]
-- (void).cxx_destruct {
-    // Compiler-synthesized ARC ivar destructor (.cxx_destruct)
-    return;
-}
 
 @end

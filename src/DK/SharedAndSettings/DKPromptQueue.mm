@@ -17,11 +17,11 @@
 // [0x031190..0x031200]
 - (id)init {
     DYVal r1, r2, r3;
-    r1 = [super init];
+    r1 = DYMsgSuper(self, class_getSuperclass(objc_getClass("DKPromptQueue")), @selector(init));
     if (!r1) goto label_0x0311f4;
-    r2 = [NSMutableArray array];
+    r2 = DYMsg(objc_getClass("NSMutableArray"), @selector(array));
     *(r1 + 0x8) = r2;
-    r3 = [NSMutableArray array];
+    r3 = DYMsg(objc_getClass("NSMutableArray"), @selector(array));
     *(r1 + 0x10) = r3;
     *(r1 + 0x49) = 1;
 
@@ -44,22 +44,22 @@ label_0x0311f4: ;
     DYVal r1, r2, r3, r4, r5;
     DYVal local_0x0, local_0x48;
     DYVal stack_chk_guard, v8;
-    r1 = [self[0x8] countByEnumeratingWithState:&local_0x0 objects:&local_0x48 count:16];
+    r1 = DYMsg(self[0x8], @selector(countByEnumeratingWithState:objects:count:), &local_0x0, &local_0x48, 16);
     if (!r1) goto label_0x03128c;
 
 label_0x031248: ;
-    if ((*v8) == (*(*stack_chk_guard))) goto label_0x031258;
-    r2 = DY_SDK_CALL(objc_enumerationMutation, self[0x8]);
-    r3 = [(*v8)[0] identifier];
-    r4 = [(id)r3 isEqual:itemForIdentifier];
+    if ((*DYVal(v8)) == (*stack_chk_guard)) goto label_0x031258;
+    r2 = DYCallSDK(objc_enumerationMutation, self[0x8]);
+    r3 = DYMsg((*DYVal(v8))[0], @selector(identifier));
+    r4 = DYMsg(r3, @selector(isEqual:), itemForIdentifier);
     if ((r4 & 1)) goto label_0x031294;
     if ((0 + 1) < r1) goto label_0x03124c;
-    r5 = [self[0x8] countByEnumeratingWithState:&local_0x0 objects:&local_0x48 count:16];
+    r5 = DYMsg(self[0x8], @selector(countByEnumeratingWithState:objects:count:), &local_0x0, &local_0x48, 16);
     if (r5) goto label_0x031248;
 
 label_0x03128c: ;
     goto label_0x031298;
-    if ((*stack_chk_guard) != v8) goto label_0x0312b4;
+    if (stack_chk_guard != v8) goto label_0x0312b4;
     return 0;
 
 label_0x0312b4: ;
@@ -109,61 +109,61 @@ label_0x031350: ;
     DYVal local_0x0, local_0x48;
     DYVal stack_chk_guard, v8;
     double d0 = 0.0;
-    r1 = [self[0x8] firstObject];
+    r1 = DYMsg(self[0x8], @selector(firstObject));
     if (!r1) goto label_0x031438;
-    r2 = [(id)r1 sequence];
+    r2 = DYMsg(r1, @selector(sequence));
     if (self[0x28] == r2) goto label_0x0313c4;
-    r3 = [(id)r1 sequence];
+    r3 = DYMsg(r1, @selector(sequence));
     *(self + 0x28) = r3;
-    r4 = [((self[0x18] == r1) ? r1 : self[0x18]) sequence];
+    r4 = DYMsg(((self[0x18] == r1) ? DYVal(r1 ) : DYVal(self[0x18])), @selector(sequence));
     *(self + 0x30) = r4;
 
 label_0x0313c4: ;
     if (self[0x49] != 1) goto label_0x031444;
     if ((self[0x4a] & 1)) goto label_0x031444;
     if (!self[0x18]) goto label_0x03146c;
-    r5 = [self[0x18] duration];
+    r5 = DYMsg(self[0x18], @selector(duration));
     if (d0 <= 0.0) goto label_0x031458;
-    r6 = [self[0x18] duration];
+    r6 = DYMsg(self[0x18], @selector(duration));
     if (self[0x40] > d0) goto label_0x031444;
-    r7 = [(id)r6 identifier];
-    r8 = [self[0x28] addObject:r7];
-    r9 = [self[0x8] removeObjectIdenticalTo:self[0x18]];
-    r10 = [self display:0];
-    r11 = [self selectCurrent];
+    r7 = DYMsg(r6, @selector(identifier));
+    r8 = DYMsg(self[0x28], @selector(addObject:), r7);
+    r9 = DYMsg(self[0x8], @selector(removeObjectIdenticalTo:), self[0x18]);
+    r10 = DYMsg(self, @selector(display:), 0);
+    r11 = DYMsg(self, @selector(selectCurrent));
     goto label_0x031444;
-    r12 = [self display:0];
-    if ((*stack_chk_guard) != self[0x4a]) goto label_0x03152c;
+    r12 = DYMsg(self, @selector(display:), 0);
+    if (stack_chk_guard != self[0x4a]) goto label_0x03152c;
     return;
     if (self[0x40] > 5) goto label_0x031444;
     if (self[0x18] == r1) goto label_0x031478;
-    r13 = [self display:r1];
+    r13 = DYMsg(self, @selector(display:), r1);
     goto label_0x031444;
-    r14 = [self[0x8] countByEnumeratingWithState:&local_0x0 objects:&local_0x48 count:16];
+    r14 = DYMsg(self[0x8], @selector(countByEnumeratingWithState:objects:count:), &local_0x0, &local_0x48, 16);
     if (!r14) goto label_0x0314d0;
 
 label_0x031490: ;
-    if ((*v8) == (*self[0x18])) goto label_0x0314a0;
-    r15 = DY_SDK_CALL(objc_enumerationMutation, self[0x8]);
-    if ((*v8)[0] == r1) goto label_0x0314bc;
-    r16 = [(*v8)[0] sequence];
-    if (r16 hi self[0x30]) goto label_0x0314d8;
+    if ((*DYVal(v8)) == (*self[0x18])) goto label_0x0314a0;
+    r15 = DYCallSDK(objc_enumerationMutation, self[0x8]);
+    if ((*DYVal(v8))[0] == r1) goto label_0x0314bc;
+    r16 = DYMsg((*DYVal(v8))[0], @selector(sequence));
+    if (r16 > self[0x30]) goto label_0x0314d8;
     if ((0 + 1) < r14) goto label_0x031494;
-    r17 = [self[0x8] countByEnumeratingWithState:&local_0x0 objects:&local_0x48 count:16];
+    r17 = DYMsg(self[0x8], @selector(countByEnumeratingWithState:objects:count:), &local_0x0, &local_0x48, 16);
     if (r17) goto label_0x031490;
     goto label_0x0314e4;
-    if ((*v8)[0]) goto label_0x031510;
+    if ((*DYVal(v8))[0]) goto label_0x031510;
 
 label_0x0314e4: ;
-    r18 = [self[0x8] count];
+    r18 = DYMsg(self[0x8], @selector(count));
     if (r18 < 2) goto label_0x031444;
-    r19 = [self[0x8] objectAtIndexedSubscript:1];
+    r19 = DYMsg(self[0x8], @selector(objectAtIndexedSubscript:), 1);
     if (!r19) goto label_0x031444;
 
 label_0x031510: ;
-    r20 = [(id)r19 sequence];
+    r20 = DYMsg(r19, @selector(sequence));
     *(self + 0x30) = r20;
-    r21 = [self display:r19];
+    r21 = DYMsg(self, @selector(display:), r19);
     goto label_0x031444;
 
 label_0x03152c: ;
@@ -184,16 +184,16 @@ label_0x0314d8: ;
 // [0x031530..0x0315bc]
 - (void)enqueueIdentifier:(id)enqueueIdentifier resultDuration:(double)resultDuration atTime:(double)atTime {
     DYVal r1, r2, r3, r4, r5, r6, r7, r8;
-    r1 = [self accountTo:enqueueIdentifier];
-    r2 = [self itemForIdentifier:enqueueIdentifier];
+    r1 = DYMsg(self, @selector(accountTo:), enqueueIdentifier);
+    r2 = DYMsg(self, @selector(itemForIdentifier:), enqueueIdentifier);
     if (r2) goto label_0x0315b0;
-    r3 = [DKPromptQueueItem new];
-    r4 = [(id)r3 setIdentifier:enqueueIdentifier];
+    r3 = DYMsg(objc_getClass("DKPromptQueueItem"), @selector(new));
+    r4 = DYMsg(r3, @selector(setIdentifier:), enqueueIdentifier);
     *(self + 0x20) = (self[0x20] + 1);
-    r5 = [(id)r3 setSequence:(self[0x20] + 1)];
-    r6 = [(id)r3 setDuration:(self[0x20] + 1)];
-    r7 = [self[0x8] addObject:r3];
-    r8 = [self selectCurrent];
+    r5 = DYMsg(r3, @selector(setSequence:), (self[0x20] + 1));
+    r6 = DYMsg(r3, @selector(setDuration:), (self[0x20] + 1));
+    r7 = DYMsg(self[0x8], @selector(addObject:), r3);
+    r8 = DYMsg(self, @selector(selectCurrent));
 
 label_0x0315b0: ;
     return;
@@ -202,17 +202,17 @@ label_0x0315b0: ;
 // [0x0315bc..0x03163c]
 - (void)finishIdentifier:(id)finishIdentifier duration:(double)duration atTime:(double)atTime {
     DYVal r1, r2, r3, r4, r5;
-    r1 = [self accountTo:finishIdentifier];
-    r2 = [self itemForIdentifier:finishIdentifier];
+    r1 = DYMsg(self, @selector(accountTo:), finishIdentifier);
+    r2 = DYMsg(self, @selector(itemForIdentifier:), finishIdentifier);
     if (!r2) goto label_0x031630;
-    r3 = [(id)r2 duration];
+    r3 = DYMsg(r2, @selector(duration));
     if (finishIdentifier > 0.0) goto label_0x031630;
-    r4 = [(id)r2 setDuration:finishIdentifier];
+    r4 = DYMsg(r2, @selector(setDuration:), finishIdentifier);
     if (r2 != self[0x18]) goto label_0x031628;
     *(self + 0x40) = 0;
 
 label_0x031628: ;
-    r5 = [self selectCurrent];
+    r5 = DYMsg(self, @selector(selectCurrent));
 
 label_0x031630: ;
     return;
@@ -221,15 +221,15 @@ label_0x031630: ;
 // [0x03163c..0x0316ac]
 - (void)withdrawIdentifier:(id)withdrawIdentifier atTime:(double)atTime {
     DYVal r1, r2, r3, r4, r5;
-    r1 = [self accountTo:withdrawIdentifier];
-    r2 = [self itemForIdentifier:withdrawIdentifier];
+    r1 = DYMsg(self, @selector(accountTo:), withdrawIdentifier);
+    r2 = DYMsg(self, @selector(itemForIdentifier:), withdrawIdentifier);
     if (!r2) goto label_0x0316a0;
-    r3 = [self[0x8] removeObjectIdenticalTo:r2];
+    r3 = DYMsg(self[0x8], @selector(removeObjectIdenticalTo:), r2);
     if (self[0x18] != r2) goto label_0x031698;
-    r4 = [self display:0];
+    r4 = DYMsg(self, @selector(display:), 0);
 
 label_0x031698: ;
-    r5 = [self selectCurrent];
+    r5 = DYMsg(self, @selector(selectCurrent));
 
 label_0x0316a0: ;
     return;
@@ -238,26 +238,26 @@ label_0x0316a0: ;
 // [0x0316ac..0x0316cc]
 - (void)advanceTo:(double)advanceTo {
     DYVal r1;
-    r1 = [self accountTo:advanceTo];
-    [self selectCurrent];
+    r1 = DYMsg(self, @selector(accountTo:), advanceTo);
+    DYMsg(self, @selector(selectCurrent));
     return;
 }
 
 // [0x0316cc..0x0316f0]
 - (void)setActive:(BOOL)active atTime:(double)atTime {
     DYVal r1;
-    r1 = [self accountTo:active];
+    r1 = DYMsg(self, @selector(accountTo:), active);
     *(self + 0x49) = active;
-    [self selectCurrent];
+    DYMsg(self, @selector(selectCurrent));
     return;
 }
 
 // [0x0316f0..0x031714]
 - (void)setInteracting:(BOOL)interacting atTime:(double)atTime {
     DYVal r1;
-    r1 = [self accountTo:interacting];
+    r1 = DYMsg(self, @selector(accountTo:), interacting);
     *(self + 0x4a) = interacting;
-    [self selectCurrent];
+    DYMsg(self, @selector(selectCurrent));
     return;
 }
 
@@ -276,19 +276,19 @@ label_0x031748: ;
     return d0;
 
 label_0x031750: ;
-    r1 = [(id)v0 duration];
+    r1 = DYMsg(v0, @selector(duration));
     if (d0 <= 0.0) goto label_0x03176c;
-    r2 = [self[0x18] duration];
+    r2 = DYMsg(self[0x18], @selector(duration));
     goto label_0x0317ac;
 
 label_0x03176c: ;
-    r3 = [self[0x8] firstObject];
+    r3 = DYMsg(self[0x8], @selector(firstObject));
     if (self[0x18] == r3) goto label_0x031794;
     goto label_0x0317ac;
 
 label_0x031794: ;
-    r4 = [self[0x8] count];
-    if (r4 ls 1) goto label_0x031740;
+    r4 = DYMsg(self[0x8], @selector(count));
+    if (r4 <= 1) goto label_0x031740;
 
 label_0x0317ac: ;
     goto label_0x031748;
@@ -298,15 +298,10 @@ label_0x0317ac: ;
 // [0x0317bc..0x0317ec]
 - (id)takeExpiredIdentifiers {
     DYVal r1, r2;
-    r1 = [self[0x10] copy];
-    r2 = [self[0x10] removeAllObjects];
+    r1 = DYMsg(self[0x10], @selector(copy));
+    r2 = DYMsg(self[0x10], @selector(removeAllObjects));
     return r1;
 }
 
-// [0x0317ec..0x03180c]
-- (void).cxx_destruct {
-    // Compiler-synthesized ARC ivar destructor (.cxx_destruct)
-    return;
-}
 
 @end

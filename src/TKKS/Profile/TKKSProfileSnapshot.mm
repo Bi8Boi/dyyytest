@@ -15,18 +15,18 @@
 // [0x162558..0x162598] // Refs: TKKSConfig
 DYVal hook_or_fn_0x162558(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3;
-    r1 = [TKKSConfig shared];
-    r2 = [(id)r1 removePiecesImageAtIndex:arg0[0x28]];
-    r3 = [(id)*(arg0 + 0x20) reloadFromConfig];
+    r1 = DYMsg(objc_getClass("TKKSConfig"), @selector(shared));
+    r2 = DYMsg(r1, @selector(removePiecesImageAtIndex:), arg0[0x28]);
+    r3 = DYMsg(*(arg0 + 0x20), @selector(reloadFromConfig));
     return *(arg0 + 0x20);
 }
 
 // [0x162598..0x1625d8] // Refs: TKKSConfig
 DYVal hook_or_fn_0x162598(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3;
-    r1 = [TKKSConfig shared];
-    r2 = [(id)r1 clearPiecesImages];
-    r3 = [(id)*(arg0 + 0x20) reloadFromConfig];
+    r1 = DYMsg(objc_getClass("TKKSConfig"), @selector(shared));
+    r2 = DYMsg(r1, @selector(clearPiecesImages));
+    r3 = DYMsg(*(arg0 + 0x20), @selector(reloadFromConfig));
     return *(arg0 + 0x20);
 }
 
@@ -166,10 +166,5 @@ DYVal hook_or_fn_0x162598(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     return;
 }
 
-// [0x162638..0x162678]
-- (void).cxx_destruct {
-    // Compiler-synthesized ARC ivar destructor (.cxx_destruct)
-    return;
-}
 
 @end

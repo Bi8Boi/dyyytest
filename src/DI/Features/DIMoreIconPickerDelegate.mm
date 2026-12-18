@@ -16,21 +16,21 @@
 // [0x3c762c..0x3c7694] // Keys: DYInsEnhancedMore_DownloadedPets_v1 | Refs: NSUserDefaults
 DYVal hook_or_fn_0x3c762c(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3;
-    r1 = NSUserDefaults.standardUserDefaults;
-    r2 = [(id)r1 setObject:((arg0 == 0) ? NSArray0__struct : arg0) forKey:@"DYInsEnhancedMore_DownloadedPets_v1"];
-    r3 = hook_or_fn_0x3c7694(((arg0 == 0) ? NSArray0__struct : arg0), arg1, ((arg0 == 0) ? NSArray0__struct : arg0), @"DYInsEnhancedMore_DownloadedPets_v1");
+    r1 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r2 = DYMsg(r1, @selector(setObject:forKey:), ((arg0 == 0) ? DYVal(NSArray0__struct ) : DYVal(arg0)), @"DYInsEnhancedMore_DownloadedPets_v1");
+    r3 = hook_or_fn_0x3c7694(((arg0 == 0) ? DYVal(NSArray0__struct ) : DYVal(arg0)), arg1, ((arg0 == 0) ? DYVal(NSArray0__struct ) : DYVal(arg0)), @"DYInsEnhancedMore_DownloadedPets_v1");
     return arg0;
 }
 
 // [0x3c7694..0x3c76f4] // Refs: NSJSONSerialization
 DYVal hook_or_fn_0x3c7694(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4;
-    r1 = [NSJSONSerialization dataWithJSONObject:((arg0 == 0) ? NSArray0__struct : arg0) options:0 error:0];
-    r2 = [(id)r1 length];
+    r1 = DYMsg(objc_getClass("NSJSONSerialization"), @selector(dataWithJSONObject:options:error:), ((arg0 == 0) ? DYVal(NSArray0__struct ) : DYVal(arg0)), 0, 0);
+    r2 = DYMsg(r1, @selector(length));
     if (!r2) goto label_0x3c76e4;
-    r3 = hook_or_fn_0x3c76f4(r2, arg1, ((arg0 == 0) ? NSArray0__struct : arg0), 0);
-    r4 = [(id)r1 writeToFile:r3 atomically:1];
-    return ((arg0 == 0) ? NSArray0__struct : arg0);
+    r3 = hook_or_fn_0x3c76f4(r2, arg1, ((arg0 == 0) ? DYVal(NSArray0__struct ) : DYVal(arg0)), 0);
+    r4 = DYMsg(r1, @selector(writeToFile:atomically:), r3, 1);
+    return ((arg0 == 0) ? DYVal(NSArray0__struct ) : DYVal(arg0));
 
 label_0x3c76e4: ;
     return (DYVal)DYVal();
@@ -40,16 +40,16 @@ label_0x3c76e4: ;
 DYVal hook_or_fn_0x3c76f4(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2;
     r1 = hook_or_fn_0x3bd0ec(arg0, arg1, arg2, arg3);
-    r2 = [(id)r1 stringByAppendingPathComponent:@"index.json"];
+    r2 = DYMsg(r1, @selector(stringByAppendingPathComponent:), @"index.json");
     return r2;
 }
 
 // [0x3c7734..0x3c77a0] // Keys: DYInsEnhancedMore_PetName | Refs: NSUserDefaults
 DYVal hook_or_fn_0x3c7734(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4;
-    r1 = NSUserDefaults.standardUserDefaults;
-    r2 = [(id)r1 stringForKey:@"DYInsEnhancedMore_PetName"];
-    r3 = [(id)r2 length];
+    r1 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r2 = DYMsg(r1, @selector(stringForKey:), @"DYInsEnhancedMore_PetName");
+    r3 = DYMsg(r2, @selector(length));
     if (!r3) goto label_0x3c7780;
     goto label_0x3c7790;
 
@@ -66,7 +66,7 @@ DYVal hook_or_fn_0x3c77a0(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2;
     DYVal local_0x8;
     r1 = hook_or_fn_0x3bcc68(arg0[0x20], arg1, arg2, arg3);
-    r2 = DY_SDK_CALL(dispatch_async, dispatch_main_q, &local_0x8, arg2, arg3);
+    r2 = DYCallSDK(dispatch_async, dispatch_main_q, &local_0x8, arg2, arg3);
     return (&local_0x8 + 0x40);
 }
 
@@ -76,31 +76,31 @@ DYVal hook_or_fn_0x3c7830(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r17, r18, r19;
     DYVal v30;
     if (!*(arg0 + 0x40)) goto label_0x3c7958;
-    r1 = [(id)*(arg0 + 0x40) setDownloadingSlug:0];
+    r1 = DYMsg(*(arg0 + 0x40), @selector(setDownloadingSlug:), 0);
     if (!arg0[0x20]) goto label_0x3c7940;
     r2 = hook_or_fn_0x3c6b10(r1, v30, arg0[0x38], arg3);
     r3 = hook_or_fn_0x3bcc10(r2, v30, arg0[0x38], arg3);
-    r4 = [arg0[0x38] writeToFile:r3 atomically:1];
-    r5 = NSUserDefaults.standardUserDefaults;
-    r6 = [(id)r5 setObject:arg0[0x28] forKey:@"DYInsEnhancedMore_PetSlug"];
-    r7 = NSUserDefaults.standardUserDefaults;
-    r8 = [(id)r7 setObject:arg0[0x30] forKey:@"DYInsEnhancedMore_PetName"];
+    r4 = DYMsg(arg0[0x38], @selector(writeToFile:atomically:), r3, 1);
+    r5 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r6 = DYMsg(r5, @selector(setObject:forKey:), arg0[0x28], @"DYInsEnhancedMore_PetSlug");
+    r7 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r8 = DYMsg(r7, @selector(setObject:forKey:), arg0[0x30], @"DYInsEnhancedMore_PetName");
     g_data_0x88f348 = arg0[0x20];
     g_data_0x88bec9 = 1;
     r9 = hook_or_fn_0x3c6cd4(g_data_0x88f348, v30, arg0[0x30], @"DYInsEnhancedMore_PetName");
     r10 = hook_or_fn_0x4b5278(r9, v30, arg0[0x30], @"DYInsEnhancedMore_PetName");
-    r11 = [(id)*(arg0 + 0x40) refreshTabAndChrome];
-    r12 = [(id)*(arg0 + 0x40) collectionView];
-    r13 = [(id)r12 reloadData];
-    r14 = [[UIImpactFeedbackGenerator alloc] initWithStyle:1];
-    r15 = [(id)r14 impactOccurred];
-    r16 = [NSString stringWithFormat:@"已换上桌宠 · %@"];
+    r11 = DYMsg(*(arg0 + 0x40), @selector(refreshTabAndChrome));
+    r12 = DYMsg(*(arg0 + 0x40), @selector(collectionView));
+    r13 = DYMsg(r12, @selector(reloadData));
+    r14 = DYMsg(DYMsg(objc_getClass("UIImpactFeedbackGenerator"), @selector(alloc)), @selector(initWithStyle:), 1);
+    r15 = DYMsg(r14, @selector(impactOccurred));
+    r16 = DYMsg(objc_getClass("NSString"), @selector(stringWithFormat:), @"已换上桌宠 · %@");
     r17 = hook_or_fn_0x3ba01c(r16, 0, 2, @"DYInsEnhancedMore_PetName");
     goto label_0x3c7954;
 
 label_0x3c7940: ;
-    r18 = [(id)*(arg0 + 0x40) collectionView];
-    r19 = [(id)r18 reloadData];
+    r18 = DYMsg(*(arg0 + 0x40), @selector(collectionView));
+    r19 = DYMsg(r18, @selector(reloadData));
 
 label_0x3c7958: ;
     return *(arg0 + 0x40);
@@ -123,7 +123,7 @@ label_0x3c79a0: ;
 label_0x3c79cc: ;
 
 label_0x3c79d8: ;
-    r1 = [(id)v8 stringWithFormat:v2];
+    r1 = DYMsg(v8, @selector(stringWithFormat:), v2);
     return r1;
 }
 
@@ -132,12 +132,12 @@ DYVal hook_or_fn_0x3c79f0(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4, r5;
     DYVal local_0x0;
     DYVal v30;
-    r1 = [NSData dataWithContentsOfFile:arg0[0x20]];
+    r1 = DYMsg(objc_getClass("NSData"), @selector(dataWithContentsOfFile:), arg0[0x20]);
     r2 = hook_or_fn_0x3bcc68(r1, v30, arg0[0x20], arg3);
-    r3 = [(id)r2 images];
-    r4 = [(id)r3 firstObject];
-    if (!((r4 == 0) ? r2 : r4)) goto label_0x3c7ab8;
-    r5 = DY_SDK_CALL(dispatch_async, dispatch_main_q, &local_0x0, arg0[0x20], arg3);
+    r3 = DYMsg(r2, @selector(images));
+    r4 = DYMsg(r3, @selector(firstObject));
+    if (!((r4 == 0) ? DYVal(r2 ) : DYVal(r4))) goto label_0x3c7ab8;
+    r5 = DYCallSDK(dispatch_async, dispatch_main_q, &local_0x0, arg0[0x20], arg3);
     return r1;
 
 label_0x3c7ab8: ;
@@ -149,24 +149,24 @@ DYVal hook_or_fn_0x3c7acc(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4, r5, r6, r7, r8, r9;
     DYVal local_0x0;
     DYVal v30, v4;
-    r1 = [(id)arg1 length];
+    r1 = DYMsg(arg1, @selector(length));
     if (!r1) goto label_0x3c7bb4;
-    r2 = [(id)arg1 length];
+    r2 = DYMsg(arg1, @selector(length));
     if (!r2) goto label_0x3c7b54;
-    r3 = DY_SDK_CALL(CGImageSourceCreateWithData, arg1, 0, v30, arg3);
+    r3 = DYCallSDK(CGImageSourceCreateWithData, arg1, 0, v30, arg3);
     if (!r3) goto label_0x3c7b38;
-    r4 = DY_SDK_CALL(CGImageSourceCreateImageAtIndex, r3, 0, 0, arg3);
-    r5 = DY_SDK_CALL(CFRelease, r3, 0, 0, arg3);
+    r4 = DYCallSDK(CGImageSourceCreateImageAtIndex, r3, 0, 0, arg3);
+    r5 = DYCallSDK(CFRelease, r3, 0, 0, arg3);
     if (!r4) goto label_0x3c7b38;
-    r6 = [UIImage imageWithCGImage:r4 scale:0 orientation:v4];
-    r7 = DY_SDK_CALL(CGImageRelease, r4, 0, r4, 0);
+    r6 = DYMsg(objc_getClass("UIImage"), @selector(imageWithCGImage:scale:orientation:), r4, 0, v4);
+    r7 = DYCallSDK(CGImageRelease, r4, 0, r4, 0);
     goto label_0x3c7b58;
-    r8 = [UIImage imageWithData:arg1];
+    r8 = DYMsg(objc_getClass("UIImage"), @selector(imageWithData:), arg1);
     goto label_0x3c7b58;
 
 label_0x3c7b54: ;
     if (!0) goto label_0x3c7bb0;
-    r9 = DY_SDK_CALL(dispatch_async, dispatch_main_q, &local_0x0);
+    r9 = DYCallSDK(dispatch_async, dispatch_main_q, &local_0x0);
     return arg1;
 
 label_0x3c7b38: ;
@@ -180,13 +180,13 @@ label_0x3c7bb4: ;
 DYVal hook_or_fn_0x3c7bc0(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4, r5, r6;
     DYVal v0;
-    r1 = [(id)*(arg0 + 0x30) previewCache];
-    r2 = [(id)r1 setObject:arg2 forKey:arg3];
-    r3 = [(id)*(arg0 + 0x38) boundSlug];
-    r4 = [(id)r3 isEqualToString:arg0[0x28]];
+    r1 = DYMsg(*(arg0 + 0x30), @selector(previewCache));
+    r2 = DYMsg(r1, @selector(setObject:forKey:), arg2, arg3);
+    r3 = DYMsg(*(arg0 + 0x38), @selector(boundSlug));
+    r4 = DYMsg(r3, @selector(isEqualToString:), arg0[0x28]);
     if (!r4) goto label_0x3c7c40;
-    r5 = [(id)*(arg0 + 0x38) previewIV];
-    r6 = [(id)r5 setImage:arg0[0x20]];
+    r5 = DYMsg(*(arg0 + 0x38), @selector(previewIV));
+    r6 = DYMsg(r5, @selector(setImage:), arg0[0x20]);
     return *(arg0 + 0x38);
 
 label_0x3c7c40: ;
@@ -197,13 +197,13 @@ label_0x3c7c40: ;
 DYVal hook_or_fn_0x3c7c48(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4, r5, r6;
     DYVal v0;
-    r1 = [(id)*(arg0 + 0x30) previewCache];
-    r2 = [(id)r1 setObject:arg2 forKey:arg3];
-    r3 = [(id)*(arg0 + 0x38) boundSlug];
-    r4 = [(id)r3 isEqualToString:arg0[0x28]];
+    r1 = DYMsg(*(arg0 + 0x30), @selector(previewCache));
+    r2 = DYMsg(r1, @selector(setObject:forKey:), arg2, arg3);
+    r3 = DYMsg(*(arg0 + 0x38), @selector(boundSlug));
+    r4 = DYMsg(r3, @selector(isEqualToString:), arg0[0x28]);
     if (!r4) goto label_0x3c7cc8;
-    r5 = [(id)*(arg0 + 0x38) previewIV];
-    r6 = [(id)r5 setImage:arg0[0x20]];
+    r5 = DYMsg(*(arg0 + 0x38), @selector(previewIV));
+    r6 = DYMsg(r5, @selector(setImage:), arg0[0x20]);
     return *(arg0 + 0x38);
 
 label_0x3c7cc8: ;
@@ -214,7 +214,7 @@ label_0x3c7cc8: ;
 DYVal hook_or_fn_0x3c7cd0(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1;
     DYVal local_0x8;
-    r1 = DY_SDK_CALL(dispatch_async, dispatch_main_q, &local_0x8, arg2, arg3);
+    r1 = DYCallSDK(dispatch_async, dispatch_main_q, &local_0x8, arg2, arg3);
     return (&local_0x8 + 0x30);
 }
 
@@ -227,105 +227,105 @@ DYVal hook_or_fn_0x3c7d4c(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal local_0x30, local_0x70, local_0xb0;
     DYVal stack_chk_guard, v2, v29, v8;
     if (!*(arg0 + 0x30)) goto label_0x3c80d0;
-    r1 = [(id)*(arg0 + 0x30) searchToken];
+    r1 = DYMsg(*(arg0 + 0x30), @selector(searchToken));
     if (arg0[0x38] != r1) goto label_0x3c80d0;
-    r2 = [(id)*(arg0 + 0x30) setIsLoading:0];
-    r3 = [(id)*(arg0 + 0x30) loadingIndicator];
-    r4 = [(id)r3 stopAnimating];
-    r5 = [(id)*(arg0 + 0x30) onlineListForTab:arg0[0x40]];
+    r2 = DYMsg(*(arg0 + 0x30), @selector(setIsLoading:), 0);
+    r3 = DYMsg(*(arg0 + 0x30), @selector(loadingIndicator));
+    r4 = DYMsg(r3, @selector(stopAnimating));
+    r5 = DYMsg(*(arg0 + 0x30), @selector(onlineListForTab:), arg0[0x40]);
     if (arg0[0x20]) goto label_0x3c7fe8;
-    r6 = [arg0[0x28] length];
+    r6 = DYMsg(arg0[0x28], @selector(length));
     if (!r6) goto label_0x3c7fe8;
-    r7 = [NSJSONSerialization JSONObjectWithData:arg0[0x28] options:0 error:0];
-    r8 = [NSDictionary class];
-    r9 = DY_SDK_CALL(objc_opt_isKindOfClass, r7, r8, arg0[0x28], 0);
+    r7 = DYMsg(objc_getClass("NSJSONSerialization"), @selector(JSONObjectWithData:options:error:), arg0[0x28], 0, 0);
+    r8 = DYMsg(objc_getClass("NSDictionary"), @selector(class));
+    r9 = DYCallSDK(objc_opt_isKindOfClass, r7, r8, arg0[0x28], 0);
     if (!(r9 & 1)) goto label_0x3c80c4;
-    r10 = [(id)r7 objectForKeyedSubscript:@"pets"];
-    r11 = [NSArray class];
-    r12 = DY_SDK_CALL(objc_opt_isKindOfClass, r10, r11, @"pets", 0);
+    r10 = DYMsg(r7, @selector(objectForKeyedSubscript:), @"pets");
+    r11 = DYMsg(objc_getClass("NSArray"), @selector(class));
+    r12 = DYCallSDK(objc_opt_isKindOfClass, r10, r11, @"pets", 0);
     if (!(r12 & 1)) goto label_0x3c7fb0;
-    r13 = [NSMutableSet set];
-    r14 = [(id)r5 countByEnumeratingWithState:&local_0x70 objects:(v29 - 0xe0) count:16];
+    r13 = DYMsg(objc_getClass("NSMutableSet"), @selector(set));
+    r14 = DYMsg(r5, @selector(countByEnumeratingWithState:objects:count:), &local_0x70, (v29 - 0xe0), 16);
     if (!r14) goto label_0x3c7eec;
 
 label_0x3c7e7c: ;
-    if ((*v8) == @selector(iconOnlyMode)) goto label_0x3c7e8c;
-    r15 = DY_SDK_CALL(objc_enumerationMutation, r5);
+    if ((*DYVal(v8)) == @selector(iconOnlyMode)) goto label_0x3c7e8c;
+    r15 = DYCallSDK(objc_enumerationMutation, r5);
 
 label_0x3c7e8c: ;
-    r16 = [v8[0] objectForKeyedSubscript:@"slug"];
-    r17 = [NSString class];
-    r18 = DY_SDK_CALL(objc_opt_isKindOfClass, r16, r17, @"slug");
+    r16 = DYMsg(v8[0], @selector(objectForKeyedSubscript:), @"slug");
+    r17 = DYMsg(objc_getClass("NSString"), @selector(class));
+    r18 = DYCallSDK(objc_opt_isKindOfClass, r16, r17, @"slug");
     if (!(r18 & 1)) goto label_0x3c7ed4;
-    r19 = [v8[0] objectForKeyedSubscript:@"slug"];
-    r20 = [(id)r13 addObject:r19];
+    r19 = DYMsg(v8[0], @selector(objectForKeyedSubscript:), @"slug");
+    r20 = DYMsg(r13, @selector(addObject:), r19);
     if ((0 + 1) < r14) goto label_0x3c7e80;
-    r21 = [(id)r5 countByEnumeratingWithState:&local_0x70 objects:(v29 - 0xe0) count:16];
+    r21 = DYMsg(r5, @selector(countByEnumeratingWithState:objects:count:), &local_0x70, (v29 - 0xe0), 16);
     if (r21) goto label_0x3c7e7c;
-    r22 = [(id)r10 countByEnumeratingWithState:&local_0x30 objects:&local_0xb0 count:16];
+    r22 = DYMsg(r10, @selector(countByEnumeratingWithState:objects:count:), &local_0x30, &local_0xb0, 16);
     if (!r22) goto label_0x3c7fa0;
 
 label_0x3c7f14: ;
-    if ((*v8) == (*v8)) goto label_0x3c7f24;
-    r23 = DY_SDK_CALL(objc_enumerationMutation, r10);
-    r24 = [NSDictionary class];
-    r25 = DY_SDK_CALL(objc_opt_isKindOfClass, (*v8)[0], r24);
+    if ((*DYVal(v8)) == (*DYVal(v8))) goto label_0x3c7f24;
+    r23 = DYCallSDK(objc_enumerationMutation, r10);
+    r24 = DYMsg(objc_getClass("NSDictionary"), @selector(class));
+    r25 = DYCallSDK(objc_opt_isKindOfClass, (*DYVal(v8))[0], r24);
     if (!(r25 & 1)) goto label_0x3c7f88;
-    r26 = [(*v8)[0] objectForKeyedSubscript:@"slug"];
-    r27 = [NSString class];
-    r28 = DY_SDK_CALL(objc_opt_isKindOfClass, r26, r27, @"slug");
+    r26 = DYMsg((*DYVal(v8))[0], @selector(objectForKeyedSubscript:), @"slug");
+    r27 = DYMsg(objc_getClass("NSString"), @selector(class));
+    r28 = DYCallSDK(objc_opt_isKindOfClass, r26, r27, @"slug");
     if (!(r28 & 1)) goto label_0x3c7f88;
-    r29 = [(*v8)[0] objectForKeyedSubscript:@"slug"];
-    r30 = [(id)r13 containsObject:r29];
+    r29 = DYMsg((*DYVal(v8))[0], @selector(objectForKeyedSubscript:), @"slug");
+    r30 = DYMsg(r13, @selector(containsObject:), r29);
     if ((r30 & 1)) goto label_0x3c7f84;
-    r31 = [(id)r13 addObject:r29];
-    r32 = [(id)r5 addObject:(*v8)[0]];
+    r31 = DYMsg(r13, @selector(addObject:), r29);
+    r32 = DYMsg(r5, @selector(addObject:), (*DYVal(v8))[0]);
     if ((0 + 1) < r22) goto label_0x3c7f18;
-    r33 = [(id)r10 countByEnumeratingWithState:&local_0x30 objects:&local_0xb0 count:16];
+    r33 = DYMsg(r10, @selector(countByEnumeratingWithState:objects:count:), &local_0x30, &local_0xb0, 16);
     if (r33) goto label_0x3c7f14;
 
 label_0x3c7fb0: ;
-    r34 = [(0 + 1) objectForKeyedSubscript:@"nextCursor"];
-    r35 = [NSString class];
-    r36 = DY_SDK_CALL(objc_opt_isKindOfClass, r34, r35, @"nextCursor");
+    r34 = DYMsg((0 + 1), @selector(objectForKeyedSubscript:), @"nextCursor");
+    r35 = DYMsg(objc_getClass("NSString"), @selector(class));
+    r36 = DYCallSDK(objc_opt_isKindOfClass, r34, r35, @"nextCursor");
     if (!(r36 & 1)) goto label_0x3c8040;
-    r37 = [(id)r34 length];
+    r37 = DYMsg(r34, @selector(length));
     goto label_0x3c8044;
 
 label_0x3c7fe8: ;
-    r38 = [(*v8) activeTab];
+    r38 = DYMsg((*DYVal(v8)), @selector(activeTab));
     if (r38 != r26[0x40]) goto label_0x3c80cc;
-    r39 = [(id)r5 count];
+    r39 = DYMsg(r5, @selector(count));
     if (r39) goto label_0x3c80cc;
-    r40 = [(*v8) statusLabel];
-    r41 = [(id)r40 setText:@"加载失败，请检查网络连接"];
-    r42 = [(*v8) statusLabel];
-    r43 = [(id)r42 setHidden:0];
+    r40 = DYMsg((*DYVal(v8)), @selector(statusLabel));
+    r41 = DYMsg(r40, @selector(setText:), @"加载失败，请检查网络连接");
+    r42 = DYMsg((*DYVal(v8)), @selector(statusLabel));
+    r43 = DYMsg(r42, @selector(setHidden:), 0);
     goto label_0x3c80c8;
 
 label_0x3c8040: ;
 
 label_0x3c8044: ;
-    r44 = [(*v8) setCursor:v2 forTab:r26[0x40]];
-    r45 = [(*v8) activeTab];
+    r44 = DYMsg((*DYVal(v8)), @selector(setCursor:forTab:), v2, r26[0x40]);
+    r45 = DYMsg((*DYVal(v8)), @selector(activeTab));
     if (r45 != r26[0x40]) goto label_0x3c80bc;
-    r46 = [(id)r5 count];
-    r47 = [(*v8) statusLabel];
-    r48 = [(id)r47 setHidden:(r46 != 0)];
-    r49 = [(id)r5 count];
+    r46 = DYMsg(r5, @selector(count));
+    r47 = DYMsg((*DYVal(v8)), @selector(statusLabel));
+    r48 = DYMsg(r47, @selector(setHidden:), (r46 != 0));
+    r49 = DYMsg(r5, @selector(count));
     if (r49) goto label_0x3c80a4;
-    r50 = [(*v8) statusLabel];
-    r51 = [(id)r50 setText:@"没有找到匹配的桌宠"];
+    r50 = DYMsg((*DYVal(v8)), @selector(statusLabel));
+    r51 = DYMsg(r50, @selector(setText:), @"没有找到匹配的桌宠");
 
 label_0x3c80a4: ;
-    r52 = [(*v8) collectionView];
-    r53 = [(id)r52 reloadData];
+    r52 = DYMsg((*DYVal(v8)), @selector(collectionView));
+    r53 = DYMsg(r52, @selector(reloadData));
 
 label_0x3c80c4: ;
 
 label_0x3c80c8: ;
-    if ((*stack_chk_guard) != v8) goto label_0x3c80e8;
-    return (*v8);
+    if (stack_chk_guard != v8) goto label_0x3c80e8;
+    return (*DYVal(v8));
 
 label_0x3c80e8: ;
 
@@ -347,16 +347,16 @@ label_0x3c80d0: ;
 DYVal hook_or_fn_0x3c80ec(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4, r5, r6, r7, r8;
     DYVal v0;
-    r1 = [arg0[0x20] searchToken];
+    r1 = DYMsg(arg0[0x20], @selector(searchToken));
     if (arg0[0x30] != r1) goto label_0x3c8168;
-    r2 = [(id)r1 setCurrentQuery:arg2];
-    r3 = [arg0[0x20] pets];
-    r4 = [(id)r3 removeAllObjects];
-    r5 = [arg0[0x20] rankPets];
-    r6 = [(id)r5 removeAllObjects];
-    r7 = [arg0[0x20] setNextCursor:0];
-    r8 = [arg0[0x20] setRankNextCursor:0];
-    return [arg0[0x20] fetchPetsReset:1];
+    r2 = DYMsg(r1, @selector(setCurrentQuery:), arg2);
+    r3 = DYMsg(arg0[0x20], @selector(pets));
+    r4 = DYMsg(r3, @selector(removeAllObjects));
+    r5 = DYMsg(arg0[0x20], @selector(rankPets));
+    r6 = DYMsg(r5, @selector(removeAllObjects));
+    r7 = DYMsg(arg0[0x20], @selector(setNextCursor:), 0);
+    r8 = DYMsg(arg0[0x20], @selector(setRankNextCursor:), 0);
+    return DYMsg(arg0[0x20], @selector(fetchPetsReset:), 1);
 
 label_0x3c8168: ;
     return v0;
@@ -366,10 +366,10 @@ label_0x3c8168: ;
 DYVal __global_block_invoke_0x3c8238(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2;
     DYVal local_0x8;
-    r1 = [(id)arg1 length];
+    r1 = DYMsg(arg1, @selector(length));
     if (arg2) goto label_0x3c827c;
     if (!r1) goto label_0x3c827c;
-    r2 = DY_SDK_CALL(dispatch_async, dispatch_main_q, &local_0x8, arg2, arg3);
+    r2 = DYCallSDK(dispatch_async, dispatch_main_q, &local_0x8, arg2, arg3);
     return arg1;
 
 label_0x3c827c: ;
@@ -391,20 +391,20 @@ DYVal hook_or_fn_0x3c8288(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
 // [0x3c8170..0x3c8238]
 - (void)picker:(id)picker didFinishPicking:(id)didFinishPicking {
     DYVal r1, r2, r3, r4, r5, r6, r7;
-    r1 = [picker dismissViewControllerAnimated:1 completion:0];
+    r1 = DYMsg(picker, @selector(dismissViewControllerAnimated:completion:), 1, 0);
     r2 = didFinishPicking.firstObject;
     if (!r2) goto label_0x3c822c;
-    r3 = [(id)r2 itemProvider];
-    r4 = [(*UTTypeGIF) identifier];
-    r5 = [(id)r3 hasItemConformingToTypeIdentifier:r4];
+    r3 = DYMsg(r2, @selector(itemProvider));
+    r4 = DYMsg(DYVal(UTTypeGIF), @selector(identifier));
+    r5 = DYMsg(r3, @selector(hasItemConformingToTypeIdentifier:), r4);
     if (!r5) goto label_0x3c81ec;
     goto label_0x3c8208;
 
 label_0x3c81ec: ;
-    r6 = [(*UTTypeImage) identifier];
+    r6 = DYMsg(DYVal(UTTypeImage), @selector(identifier));
 
 label_0x3c8208: ;
-    r7 = [(id)r3 loadDataRepresentationForTypeIdentifier:r6 completionHandler:__global_block_0x3c8238];
+    r7 = DYMsg(r3, @selector(loadDataRepresentationForTypeIdentifier:completionHandler:), r6, __global_block_0x3c8238);
 
 label_0x3c822c: ;
     return;

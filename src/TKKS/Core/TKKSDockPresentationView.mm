@@ -15,7 +15,7 @@
 // [0x0ce270..0x0ce394] // Refs: TKKSRuntime
 DYVal hook_or_fn_0x0ce270(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4, r5, r6, r7, r8, r9, r10;
-    r1 = [(id)arg0 accessibilityLabel];
+    r1 = DYMsg(arg0, @selector(accessibilityLabel));
     r2 = hook_or_fn_0x0ce394(r1, arg1, arg2, arg3);
     if (!(r2 & 1)) goto label_0x0ce2ac;
     goto label_0x0ce380;
@@ -26,15 +26,15 @@ label_0x0ce2ac: ;
     goto label_0x0ce384;
 
 label_0x0ce2c8: ;
-    r4 = [TKKSRuntime safeObjectFrom:arg0 selectors:@[@"innerView"]];
-    r5 = [TKKSRuntime safeObjectFrom:r4 selectors:@[@"label"]];
-    r6 = [TKKSRuntime safeStringFrom:r4 selectors:@[@"currentTitleText"]];
+    r4 = DYMsg(objc_getClass("TKKSRuntime"), @selector(safeObjectFrom:selectors:), arg0, @[@"innerView"]);
+    r5 = DYMsg(objc_getClass("TKKSRuntime"), @selector(safeObjectFrom:selectors:), r4, @[@"label"]);
+    r6 = DYMsg(objc_getClass("TKKSRuntime"), @selector(safeStringFrom:selectors:), r4, @[@"currentTitleText"]);
     r7 = hook_or_fn_0x0ce394(r6, r4, @[@"currentTitleText"]);
     if (!(r7 & 1)) goto label_0x0ce33c;
     goto label_0x0ce378;
     r8 = hook_or_fn_0x0ce548(r5, arg0, r4, @[@"currentTitleText"]);
     if (!r8) goto label_0x0ce374;
-    r9 = [1[0xf60] safeStringFrom:r5 selectors:@[@"text"]];
+    r9 = DYMsg(DYVal(1)[0xf60], @selector(safeStringFrom:selectors:), r5, @[@"text"]);
     r10 = hook_or_fn_0x0ce394(r9, arg0, r5, @[@"text"]);
     goto label_0x0ce378;
 
@@ -51,18 +51,18 @@ label_0x0ce384: ;
 // [0x0ce394..0x0ce424] // Refs: NSCharacterSet
 DYVal hook_or_fn_0x0ce394(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4, r5;
-    r1 = [NSCharacterSet whitespaceAndNewlineCharacterSet];
-    r2 = [(id)arg0 stringByTrimmingCharactersInSet:r1];
-    r3 = [(id)r2 isEqualToString:@"返回"];
+    r1 = DYMsg(objc_getClass("NSCharacterSet"), @selector(whitespaceAndNewlineCharacterSet));
+    r2 = DYMsg(arg0, @selector(stringByTrimmingCharactersInSet:), r1);
+    r3 = DYMsg(r2, @selector(isEqualToString:), @"返回");
     if ((r3 & 1)) goto label_0x0ce3fc;
-    r4 = [(id)r2 isEqualToString:@"返回推荐"];
+    r4 = DYMsg(r2, @selector(isEqualToString:), @"返回推荐");
     if (!(r4 & 1)) goto label_0x0ce404;
 
 label_0x0ce3fc: ;
     goto label_0x0ce414;
 
 label_0x0ce404: ;
-    r5 = [(id)r2 isEqualToString:@"返回首页"];
+    r5 = DYMsg(r2, @selector(isEqualToString:), @"返回首页");
     return r5;
 
 label_0x0ce414: ;
@@ -77,39 +77,39 @@ DYVal hook_or_fn_0x0ce424(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     double d0 = 0.0;
     if (!arg0) goto label_0x0ce520;
     if (((arg1 >> 63) & 1)) goto label_0x0ce520;
-    r1 = [(id)arg0 isHidden];
+    r1 = DYMsg(arg0, @selector(isHidden));
     if ((r1 & 1)) goto label_0x0ce51c;
-    r2 = [(id)arg0 alpha];
-    if (d0 ls 0.05) goto label_0x0ce51c;
-    r3 = [UILabel class];
-    r4 = DY_SDK_CALL(objc_opt_isKindOfClass, arg0, r3, v30, arg3);
+    r2 = DYMsg(arg0, @selector(alpha));
+    if (d0 <= 0.05) goto label_0x0ce51c;
+    r3 = DYMsg(objc_getClass("UILabel"), @selector(class));
+    r4 = DYCallSDK(objc_opt_isKindOfClass, arg0, r3, v30, arg3);
     if (!(r4 & 1)) goto label_0x0ce494;
-    r5 = [(id)arg0 text];
+    r5 = DYMsg(arg0, @selector(text));
     r6 = hook_or_fn_0x0ce394(r5, r3, v30, arg3);
     goto label_0x0ce520;
 
 label_0x0ce494: ;
-    r7 = [UIButton class];
-    r8 = DY_SDK_CALL(objc_opt_isKindOfClass, arg0, r7);
+    r7 = DYMsg(objc_getClass("UIButton"), @selector(class));
+    r8 = DYCallSDK(objc_opt_isKindOfClass, arg0, r7);
     if (!(r8 & 1)) goto label_0x0ce4c8;
-    r9 = [(id)arg0 currentTitle];
+    r9 = DYMsg(arg0, @selector(currentTitle));
     r10 = hook_or_fn_0x0ce394(r9, r7);
     if ((r10 & 1)) goto label_0x0ce53c;
-    r11 = [(id)arg0 subviews];
-    r12 = [(id)r11 countByEnumeratingWithState:&local_0x0 objects:&local_0x48 count:16];
+    r11 = DYMsg(arg0, @selector(subviews));
+    r12 = DYMsg(r11, @selector(countByEnumeratingWithState:objects:count:), &local_0x0, &local_0x48, 16);
     if (!r12) goto label_0x0ce518;
 
 label_0x0ce4e8: ;
-    if ((*v8) == @selector(iconOnlyMode)) goto label_0x0ce4f8;
-    r13 = DY_SDK_CALL(objc_enumerationMutation, r11);
-    r14 = hook_or_fn_0x0ce424((*v8)[0], (r5 - 1));
+    if ((*DYVal(v8)) == @selector(iconOnlyMode)) goto label_0x0ce4f8;
+    r13 = DYCallSDK(objc_enumerationMutation, r11);
+    r14 = hook_or_fn_0x0ce424((*DYVal(v8))[0], (r5 - 1));
     if ((r14 & 1)) goto label_0x0ce538;
     if ((0 + 1) < r12) goto label_0x0ce4ec;
-    r15 = [(id)r11 countByEnumeratingWithState:&local_0x0 objects:&local_0x48 count:16];
+    r15 = DYMsg(r11, @selector(countByEnumeratingWithState:objects:count:), &local_0x0, &local_0x48, 16);
     if (r15) goto label_0x0ce4e8;
 
 label_0x0ce51c: ;
-    if ((*stack_chk_guard) != v8) goto label_0x0ce544;
+    if (stack_chk_guard != v8) goto label_0x0ce544;
     return 0;
 
 label_0x0ce53c: ;
@@ -130,22 +130,22 @@ label_0x0ce538: ;
 DYVal hook_or_fn_0x0ce548(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4, r5, r6, r7, r8;
     double d0 = 0.0, d8 = 0.0;
-    r1 = [UIView class];
-    r2 = DY_SDK_CALL(objc_opt_isKindOfClass, arg0, r1, arg2, arg3);
+    r1 = DYMsg(objc_getClass("UIView"), @selector(class));
+    r2 = DYCallSDK(objc_opt_isKindOfClass, arg0, r1, arg2, arg3);
     if (!(r2 & 1)) goto label_0x0ce5d8;
-    r3 = [(id)arg0 bounds];
-    r4 = DY_SDK_CALL(CGRectIsEmpty, r3, r1, arg2, arg3);
+    r3 = DYMsg(arg0, @selector(bounds));
+    r4 = DYCallSDK(CGRectIsEmpty, r3, r1, arg2, arg3);
     if ((r4 & 1)) goto label_0x0ce5e0;
-    r5 = [(id)arg0 isDescendantOfView:arg1];
+    r5 = DYMsg(arg0, @selector(isDescendantOfView:), arg1);
     if (!r5) goto label_0x0ce5e0;
 
 label_0x0ce598: ;
     if (arg0 == 0) goto label_0x0ce5e8;
-    r6 = [(id)arg0 isHidden];
+    r6 = DYMsg(arg0, @selector(isHidden));
     if ((r6 & 1)) goto label_0x0ce5e8;
-    r7 = [(id)arg0 alpha];
-    if (d0 ls d8) goto label_0x0ce5e8;
-    r8 = [(id)arg0 superview];
+    r7 = DYMsg(arg0, @selector(alpha));
+    if (d0 <= d8) goto label_0x0ce5e8;
+    r8 = DYMsg(arg0, @selector(superview));
     goto label_0x0ce598;
 
 label_0x0ce5d8: ;
@@ -168,8 +168,8 @@ label_0x0ce5f0: ;
 // [0x0ce604..0x0ce650]
 - (id)hitTest:(CGPoint)hitTest withEvent:(id)withEvent {
     DYVal r1;
-    r1 = [super hitTest:hitTest withEvent:withEvent];
-    return ((r1 == self) ? 0 : r1);
+    r1 = DYMsgSuper(self, class_getSuperclass(objc_getClass("TKKSDockPresentationView")), @selector(hitTest:withEvent:), hitTest, withEvent);
+    return ((r1 == self) ? DYVal(0 ) : DYVal(r1));
 }
 
 @end

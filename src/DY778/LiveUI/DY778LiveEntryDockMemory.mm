@@ -17,12 +17,12 @@ DYVal hook_or_fn_0x2d1e14(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4, r5, r6, r7;
     r1 = hook_or_fn_0x2d1038(arg0, arg1, arg2, arg3);
     if (!r1) goto label_0x2d1ed0;
-    r2 = [NSFileManager defaultManager];
-    r3 = [(id)r2 URLsForDirectory:14 inDomains:1];
-    r4 = [(id)r3 firstObject];
-    r5 = [(id)r4 URLByAppendingPathComponent:@"DY778/LiveEntryIcons" isDirectory:1];
-    r6 = [(id)arg0 substringFromIndex:6];
-    r7 = [(id)r5 URLByAppendingPathComponent:r6 isDirectory:0];
+    r2 = DYMsg(objc_getClass("NSFileManager"), @selector(defaultManager));
+    r3 = DYMsg(r2, @selector(URLsForDirectory:inDomains:), 14, 1);
+    r4 = DYMsg(r3, @selector(firstObject));
+    r5 = DYMsg(r4, @selector(URLByAppendingPathComponent:isDirectory:), @"DY778/LiveEntryIcons", 1);
+    r6 = DYMsg(arg0, @selector(substringFromIndex:), 6);
+    r7 = DYMsg(r5, @selector(URLByAppendingPathComponent:isDirectory:), r6, 0);
     goto label_0x2d1ed4;
 
 label_0x2d1ed0: ;
@@ -44,7 +44,7 @@ DYVal hook_or_fn_0x2d1ef0(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     r1 = hook_or_fn_0x2d1e14(arg0[0x20], arg1, arg2, arg3);
     r2 = hook_or_fn_0x2d11e8(r1, arg1, arg2, arg3);
     r3 = hook_or_fn_0x2d12cc(r2, arg1, arg2, arg3);
-    r4 = DY_SDK_CALL(dispatch_async, dispatch_main_q, &local_0x0, arg2, arg3);
+    r4 = DYCallSDK(dispatch_async, dispatch_main_q, &local_0x0, arg2, arg3);
     return r3;
 }
 
@@ -57,7 +57,7 @@ DYVal hook_or_fn_0x2d1f78(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
 // [0x2d1f7c..0x2d1fa8] // GlobalBlock struct @ 0x745ca0
 DYVal __global_block_invoke_0x2d1f7c(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1;
-    r1 = DY_SDK_CALL(dispatch_queue_create, "DY778.entry.icons", 0, arg2, arg3);
+    r1 = DYCallSDK(dispatch_queue_create, "DY778.entry.icons", 0, arg2, arg3);
     g_data_0x88e7b0 = r1;
     return g_data_0x88e7b0;
 }

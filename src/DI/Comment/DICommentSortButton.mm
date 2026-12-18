@@ -16,7 +16,7 @@
 DYVal hook_or_fn_0x14c63c(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1;
     DYVal local_0x0;
-    r1 = [arg0[0x20] setTransform:&local_0x0];
+    r1 = DYMsg(arg0[0x20], @selector(setTransform:), &local_0x0);
     return r1;
 }
 
@@ -28,14 +28,14 @@ DYVal hook_or_fn_0x14c63c(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
 - (id)initWithFrame:(CGRect)frame {
     DYVal r1, r2, r3, r4, r5, r6, r7;
     double d1 = 0.0, d2 = 0.0, d3 = 0.0;
-    r1 = [super initWithFrame:CGRectMake(frame, d1, d2, d3)];
+    r1 = DYMsgSuper(self, class_getSuperclass(objc_getClass("DICommentSortButton")), @selector(initWithFrame:), CGRectMake(frame, d1, d2, d3));
     if (!r1) goto label_0x14c22c;
-    r2 = [(id)r1 setClipsToBounds:1];
-    r3 = [(id)r1 setAdjustsImageWhenHighlighted:0];
-    r4 = [(id)r1 imageView];
-    r5 = [(id)r4 setContentMode:4];
-    r6 = [(id)r1 addTarget:r1 action:@selector(di_touchDown) forControlEvents:17];
-    r7 = [(id)r1 addTarget:r1 action:@selector(di_touchUp) forControlEvents:480];
+    r2 = DYMsg(r1, @selector(setClipsToBounds:), 1);
+    r3 = DYMsg(r1, @selector(setAdjustsImageWhenHighlighted:), 0);
+    r4 = DYMsg(r1, @selector(imageView));
+    r5 = DYMsg(r4, @selector(setContentMode:), 4);
+    r6 = DYMsg(r1, @selector(addTarget:action:forControlEvents:), r1, @selector(di_touchDown), 17);
+    r7 = DYMsg(r1, @selector(addTarget:action:forControlEvents:), r1, @selector(di_touchUp), 480);
 
 label_0x14c22c: ;
     return r1;
@@ -44,9 +44,9 @@ label_0x14c22c: ;
 // [0x14c238..0x14c264]
 - (BOOL)pointInside:(CGPoint)pointInside withEvent:(id)withEvent {
     DYVal r1, r2;
-    r1 = [self bounds];
-    r2 = DY_SDK_CALL(CGRectInset, r1, pointInside, withEvent);
-    return DY_SDK_CALL(CGRectContainsPoint, r2, pointInside, withEvent);
+    r1 = DYMsg(self, @selector(bounds));
+    r2 = DYCallSDK(CGRectInset, r1, pointInside, withEvent);
+    return DYCallSDK(CGRectContainsPoint, r2, pointInside, withEvent);
 }
 
 // [0x14c264..0x14c2b0]
@@ -54,7 +54,7 @@ label_0x14c22c: ;
     DYVal r1;
     DYVal local_0x8;
     DYVal v5, v6;
-    r1 = [UIView animateWithDuration:6 delay:&local_0x8 options:0 animations:v5 completion:v6];
+    r1 = DYMsg(objc_getClass("UIView"), @selector(animateWithDuration:delay:options:animations:completion:), 6, &local_0x8, 0, v5, v6);
     return;
 }
 
@@ -63,7 +63,7 @@ label_0x14c22c: ;
     DYVal r1;
     DYVal local_0x8;
     DYVal v5, v6, v7;
-    r1 = [UIView animateWithDuration:6 delay:&local_0x8 usingSpringWithDamping:0 initialSpringVelocity:v5 options:v6 animations:v7 completion:UIView];
+    r1 = DYMsg(objc_getClass("UIView"), @selector(animateWithDuration:delay:usingSpringWithDamping:initialSpringVelocity:options:animations:completion:), 6, &local_0x8, 0, v5, v6, v7, objc_getClass("UIView"));
     return;
 }
 
@@ -73,61 +73,61 @@ label_0x14c22c: ;
     DYVal r17, r18, r19, r20, r21, r22, r23, r24;
     DYVal v0, v2, v3, v30, v4, v5;
     double d9 = 0.0;
-    r1 = [self bounds];
-    r2 = DY_SDK_CALL(CGRectGetWidth, r1, v30, darkStyle, anchorBg);
-    r3 = [self bounds];
-    r4 = DY_SDK_CALL(CGRectGetHeight, r3, v30, darkStyle, anchorBg);
-    r5 = [self layer];
-    r6 = [(id)r5 setCornerRadius:(d9 * 0.5)];
-    r7 = [self activeMode];
+    r1 = DYMsg(self, @selector(bounds));
+    r2 = DYCallSDK(CGRectGetWidth, r1, v30, darkStyle, anchorBg);
+    r3 = DYMsg(self, @selector(bounds));
+    r4 = DYCallSDK(CGRectGetHeight, r3, v30, darkStyle, anchorBg);
+    r5 = DYMsg(self, @selector(layer));
+    r6 = DYMsg(r5, @selector(setCornerRadius:), (d9 * 0.5));
+    r7 = DYMsg(self, @selector(activeMode));
     if (!r7) goto label_0x14c38c;
     goto label_0x14c3a8;
 
 label_0x14c38c: ;
-    r8 = [self activeRegion];
-    r9 = [(id)r8 length];
+    r8 = DYMsg(self, @selector(activeRegion));
+    r9 = DYMsg(r8, @selector(length));
 
 label_0x14c3a8: ;
     if (!(darkStyle & 1)) goto label_0x14c3e8;
-    r10 = [UIColor colorWithWhite:v2 alpha:v3];
+    r10 = DYMsg(objc_getClass("UIColor"), @selector(colorWithWhite:alpha:), v2, v3);
     goto label_0x14c40c;
 
 label_0x14c3e8: ;
-    r11 = [(id)v0 whiteColor];
+    r11 = DYMsg(v0, @selector(whiteColor));
 
 label_0x14c40c: ;
-    r12 = [(id)v0 colorWithWhite:v2 alpha:v3];
-    r13 = [UIImageSymbolConfiguration configurationWithPointSize:6 weight:v3];
-    r14 = [UIImage systemImageNamed:@"line.3.horizontal.decrease" withConfiguration:r13];
-    r15 = [(id)r14 imageWithRenderingMode:2];
-    r16 = [self setImage:r15 forState:0];
+    r12 = DYMsg(v0, @selector(colorWithWhite:alpha:), v2, v3);
+    r13 = DYMsg(UIImageSymbolConfiguration, @selector(configurationWithPointSize:weight:), 6, v3);
+    r14 = DYMsg(objc_getClass("UIImage"), @selector(systemImageNamed:withConfiguration:), @"line.3.horizontal.decrease", r13);
+    r15 = DYMsg(r14, @selector(imageWithRenderingMode:), 2);
+    r16 = DYMsg(self, @selector(setImage:forState:), r15, 0);
     if (!(r9 != 0)) goto label_0x14c4bc;
-    r17 = [self setTintColor:r11];
+    r17 = DYMsg(self, @selector(setTintColor:), r11);
     goto label_0x14c558;
 
 label_0x14c4bc: ;
     if (!darkStyle) goto label_0x14c4f0;
-    r18 = [UIColor colorWithWhite:v2 alpha:v3];
+    r18 = DYMsg(objc_getClass("UIColor"), @selector(colorWithWhite:alpha:), v2, v3);
     goto label_0x14c514;
 
 label_0x14c4f0: ;
-    r19 = [(id)v0 colorWithRed:v2 green:v3 blue:v4 alpha:v5];
-    r20 = [self setTintColor:r19];
+    r19 = DYMsg(v0, @selector(colorWithRed:green:blue:alpha:), v2, v3, v4, v5);
+    r20 = DYMsg(self, @selector(setTintColor:), r19);
     if (!darkStyle) goto label_0x14c54c;
     if (anchorBg) goto label_0x14c554;
-    r21 = [UIColor colorWithWhite:r19 alpha:v3];
+    r21 = DYMsg(objc_getClass("UIColor"), @selector(colorWithWhite:alpha:), r19, v3);
     goto label_0x14c5a4;
 
 label_0x14c54c: ;
     if (!anchorBg) goto label_0x14c578;
 
 label_0x14c558: ;
-    r22 = [(id)v0 setBackgroundColor:v2];
+    r22 = DYMsg(v0, @selector(setBackgroundColor:), v2);
     return;
 
 label_0x14c578: ;
-    r23 = [UIColor colorWithRed:v2 green:v3 blue:v4 alpha:v5];
-    r24 = [self setBackgroundColor:r23];
+    r23 = DYMsg(objc_getClass("UIColor"), @selector(colorWithRed:green:blue:alpha:), v2, v3, v4, v5);
+    r24 = DYMsg(self, @selector(setBackgroundColor:), r23);
     goto label_0x14c55c;
 
 label_0x14c514: ;
@@ -170,10 +170,5 @@ label_0x14c5a4: ;
     return;
 }
 
-// [0x14c610..0x14c63c]
-- (void).cxx_destruct {
-    // Compiler-synthesized ARC ivar destructor (.cxx_destruct)
-    return;
-}
 
 @end

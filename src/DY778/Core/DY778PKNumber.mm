@@ -18,13 +18,13 @@
 - (id)initWithFrame:(CGRect)frame {
     DYVal r1, r2, r3, r4, r5, r6;
     double d1 = 0.0, d2 = 0.0, d3 = 0.0;
-    r1 = [super initWithFrame:CGRectMake(frame, d1, d2, d3)];
+    r1 = DYMsgSuper(self, class_getSuperclass(objc_getClass("DY778PKNumber")), @selector(initWithFrame:), CGRectMake(frame, d1, d2, d3));
     if (!r1) goto label_0x2e39c0;
-    r2 = [(id)r1 setUserInteractionEnabled:0];
-    r3 = [(id)r1 setIsAccessibilityElement:0];
-    r4 = [(id)r1 setAdjustsFontSizeToFitWidth:1];
-    r5 = [(id)r1 setMinimumScaleFactor:1];
-    r6 = [(id)r1 setTextAlignment:1];
+    r2 = DYMsg(r1, @selector(setUserInteractionEnabled:), 0);
+    r3 = DYMsg(r1, @selector(setIsAccessibilityElement:), 0);
+    r4 = DYMsg(r1, @selector(setAdjustsFontSizeToFitWidth:), 1);
+    r5 = DYMsg(r1, @selector(setMinimumScaleFactor:), 1);
+    r6 = DYMsg(r1, @selector(setTextAlignment:), 1);
 
 label_0x2e39c0: ;
     return r1;
@@ -33,23 +33,23 @@ label_0x2e39c0: ;
 // [0x2e39cc..0x2e3a00]
 - (void)restore {
     DYVal r1, r2;
-    r1 = [self replaced];
-    r2 = [(id)r1 setHidden:0];
-    [self setReplaced:0];
+    r1 = DYMsg(self, @selector(replaced));
+    r2 = DYMsg(r1, @selector(setHidden:), 0);
+    DYMsg(self, @selector(setReplaced:), 0);
     return;
 }
 
 // [0x2e3a00..0x2e3a74]
 - (void)display:(id)display {
     DYVal r1, r2, r3, r4, r5, r6;
-    r1 = [self measured];
+    r1 = DYMsg(self, @selector(measured));
     if (display <= 0.0) goto label_0x2e3a44;
-    r2 = [self text];
-    r3 = [(id)r2 isEqual:display];
+    r2 = DYMsg(self, @selector(text));
+    r3 = DYMsg(r2, @selector(isEqual:), display);
     if ((r3 & 1)) goto label_0x2e3a68;
-    r4 = [self setText:display];
-    r5 = [self sizeThatFits:display];
-    r6 = [self setMeasured:display];
+    r4 = DYMsg(self, @selector(setText:), display);
+    r5 = DYMsg(self, @selector(sizeThatFits:), display);
+    r6 = DYMsg(self, @selector(setMeasured:), display);
 
 label_0x2e3a68: ;
     return;
@@ -65,45 +65,45 @@ label_0x2e3a44: ;
     DYVal r33, r34, r35, r36, r37, r38, r39, r40, r41, r42, r43, r44, r45;
     DYVal v3;
     double d0 = 0.0, d1 = 0.0, d12 = 0.0, d14 = 0.0, d15 = 0.0, d2 = 0.0, d3 = 0.0, d8 = 0.0;
-    r1 = [self replaced];
+    r1 = DYMsg(self, @selector(replaced));
     if (!place) goto label_0x2e3c4c;
-    r2 = [NSMutableArray arrayWithObject:place];
-    r3 = [(id)r2 count];
+    r2 = DYMsg(objc_getClass("NSMutableArray"), @selector(arrayWithObject:), place);
+    r3 = DYMsg(r2, @selector(count));
     if (!r3) goto label_0x2e3c3c;
     if (0 >= 24) goto label_0x2e3c3c;
-    r4 = [(id)r2 lastObject];
-    r5 = [(id)r2 removeLastObject];
-    r6 = [(id)r4 isHidden];
+    r4 = DYMsg(r2, @selector(lastObject));
+    r5 = DYMsg(r2, @selector(removeLastObject));
+    r6 = DYMsg(r4, @selector(isHidden));
     if (!r6) goto label_0x2e3b44;
     if (r4 != r1) goto label_0x2e3c18;
-    r7 = [(id)r4 alpha];
+    r7 = DYMsg(r4, @selector(alpha));
     if (place > 0.02) goto label_0x2e3c18;
-    r8 = DY_SDK_CALL(objc_opt_isKindOfClass, r4, DY_SDK_CALL(NSClassFromString, @"LynxTextView"), place, bar);
+    r8 = DYCallSDK(objc_opt_isKindOfClass, r4, DYCallSDK(NSClassFromString, @"LynxTextView"), place, bar);
     if (!(r8 & 1)) goto label_0x2e3b84;
-    r9 = [(id)r4 bounds];
-    r10 = [(id)r4 convertRect:bar toView:bar];
+    r9 = DYMsg(r4, @selector(bounds));
+    r10 = DYMsg(r4, @selector(convertRect:toView:), bar, bar);
     if (!right) goto label_0x2e3bac;
     r11 = bar.bounds;
-    r12 = DY_SDK_CALL(CGRectGetMaxX, r11, DY_SDK_CALL(NSClassFromString, @"LynxTextView"), bar, bar);
-    r13 = DY_SDK_CALL(CGRectGetMaxX, r12, DY_SDK_CALL(NSClassFromString, @"LynxTextView"), bar, bar);
+    r12 = DYCallSDK(CGRectGetMaxX, r11, DYCallSDK(NSClassFromString, @"LynxTextView"), bar, bar);
+    r13 = DYCallSDK(CGRectGetMaxX, r12, DYCallSDK(NSClassFromString, @"LynxTextView"), bar, bar);
     goto label_0x2e3bc0;
 
 label_0x2e3b84: ;
-    r14 = [(id)r4 subviews];
-    r15 = [(id)r2 addObjectsFromArray:r14];
+    r14 = DYMsg(r4, @selector(subviews));
+    r15 = DYMsg(r2, @selector(addObjectsFromArray:), r14);
     goto label_0x2e3c18;
-    r16 = DY_SDK_CALL(CGRectGetMinX, r14, r14);
+    r16 = DYCallSDK(CGRectGetMinX, r14, r14);
     r17 = bar.bounds;
-    r18 = DY_SDK_CALL(CGRectGetMinX, r17, r14);
+    r18 = DYCallSDK(CGRectGetMinX, r17, r14);
 
 label_0x2e3bc0: ;
     if ((d12 - d0) < d14) goto label_0x2e3c18;
     r19 = bar.bounds;
     if ((d12 - d0) hi (d2 * d15)) goto label_0x2e3c18;
-    r20 = DY_SDK_CALL(CGRectGetMidY, r19);
+    r20 = DYCallSDK(CGRectGetMidY, r19);
     r21 = bar.bounds;
-    r22 = DY_SDK_CALL(CGRectGetMidY, r21);
-    if ((d2 * d15) hi 4) goto label_0x2e3c18;
+    r22 = DYCallSDK(CGRectGetMidY, r21);
+    if ((d2 * d15) > 4) goto label_0x2e3c18;
     if ((d12 - d0) > (d2 * d15)) goto label_0x2e3c24;
     if (((r4 != r1) ? 0 : ((d12 - d0) == (d2 * d15)))) goto label_0x2e3c24;
     goto label_0x2e3b0c;
@@ -114,26 +114,26 @@ label_0x2e3c24: ;
 
 label_0x2e3c4c: ;
     r23 = bar.bounds;
-    r24 = [((0 == 0) ? place : 0) bounds];
-    r25 = [((0 == 0) ? place : 0) convertRect:bar toView:v3];
-    r26 = [self replaced];
+    r24 = DYMsg(((0 == 0) ? DYVal(place ) : DYVal(0)), @selector(bounds));
+    r25 = DYMsg(((0 == 0) ? DYVal(place ) : DYVal(0)), @selector(convertRect:toView:), bar, v3);
+    r26 = DYMsg(self, @selector(replaced));
     if (!r26) goto label_0x2e3cc4;
-    r27 = [self replaced];
+    r27 = DYMsg(self, @selector(replaced));
     if (0 == r27) goto label_0x2e3cc4;
-    r28 = [self restore];
-    r29 = [self setHidden:0];
-    r30 = [self measured];
-    r31 = [self font];
-    r32 = [(id)r31 lineHeight];
+    r28 = DYMsg(self, @selector(restore));
+    r29 = DYMsg(self, @selector(setHidden:), 0);
+    r30 = DYMsg(self, @selector(measured));
+    r31 = DYMsg(self, @selector(font));
+    r32 = DYMsg(r31, @selector(lineHeight));
     if (!0) goto label_0x2e3d38;
-    r33 = DY_SDK_CALL(CGRectGetMaxX, r31, 0);
-    r34 = DY_SDK_CALL(CGRectGetMaxX, r33, 0);
+    r33 = DYCallSDK(CGRectGetMaxX, r31, 0);
+    r34 = DYCallSDK(CGRectGetMaxX, r33, 0);
     if (0) goto label_0x2e3d54;
     goto label_0x2e3d68;
 
 label_0x2e3d38: ;
-    r35 = DY_SDK_CALL(CGRectGetMinX);
-    r36 = DY_SDK_CALL(CGRectGetMinX, r35);
+    r35 = DYCallSDK(CGRectGetMinX);
+    r36 = DYCallSDK(CGRectGetMinX, r35);
     if (!0) goto label_0x2e3d68;
 
 label_0x2e3d54: ;
@@ -141,30 +141,30 @@ label_0x2e3d54: ;
 
 label_0x2e3d68: ;
     if (!0) goto label_0x2e3d7c;
-    r37 = DY_SDK_CALL(CGRectGetMaxX);
+    r37 = DYCallSDK(CGRectGetMaxX);
     goto label_0x2e3d88;
 
 label_0x2e3d7c: ;
-    r38 = DY_SDK_CALL(CGRectGetMinX);
+    r38 = DYCallSDK(CGRectGetMinX);
 
 label_0x2e3d88: ;
     if (!0) goto label_0x2e3e18;
-    r39 = DY_SDK_CALL(CGRectGetMidY);
+    r39 = DYCallSDK(CGRectGetMidY);
 
 label_0x2e3da0: ;
-    r40 = [self setTextAlignment:((0 != 0) ? 2 : 0)];
-    r41 = [self setFrame:CGRectMake(-0.5, d1, d2, d3)];
+    r40 = DYMsg(self, @selector(setTextAlignment:), ((0 != 0) ? DYVal(2 ) : DYVal(0)));
+    r41 = DYMsg(self, @selector(setFrame:), CGRectMake(-0.5, d1, d2, d3));
     if (!0) goto label_0x2e3de8;
-    r42 = [0 isHidden];
+    r42 = DYMsg(0, @selector(isHidden));
     if ((r42 & 1)) goto label_0x2e3de8;
-    r43 = [self setReplaced:0];
-    r44 = [0 setHidden:1];
+    r43 = DYMsg(self, @selector(setReplaced:), 0);
+    r44 = DYMsg(0, @selector(setHidden:), 1);
 
 label_0x2e3de8: ;
     return (d12 + d8);
 
 label_0x2e3e18: ;
-    r45 = DY_SDK_CALL(CGRectGetMidY);
+    r45 = DYCallSDK(CGRectGetMidY);
     goto label_0x2e3da0;
 
 label_0x2e3b0c: ;
@@ -201,10 +201,5 @@ label_0x2e3d90: ;
     return;
 }
 
-// [0x2e3e70..0x2e3e7c]
-- (void).cxx_destruct {
-    // Compiler-synthesized ARC ivar destructor (.cxx_destruct)
-    return;
-}
 
 @end

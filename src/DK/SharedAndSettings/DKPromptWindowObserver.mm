@@ -15,7 +15,7 @@
 // [0x02e504..0x02e540]
 DYVal hook_or_fn_0x02e504(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2;
-    r1 = [arg0[0x20] onDismiss];
+    r1 = DYMsg(arg0[0x20], @selector(onDismiss));
     if (!r1) goto label_0x02e534;
     r2 = (r1[0x10])(r1, 3, arg2, arg3);
 
@@ -26,8 +26,8 @@ label_0x02e534: ;
 // [0x02e540..0x02e570] // Refs: DKPromptCoordinator
 DYVal hook_or_fn_0x02e540(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2;
-    r1 = [DKPromptCoordinator shared];
-    r2 = [(id)r1 submit:arg0[0x20]];
+    r1 = DYMsg(objc_getClass("DKPromptCoordinator"), @selector(shared));
+    r2 = DYMsg(r1, @selector(submit:), arg0[0x20]);
     return r1;
 }
 
@@ -40,7 +40,7 @@ DYVal hook_or_fn_0x02e570(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
 DYVal hook_or_fn_0x02e578(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2;
     DYVal local_0x0;
-    r1 = [(id)arg0 copy];
+    r1 = DYMsg(arg0, @selector(copy));
     r2 = hook_or_fn_0x02dc50(&local_0x0, arg1, arg2, arg3);
     return r1;
 }
@@ -48,17 +48,17 @@ DYVal hook_or_fn_0x02e578(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
 // [0x02e5d4..0x02e604] // Refs: DKPromptCoordinator
 DYVal hook_or_fn_0x02e5d4(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2;
-    r1 = [DKPromptCoordinator shared];
-    r2 = [(id)r1 dismissOwner:arg2 scene:arg3];
+    r1 = DYMsg(objc_getClass("DKPromptCoordinator"), @selector(shared));
+    r2 = DYMsg(r1, @selector(dismissOwner:scene:), arg2, arg3);
     return r1;
 }
 
 // [0x02e790..0x02e7dc] // GlobalBlock struct @ 0x739e68
 DYVal __global_block_invoke_0x02e790(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2;
-    r1 = [(id)arg1 onLayout];
+    r1 = DYMsg(arg1, @selector(onLayout));
     if (!r1) goto label_0x02e7d0;
-    r2 = [(id)arg1 onLayout];
+    r2 = DYMsg(arg1, @selector(onLayout));
     return (r2[0x10])(r2, arg1, arg2, arg3);
 
 label_0x02e7d0: ;
@@ -75,16 +75,16 @@ label_0x02e7d0: ;
     DYVal local_0x10;
     DYVal stack_chk_guard;
     double d1 = 0.0, d2 = 0.0, d3 = 0.0;
-    r1 = [super initWithFrame:CGRectMake(frame, d1, d2, d3)];
+    r1 = DYMsgSuper(self, class_getSuperclass(objc_getClass("DKPromptWindowObserver")), @selector(initWithFrame:), CGRectMake(frame, d1, d2, d3));
     if (!r1) goto label_0x02e68c;
-    r2 = [(id)r1 setUserInteractionEnabled:0];
-    r3 = [(id)r1 setAutoresizingMask:18];
+    r2 = DYMsg(r1, @selector(setUserInteractionEnabled:), 0);
+    r3 = DYMsg(r1, @selector(setAutoresizingMask:), 18);
     r4 = hook_or_fn_0x038560(r3, 17, 0, 0);
     if (!r4) goto label_0x02e68c;
-    r5 = [UITraitUserInterfaceStyle class];
-    r6 = [NSArray arrayWithObjects:&local_0x10 count:1];
-    r7 = [(id)r1 registerForTraitChanges:r6 withHandler:__global_block_0x02e790];
-    if ((*stack_chk_guard) != (*stack_chk_guard)) goto label_0x02e6a4;
+    r5 = DYMsg(UITraitUserInterfaceStyle, @selector(class));
+    r6 = DYMsg(objc_getClass("NSArray"), @selector(arrayWithObjects:count:), &local_0x10, 1);
+    r7 = DYMsg(r1, @selector(registerForTraitChanges:withHandler:), r6, __global_block_0x02e790);
+    if (stack_chk_guard != stack_chk_guard) goto label_0x02e6a4;
     return r1;
 
 label_0x02e6a4: ;
@@ -96,10 +96,10 @@ label_0x02e68c: ;
 // [0x02e6a8..0x02e704]
 - (void)layoutSubviews {
     DYVal r1, r2, r3;
-    r1 = [super layoutSubviews];
-    r2 = [self onLayout];
+    r1 = DYMsgSuper(self, class_getSuperclass(objc_getClass("DKPromptWindowObserver")), @selector(layoutSubviews));
+    r2 = DYMsg(self, @selector(onLayout));
     if (!r2) goto label_0x02e6fc;
-    r3 = [self onLayout];
+    r3 = DYMsg(self, @selector(onLayout));
     (r3[0x10])(r3, @selector(layoutSubviews));
     return;
 
@@ -110,12 +110,12 @@ label_0x02e6fc: ;
 // [0x02e704..0x02e76c]
 - (void)traitCollectionDidChange:(id)traitCollectionDidChange {
     DYVal r1, r2, r3, r4;
-    r1 = [super traitCollectionDidChange:traitCollectionDidChange];
+    r1 = DYMsgSuper(self, class_getSuperclass(objc_getClass("DKPromptWindowObserver")), @selector(traitCollectionDidChange:), traitCollectionDidChange);
     r2 = hook_or_fn_0x038560(r1, 17, 0, 0);
     if (r2) goto label_0x02e764;
-    r3 = [self onLayout];
+    r3 = DYMsg(self, @selector(onLayout));
     if (!r3) goto label_0x02e764;
-    r4 = [self onLayout];
+    r4 = DYMsg(self, @selector(onLayout));
     (r4[0x10])(r4, 17, 0, 0);
     return;
 
@@ -134,10 +134,5 @@ label_0x02e764: ;
     return;
 }
 
-// [0x02e784..0x02e790]
-- (void).cxx_destruct {
-    // Compiler-synthesized ARC ivar destructor (.cxx_destruct)
-    return;
-}
 
 @end

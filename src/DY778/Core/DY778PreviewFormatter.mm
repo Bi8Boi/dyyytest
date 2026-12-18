@@ -25,26 +25,26 @@ label_0x2eb094: ;
 // [0x2eb0a4..0x2eb0d4]
 DYVal hook_or_fn_0x2eb0a4(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2;
-    r1 = [(id)*(arg0 + 0x20) setTimer:0];
-    r2 = [(id)*(arg0 + 0x20) tick];
+    r1 = DYMsg(*(arg0 + 0x20), @selector(setTimer:), 0);
+    r2 = DYMsg(*(arg0 + 0x20), @selector(tick));
     return *(arg0 + 0x20);
 }
 
 // [0x2eb0d4..0x2eb174] // Refs: NSThread
 DYVal hook_or_fn_0x2eb0d4(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4, r5, r6, r7, r8, r9, r10;
-    r1 = [NSThread isMainThread];
+    r1 = DYMsg(objc_getClass("NSThread"), @selector(isMainThread));
     if (!r1) goto label_0x2eb168;
-    r2 = [(id)g_data_0x88e870 host];
+    r2 = DYMsg(g_data_0x88e870, @selector(host));
     if (r2 != arg0) goto label_0x2eb168;
-    r3 = [(id)g_data_0x88e870 stop];
-    r4 = [(id)g_data_0x88e870 panels];
-    r5 = [(id)r4 removeAllObjects];
-    r6 = [(id)g_data_0x88e870 setRoundEndedAt:0];
-    r7 = [(id)g_data_0x88e870 setEnteredAt:0];
-    r8 = [(id)g_data_0x88e870 setHost:0];
-    r9 = [(id)g_data_0x88e870 setStatus:@"等待进入直播间"];
-    r10 = [(id)g_data_0x88e870 notify];
+    r3 = DYMsg(g_data_0x88e870, @selector(stop));
+    r4 = DYMsg(g_data_0x88e870, @selector(panels));
+    r5 = DYMsg(r4, @selector(removeAllObjects));
+    r6 = DYMsg(g_data_0x88e870, @selector(setRoundEndedAt:), 0);
+    r7 = DYMsg(g_data_0x88e870, @selector(setEnteredAt:), 0);
+    r8 = DYMsg(g_data_0x88e870, @selector(setHost:), 0);
+    r9 = DYMsg(g_data_0x88e870, @selector(setStatus:), @"等待进入直播间");
+    r10 = DYMsg(g_data_0x88e870, @selector(notify));
 
 label_0x2eb168: ;
     return arg0;
@@ -59,28 +59,28 @@ DYVal hook_or_fn_0x2eb174(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
 // [0x2eb19c..0x2eb2a4] // Refs: NSArray, NSData, NSDictionary, NSJSONSerialization
 DYVal hook_or_fn_0x2eb19c(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4, r5, r6, r7, r8, r9, r10, r11, r12, r13, r14, r15;
-    r1 = [NSData class];
-    r2 = DY_SDK_CALL(objc_opt_isKindOfClass, arg0, r1, arg2, arg3);
+    r1 = DYMsg(objc_getClass("NSData"), @selector(class));
+    r2 = DYCallSDK(objc_opt_isKindOfClass, arg0, r1, arg2, arg3);
     if (!(r2 & 1)) goto label_0x2eb1f0;
-    r3 = [(id)arg0 length];
-    if (r3 hi 0x200000) goto label_0x2eb290;
-    r4 = [NSJSONSerialization JSONObjectWithData:arg0 options:0 error:0];
+    r3 = DYMsg(arg0, @selector(length));
+    if (r3 > 0x200000) goto label_0x2eb290;
+    r4 = DYMsg(objc_getClass("NSJSONSerialization"), @selector(JSONObjectWithData:options:error:), arg0, 0, 0);
     goto label_0x2eb23c;
-    r5 = [NSString class];
-    r6 = DY_SDK_CALL(objc_opt_isKindOfClass, arg0, r5, arg0, 0);
+    r5 = DYMsg(objc_getClass("NSString"), @selector(class));
+    r6 = DYCallSDK(objc_opt_isKindOfClass, arg0, r5, arg0, 0);
     if (!(r6 & 1)) goto label_0x2eb244;
-    r7 = [(id)arg0 length];
-    if (r7 hi 0x200000) goto label_0x2eb290;
-    r8 = [(id)arg0 dataUsingEncoding:4];
-    r9 = [NSJSONSerialization JSONObjectWithData:r8 options:0 error:0];
-    r10 = [NSArray class];
-    r11 = DY_SDK_CALL(objc_opt_isKindOfClass, r9, r10, r8, 0);
+    r7 = DYMsg(arg0, @selector(length));
+    if (r7 > 0x200000) goto label_0x2eb290;
+    r8 = DYMsg(arg0, @selector(dataUsingEncoding:), 4);
+    r9 = DYMsg(objc_getClass("NSJSONSerialization"), @selector(JSONObjectWithData:options:error:), r8, 0, 0);
+    r10 = DYMsg(objc_getClass("NSArray"), @selector(class));
+    r11 = DYCallSDK(objc_opt_isKindOfClass, r9, r10, r8, 0);
     if (!(r11 & 1)) goto label_0x2eb27c;
-    r12 = [(id)r9 count];
+    r12 = DYMsg(r9, @selector(count));
     if (r12 != 1) goto label_0x2eb28c;
-    r13 = [(id)r9 firstObject];
-    r14 = [NSDictionary class];
-    r15 = DY_SDK_CALL(objc_opt_isKindOfClass, r13, r14, r8, 0);
+    r13 = DYMsg(r9, @selector(firstObject));
+    r14 = DYMsg(objc_getClass("NSDictionary"), @selector(class));
+    r15 = DYCallSDK(objc_opt_isKindOfClass, r13, r14, r8, 0);
     goto label_0x2eb294;
 
 label_0x2eb290: ;
@@ -103,68 +103,68 @@ DYVal hook_or_fn_0x2eb2a4(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal local_0x30, local_0x70, local_0x88, local_0xa0;
     DYVal stack_chk_guard, v0, v2, v3, v30, v8;
     r1 = hook_or_fn_0x2eb698(arg0, v30, arg2, arg3);
-    r2 = [(id)r1 objectForKeyedSubscript:@"boxs"];
-    r3 = [NSArray class];
-    r4 = DY_SDK_CALL(objc_opt_isKindOfClass, r2, r3, @"boxs", arg3);
+    r2 = DYMsg(r1, @selector(objectForKeyedSubscript:), @"boxs");
+    r3 = DYMsg(objc_getClass("NSArray"), @selector(class));
+    r4 = DYCallSDK(objc_opt_isKindOfClass, r2, r3, @"boxs", arg3);
     if (!(r4 & 1)) goto label_0x2eb304;
-    r5 = [(id)r2 count];
+    r5 = DYMsg(r2, @selector(count));
     if (!r5) goto label_0x2eb304;
-    r6 = [(id)r2 count];
-    if (r6 ls 64) goto label_0x2eb324;
+    r6 = DYMsg(r2, @selector(count));
+    if (r6 <= 64) goto label_0x2eb324;
 
 label_0x2eb304: ;
-    if ((*stack_chk_guard) != v8) goto label_0x2eb694;
+    if (stack_chk_guard != v8) goto label_0x2eb694;
     return 0;
 
 label_0x2eb324: ;
-    r7 = [NSMutableArray new];
-    r8 = [NSMutableDictionary new];
-    r9 = [(id)r2 count];
-    r10 = [(id)r2 countByEnumeratingWithState:&local_0x30 objects:&local_0xa0 count:16];
+    r7 = DYMsg(objc_getClass("NSMutableArray"), @selector(new));
+    r8 = DYMsg(objc_getClass("NSMutableDictionary"), @selector(new));
+    r9 = DYMsg(r2, @selector(count));
+    r10 = DYMsg(r2, @selector(countByEnumeratingWithState:objects:count:), &local_0x30, &local_0xa0, 16);
     if (!r10) goto label_0x2eb4d8;
 
 label_0x2eb388: ;
-    if ((*v8) == @selector(iconOnlyMode)) goto label_0x2eb3a0;
-    r11 = DY_SDK_CALL(objc_enumerationMutation, r2);
+    if ((*DYVal(v8)) == @selector(iconOnlyMode)) goto label_0x2eb3a0;
+    r11 = DYCallSDK(objc_enumerationMutation, r2);
 
 label_0x2eb3a0: ;
-    r12 = [NSDictionary class];
-    r13 = DY_SDK_CALL(objc_opt_isKindOfClass, v8[0], r12);
+    r12 = DYMsg(objc_getClass("NSDictionary"), @selector(class));
+    r13 = DYCallSDK(objc_opt_isKindOfClass, v8[0], r12);
     if (!(r13 & 1)) goto label_0x2eb570;
-    r14 = [v8[0] objectForKeyedSubscript:@"box_id"];
+    r14 = DYMsg(v8[0], @selector(objectForKeyedSubscript:), @"box_id");
     r15 = hook_or_fn_0x2eb798(r14, r12, @"box_id");
-    r16 = [v8[0] objectForKeyedSubscript:@"status"];
+    r16 = DYMsg(v8[0], @selector(objectForKeyedSubscript:), @"status");
     r17 = hook_or_fn_0x2eb798(r16, r12, @"status");
     if (!r15) goto label_0x2eb4b0;
     if (!r17) goto label_0x2eb4b0;
-    r18 = [(id)r15 stringValue];
-    r19 = [(id)r8 objectForKeyedSubscript:r18];
+    r18 = DYMsg(r15, @selector(stringValue));
+    r19 = DYMsg(r8, @selector(objectForKeyedSubscript:), r18);
     if (!r19) goto label_0x2eb450;
     goto label_0x2eb4a0;
 
 label_0x2eb450: ;
-    r20 = [(id)r15 stringValue];
-    r21 = [(id)r8 setObject:r17 forKeyedSubscript:r20];
-    r22 = [(id)r17 longLongValue];
+    r20 = DYMsg(r15, @selector(stringValue));
+    r21 = DYMsg(r8, @selector(setObject:forKeyedSubscript:), r17, r20);
+    r22 = DYMsg(r17, @selector(longLongValue));
     if (r22 != 2) goto label_0x2eb480;
-    r23 = [(id)r7 addObject:r20];
-    r24 = [(id)r17 longLongValue];
+    r23 = DYMsg(r7, @selector(addObject:), r20);
+    r24 = DYMsg(r17, @selector(longLongValue));
 
 label_0x2eb4a0: ;
     if ((0 & 1)) goto label_0x2eb570;
     if ((0 + 1) < r10) goto label_0x2eb394;
-    r25 = [(id)r2 countByEnumeratingWithState:&local_0x30 objects:&local_0xa0 count:16];
+    r25 = DYMsg(r2, @selector(countByEnumeratingWithState:objects:count:), &local_0x30, &local_0xa0, 16);
     if (r25) goto label_0x2eb388;
-    r26 = [(id)r8 objectForKeyedSubscript:@"0"];
+    r26 = DYMsg(r8, @selector(objectForKeyedSubscript:), @"0");
     if (!r26) goto label_0x2eb584;
-    r27 = [(id)r2 count];
+    r27 = DYMsg(r2, @selector(count));
     if (r27 != 8) goto label_0x2eb64c;
 
 label_0x2eb510: ;
     if (1 == 8) goto label_0x2eb584;
-    r28 = [NSNumber numberWithUnsignedInteger:1];
-    r29 = [(id)r28 stringValue];
-    r30 = [(id)r8 objectForKeyedSubscript:r29];
+    r28 = DYMsg(objc_getClass("NSNumber"), @selector(numberWithUnsignedInteger:), 1);
+    r29 = DYMsg(r28, @selector(stringValue));
+    r30 = DYMsg(r8, @selector(objectForKeyedSubscript:), r29);
     if (r30) goto label_0x2eb510;
     goto label_0x2eb650;
 
@@ -172,12 +172,12 @@ label_0x2eb570: ;
     goto label_0x2eb67c;
 
 label_0x2eb584: ;
-    r31 = [NSNumber numberWithBool:v2];
-    r32 = [NSDictionary dictionaryWithObjects:&local_0x88 forKeys:&local_0x70 count:3];
-    r33 = [(id)r32 mutableCopy];
-    r34 = [(id)r1 objectForKeyedSubscript:@"total_score"];
+    r31 = DYMsg(objc_getClass("NSNumber"), @selector(numberWithBool:), v2);
+    r32 = DYMsg(objc_getClass("NSDictionary"), @selector(dictionaryWithObjects:forKeys:count:), &local_0x88, &local_0x70, 3);
+    r33 = DYMsg(r32, @selector(mutableCopy));
+    r34 = DYMsg(r1, @selector(objectForKeyedSubscript:), @"total_score");
     if (!r34) goto label_0x2eb674;
-    r35 = [(id)r1 objectForKeyedSubscript:@"total_score"];
+    r35 = DYMsg(r1, @selector(objectForKeyedSubscript:), @"total_score");
     r36 = hook_or_fn_0x2eb798(r35, @"total_score", &local_0x70);
     if (!r36) goto label_0x2eb658;
     goto label_0x2eb66c;
@@ -191,8 +191,8 @@ label_0x2eb658: ;
     if (!((r9 == 8) & 1)) goto label_0x2eb68c;
 
 label_0x2eb66c: ;
-    r37 = [(id)v0 setObject:v2 forKeyedSubscript:v3];
-    r38 = [(id)r33 copy];
+    r37 = DYMsg(v0, @selector(setObject:forKeyedSubscript:), v2, v3);
+    r38 = DYMsg(r33, @selector(copy));
     goto label_0x2eb308;
 
 label_0x2eb68c: ;
@@ -215,25 +215,25 @@ label_0x2eb680: ;
 DYVal hook_or_fn_0x2eb698(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4, r5, r6, r7, r8, r9, r10, r11;
     r1 = hook_or_fn_0x2eb19c(arg0, arg1, arg2, arg3);
-    r2 = [NSDictionary class];
-    r3 = DY_SDK_CALL(objc_opt_isKindOfClass, r1, r2, arg2, arg3);
+    r2 = DYMsg(objc_getClass("NSDictionary"), @selector(class));
+    r3 = DYCallSDK(objc_opt_isKindOfClass, r1, r2, arg2, arg3);
     if (!(r3 & 1)) goto label_0x2eb72c;
-    r4 = [(id)r1 objectForKeyedSubscript:@"status_code"];
+    r4 = DYMsg(r1, @selector(objectForKeyedSubscript:), @"status_code");
     r5 = hook_or_fn_0x2eb798(r4, r2, @"status_code", arg3);
     if (!r5) goto label_0x2eb784;
-    r6 = [(id)r1 objectForKeyedSubscript:@"status_code"];
-    r7 = [(id)r6 longLongValue];
+    r6 = DYMsg(r1, @selector(objectForKeyedSubscript:), @"status_code");
+    r7 = DYMsg(r6, @selector(longLongValue));
     if (!r7) goto label_0x2eb734;
 
 label_0x2eb72c: ;
     goto label_0x2eb788;
 
 label_0x2eb734: ;
-    r8 = [(id)r1 objectForKeyedSubscript:@"data"];
-    r9 = [NSDictionary class];
-    r10 = DY_SDK_CALL(objc_opt_isKindOfClass, r8, r9, @"data");
+    r8 = DYMsg(r1, @selector(objectForKeyedSubscript:), @"data");
+    r9 = DYMsg(objc_getClass("NSDictionary"), @selector(class));
+    r10 = DYCallSDK(objc_opt_isKindOfClass, r8, r9, @"data");
     if (!(r10 & 1)) goto label_0x2eb780;
-    r11 = [(id)r1 objectForKeyedSubscript:@"data"];
+    r11 = DYMsg(r1, @selector(objectForKeyedSubscript:), @"data");
     goto label_0x2eb784;
 
 label_0x2eb780: ;
@@ -247,37 +247,37 @@ label_0x2eb788: ;
 // [0x2eb798..0x2eb888] // Refs: NSNumber, NSString
 DYVal hook_or_fn_0x2eb798(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4, r5, r6, r7, r8, r9, r10, r11, r12;
-    r1 = [NSNumber class];
-    r2 = DY_SDK_CALL(objc_opt_isKindOfClass, arg0, r1, arg2, arg3);
+    r1 = DYMsg(objc_getClass("NSNumber"), @selector(class));
+    r2 = DYCallSDK(objc_opt_isKindOfClass, arg0, r1, arg2, arg3);
     if ((r2 & 1)) goto label_0x2eb7d0;
-    r3 = [NSString class];
-    r4 = DY_SDK_CALL(objc_opt_isKindOfClass, arg0, r3, arg2, arg3);
+    r3 = DYMsg(objc_getClass("NSString"), @selector(class));
+    r4 = DYCallSDK(objc_opt_isKindOfClass, arg0, r3, arg2, arg3);
     if (!(r4 & 1)) goto label_0x2eb7dc;
-    r5 = [kCFBooleanTrue class];
-    r6 = DY_SDK_CALL(objc_opt_isKindOfClass, arg0, r5, arg2, arg3);
+    r5 = DYMsg(kCFBooleanTrue, @selector(class));
+    r6 = DYCallSDK(objc_opt_isKindOfClass, arg0, r5, arg2, arg3);
     if (!(r6 & 1)) goto label_0x2eb7e4;
 
 label_0x2eb7dc: ;
     goto label_0x2eb810;
 
 label_0x2eb7e4: ;
-    r7 = [(id)arg0 description];
-    r8 = [(id)r7 length];
+    r7 = DYMsg(arg0, @selector(description));
+    r8 = DYMsg(r7, @selector(length));
     if (!r8) goto label_0x2eb808;
-    r9 = [(id)r7 length];
-    if (r9 ls 19) goto label_0x2eb820;
+    r9 = DYMsg(r7, @selector(length));
+    if (r9 <= 19) goto label_0x2eb820;
 
 label_0x2eb808: ;
     return 0;
-    r10 = [(id)r7 length];
+    r10 = DYMsg(r7, @selector(length));
     if (0 >= r10) goto label_0x2eb86c;
-    r11 = [(id)r7 characterAtIndex:0];
+    r11 = DYMsg(r7, @selector(characterAtIndex:), 0);
     if ((r11 - 0x3a) < -10) goto label_0x2eb808;
     if (0 hi (r11 - 0x3a)) goto label_0x2eb808;
     goto label_0x2eb828;
 
 label_0x2eb86c: ;
-    r12 = [NSNumber numberWithUnsignedLongLong:((r11 - 0x3a) - 0x30)];
+    r12 = DYMsg(objc_getClass("NSNumber"), @selector(numberWithUnsignedLongLong:), ((r11 - 0x3a) - 0x30));
     goto label_0x2eb80c;
 
 label_0x2eb7d0: ;
@@ -291,15 +291,15 @@ label_0x2eb828: ;
 // [0x2eb888..0x2eb944] // Refs: NSCalendar, NSDateFormatter, NSLocale, NSTimeZone
 DYVal hook_or_fn_0x2eb888(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4, r5, r6, r7, r8, r9;
-    r1 = [NSDateFormatter new];
-    r2 = [[NSLocale alloc] initWithLocaleIdentifier:@"en_US_POSIX"];
-    r3 = [(id)r1 setLocale:r2];
-    r4 = [[NSCalendar alloc] initWithCalendarIdentifier:(*NSCalendarIdentifierGregorian)];
-    r5 = [(id)r1 setCalendar:r4];
-    r6 = [NSTimeZone timeZoneForSecondsFromGMT:0x7080];
-    r7 = [(id)r1 setTimeZone:r6];
-    r8 = [(id)r1 setDateFormat:@"yyyy-MM-dd"];
-    r9 = [(id)r1 stringFromDate:arg0];
+    r1 = DYMsg(objc_getClass("NSDateFormatter"), @selector(new));
+    r2 = DYMsg(DYMsg(NSLocale, @selector(alloc)), @selector(initWithLocaleIdentifier:), @"en_US_POSIX");
+    r3 = DYMsg(r1, @selector(setLocale:), r2);
+    r4 = DYMsg(DYMsg(objc_getClass("NSCalendar"), @selector(alloc)), @selector(initWithCalendarIdentifier:), DYVal(NSCalendarIdentifierGregorian));
+    r5 = DYMsg(r1, @selector(setCalendar:), r4);
+    r6 = DYMsg(objc_getClass("NSTimeZone"), @selector(timeZoneForSecondsFromGMT:), 0x7080);
+    r7 = DYMsg(r1, @selector(setTimeZone:), r6);
+    r8 = DYMsg(r1, @selector(setDateFormat:), @"yyyy-MM-dd");
+    r9 = DYMsg(r1, @selector(stringFromDate:), arg0);
     return r9;
 }
 
@@ -321,7 +321,7 @@ label_0x2eba44: ;
 label_0x2eba84: ;
 
 label_0x2eba90: ;
-    r1 = DY_SDK_CALL(snprintf, 40);
+    r1 = DYCallSDK(snprintf, 40);
     return r1;
 }
 
@@ -335,8 +335,8 @@ label_0x2eba90: ;
     DYVal local_0x0;
     DYVal stack_chk_guard;
     r1 = hook_or_fn_0x2eb9ec(&local_0x0, formatViewerCount, 1);
-    r2 = [NSString stringWithUTF8String:&local_0x0];
-    if ((*stack_chk_guard) != @selector(iconOnlyMode)) goto label_0x2eb994;
+    r2 = DYMsg(objc_getClass("NSString"), @selector(stringWithUTF8String:), &local_0x0);
+    if (stack_chk_guard != @selector(iconOnlyMode)) goto label_0x2eb994;
     return r2;
 
 label_0x2eb994: ;
@@ -349,8 +349,8 @@ label_0x2eb994: ;
     DYVal local_0x0;
     DYVal stack_chk_guard;
     r1 = hook_or_fn_0x2eb9ec(&local_0x0, preciseViewerCount, 0);
-    r2 = [NSString stringWithUTF8String:&local_0x0];
-    if ((*stack_chk_guard) != @selector(iconOnlyMode)) goto label_0x2eb9e8;
+    r2 = DYMsg(objc_getClass("NSString"), @selector(stringWithUTF8String:), &local_0x0);
+    if (stack_chk_guard != @selector(iconOnlyMode)) goto label_0x2eb9e8;
     return r2;
 
 label_0x2eb9e8: ;

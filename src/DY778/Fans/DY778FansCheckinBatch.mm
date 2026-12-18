@@ -16,18 +16,18 @@
 DYVal hook_or_fn_0x22344c(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4, r5, r6;
     r1 = hook_or_fn_0x2234c0(arg0, 96, arg2, arg3);
-    r2 = [(id)r1 length];
+    r2 = DYMsg(r1, @selector(length));
     if (!r2) goto label_0x22349c;
-    r3 = [(id)r1 length];
+    r3 = DYMsg(r1, @selector(length));
     if (0 >= r3) goto label_0x2234a4;
-    r4 = [(id)r1 characterAtIndex:0];
+    r4 = DYMsg(r1, @selector(characterAtIndex:), 0);
     if (r4 < 48) goto label_0x22349c;
-    r5 = [(id)r1 characterAtIndex:0];
-    if (r5 ls 57) goto label_0x223474;
+    r5 = DYMsg(r1, @selector(characterAtIndex:), 0);
+    if (r5 <= 57) goto label_0x223474;
 
 label_0x22349c: ;
     goto label_0x2234b0;
-    r6 = [(id)r1 longLongValue];
+    r6 = DYMsg(r1, @selector(longLongValue));
     return (r6 > 0);
 
 label_0x223474: ;
@@ -39,11 +39,11 @@ label_0x2234b0: ;
 // [0x2234c0..0x223508] // Refs: NSString
 DYVal hook_or_fn_0x2234c0(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3;
-    r1 = [NSString class];
-    r2 = DY_SDK_CALL(objc_opt_isKindOfClass, arg0, r1, arg2, arg3);
+    r1 = DYMsg(objc_getClass("NSString"), @selector(class));
+    r2 = DYCallSDK(objc_opt_isKindOfClass, arg0, r1, arg2, arg3);
     if (!(r2 & 1)) goto label_0x2234f4;
-    r3 = [(id)arg0 length];
-    return ((r3 hi arg1) ? @"" : arg0);
+    r3 = DYMsg(arg0, @selector(length));
+    return ((r3 > arg1) ? DYVal(@"" ) : DYVal(arg0));
 
 label_0x2234f4: ;
     return (DYVal)DYVal();
@@ -53,32 +53,32 @@ label_0x2234f4: ;
 DYVal hook_or_fn_0x223508(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4, r5, r6, r7, r8, r9, r10, r11, r12, r13, r14, r15, r16;
     DYVal r17, r18, r19, r20, r21;
-    r1 = [NSDictionary class];
-    r2 = DY_SDK_CALL(objc_opt_isKindOfClass, arg0, r1, arg2, arg3);
+    r1 = DYMsg(objc_getClass("NSDictionary"), @selector(class));
+    r2 = DYCallSDK(objc_opt_isKindOfClass, arg0, r1, arg2, arg3);
     if (!(r2 & 1)) goto label_0x2236b4;
-    r3 = [(id)arg0 objectForKey:@"room"];
+    r3 = DYMsg(arg0, @selector(objectForKey:), @"room");
     r4 = hook_or_fn_0x22344c(r3, r1, @"room", arg3);
     if (!r4) goto label_0x2236b4;
-    r5 = [NSURLComponents new];
-    r6 = [(id)r5 setScheme:@"sslocal"];
-    r7 = [(id)r5 setHost:@"webcast_room"];
-    r8 = [(id)arg0 objectForKey:@"room"];
-    r9 = [NSURLQueryItem queryItemWithName:@"room_id" value:r8];
-    r10 = [NSMutableArray arrayWithObject:r9];
-    r11 = [(id)arg0 objectForKey:@"ownerID"];
+    r5 = DYMsg(objc_getClass("NSURLComponents"), @selector(new));
+    r6 = DYMsg(r5, @selector(setScheme:), @"sslocal");
+    r7 = DYMsg(r5, @selector(setHost:), @"webcast_room");
+    r8 = DYMsg(arg0, @selector(objectForKey:), @"room");
+    r9 = DYMsg(objc_getClass("NSURLQueryItem"), @selector(queryItemWithName:value:), @"room_id", r8);
+    r10 = DYMsg(objc_getClass("NSMutableArray"), @selector(arrayWithObject:), r9);
+    r11 = DYMsg(arg0, @selector(objectForKey:), @"ownerID");
     r12 = hook_or_fn_0x22344c(r11, r1, @"ownerID", r8);
     if (!r12) goto label_0x223640;
-    r13 = [(id)arg0 objectForKey:@"ownerID"];
-    r14 = [NSURLQueryItem queryItemWithName:@"user_id" value:r13];
-    r15 = [(id)r10 addObject:r14];
+    r13 = DYMsg(arg0, @selector(objectForKey:), @"ownerID");
+    r14 = DYMsg(objc_getClass("NSURLQueryItem"), @selector(queryItemWithName:value:), @"user_id", r13);
+    r15 = DYMsg(r10, @selector(addObject:), r14);
 
 label_0x223640: ;
-    r16 = [NSURLQueryItem queryItemWithName:@"enter_from_merge" value:@"live_merge"];
-    r17 = [(id)r10 addObject:r16];
-    r18 = [NSURLQueryItem queryItemWithName:@"enter_method" value:@"live_cover"];
-    r19 = [(id)r10 addObject:r18];
-    r20 = [(id)r5 setQueryItems:r10];
-    r21 = [(id)r5 string];
+    r16 = DYMsg(objc_getClass("NSURLQueryItem"), @selector(queryItemWithName:value:), @"enter_from_merge", @"live_merge");
+    r17 = DYMsg(r10, @selector(addObject:), r16);
+    r18 = DYMsg(objc_getClass("NSURLQueryItem"), @selector(queryItemWithName:value:), @"enter_method", @"live_cover");
+    r19 = DYMsg(r10, @selector(addObject:), r18);
+    r20 = DYMsg(r5, @selector(setQueryItems:), r10);
+    r21 = DYMsg(r5, @selector(string));
     goto label_0x2236b8;
 
 label_0x2236b4: ;
@@ -95,17 +95,17 @@ label_0x2236b8: ;
 // [0x2236c8..0x223784]
 - (BOOL)current {
     DYVal r1, r2, r3, r4, r5, r6, r7, r8, r9;
-    r1 = [self account];
-    r2 = [self generation];
+    r1 = DYMsg(self, @selector(account));
+    r2 = DYMsg(self, @selector(generation));
     r3 = hook_or_fn_0x211eb8(r1, r2);
     if (!r3) goto label_0x22375c;
-    r4 = [self day];
-    r5 = [NSDate date];
+    r4 = DYMsg(self, @selector(day));
+    r5 = DYMsg(objc_getClass("NSDate"), @selector(date));
     r6 = hook_or_fn_0x229c48(r5, r2);
-    r7 = [(id)r4 isEqual:r6];
+    r7 = DYMsg(r4, @selector(isEqual:), r6);
     if (!r7) goto label_0x223764;
-    r8 = UIApplication.sharedApplication;
-    r9 = [(id)r8 applicationState];
+    r8 = objc_getClass("UIApplication").sharedApplication;
+    r9 = DYMsg(r8, @selector(applicationState));
     goto label_0x223768;
 
 label_0x22375c: ;
@@ -229,10 +229,5 @@ label_0x223774: ;
     return;
 }
 
-// [0x2237ec..0x22380c]
-- (void).cxx_destruct {
-    // Compiler-synthesized ARC ivar destructor (.cxx_destruct)
-    return;
-}
 
 @end

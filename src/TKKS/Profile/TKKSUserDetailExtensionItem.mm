@@ -15,7 +15,7 @@
 // [0x17ff64..0x17ff90] // GlobalBlock struct @ 0x73f1c0 | Refs: TKKSUnifiedCardStore
 DYVal __global_block_invoke_0x17ff64(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1;
-    r1 = [[TKKSUnifiedCardStore alloc] init];
+    r1 = DYMsg(DYMsg(objc_getClass("TKKSUnifiedCardStore"), @selector(alloc)), @selector(init));
     g_data_0x88d358 = r1;
     return g_data_0x88d358;
 }
@@ -79,10 +79,5 @@ DYVal __global_block_invoke_0x17ff64(DYVal arg0, DYVal arg1, DYVal arg2, DYVal a
     return;
 }
 
-// [0x17ffb8..0x17ffdc]
-- (void).cxx_destruct {
-    // Compiler-synthesized ARC ivar destructor (.cxx_destruct)
-    return;
-}
 
 @end

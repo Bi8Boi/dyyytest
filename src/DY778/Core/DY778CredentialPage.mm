@@ -16,8 +16,8 @@
 DYVal hook_or_fn_0x21563c(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2;
     DYVal local_0x0;
-    r1 = [arg0[0x20] setAlpha:1];
-    r2 = [arg0[0x20]->_card setTransform:&local_0x0];
+    r1 = DYMsg(arg0[0x20], @selector(setAlpha:), 1);
+    r2 = DYMsg(arg0[0x20]->_card, @selector(setTransform:), &local_0x0);
     return r2;
 }
 
@@ -27,35 +27,35 @@ DYVal hook_or_fn_0x2168bc(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r17, r18, r19;
     DYVal v0;
     if (!*(arg0 + 0x20)) goto label_0x2169f0;
-    r1 = [(id)*(arg0 + 0x20) epoch];
+    r1 = DYMsg(*(arg0 + 0x20), @selector(epoch));
     if (r1 != arg0[0x28]) goto label_0x2169f0;
-    r2 = [(id)*(arg0 + 0x20) saving];
+    r2 = DYMsg(*(arg0 + 0x20), @selector(saving));
     if (!r2) goto label_0x2169f0;
-    r3 = [(id)*(arg0 + 0x20) isCurrent];
+    r3 = DYMsg(*(arg0 + 0x20), @selector(isCurrent));
     if (!r3) goto label_0x2169f0;
-    r4 = [(id)*(arg0 + 0x20) setSaving:0];
-    r5 = [(id)*(arg0 + 0x20) candidateID];
-    r6 = [(id)arg1 objectForKeyedSubscript:@"identity"];
-    r7 = [(id)r5 isEqual:r6];
+    r4 = DYMsg(*(arg0 + 0x20), @selector(setSaving:), 0);
+    r5 = DYMsg(*(arg0 + 0x20), @selector(candidateID));
+    r6 = DYMsg(arg1, @selector(objectForKeyedSubscript:), @"identity");
+    r7 = DYMsg(r5, @selector(isEqual:), r6);
     if (!(r7 & 1)) goto label_0x21697c;
-    r8 = [(id)*(arg0 + 0x20) storeCandidate:arg1];
+    r8 = DYMsg(*(arg0 + 0x20), @selector(storeCandidate:), arg1);
     if (!(r8 & 1)) goto label_0x2169b4;
-    r9 = [(id)*(arg0 + 0x20) savedMessage];
+    r9 = DYMsg(*(arg0 + 0x20), @selector(savedMessage));
     r10 = hook_or_fn_0x192874(r9, arg1, arg1, arg3);
-    r11 = [(id)*(arg0 + 0x20) close];
+    r11 = DYMsg(*(arg0 + 0x20), @selector(close));
     goto label_0x2169f0;
 
 label_0x21697c: ;
-    r12 = [(id)v0 dropCard];
-    r13 = [(id)*(arg0 + 0x20) status];
-    r14 = [(id)r13 setText:((arg2 == 0) ? @"会话发生变化，正在重新确认。" : arg2)];
-    r15 = [(id)*(arg0 + 0x20) inspect];
+    r12 = DYMsg(v0, @selector(dropCard));
+    r13 = DYMsg(*(arg0 + 0x20), @selector(status));
+    r14 = DYMsg(r13, @selector(setText:), ((arg2 == 0) ? DYVal(@"会话发生变化，正在重新确认。" ) : DYVal(arg2)));
+    r15 = DYMsg(*(arg0 + 0x20), @selector(inspect));
     goto label_0x2169f0;
 
 label_0x2169b4: ;
-    r16 = [(id)*(arg0 + 0x20) card];
-    r17 = [(id)r16 saveButton];
-    r18 = [(id)r17 setEnabled:1];
+    r16 = DYMsg(*(arg0 + 0x20), @selector(card));
+    r17 = DYMsg(r16, @selector(saveButton));
+    r18 = DYMsg(r17, @selector(setEnabled:), 1);
     r19 = hook_or_fn_0x192488(@"保存未完成，请检查当前会话后重试", 1);
     return arg1;
 
@@ -69,46 +69,46 @@ DYVal hook_or_fn_0x216a04(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r17, r18, r19, r20, r21, r22, r23, r24, r25, r26;
     DYVal local_0x8;
     if (!*(arg0 + 0x20)) goto label_0x216bcc;
-    r1 = [(id)*(arg0 + 0x20) epoch];
+    r1 = DYMsg(*(arg0 + 0x20), @selector(epoch));
     if (r1 != arg0[0x28]) goto label_0x216bcc;
-    r2 = [(id)*(arg0 + 0x20) isCurrent];
+    r2 = DYMsg(*(arg0 + 0x20), @selector(isCurrent));
     if (!r2) goto label_0x216bcc;
-    r3 = [(id)*(arg0 + 0x20) setReading:0];
-    r4 = [(id)*(arg0 + 0x20) dirty];
-    r5 = [(id)*(arg0 + 0x20) setDirty:0];
-    r6 = [(id)arg1 objectForKeyedSubscript:@"identity"];
-    r7 = [(id)*(arg0 + 0x20) dropCard];
+    r3 = DYMsg(*(arg0 + 0x20), @selector(setReading:), 0);
+    r4 = DYMsg(*(arg0 + 0x20), @selector(dirty));
+    r5 = DYMsg(*(arg0 + 0x20), @selector(setDirty:), 0);
+    r6 = DYMsg(arg1, @selector(objectForKeyedSubscript:), @"identity");
+    r7 = DYMsg(*(arg0 + 0x20), @selector(dropCard));
     if (!r6) goto label_0x216b64;
-    r8 = [(id)arg1 objectForKeyedSubscript:@"identity"];
-    r9 = [(id)*(arg0 + 0x20) setCandidateID:r8];
-    r10 = [(id)*(arg0 + 0x20) resultTitle];
-    r11 = [(id)*(arg0 + 0x20) resultDetail];
-    r12 = [[DY778CredentialCard alloc] initWithTitle:r10 detail:r11];
-    r13 = [(id)*(arg0 + 0x20) setCard:r12];
-    r14 = [(id)*(arg0 + 0x20) card];
-    r15 = [(id)r14 setConfirm:&local_0x8];
-    r16 = [(id)*(arg0 + 0x20) card];
-    r17 = [(id)*(arg0 + 0x20) view];
-    r18 = [(id)r16 showIn:r17];
+    r8 = DYMsg(arg1, @selector(objectForKeyedSubscript:), @"identity");
+    r9 = DYMsg(*(arg0 + 0x20), @selector(setCandidateID:), r8);
+    r10 = DYMsg(*(arg0 + 0x20), @selector(resultTitle));
+    r11 = DYMsg(*(arg0 + 0x20), @selector(resultDetail));
+    r12 = DYMsg(DYMsg(objc_getClass("DY778CredentialCard"), @selector(alloc)), @selector(initWithTitle:detail:), r10, r11);
+    r13 = DYMsg(*(arg0 + 0x20), @selector(setCard:), r12);
+    r14 = DYMsg(*(arg0 + 0x20), @selector(card));
+    r15 = DYMsg(r14, @selector(setConfirm:), &local_0x8);
+    r16 = DYMsg(*(arg0 + 0x20), @selector(card));
+    r17 = DYMsg(*(arg0 + 0x20), @selector(view));
+    r18 = DYMsg(r16, @selector(showIn:), r17);
     goto label_0x216bcc;
 
 label_0x216b64: ;
     if (arg2) goto label_0x216b80;
-    r19 = [(id)*(arg0 + 0x20) instructions];
+    r19 = DYMsg(*(arg0 + 0x20), @selector(instructions));
 
 label_0x216b80: ;
-    r20 = [(id)*(arg0 + 0x20) status];
-    r21 = [(id)r20 setText:r19];
+    r20 = DYMsg(*(arg0 + 0x20), @selector(status));
+    r21 = DYMsg(r20, @selector(setText:), r19);
     if (arg2) goto label_0x216ba0;
 
 label_0x216ba0: ;
-    r22 = [(id)*(arg0 + 0x20) started];
+    r22 = DYMsg(*(arg0 + 0x20), @selector(started));
     if (!(r22 & 1)) goto label_0x216bbc;
     if (!r17) goto label_0x216bcc;
-    r23 = [(id)*(arg0 + 0x20) inspect];
+    r23 = DYMsg(*(arg0 + 0x20), @selector(inspect));
     goto label_0x216bcc;
-    r24 = [(id)*(arg0 + 0x20) setStarted:1];
-    r25 = [(id)*(arg0 + 0x20) startWebsite];
+    r24 = DYMsg(*(arg0 + 0x20), @selector(setStarted:), 1);
+    r25 = DYMsg(*(arg0 + 0x20), @selector(startWebsite));
     return arg1;
     goto label_0x216be4;
     r26 = __Unwind_Resume(arg1, 1);
@@ -133,108 +133,108 @@ label_0x216be4: ;
     DYVal r81, r82, r83, r84, r85, r86, r87;
     DYVal local_0x118, local_0xc0;
     DYVal stack_chk_guard, v29, v8;
-    r1 = [super viewDidLoad];
+    r1 = DYMsgSuper(self, class_getSuperclass(objc_getClass("DY778CredentialPage")), @selector(viewDidLoad));
     if (!self) goto label_0x2156b0;
-    r2 = [DAITheme applyAmberStyleToViewController:self];
+    r2 = DYMsg(objc_getClass("DAITheme"), @selector(applyAmberStyleToViewController:), self);
 
 label_0x2156b0: ;
-    r3 = [DAITheme canvasBg];
-    r4 = [self view];
-    r5 = [(id)r4 setBackgroundColor:r3];
-    r6 = [[UIBarButtonItem alloc] initWithBarButtonSystemItem:13 target:self action:@selector(refreshWebsite)];
-    r7 = [self navigationItem];
-    r8 = [(id)r7 setRightBarButtonItem:r6];
-    r9 = [self navigationItem];
-    r10 = [(id)r9 rightBarButtonItem];
-    r11 = [(id)r10 setAccessibilityLabel:@"刷新获取网页"];
-    r12 = [UILabel new];
-    r13 = [self setStatus:r12];
-    r14 = [self instructions];
-    r15 = [self status];
-    r16 = [(id)r15 setText:r14];
-    r17 = [self status];
-    r18 = [(id)r17 setNumberOfLines:0];
-    r19 = [UIFont preferredFontForTextStyle:(*UIFontTextStyleFootnote)];
-    r20 = [self status];
-    r21 = [(id)r20 setFont:r19];
-    r22 = [UIColor secondaryLabelColor];
-    r23 = [self status];
-    r24 = [(id)r23 setTextColor:r22];
-    r25 = [self status];
-    r26 = [(id)r25 setAdjustsFontForContentSizeCategory:1];
-    r27 = [WKWebViewConfiguration new];
-    r28 = [WKWebsiteDataStore nonPersistentDataStore];
-    r29 = [(id)r27 setWebsiteDataStore:r28];
-    r30 = [[WKWebView alloc] initWithFrame:r27 configuration:self];
-    r31 = [self setWeb:r30];
-    r32 = [self web];
-    r33 = [(id)r32 setNavigationDelegate:self];
-    r34 = [self browserUserAgent];
-    r35 = [(id)r34 length];
+    r3 = DYMsg(objc_getClass("DAITheme"), @selector(canvasBg));
+    r4 = DYMsg(self, @selector(view));
+    r5 = DYMsg(r4, @selector(setBackgroundColor:), r3);
+    r6 = DYMsg(DYMsg(objc_getClass("UIBarButtonItem"), @selector(alloc)), @selector(initWithBarButtonSystemItem:target:action:), 13, self, @selector(refreshWebsite));
+    r7 = DYMsg(self, @selector(navigationItem));
+    r8 = DYMsg(r7, @selector(setRightBarButtonItem:), r6);
+    r9 = DYMsg(self, @selector(navigationItem));
+    r10 = DYMsg(r9, @selector(rightBarButtonItem));
+    r11 = DYMsg(r10, @selector(setAccessibilityLabel:), @"刷新获取网页");
+    r12 = DYMsg(objc_getClass("UILabel"), @selector(new));
+    r13 = DYMsg(self, @selector(setStatus:), r12);
+    r14 = DYMsg(self, @selector(instructions));
+    r15 = DYMsg(self, @selector(status));
+    r16 = DYMsg(r15, @selector(setText:), r14);
+    r17 = DYMsg(self, @selector(status));
+    r18 = DYMsg(r17, @selector(setNumberOfLines:), 0);
+    r19 = DYMsg(objc_getClass("UIFont"), @selector(preferredFontForTextStyle:), DYVal(UIFontTextStyleFootnote));
+    r20 = DYMsg(self, @selector(status));
+    r21 = DYMsg(r20, @selector(setFont:), r19);
+    r22 = DYMsg(objc_getClass("UIColor"), @selector(secondaryLabelColor));
+    r23 = DYMsg(self, @selector(status));
+    r24 = DYMsg(r23, @selector(setTextColor:), r22);
+    r25 = DYMsg(self, @selector(status));
+    r26 = DYMsg(r25, @selector(setAdjustsFontForContentSizeCategory:), 1);
+    r27 = DYMsg(objc_getClass("WKWebViewConfiguration"), @selector(new));
+    r28 = DYMsg(objc_getClass("WKWebsiteDataStore"), @selector(nonPersistentDataStore));
+    r29 = DYMsg(r27, @selector(setWebsiteDataStore:), r28);
+    r30 = DYMsg(DYMsg(objc_getClass("WKWebView"), @selector(alloc)), @selector(initWithFrame:configuration:), r27, self);
+    r31 = DYMsg(self, @selector(setWeb:), r30);
+    r32 = DYMsg(self, @selector(web));
+    r33 = DYMsg(r32, @selector(setNavigationDelegate:), self);
+    r34 = DYMsg(self, @selector(browserUserAgent));
+    r35 = DYMsg(r34, @selector(length));
     if (!r35) goto label_0x2158f4;
-    r36 = [self browserUserAgent];
-    r37 = [self web];
-    r38 = [(id)r37 setCustomUserAgent:r36];
-    r39 = [self status];
-    r40 = [self web];
-    r41 = [NSArray arrayWithObjects:(v29 - 0xf0) count:2];
-    r42 = [(id)r41 countByEnumeratingWithState:&local_0xc0 objects:(v29 - 0xe0) count:16];
+    r36 = DYMsg(self, @selector(browserUserAgent));
+    r37 = DYMsg(self, @selector(web));
+    r38 = DYMsg(r37, @selector(setCustomUserAgent:), r36);
+    r39 = DYMsg(self, @selector(status));
+    r40 = DYMsg(self, @selector(web));
+    r41 = DYMsg(objc_getClass("NSArray"), @selector(arrayWithObjects:count:), (v29 - 0xf0), 2);
+    r42 = DYMsg(r41, @selector(countByEnumeratingWithState:objects:count:), &local_0xc0, (v29 - 0xe0), 16);
     if (!r42) goto label_0x2159ac;
 
 label_0x21595c: ;
 
 label_0x215960: ;
-    if ((*v8) == (*CGRectZero)) goto label_0x215970;
-    r43 = DY_SDK_CALL(objc_enumerationMutation, r41);
+    if ((*DYVal(v8)) == DYVal(CGRectZero)) goto label_0x215970;
+    r43 = DYCallSDK(objc_enumerationMutation, r41);
 
 label_0x215970: ;
-    r44 = [v8[0] setTranslatesAutoresizingMaskIntoConstraints:0];
-    r45 = [self view];
-    r46 = [(id)r45 addSubview:v8[0]];
+    r44 = DYMsg(v8[0], @selector(setTranslatesAutoresizingMaskIntoConstraints:), 0);
+    r45 = DYMsg(self, @selector(view));
+    r46 = DYMsg(r45, @selector(addSubview:), v8[0]);
     if ((0 + 1) < r42) goto label_0x215960;
-    r47 = [(id)r41 countByEnumeratingWithState:&local_0xc0 objects:(v29 - 0xe0) count:16];
+    r47 = DYMsg(r41, @selector(countByEnumeratingWithState:objects:count:), &local_0xc0, (v29 - 0xe0), 16);
     if (r47) goto label_0x21595c;
-    r48 = [self view];
-    r49 = [(id)r48 safeAreaLayoutGuide];
-    r50 = [self status];
-    r51 = [(id)r50 leadingAnchor];
-    r52 = [(id)r49 leadingAnchor];
-    r53 = [(id)r51 constraintEqualToAnchor:r52 constant:(v29 - 0xe0)];
-    r54 = [self status];
-    r55 = [(id)r54 trailingAnchor];
-    r56 = [(id)r49 trailingAnchor];
-    r57 = [(id)r55 constraintEqualToAnchor:r56 constant:(v29 - 0xe0)];
-    r58 = [self status];
-    r59 = [(id)r58 topAnchor];
-    r60 = [(id)r49 topAnchor];
-    r61 = [(id)r59 constraintEqualToAnchor:r60 constant:(v29 - 0xe0)];
-    r62 = [self web];
-    r63 = [(id)r62 topAnchor];
-    r64 = [self status];
-    r65 = [(id)r64 bottomAnchor];
-    r66 = [(id)r63 constraintEqualToAnchor:r65 constant:(v29 - 0xe0)];
-    r67 = [self web];
-    r68 = [(id)r67 leadingAnchor];
-    r69 = [(id)r49 leadingAnchor];
-    r70 = [(id)r68 constraintEqualToAnchor:r69];
-    r71 = [self web];
-    r72 = [(id)r71 trailingAnchor];
-    r73 = [(id)r49 trailingAnchor];
-    r74 = [(id)r72 constraintEqualToAnchor:r73];
-    r75 = [self web];
-    r76 = [(id)r75 bottomAnchor];
-    r77 = [(id)r49 bottomAnchor];
-    r78 = [(id)r76 constraintEqualToAnchor:r77];
-    r79 = [NSArray arrayWithObjects:&local_0x118 count:7];
-    r80 = [NSLayoutConstraint activateConstraints:r79];
-    r81 = [(id)r27 websiteDataStore];
-    r82 = [(id)r81 httpCookieStore];
-    r83 = [(id)r82 addObserver:self];
-    r84 = NSNotificationCenter.defaultCenter;
-    r85 = [(id)r84 addObserver:self selector:@selector(pause) name:(*UIApplicationWillResignActiveNotification) object:0];
-    r86 = NSNotificationCenter.defaultCenter;
-    r87 = [(id)r86 addObserver:self selector:@selector(inspect) name:(*UIApplicationDidBecomeActiveNotification) object:0];
-    if ((*stack_chk_guard) != UIApplicationDidBecomeActiveNotification) goto label_0x215d5c;
+    r48 = DYMsg(self, @selector(view));
+    r49 = DYMsg(r48, @selector(safeAreaLayoutGuide));
+    r50 = DYMsg(self, @selector(status));
+    r51 = DYMsg(r50, @selector(leadingAnchor));
+    r52 = DYMsg(r49, @selector(leadingAnchor));
+    r53 = DYMsg(r51, @selector(constraintEqualToAnchor:constant:), r52, (v29 - 0xe0));
+    r54 = DYMsg(self, @selector(status));
+    r55 = DYMsg(r54, @selector(trailingAnchor));
+    r56 = DYMsg(r49, @selector(trailingAnchor));
+    r57 = DYMsg(r55, @selector(constraintEqualToAnchor:constant:), r56, (v29 - 0xe0));
+    r58 = DYMsg(self, @selector(status));
+    r59 = DYMsg(r58, @selector(topAnchor));
+    r60 = DYMsg(r49, @selector(topAnchor));
+    r61 = DYMsg(r59, @selector(constraintEqualToAnchor:constant:), r60, (v29 - 0xe0));
+    r62 = DYMsg(self, @selector(web));
+    r63 = DYMsg(r62, @selector(topAnchor));
+    r64 = DYMsg(self, @selector(status));
+    r65 = DYMsg(r64, @selector(bottomAnchor));
+    r66 = DYMsg(r63, @selector(constraintEqualToAnchor:constant:), r65, (v29 - 0xe0));
+    r67 = DYMsg(self, @selector(web));
+    r68 = DYMsg(r67, @selector(leadingAnchor));
+    r69 = DYMsg(r49, @selector(leadingAnchor));
+    r70 = DYMsg(r68, @selector(constraintEqualToAnchor:), r69);
+    r71 = DYMsg(self, @selector(web));
+    r72 = DYMsg(r71, @selector(trailingAnchor));
+    r73 = DYMsg(r49, @selector(trailingAnchor));
+    r74 = DYMsg(r72, @selector(constraintEqualToAnchor:), r73);
+    r75 = DYMsg(self, @selector(web));
+    r76 = DYMsg(r75, @selector(bottomAnchor));
+    r77 = DYMsg(r49, @selector(bottomAnchor));
+    r78 = DYMsg(r76, @selector(constraintEqualToAnchor:), r77);
+    r79 = DYMsg(objc_getClass("NSArray"), @selector(arrayWithObjects:count:), &local_0x118, 7);
+    r80 = DYMsg(objc_getClass("NSLayoutConstraint"), @selector(activateConstraints:), r79);
+    r81 = DYMsg(r27, @selector(websiteDataStore));
+    r82 = DYMsg(r81, @selector(httpCookieStore));
+    r83 = DYMsg(r82, @selector(addObserver:), self);
+    r84 = objc_getClass("NSNotificationCenter").defaultCenter;
+    r85 = DYMsg(r84, @selector(addObserver:selector:name:object:), self, @selector(pause), DYVal(UIApplicationWillResignActiveNotification), 0);
+    r86 = objc_getClass("NSNotificationCenter").defaultCenter;
+    r87 = DYMsg(r86, @selector(addObserver:selector:name:object:), self, @selector(inspect), DYVal(UIApplicationDidBecomeActiveNotification), 0);
+    if (stack_chk_guard != UIApplicationDidBecomeActiveNotification) goto label_0x215d5c;
     return;
 
 label_0x215d5c: ;
@@ -247,21 +247,21 @@ label_0x2159ac: ;
 // [0x215d60..0x215e6c]
 - (BOOL)isCurrent {
     DYVal r1, r2, r3, r4, r5, r6, r7, r8, r9, r10, r11, r12;
-    r1 = [self visible];
+    r1 = DYMsg(self, @selector(visible));
     if (!r1) goto label_0x215d8c;
-    r2 = [self closed];
+    r2 = DYMsg(self, @selector(closed));
     if (!(r2 & 1)) goto label_0x215d94;
 
 label_0x215d8c: ;
     goto label_0x215de0;
 
 label_0x215d94: ;
-    r3 = [0 viewIfLoaded];
-    r4 = [(id)r3 window];
+    r3 = DYMsg(0, @selector(viewIfLoaded));
+    r4 = DYMsg(r3, @selector(window));
     if (!r4) goto label_0x215dd4;
-    r5 = [0 isBeingDismissed];
+    r5 = DYMsg(0, @selector(isBeingDismissed));
     if ((r5 & 1)) goto label_0x215dd4;
-    r6 = [0 isMovingFromParentViewController];
+    r6 = DYMsg(0, @selector(isMovingFromParentViewController));
     if (!(r6 & 1)) goto label_0x215dec;
 
 label_0x215dd4: ;
@@ -270,20 +270,20 @@ label_0x215de0: ;
     return 0;
 
 label_0x215dec: ;
-    r7 = [0 navigationController];
-    r8 = [(id)r7 isBeingDismissed];
+    r7 = DYMsg(0, @selector(navigationController));
+    r8 = DYMsg(r7, @selector(isBeingDismissed));
     if (!(r8 & 1)) goto label_0x215e0c;
     goto label_0x215e64;
 
 label_0x215e0c: ;
-    r9 = [0 navigationController];
-    r10 = [(id)r9 topViewController];
+    r9 = DYMsg(0, @selector(navigationController));
+    r10 = DYMsg(r9, @selector(topViewController));
     if (r10 == 0) goto label_0x215e3c;
     goto label_0x215e5c;
 
 label_0x215e3c: ;
-    r11 = UIApplication.sharedApplication;
-    r12 = [(id)r11 applicationState];
+    r11 = objc_getClass("UIApplication").sharedApplication;
+    r12 = DYMsg(r11, @selector(applicationState));
     goto label_0x215dd8;
 
 label_0x215dd8: ;
@@ -295,56 +295,56 @@ label_0x215e64: ;
 // [0x215e6c..0x215ec4]
 - (void)dropCard {
     DYVal r1, r2, r3, r4, r5;
-    r1 = [self card];
-    r2 = [(id)r1 setConfirm:0];
-    r3 = [self card];
-    r4 = [(id)r3 removeFromSuperview];
-    r5 = [self setCard:0];
-    [self setCandidateID:0];
+    r1 = DYMsg(self, @selector(card));
+    r2 = DYMsg(r1, @selector(setConfirm:), 0);
+    r3 = DYMsg(self, @selector(card));
+    r4 = DYMsg(r3, @selector(removeFromSuperview));
+    r5 = DYMsg(self, @selector(setCard:), 0);
+    DYMsg(self, @selector(setCandidateID:), 0);
     return;
 }
 
 // [0x215ec4..0x215f08]
 - (void)pause {
     DYVal r1, r2, r3, r4, r5;
-    r1 = [self epoch];
-    r2 = [self setEpoch:(r1 + 1)];
-    r3 = [self setReading:0];
-    r4 = [self setSaving:0];
-    r5 = [self setDirty:0];
-    [self dropCard];
+    r1 = DYMsg(self, @selector(epoch));
+    r2 = DYMsg(self, @selector(setEpoch:), (r1 + 1));
+    r3 = DYMsg(self, @selector(setReading:), 0);
+    r4 = DYMsg(self, @selector(setSaving:), 0);
+    r5 = DYMsg(self, @selector(setDirty:), 0);
+    DYMsg(self, @selector(dropCard));
     return;
 }
 
 // [0x215f08..0x215f48]
 - (void)viewDidAppear:(BOOL)viewDidAppear {
     DYVal r1, r2, r3;
-    r1 = [super viewDidAppear:viewDidAppear];
-    r2 = [self setVisible:1];
-    r3 = [self inspect];
+    r1 = DYMsgSuper(self, class_getSuperclass(objc_getClass("DY778CredentialPage")), @selector(viewDidAppear:), viewDidAppear);
+    r2 = DYMsg(self, @selector(setVisible:), 1);
+    r3 = DYMsg(self, @selector(inspect));
     return;
 }
 
 // [0x215f48..0x215f84]
 - (void)viewWillDisappear:(BOOL)viewWillDisappear {
     DYVal r1, r2, r3;
-    r1 = [super viewWillDisappear:viewWillDisappear];
-    r2 = [self setVisible:0];
-    r3 = [self pause];
+    r1 = DYMsgSuper(self, class_getSuperclass(objc_getClass("DY778CredentialPage")), @selector(viewWillDisappear:), viewWillDisappear);
+    r2 = DYMsg(self, @selector(setVisible:), 0);
+    r3 = DYMsg(self, @selector(pause));
     return;
 }
 
 // [0x215f84..0x216028]
 - (void)dealloc {
     DYVal r1, r2, r3, r4, r5, r6, r7, r8;
-    r1 = NSNotificationCenter.defaultCenter;
-    r2 = [(id)r1 removeObserver:self];
-    r3 = [self->_web configuration];
-    r4 = [(id)r3 websiteDataStore];
-    r5 = [(id)r4 httpCookieStore];
-    r6 = [(id)r5 removeObserver:self];
-    r7 = [self->_web stopLoading];
-    r8 = [super dealloc];
+    r1 = objc_getClass("NSNotificationCenter").defaultCenter;
+    r2 = DYMsg(r1, @selector(removeObserver:), self);
+    r3 = DYMsg(self->_web, @selector(configuration));
+    r4 = DYMsg(r3, @selector(websiteDataStore));
+    r5 = DYMsg(r4, @selector(httpCookieStore));
+    r6 = DYMsg(r5, @selector(removeObserver:), self);
+    r7 = DYMsg(self->_web, @selector(stopLoading));
+    r8 = DYMsgSuper(self, class_getSuperclass(objc_getClass("DY778CredentialPage")), @selector(dealloc));
     return;
 }
 
@@ -362,30 +362,30 @@ label_0x215e64: ;
 // [0x216044..0x2160b4]
 - (void)startWebsite {
     DYVal r1, r2, r3, r4;
-    r1 = [self web];
-    r2 = [self startURL];
-    r3 = [NSURLRequest requestWithURL:r2];
-    r4 = [(id)r1 loadRequest:r3];
+    r1 = DYMsg(self, @selector(web));
+    r2 = DYMsg(self, @selector(startURL));
+    r3 = DYMsg(objc_getClass("NSURLRequest"), @selector(requestWithURL:), r2);
+    r4 = DYMsg(r1, @selector(loadRequest:), r3);
     return;
 }
 
 // [0x2160b4..0x216130]
 - (void)refreshWebsite {
     DYVal r1, r2, r3, r4, r5, r6, r7, r8;
-    r1 = [self isCurrent];
+    r1 = DYMsg(self, @selector(isCurrent));
     if (!r1) goto label_0x2160d4;
-    r2 = [self saving];
+    r2 = DYMsg(self, @selector(saving));
     if (!(r2 & 1)) goto label_0x2160dc;
 
 label_0x2160d4: ;
     return;
-    r3 = [self pause];
-    r4 = [self instructions];
-    r5 = [self status];
-    r6 = [(id)r5 setText:r4];
-    r7 = [self setStarted:1];
-    r8 = [self startWebsite];
-    [self inspect];
+    r3 = DYMsg(self, @selector(pause));
+    r4 = DYMsg(self, @selector(instructions));
+    r5 = DYMsg(self, @selector(status));
+    r6 = DYMsg(r5, @selector(setText:), r4);
+    r7 = DYMsg(self, @selector(setStarted:), 1);
+    r8 = DYMsg(self, @selector(startWebsite));
+    DYMsg(self, @selector(inspect));
     return;
 
 label_0x2160dc: ;
@@ -397,20 +397,20 @@ label_0x2160dc: ;
     DYVal r1, r2, r3, r4, r5, r6, r7, r8;
     DYVal local_0x8;
     DYVal v0, v29;
-    r1 = [self isCurrent];
+    r1 = DYMsg(self, @selector(isCurrent));
     if (!r1) goto label_0x2161d8;
-    r2 = [self saving];
+    r2 = DYMsg(self, @selector(saving));
     if ((r2 & 1)) goto label_0x2161d8;
-    r3 = [self card];
+    r3 = DYMsg(self, @selector(card));
     if (r3) goto label_0x2161d8;
-    r4 = [self reading];
+    r4 = DYMsg(self, @selector(reading));
     if (!r4) goto label_0x21618c;
-    [self setDirty:1];
+    DYMsg(self, @selector(setDirty:), 1);
     return;
-    r5 = [self setReading:1];
-    r6 = [self epoch];
+    r5 = DYMsg(self, @selector(setReading:), 1);
+    r6 = DYMsg(self, @selector(epoch));
     *(v29 - 0x28) = /* weak */ self;
-    r7 = [self readCandidate:&local_0x8];
+    r7 = DYMsg(self, @selector(readCandidate:), &local_0x8);
 
 label_0x2161d8: ;
     return;
@@ -425,22 +425,22 @@ label_0x21618c: ;
     DYVal r1, r2, r3, r4, r5, r6, r7, r8, r9, r10, r11, r12, r13;
     DYVal local_0x8;
     DYVal v0, v29;
-    r1 = [self isCurrent];
+    r1 = DYMsg(self, @selector(isCurrent));
     if (!r1) goto label_0x2162bc;
-    r2 = [self saving];
+    r2 = DYMsg(self, @selector(saving));
     if ((r2 & 1)) goto label_0x2162bc;
-    r3 = [self candidateID];
+    r3 = DYMsg(self, @selector(candidateID));
     if (!r3) goto label_0x2162bc;
-    r4 = [self setSaving:1];
-    r5 = [self card];
-    r6 = [(id)r5 saveButton];
-    r7 = [(id)r6 setEnabled:0];
-    r8 = [self setReading:0];
-    r9 = [self setDirty:0];
-    r10 = [self epoch];
-    r11 = [self setEpoch:(r10 + 1)];
+    r4 = DYMsg(self, @selector(setSaving:), 1);
+    r5 = DYMsg(self, @selector(card));
+    r6 = DYMsg(r5, @selector(saveButton));
+    r7 = DYMsg(r6, @selector(setEnabled:), 0);
+    r8 = DYMsg(self, @selector(setReading:), 0);
+    r9 = DYMsg(self, @selector(setDirty:), 0);
+    r10 = DYMsg(self, @selector(epoch));
+    r11 = DYMsg(self, @selector(setEpoch:), (r10 + 1));
     *(v29 - 0x28) = /* weak */ self;
-    r12 = [self readCandidate:&local_0x8];
+    r12 = DYMsg(self, @selector(readCandidate:), &local_0x8);
 
 label_0x2162bc: ;
     return;
@@ -451,40 +451,40 @@ label_0x2162bc: ;
 // [0x2162d0..0x216410]
 - (void)close {
     DYVal r1, r2, r3, r4, r5, r6, r7, r8, r9, r10, r11, r12, r13, r14, r15;
-    r1 = [self closed];
+    r1 = DYMsg(self, @selector(closed));
     if (!(r1 & 1)) goto label_0x2162f8;
     return;
-    r2 = [self setClosed:1];
-    r3 = [self pause];
-    r4 = [self web];
-    r5 = [(id)r4 stopLoading];
-    r6 = [self navigationController];
-    r7 = [(id)r6 topViewController];
+    r2 = DYMsg(self, @selector(setClosed:), 1);
+    r3 = DYMsg(self, @selector(pause));
+    r4 = DYMsg(self, @selector(web));
+    r5 = DYMsg(r4, @selector(stopLoading));
+    r6 = DYMsg(self, @selector(navigationController));
+    r7 = DYMsg(r6, @selector(topViewController));
     if (r7 == self) goto label_0x216350;
     goto label_0x216388;
 
 label_0x216350: ;
-    r8 = [(id)r6 viewControllers];
-    r9 = [(id)r8 count];
+    r8 = DYMsg(r6, @selector(viewControllers));
+    r9 = DYMsg(r8, @selector(count));
     if (r9 < 2) goto label_0x216388;
-    r10 = [(id)r6 popViewControllerAnimated:1];
+    r10 = DYMsg(r6, @selector(popViewControllerAnimated:), 1);
     goto label_0x216404;
 
 label_0x216388: ;
-    r11 = [(id)r6 viewControllers];
-    r12 = [(id)r11 firstObject];
+    r11 = DYMsg(r6, @selector(viewControllers));
+    r12 = DYMsg(r11, @selector(firstObject));
     if (r12 == self) goto label_0x2163dc;
 
 label_0x2163b8: ;
     if (r6) goto label_0x216404;
-    r13 = [self presentingViewController];
+    r13 = DYMsg(self, @selector(presentingViewController));
     if (!r13) goto label_0x216404;
     goto label_0x216400;
 
 label_0x2163dc: ;
-    r14 = [(id)r6 presentingViewController];
+    r14 = DYMsg(r6, @selector(presentingViewController));
     if (!r14) goto label_0x2163b8;
-    r15 = [(id)r6 dismissViewControllerAnimated:1 completion:0];
+    r15 = DYMsg(r6, @selector(dismissViewControllerAnimated:completion:), 1, 0);
 
 label_0x216404: ;
     return;
@@ -496,25 +496,25 @@ label_0x216400: ;
 
 // [0x216410..0x216414]
 - (void)cookiesDidChange:(id)cookiesDidChange {
-    [self inspect];
+    DYMsg(self, @selector(inspect));
     return;
 }
 
 // [0x216414..0x216418]
 - (void)webView:(id)webView didFinishNavigation:(id)didFinishNavigation {
-    [self inspect];
+    DYMsg(self, @selector(inspect));
     return;
 }
 
 // [0x216418..0x216474]
 - (void)webView:(id)webView didFailProvisionalNavigation:(id)didFailProvisionalNavigation withError:(id)withError {
     DYVal r1, r2, r3, r4;
-    r1 = [self isCurrent];
+    r1 = DYMsg(self, @selector(isCurrent));
     if (!r1) goto label_0x216468;
-    r2 = [withError code];
+    r2 = DYMsg(withError, @selector(code));
     if (r2 == -0x3e7) goto label_0x216468;
-    r3 = [self status];
-    r4 = [(id)r3 setText:@"网页暂时无法打开，请检查网络后点右上角刷新。"];
+    r3 = DYMsg(self, @selector(status));
+    r4 = DYMsg(r3, @selector(setText:), @"网页暂时无法打开，请检查网络后点右上角刷新。");
 
 label_0x216468: ;
     return;
@@ -525,15 +525,15 @@ label_0x216468: ;
     DYVal r1, r2, r3, r4, r5, r6, r7, r8, r9, r10, r11, r12, r13, r14, r15, r16;
     DYVal r17, r18, r19;
     DYVal v8;
-    r1 = [decidePolicyForNavigationAction request];
-    r2 = [(id)r1 URL];
-    r3 = [(id)r2 host];
-    r4 = [(id)r3 lowercaseString];
-    r5 = [(id)r2 scheme];
-    r6 = [(id)r5 lowercaseString];
-    r7 = [(id)r6 isEqual:@"https"];
+    r1 = DYMsg(decidePolicyForNavigationAction, @selector(request));
+    r2 = DYMsg(r1, @selector(URL));
+    r3 = DYMsg(r2, @selector(host));
+    r4 = DYMsg(r3, @selector(lowercaseString));
+    r5 = DYMsg(r2, @selector(scheme));
+    r6 = DYMsg(r5, @selector(lowercaseString));
+    r7 = DYMsg(r6, @selector(isEqual:), @"https");
     if (!r7) goto label_0x216534;
-    r8 = [(id)r2 user];
+    r8 = DYMsg(r2, @selector(user));
     if (!r8) goto label_0x21653c;
     goto label_0x2165e0;
 
@@ -541,41 +541,41 @@ label_0x216534: ;
     goto label_0x2165e4;
 
 label_0x21653c: ;
-    r9 = [(id)r2 password];
+    r9 = DYMsg(r2, @selector(password));
     if (!r9) goto label_0x21655c;
     goto label_0x2165dc;
 
 label_0x21655c: ;
-    r10 = [(id)r2 port];
+    r10 = DYMsg(r2, @selector(port));
     if (!r10) goto label_0x2165a0;
-    r11 = [(id)r2 port];
-    r12 = [(id)r11 integerValue];
+    r11 = DYMsg(r2, @selector(port));
+    r12 = DYMsg(r11, @selector(integerValue));
     if (r12 == 0x1bb) goto label_0x2165a0;
     goto label_0x2165d4;
 
 label_0x2165a0: ;
-    r13 = [(id)r4 isEqual:@"douyin.com"];
+    r13 = DYMsg(r4, @selector(isEqual:), @"douyin.com");
     if (!(r13 & 1)) goto label_0x2165b8;
     goto label_0x2165cc;
 
 label_0x2165b8: ;
-    r14 = [(id)r4 hasSuffix:@".douyin.com"];
+    r14 = DYMsg(r4, @selector(hasSuffix:), @".douyin.com");
 
 label_0x2165cc: ;
     if (!v8) goto label_0x2165d8;
 
 label_0x2165d4: ;
     if (!r14) goto label_0x21660c;
-    r15 = [decidePolicyForNavigationAction targetFrame];
+    r15 = DYMsg(decidePolicyForNavigationAction, @selector(targetFrame));
     goto label_0x216610;
 
 label_0x21660c: ;
     r16 = (decisionHandler[0x10])(decisionHandler, 0);
     if (!r14) goto label_0x21665c;
-    r17 = [decidePolicyForNavigationAction targetFrame];
+    r17 = DYMsg(decidePolicyForNavigationAction, @selector(targetFrame));
     if (r17) goto label_0x21665c;
-    r18 = [decidePolicyForNavigationAction request];
-    r19 = [webView loadRequest:r18];
+    r18 = DYMsg(decidePolicyForNavigationAction, @selector(request));
+    r19 = DYMsg(webView, @selector(loadRequest:), r18);
     return;
 
 label_0x2165d8: ;
@@ -774,10 +774,5 @@ label_0x21665c: ;
     return;
 }
 
-// [0x216870..0x2168bc]
-- (void).cxx_destruct {
-    // Compiler-synthesized ARC ivar destructor (.cxx_destruct)
-    return;
-}
 
 @end

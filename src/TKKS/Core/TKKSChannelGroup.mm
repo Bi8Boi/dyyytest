@@ -16,10 +16,10 @@
 // [0x123994..0x1239ec]
 DYVal hook_or_fn_0x123994(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4;
-    r1 = [(id)*(arg0 + 0x20) reloadStoreData];
-    r2 = [(id)*(arg0 + 0x20) tableView];
-    r3 = [(id)r2 reloadData];
-    r4 = [(id)*(arg0 + 0x20) refreshPreviewLive];
+    r1 = DYMsg(*(arg0 + 0x20), @selector(reloadStoreData));
+    r2 = DYMsg(*(arg0 + 0x20), @selector(tableView));
+    r3 = DYMsg(r2, @selector(reloadData));
+    r4 = DYMsg(*(arg0 + 0x20), @selector(refreshPreviewLive));
     return *(arg0 + 0x20);
 }
 
@@ -55,12 +55,12 @@ DYVal hook_or_fn_0x123c10(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     r1 = (g_data_0x88d218)(arg0, arg1, arg2, arg3);
     r2 = hook_or_fn_0x12422c(r1, arg1, arg2, arg3);
     if (!r2) goto label_0x123c94;
-    r3 = [(id)arg0 activeBottomBarController];
+    r3 = DYMsg(arg0, @selector(activeBottomBarController));
     if (g_data_0x88d258) goto label_0x123c6c;
-    g_data_0x88d258 = DY_SDK_CALL(objc_getClass, "AWEImBottomInputViewBarController");
-    r4 = DY_SDK_CALL(objc_opt_isKindOfClass, r3, DY_SDK_CALL(objc_getClass, "AWEImBottomInputViewBarController"), arg2, arg3);
+    g_data_0x88d258 = DYCallSDK(objc_getClass, "AWEImBottomInputViewBarController");
+    r4 = DYCallSDK(objc_opt_isKindOfClass, r3, DYCallSDK(objc_getClass, "AWEImBottomInputViewBarController"), arg2, arg3);
     if (!(r4 & 1)) goto label_0x123c94;
-    return [(id)arg0 setBottomBarHidden:1];
+    return DYMsg(arg0, @selector(setBottomBarHidden:), 1);
 
 label_0x123c94: ;
     return v0;
@@ -82,7 +82,7 @@ label_0x123ccc: ;
     r3 = hook_or_fn_0x12422c();
 
 label_0x123cd4: ;
-    r4 = [(id)arg0 view];
+    r4 = DYMsg(arg0, @selector(view));
     r5 = hook_or_fn_0x123e58(r4, r3);
     r6 = hook_or_fn_0x12422c(r4, r3);
     if (!r6) goto label_0x123d58;
@@ -92,25 +92,25 @@ label_0x123d10: ;
 
 label_0x123d18: ;
     if (!arg0) goto label_0x123d68;
-    if (0 hi 9) goto label_0x123d68;
+    if (0 > 9) goto label_0x123d68;
     if (!g_data_0x88d260) goto label_0x123d38;
-    r7 = DY_SDK_CALL(objc_opt_isKindOfClass, arg0, g_data_0x88d260);
+    r7 = DYCallSDK(objc_opt_isKindOfClass, arg0, g_data_0x88d260);
     if ((r7 & 1)) goto label_0x123d60;
 
 label_0x123d38: ;
-    r8 = [(id)arg0 parentViewController];
+    r8 = DYMsg(arg0, @selector(parentViewController));
     goto label_0x123d18;
 
 label_0x123d58: ;
     return v0;
     if (!r8) goto label_0x123d78;
-    r9 = [(id)r8 setBottomBarHidden:1];
+    r9 = DYMsg(r8, @selector(setBottomBarHidden:), 1);
 
 label_0x123d78: ;
     return r8;
 
 label_0x123d84: ;
-    r10 = DY_SDK_CALL(dispatch_once, 0x88d268, __global_block_0x124260);
+    r10 = DYCallSDK(dispatch_once, 0x88d268, __global_block_0x124260);
     goto label_0x123d10;
 
 label_0x123d60: ;
@@ -136,7 +136,7 @@ DYVal hook_or_fn_0x123dc8(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
 DYVal hook_or_fn_0x123df4(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4;
     r1 = (g_data_0x88d250)(arg0, arg1, arg2, arg3);
-    r2 = [(id)arg0 bottomBarBackgroundView];
+    r2 = DYMsg(arg0, @selector(bottomBarBackgroundView));
     r3 = hook_or_fn_0x020708(r2, arg1, arg2, arg3);
     r4 = hook_or_fn_0x123e58(r2, r3, arg2, arg3);
     return r2;
@@ -152,42 +152,42 @@ DYVal hook_or_fn_0x123e58(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4, r5, r6, r7, r8, r9, r10, r11, r12, r13, r14, r15, r16;
     DYVal r17, r18, r19, r20, r21;
     if (!arg0) goto label_0x123fd4;
-    r1 = DY_SDK_CALL(objc_getAssociatedObject, arg0, 0x88bdee, arg2, arg3);
+    r1 = DYCallSDK(objc_getAssociatedObject, arg0, 0x88bdee, arg2, arg3);
     if (!arg1) goto label_0x123f70;
     if (r1) goto label_0x123f10;
-    r2 = [(id)arg0 backgroundColor];
+    r2 = DYMsg(arg0, @selector(backgroundColor));
     if (r2) goto label_0x123ec8;
-    r3 = [NSNull null];
+    r3 = DYMsg(objc_getClass("NSNull"), @selector(null));
 
 label_0x123ec8: ;
-    r4 = DY_SDK_CALL(objc_setAssociatedObject, arg0, 0x88bdee, r3, 1);
+    r4 = DYCallSDK(objc_setAssociatedObject, arg0, 0x88bdee, r3, 1);
     if (r2) goto label_0x123edc;
-    r5 = [(id)arg0 isOpaque];
-    r6 = [NSNumber numberWithBool:r5];
-    r7 = DY_SDK_CALL(objc_setAssociatedObject, arg0, 0x88bdef, r6, 1);
+    r5 = DYMsg(arg0, @selector(isOpaque));
+    r6 = DYMsg(objc_getClass("NSNumber"), @selector(numberWithBool:), r5);
+    r7 = DYCallSDK(objc_setAssociatedObject, arg0, 0x88bdef, r6, 1);
 
 label_0x123f10: ;
-    r8 = [(id)arg0 backgroundColor];
-    r9 = [UIColor clearColor];
-    r10 = [(id)r8 isEqual:r9];
+    r8 = DYMsg(arg0, @selector(backgroundColor));
+    r9 = DYMsg(objc_getClass("UIColor"), @selector(clearColor));
+    r10 = DYMsg(r8, @selector(isEqual:), r9);
     if ((r10 & 1)) goto label_0x123f60;
-    r11 = [UIColor clearColor];
-    r12 = [(id)arg0 setBackgroundColor:r11];
-    r13 = [(id)arg0 isOpaque];
+    r11 = DYMsg(objc_getClass("UIColor"), @selector(clearColor));
+    r12 = DYMsg(arg0, @selector(setBackgroundColor:), r11);
+    r13 = DYMsg(arg0, @selector(isOpaque));
     if (!r13) goto label_0x123fd0;
-    r14 = [(id)arg0 setOpaque:0];
+    r14 = DYMsg(arg0, @selector(setOpaque:), 0);
     goto label_0x123fd0;
 
 label_0x123f70: ;
     if (!r1) goto label_0x123fd0;
-    r15 = [NSNull null];
-    r16 = [(id)arg0 setBackgroundColor:((r1 == r15) ? 0 : r1)];
-    r17 = DY_SDK_CALL(objc_getAssociatedObject, arg0, 0x88bdef, ((r1 == r15) ? 0 : r1));
+    r15 = DYMsg(objc_getClass("NSNull"), @selector(null));
+    r16 = DYMsg(arg0, @selector(setBackgroundColor:), ((r1 == r15) ? DYVal(0 ) : DYVal(r1)));
+    r17 = DYCallSDK(objc_getAssociatedObject, arg0, 0x88bdef, ((r1 == r15) ? DYVal(0 ) : DYVal(r1)));
     if (!r17) goto label_0x123fc0;
-    r18 = [(id)r17 boolValue];
-    r19 = [(id)arg0 setOpaque:r18];
-    r20 = DY_SDK_CALL(objc_setAssociatedObject, arg0, r11, 0, 1);
-    r21 = DY_SDK_CALL(objc_setAssociatedObject, arg0, (r11 + 1), 0, 1);
+    r18 = DYMsg(r17, @selector(boolValue));
+    r19 = DYMsg(arg0, @selector(setOpaque:), r18);
+    r20 = DYCallSDK(objc_setAssociatedObject, arg0, r11, 0, 1);
+    r21 = DYCallSDK(objc_setAssociatedObject, arg0, (r11 + 1), 0, 1);
 
 label_0x123fd4: ;
     return arg0;
@@ -218,35 +218,35 @@ DYVal hook_or_fn_0x12402c(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal local_0x10, local_0x58;
     DYVal stack_chk_guard, v0, v8;
     double d0 = 0.0, d8 = 0.0;
-    r1 = [(id)arg0 subviews];
-    r2 = [(id)r1 countByEnumeratingWithState:&local_0x10 objects:&local_0x58 count:16];
+    r1 = DYMsg(arg0, @selector(subviews));
+    r2 = DYMsg(r1, @selector(countByEnumeratingWithState:objects:count:), &local_0x10, &local_0x58, 16);
     if (!r2) goto label_0x1241f8;
 
 label_0x124084: ;
-    if ((*v8) == (*(*stack_chk_guard))) goto label_0x124094;
-    r3 = DY_SDK_CALL(objc_enumerationMutation, r1);
+    if ((*DYVal(v8)) == (*stack_chk_guard)) goto label_0x124094;
+    r3 = DYCallSDK(objc_enumerationMutation, r1);
 
 label_0x124094: ;
-    r4 = DY_SDK_CALL(objc_getAssociatedObject, v8[0], 0x88bdee);
+    r4 = DYCallSDK(objc_getAssociatedObject, v8[0], 0x88bdee);
     if (r4) goto label_0x124200;
-    r5 = [v8[0] isHidden];
+    r5 = DYMsg(v8[0], @selector(isHidden));
     if ((r5 & 1)) goto label_0x124168;
-    r6 = DY_SDK_CALL(object_getClass, v8[0], 0x88bdee);
-    r7 = [UIView class];
+    r6 = DYCallSDK(object_getClass, v8[0], 0x88bdee);
+    r7 = DYMsg(objc_getClass("UIView"), @selector(class));
     if (r6 != r7) goto label_0x124168;
-    r8 = [v8[0] superview];
+    r8 = DYMsg(v8[0], @selector(superview));
     if (!r8) goto label_0x124160;
-    r9 = [v8[0] frame];
-    r10 = [(id)r8 bounds];
-    r11 = DY_SDK_CALL(CGRectGetMinX, r10, 0x88bdee);
-    r12 = DY_SDK_CALL(CGRectGetMinX, r11, 0x88bdee);
-    if (d0 hi 0.5) goto label_0x124160;
-    r13 = DY_SDK_CALL(CGRectGetMinY, r12, 0x88bdee);
-    r14 = DY_SDK_CALL(CGRectGetMinY, r13, 0x88bdee);
-    if (d0 hi 0.5) goto label_0x124160;
-    r15 = DY_SDK_CALL(CGRectGetWidth, r14, 0x88bdee);
-    r16 = DY_SDK_CALL(CGRectGetWidth, r15, 0x88bdee);
-    if (d0 ls 0.5) goto label_0x12418c;
+    r9 = DYMsg(v8[0], @selector(frame));
+    r10 = DYMsg(r8, @selector(bounds));
+    r11 = DYCallSDK(CGRectGetMinX, r10, 0x88bdee);
+    r12 = DYCallSDK(CGRectGetMinX, r11, 0x88bdee);
+    if (d0 > 0.5) goto label_0x124160;
+    r13 = DYCallSDK(CGRectGetMinY, r12, 0x88bdee);
+    r14 = DYCallSDK(CGRectGetMinY, r13, 0x88bdee);
+    if (d0 > 0.5) goto label_0x124160;
+    r15 = DYCallSDK(CGRectGetWidth, r14, 0x88bdee);
+    r16 = DYCallSDK(CGRectGetWidth, r15, 0x88bdee);
+    if (d0 <= 0.5) goto label_0x12418c;
 
 label_0x124168: ;
     if (!arg1) goto label_0x124180;
@@ -256,16 +256,16 @@ label_0x124168: ;
     goto label_0x1241ec;
 
 label_0x12418c: ;
-    r18 = DY_SDK_CALL(CGRectGetHeight);
-    r19 = DY_SDK_CALL(CGRectGetHeight, r18);
-    if (d8 hi 0.5) goto label_0x124168;
-    r20 = [v8[0] backgroundColor];
+    r18 = DYCallSDK(CGRectGetHeight);
+    r19 = DYCallSDK(CGRectGetHeight, r18);
+    if (d8 > 0.5) goto label_0x124168;
+    r20 = DYMsg(v8[0], @selector(backgroundColor));
     if (!r20) goto label_0x124168;
-    r21 = [(id)r20 CGColor];
-    r22 = DY_SDK_CALL(CGColorGetAlpha, r21);
+    r21 = DYMsg(r20, @selector(CGColor));
+    r22 = DYCallSDK(CGColorGetAlpha, r21);
     if (d8 >= 0.5) goto label_0x124200;
     goto label_0x124168;
-    r23 = [(id)r1 countByEnumeratingWithState:&local_0x10 objects:&local_0x58 count:16];
+    r23 = DYMsg(r1, @selector(countByEnumeratingWithState:objects:count:), &local_0x10, &local_0x58, 16);
     if (r23) goto label_0x124084;
 
 label_0x1241f8: ;
@@ -273,7 +273,7 @@ label_0x1241f8: ;
     goto label_0x12420c;
 
 label_0x124208: ;
-    if ((*stack_chk_guard) != v8) goto label_0x124228;
+    if (stack_chk_guard != v8) goto label_0x124228;
     return v0;
 
 label_0x124228: ;
@@ -300,8 +300,8 @@ label_0x124250: ;
 
 // [0x124260..0x124284] // GlobalBlock struct @ 0x73e120 | Refs: AWEAwemeIMDetailTableViewController
 DYVal __global_block_invoke_0x124260(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
-    g_data_0x88d260 = DY_SDK_CALL(NSClassFromString, @"AWEAwemeIMDetailTableViewController");
-    return DY_SDK_CALL(NSClassFromString, @"AWEAwemeIMDetailTableViewController");
+    g_data_0x88d260 = DYCallSDK(NSClassFromString, @"AWEAwemeIMDetailTableViewController");
+    return DYCallSDK(NSClassFromString, @"AWEAwemeIMDetailTableViewController");
 }
 
 #pragma mark - @implementation TKKSChannelGroup
@@ -352,10 +352,5 @@ DYVal __global_block_invoke_0x124260(DYVal arg0, DYVal arg1, DYVal arg2, DYVal a
     return;
 }
 
-// [0x1242bc..0x1242dc]
-- (void).cxx_destruct {
-    // Compiler-synthesized ARC ivar destructor (.cxx_destruct)
-    return;
-}
 
 @end

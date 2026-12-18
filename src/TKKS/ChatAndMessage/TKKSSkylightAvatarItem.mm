@@ -17,16 +17,16 @@ DYVal hook_or_fn_0x038560(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4, r5, r6;
     DYVal local_0x20, local_0x28, local_0x34, local_0x40, local_0x8;
     DYVal stack_chk_guard, v29, v8, w8;
-    r1 = DY_SDK_CALL(sysctlbyname, "kern.osproductversion", (v29 - 0x80), &local_0x20, 0);
+    r1 = DYCallSDK(sysctlbyname, "kern.osproductversion", (v29 - 0x80), &local_0x20, 0);
     if (r1) goto label_0x0385dc;
     if (!(v29 - 0x80)) goto label_0x0385dc;
     r2 = hook_or_fn_0x0386b0((v29 - 0x80), &local_0x28, &local_0x20, 0);
     if ((v29 - 0x80)) goto label_0x038664;
 
 label_0x0385dc: ;
-    r3 = [NSProcessInfo processInfo];
+    r3 = DYMsg(objc_getClass("NSProcessInfo"), @selector(processInfo));
     if (!r3) goto label_0x038608;
-    r4 = [(id)r3 operatingSystemVersion];
+    r4 = DYMsg(r3, @selector(operatingSystemVersion));
     goto label_0x03860c;
     if (&local_0x8 < 1) goto label_0x03862c;
 
@@ -34,7 +34,7 @@ label_0x038624: ;
     goto label_0x038664;
 
 label_0x03862c: ;
-    r5 = DY_SDK_CALL(uname, &local_0x40);
+    r5 = DYCallSDK(uname, &local_0x40);
     if (r5) goto label_0x038660;
     r6 = hook_or_fn_0x0386b0((&local_0x40 + 0x200), &local_0x34);
     if (w8 < 7) goto label_0x038660;
@@ -48,8 +48,8 @@ label_0x038664: ;
     goto label_0x03868c;
 
 label_0x038688: ;
-    if ((*stack_chk_guard) != v8) goto label_0x0386ac;
-    return (0 hi arg3);
+    if (stack_chk_guard != v8) goto label_0x0386ac;
+    return (0 > arg3);
 
 label_0x0386ac: ;
 
@@ -66,10 +66,10 @@ label_0x03868c: ;
 // [0x038004..0x038088]
 - (BOOL)isDailyCreator {
     DYVal r1, r2, r3, r4, r5;
-    r1 = [self isSystemShortcut];
+    r1 = DYMsg(self, @selector(isSystemShortcut));
     if (!r1) goto label_0x03804c;
-    r2 = [self displayName];
-    r3 = [(id)r2 isEqualToString:@"限时日常"];
+    r2 = DYMsg(self, @selector(displayName));
+    r3 = DYMsg(r2, @selector(isEqualToString:), @"限时日常");
     if (!(r3 & 1)) goto label_0x038054;
     goto label_0x038078;
 
@@ -77,8 +77,8 @@ label_0x03804c: ;
     goto label_0x03807c;
 
 label_0x038054: ;
-    r4 = [0 displayName];
-    r5 = [(id)r4 isEqualToString:@"发日常"];
+    r4 = DYMsg(0, @selector(displayName));
+    r5 = DYMsg(r4, @selector(isEqualToString:), @"发日常");
 
 label_0x03807c: ;
     return r5;
@@ -90,25 +90,25 @@ label_0x038078: ;
 // [0x038088..0x03817c]
 - (id)dailyActionID {
     DYVal r1, r2, r3, r4, r5, r6, r7, r8, r9, r10, r11;
-    r1 = [self isDailyCreator];
+    r1 = DYMsg(self, @selector(isDailyCreator));
     if (!(r1 & 1)) goto label_0x0380b4;
     goto label_0x038170;
-    r2 = [@"daily:create" hasStory];
+    r2 = DYMsg(@"daily:create", @selector(hasStory));
     if (!r2) goto label_0x03815c;
-    r3 = [@"daily:create" isLive];
+    r3 = DYMsg(@"daily:create", @selector(isLive));
     if ((r3 & 1)) goto label_0x03815c;
-    r4 = [@"daily:create" identifier];
-    r5 = [(id)r4 length];
+    r4 = DYMsg(@"daily:create", @selector(identifier));
+    r5 = DYMsg(r4, @selector(length));
     if (!r5) goto label_0x03815c;
-    r6 = [@"daily:create" identifier];
-    r7 = [(id)r6 length];
-    r8 = [@"daily:create" identifier];
-    r9 = [@"daily:create" storyID];
-    r10 = [NSString stringWithFormat:@"daily:%lu:%@:%@"];
+    r6 = DYMsg(@"daily:create", @selector(identifier));
+    r7 = DYMsg(r6, @selector(length));
+    r8 = DYMsg(@"daily:create", @selector(identifier));
+    r9 = DYMsg(@"daily:create", @selector(storyID));
+    r10 = DYMsg(objc_getClass("NSString"), @selector(stringWithFormat:), @"daily:%lu:%@:%@");
     goto label_0x038170;
 
 label_0x03815c: ;
-    r11 = [(id)r10 identifier];
+    r11 = DYMsg(r10, @selector(identifier));
 
 label_0x038170: ;
     return r11;
@@ -121,28 +121,28 @@ label_0x0380b4: ;
 - (id)externalDailyTarget {
     DYVal r1, r2, r3, r4, r5, r6, r7, r8, r9, r10, r11, r12, r13, r14, r15, r16;
     DYVal r17, r18, r19, r20, r21, r22;
-    r1 = [TKKSSkylightAvatarItem new];
-    r2 = [(id)r1 setDailyCardOrigin:1];
-    r3 = [self identifier];
-    r4 = [(id)r1 setIdentifier:r3];
-    r5 = [self uid];
-    r6 = [(id)r1 setUid:r5];
-    r7 = [self secUid];
-    r8 = [(id)r1 setSecUid:r7];
-    r9 = [self conversationID];
-    r10 = [(id)r1 setConversationID:r9];
-    r11 = [self displayName];
-    r12 = [(id)r1 setDisplayName:r11];
-    r13 = [self isSystemShortcut];
-    r14 = [(id)r1 setIsSystemShortcut:r13];
-    r15 = [self hasStory];
-    r16 = [(id)r1 setHasStory:r15];
-    r17 = [self isLive];
-    r18 = [(id)r1 setIsLive:r17];
-    r19 = [self storyID];
-    r20 = [(id)r1 setStoryID:r19];
-    r21 = [self storyExpiresAt];
-    r22 = [(id)r1 setStoryExpiresAt:r19];
+    r1 = DYMsg(objc_getClass("TKKSSkylightAvatarItem"), @selector(new));
+    r2 = DYMsg(r1, @selector(setDailyCardOrigin:), 1);
+    r3 = DYMsg(self, @selector(identifier));
+    r4 = DYMsg(r1, @selector(setIdentifier:), r3);
+    r5 = DYMsg(self, @selector(uid));
+    r6 = DYMsg(r1, @selector(setUid:), r5);
+    r7 = DYMsg(self, @selector(secUid));
+    r8 = DYMsg(r1, @selector(setSecUid:), r7);
+    r9 = DYMsg(self, @selector(conversationID));
+    r10 = DYMsg(r1, @selector(setConversationID:), r9);
+    r11 = DYMsg(self, @selector(displayName));
+    r12 = DYMsg(r1, @selector(setDisplayName:), r11);
+    r13 = DYMsg(self, @selector(isSystemShortcut));
+    r14 = DYMsg(r1, @selector(setIsSystemShortcut:), r13);
+    r15 = DYMsg(self, @selector(hasStory));
+    r16 = DYMsg(r1, @selector(setHasStory:), r15);
+    r17 = DYMsg(self, @selector(isLive));
+    r18 = DYMsg(r1, @selector(setIsLive:), r17);
+    r19 = DYMsg(self, @selector(storyID));
+    r20 = DYMsg(r1, @selector(setStoryID:), r19);
+    r21 = DYMsg(self, @selector(storyExpiresAt));
+    r22 = DYMsg(r1, @selector(setStoryExpiresAt:), r19);
     return r1;
 }
 
@@ -150,29 +150,29 @@ label_0x0380b4: ;
 - (id)dailyDisplaySignature {
     DYVal r1, r2, r3, r4, r5, r6, r7, r8, r9, r10, r11, r12, r13, r14, r15, r16;
     DYVal r17;
-    r1 = [self nativeIndexPath];
+    r1 = DYMsg(self, @selector(nativeIndexPath));
     if (!r1) goto label_0x0382dc;
-    r2 = [(id)r1 section];
-    r3 = [(id)r1 item];
+    r2 = DYMsg(r1, @selector(section));
+    r3 = DYMsg(r1, @selector(item));
     goto label_0x0382e4;
 
 label_0x0382dc: ;
 
 label_0x0382e4: ;
-    r4 = [self dailyActionID];
-    r5 = [self uid];
-    r6 = [self secUid];
-    r7 = [self conversationID];
-    r8 = [self displayName];
-    r9 = [self avatarURL];
-    r10 = [self fallbackImage];
-    r11 = [self onlineKnown];
-    r12 = [self isOnline];
-    r13 = [self hasStory];
-    r14 = [self storyUnread];
-    r15 = [self isLive];
-    r16 = [self isSystemShortcut];
-    r17 = [(id)r16 stringWithFormat:@"%ld:%ld|%@|%@|%@|%@|%@|%@|%p|%d%d%d%d%d%d;"];
+    r4 = DYMsg(self, @selector(dailyActionID));
+    r5 = DYMsg(self, @selector(uid));
+    r6 = DYMsg(self, @selector(secUid));
+    r7 = DYMsg(self, @selector(conversationID));
+    r8 = DYMsg(self, @selector(displayName));
+    r9 = DYMsg(self, @selector(avatarURL));
+    r10 = DYMsg(self, @selector(fallbackImage));
+    r11 = DYMsg(self, @selector(onlineKnown));
+    r12 = DYMsg(self, @selector(isOnline));
+    r13 = DYMsg(self, @selector(hasStory));
+    r14 = DYMsg(self, @selector(storyUnread));
+    r15 = DYMsg(self, @selector(isLive));
+    r16 = DYMsg(self, @selector(isSystemShortcut));
+    r17 = DYMsg(r16, @selector(stringWithFormat:), @"%ld:%ld|%@|%@|%@|%@|%@|%@|%p|%d%d%d%d%d%d;");
     return r17;
 }
 
@@ -396,10 +396,5 @@ label_0x0382e4: ;
     return;
 }
 
-// [0x03851c..0x038560]
-- (void).cxx_destruct {
-    // Compiler-synthesized ARC ivar destructor (.cxx_destruct)
-    return;
-}
 
 @end

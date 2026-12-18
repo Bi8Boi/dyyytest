@@ -20,7 +20,7 @@
 
 // [0x3cc730..0x3cc734]
 - (id)view {
-    return [self di_hostView];
+    return DYMsg(self, @selector(di_hostView));
 }
 
 // [0x3cc734..0x3cc7a8]
@@ -31,12 +31,12 @@
     goto label_0x3cc770;
 
 label_0x3cc758: ;
-    r1 = [locationInView di_hostView];
+    r1 = DYMsg(locationInView, @selector(di_hostView));
     if (!r1) goto label_0x3cc794;
-    r2 = [(id)r1 bounds];
-    r3 = DY_SDK_CALL(CGRectGetMidX, r2);
-    r4 = [(id)r1 bounds];
-    r5 = DY_SDK_CALL(CGRectGetMidY, r4);
+    r2 = DYMsg(r1, @selector(bounds));
+    r3 = DYCallSDK(CGRectGetMidX, r2);
+    r4 = DYMsg(r1, @selector(bounds));
+    r5 = DYCallSDK(CGRectGetMidY, r4);
     return CGPointMake(d0, d1);
 
 label_0x3cc794: ;
@@ -58,10 +58,5 @@ label_0x3cc784: ;
     return;
 }
 
-// [0x3cc7d4..0x3cc7e0]
-- (void).cxx_destruct {
-    // Compiler-synthesized ARC ivar destructor (.cxx_destruct)
-    return;
-}
 
 @end

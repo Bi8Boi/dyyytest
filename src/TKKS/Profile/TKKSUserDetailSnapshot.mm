@@ -16,7 +16,7 @@
 // [0x17ffdc..0x1800a4]
 - (id)init {
     DYVal r1;
-    r1 = [super init];
+    r1 = DYMsgSuper(self, class_getSuperclass(objc_getClass("TKKSUserDetailSnapshot")), @selector(init));
     if (!r1) goto label_0x180098;
     *(r1 + 0x10) = @"";
     *(r1 + 0x18) = @"";
@@ -276,10 +276,5 @@ label_0x180098: ;
     return;
 }
 
-// [0x18016c..0x1801c4]
-- (void).cxx_destruct {
-    // Compiler-synthesized ARC ivar destructor (.cxx_destruct)
-    return;
-}
 
 @end

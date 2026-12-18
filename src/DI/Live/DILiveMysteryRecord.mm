@@ -17,9 +17,9 @@
 // [0x1fde80..0x1fded4]
 - (id)init {
     DYVal r1, r2;
-    r1 = [super init];
+    r1 = DYMsgSuper(self, class_getSuperclass(objc_getClass("DILiveMysteryRecord")), @selector(init));
     if (!r1) goto label_0x1fdec8;
-    r2 = [NSMutableOrderedSet orderedSet];
+    r2 = DYMsg(objc_getClass("NSMutableOrderedSet"), @selector(orderedSet));
     *(r1 + 0x38) = r2;
 
 label_0x1fdec8: ;
@@ -224,10 +224,5 @@ label_0x1fdec8: ;
     return;
 }
 
-// [0x1fdf7c..0x1fdfbc]
-- (void).cxx_destruct {
-    // Compiler-synthesized ARC ivar destructor (.cxx_destruct)
-    return;
-}
 
 @end

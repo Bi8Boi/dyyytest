@@ -17,20 +17,20 @@ DYVal hook_or_fn_0x0376d8(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4, r5, r6, r7, r8, r9;
     DYVal local_0x10, local_0x8;
     DYVal stack_chk_guard, v5;
-    r1 = [(id)arg0 text];
-    r2 = [(id)r1 length];
+    r1 = DYMsg(arg0, @selector(text));
+    r2 = DYMsg(r1, @selector(length));
     if (!r2) goto label_0x0377c4;
-    r3 = [(id)arg0 text];
-    r4 = [(id)arg0 font];
-    r5 = [NSDictionary dictionaryWithObjects:&local_0x10 forKeys:&local_0x8 count:1];
-    r6 = [(id)r3 boundingRectWithSize:3 options:r5 attributes:0 context:v5];
-    r7 = [(id)arg0 font];
-    r8 = [(id)r7 lineHeight];
-    r9 = [(id)arg0 numberOfLines];
+    r3 = DYMsg(arg0, @selector(text));
+    r4 = DYMsg(arg0, @selector(font));
+    r5 = DYMsg(objc_getClass("NSDictionary"), @selector(dictionaryWithObjects:forKeys:count:), &local_0x10, &local_0x8, 1);
+    r6 = DYMsg(r3, @selector(boundingRectWithSize:options:attributes:context:), 3, r5, 0, v5);
+    r7 = DYMsg(arg0, @selector(font));
+    r8 = DYMsg(r7, @selector(lineHeight));
+    r9 = DYMsg(arg0, @selector(numberOfLines));
     goto label_0x0377c8;
 
 label_0x0377c4: ;
-    if ((*stack_chk_guard) != (*stack_chk_guard)) goto label_0x0377e0;
+    if (stack_chk_guard != stack_chk_guard) goto label_0x0377e0;
     return arg0;
 
 label_0x0377e0: ;
@@ -55,9 +55,9 @@ DYVal hook_or_fn_0x0378e0(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2;
     DYVal local_0x10, local_0x8;
     DYVal stack_chk_guard;
-    r1 = [NSDictionary dictionaryWithObjects:&local_0x10 forKeys:&local_0x8 count:1];
-    r2 = [(id)arg0 sizeWithAttributes:r1];
-    if ((*stack_chk_guard) != (*stack_chk_guard)) goto label_0x037954;
+    r1 = DYMsg(objc_getClass("NSDictionary"), @selector(dictionaryWithObjects:forKeys:count:), &local_0x10, &local_0x8, 1);
+    r2 = DYMsg(arg0, @selector(sizeWithAttributes:), r1);
+    if (stack_chk_guard != stack_chk_guard) goto label_0x037954;
     return r1;
 
 label_0x037954: ;
@@ -93,27 +93,27 @@ DYVal hook_or_fn_0x037998(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
 // [0x0379dc..0x037a1c] // Refs: UIColor
 DYVal hook_or_fn_0x0379dc(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal v4, v5;
-    return [UIColor colorWithRed:arg2 green:arg3 blue:v4 alpha:v5];
+    return DYMsg(objc_getClass("UIColor"), @selector(colorWithRed:green:blue:alpha:), arg2, arg3, v4, v5);
 }
 
 // [0x037a1c..0x037b68]
 DYVal hook_or_fn_0x037a1c(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4, r5, r6, r7, r9, r10, r11, r12, r13, r14, tmp8;
-    r1 = [arg0[0x20] displayContent];
-    r2 = [(id)r1 actions];
-    r3 = [(id)r2 count];
+    r1 = DYMsg(arg0[0x20], @selector(displayContent));
+    r2 = DYMsg(r1, @selector(actions));
+    r3 = DYMsg(r2, @selector(count));
     if (arg2 >= r3) goto label_0x037b5c;
-    r4 = [arg0[0x20] displayContent];
-    r5 = [(id)r4 actions];
-    r6 = [(id)r5 objectAtIndexedSubscript:arg2];
-    r7 = [(id)r6 destructive];
-    tmp8 = ((r7 != 0) ? ((arg0[0x28] != 0) ? (0xff6fa3 + 0xae2) : 0xe02435) : ((arg0[0x28] != 0) ? 0xff6fa3 : 0xd62976));
+    r4 = DYMsg(arg0[0x20], @selector(displayContent));
+    r5 = DYMsg(r4, @selector(actions));
+    r6 = DYMsg(r5, @selector(objectAtIndexedSubscript:), arg2);
+    r7 = DYMsg(r6, @selector(destructive));
+    tmp8 = ((r7 != 0) ? ((arg0[0x28] != 0) ? (0xff6fa3 + 0xae2) : 0xe02435) : ((arg0[0x28] != 0) ? DYVal(0xff6fa3 ) : DYVal(0xd62976)));
     r9 = hook_or_fn_0x0379dc(tmp8, arg1, arg2, arg3);
-    r10 = [(id)r9 colorWithAlphaComponent:arg2];
-    r11 = [(id)arg1 setBackgroundColor:r10];
-    r12 = [(id)arg1 setTitleColor:r9 forState:0];
-    r13 = [(id)r9 colorWithAlphaComponent:r9];
-    r14 = [(id)arg1 setTitleColor:r13 forState:2];
+    r10 = DYMsg(r9, @selector(colorWithAlphaComponent:), arg2);
+    r11 = DYMsg(arg1, @selector(setBackgroundColor:), r10);
+    r12 = DYMsg(arg1, @selector(setTitleColor:forState:), r9, 0);
+    r13 = DYMsg(r9, @selector(colorWithAlphaComponent:), r9);
+    r14 = DYMsg(arg1, @selector(setTitleColor:forState:), r13, 2);
 
 label_0x037b5c: ;
     return arg1;
@@ -122,30 +122,30 @@ label_0x037b5c: ;
 // [0x037b68..0x037c40]
 DYVal hook_or_fn_0x037b68(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4, r5, r6, r7, r8, r9, r10, r11;
-    r1 = [arg0[0x20] count];
+    r1 = DYMsg(arg0[0x20], @selector(count));
     if (arg2 >= r1) goto label_0x037ba0;
-    r2 = [arg0[0x20] objectAtIndexedSubscript:arg2];
+    r2 = DYMsg(arg0[0x20], @selector(objectAtIndexedSubscript:), arg2);
     goto label_0x037ba4;
 
 label_0x037ba0: ;
 
 label_0x037ba4: ;
-    r3 = [(id)arg1 setHidden:(0 == 0)];
+    r3 = DYMsg(arg1, @selector(setHidden:), (0 == 0));
     if (!0) goto label_0x037be4;
-    r4 = [arg0[0x28] disabledActions];
-    r5 = [0 identifier];
-    r6 = [(id)r4 containsObject:r5];
+    r4 = DYMsg(arg0[0x28], @selector(disabledActions));
+    r5 = DYMsg(0, @selector(identifier));
+    r6 = DYMsg(r4, @selector(containsObject:), r5);
     goto label_0x037be8;
 
 label_0x037be4: ;
-    r7 = [(id)arg1 setEnabled:0];
+    r7 = DYMsg(arg1, @selector(setEnabled:), 0);
     if (!0) goto label_0x037bf8;
 
 label_0x037bf8: ;
-    r8 = [0 title];
-    r9 = [(id)arg1 setTitle:r8 forState:0];
-    r10 = [0 identifier];
-    r11 = [(id)arg1 setAccessibilityIdentifier:r10];
+    r8 = DYMsg(0, @selector(title));
+    r9 = DYMsg(arg1, @selector(setTitle:forState:), r8, 0);
+    r10 = DYMsg(0, @selector(identifier));
+    r11 = DYMsg(arg1, @selector(setAccessibilityIdentifier:), r10);
     return arg1;
 
 label_0x037be8: ;
@@ -155,12 +155,12 @@ label_0x037be8: ;
 // [0x037c40..0x037cac] // Refs: UIFont, UILabel
 DYVal hook_or_fn_0x037c40(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4, r5, r6;
-    r1 = [UILabel new];
-    r2 = [UIFont systemFontOfSize:arg2 weight:arg3];
-    r3 = [(id)r1 setFont:r2];
-    r4 = [(id)r1 setTextAlignment:1];
-    r5 = [(id)r1 setNumberOfLines:arg0];
-    r6 = [(id)r1 setLineBreakMode:4];
+    r1 = DYMsg(objc_getClass("UILabel"), @selector(new));
+    r2 = DYMsg(objc_getClass("UIFont"), @selector(systemFontOfSize:weight:), arg2, arg3);
+    r3 = DYMsg(r1, @selector(setFont:), r2);
+    r4 = DYMsg(r1, @selector(setTextAlignment:), 1);
+    r5 = DYMsg(r1, @selector(setNumberOfLines:), arg0);
+    r6 = DYMsg(r1, @selector(setLineBreakMode:), 4);
     return r1;
 }
 
@@ -173,15 +173,15 @@ DYVal hook_or_fn_0x037c40(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4, r5, r6, r7, r8, r9, r10, r11;
     DYVal local_0x58, local_0x60, local_0x68;
     DYVal v0, v2, v29;
-    r1 = [self streakDays];
-    r2 = [self streakText];
-    r3 = [self streakLevel];
-    r4 = [self streakDimmed];
-    r5 = [self streakIconURL];
-    r6 = [self streakIconImage];
-    r7 = [self streakTextColor];
+    r1 = DYMsg(self, @selector(streakDays));
+    r2 = DYMsg(self, @selector(streakText));
+    r3 = DYMsg(self, @selector(streakLevel));
+    r4 = DYMsg(self, @selector(streakDimmed));
+    r5 = DYMsg(self, @selector(streakIconURL));
+    r6 = DYMsg(self, @selector(streakIconImage));
+    r7 = DYMsg(self, @selector(streakTextColor));
     if (!r7) goto label_0x037dac;
-    r8 = [(id)r7 getRed:(v29 - 0x58) green:(v29 - 0x60) blue:&local_0x68 alpha:&local_0x60];
+    r8 = DYMsg(r7, @selector(getRed:green:blue:alpha:), (v29 - 0x58), (v29 - 0x60), &local_0x68, &local_0x60);
     if (!r8) goto label_0x037db8;
     goto label_0x037dfc;
 
@@ -189,17 +189,17 @@ label_0x037dac: ;
     goto label_0x037e18;
 
 label_0x037db8: ;
-    r9 = [(id)r7 getWhite:&local_0x58 alpha:&local_0x60];
+    r9 = DYMsg(r7, @selector(getWhite:alpha:), &local_0x58, &local_0x60);
     if (!r9) goto label_0x037e10;
 
 label_0x037dfc: ;
-    r10 = [(id)v0 stringWithFormat:v2];
+    r10 = DYMsg(v0, @selector(stringWithFormat:), v2);
     goto label_0x037e18;
 
 label_0x037e10: ;
 
 label_0x037e18: ;
-    r11 = [NSString stringWithFormat:@"%ld|%@|%@|%d|%@|%d|%@"];
+    r11 = DYMsg(objc_getClass("NSString"), @selector(stringWithFormat:), @"%ld|%@|%@|%d|%@|%d|%@");
     return r11;
 }
 
@@ -434,10 +434,5 @@ label_0x037e18: ;
     return;
 }
 
-// [0x037fb4..0x038004]
-- (void).cxx_destruct {
-    // Compiler-synthesized ARC ivar destructor (.cxx_destruct)
-    return;
-}
 
 @end

@@ -15,8 +15,8 @@
 DYVal hook_or_fn_0x14c658(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2;
     DYVal local_0x0;
-    r1 = DY_SDK_CALL(CGAffineTransformMakeScale, arg0, arg1, arg2, arg3);
-    r2 = [arg0[0x20] setTransform:&local_0x0];
+    r1 = DYCallSDK(CGAffineTransformMakeScale, arg0, arg1, arg2, arg3);
+    r2 = DYMsg(arg0[0x20], @selector(setTransform:), &local_0x0);
     return r2;
 }
 
@@ -90,10 +90,5 @@ DYVal hook_or_fn_0x14c658(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     return;
 }
 
-// [0x14c6e4..0x14c704]
-- (void).cxx_destruct {
-    // Compiler-synthesized ARC ivar destructor (.cxx_destruct)
-    return;
-}
 
 @end

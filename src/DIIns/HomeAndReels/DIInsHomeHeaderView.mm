@@ -16,34 +16,34 @@
 // [0x3f74dc..0x3f7558]
 DYVal hook_or_fn_0x3f74dc(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4, r5, r6, r7, r8, r9;
-    r1 = [(id)arg1 CGContext];
-    r2 = [arg0[0x20] CGColor];
-    r3 = DY_SDK_CALL(CGContextSetStrokeColorWithColor, r1, r2, arg2, arg3);
-    r4 = DY_SDK_CALL(CGContextSetLineWidth, r1, r2, arg2, arg3);
-    r5 = DY_SDK_CALL(CGContextSetLineCap, r1, 1, arg2, arg3);
-    r6 = DY_SDK_CALL(CGContextMoveToPoint, r1, 1, arg2, arg3);
-    r7 = DY_SDK_CALL(CGContextAddLineToPoint, r1, 1, arg2, arg3);
-    r8 = DY_SDK_CALL(CGContextMoveToPoint, r1, 1, arg2, arg3);
-    r9 = DY_SDK_CALL(CGContextAddLineToPoint, r1, 1, arg2, arg3);
-    return DY_SDK_CALL(CGContextStrokePath, r1, 1, arg2, arg3);
+    r1 = DYMsg(arg1, @selector(CGContext));
+    r2 = DYMsg(arg0[0x20], @selector(CGColor));
+    r3 = DYCallSDK(CGContextSetStrokeColorWithColor, r1, r2, arg2, arg3);
+    r4 = DYCallSDK(CGContextSetLineWidth, r1, r2, arg2, arg3);
+    r5 = DYCallSDK(CGContextSetLineCap, r1, 1, arg2, arg3);
+    r6 = DYCallSDK(CGContextMoveToPoint, r1, 1, arg2, arg3);
+    r7 = DYCallSDK(CGContextAddLineToPoint, r1, 1, arg2, arg3);
+    r8 = DYCallSDK(CGContextMoveToPoint, r1, 1, arg2, arg3);
+    r9 = DYCallSDK(CGContextAddLineToPoint, r1, 1, arg2, arg3);
+    return DYCallSDK(CGContextStrokePath, r1, 1, arg2, arg3);
 }
 
 // [0x3f7558..0x3f7638] // Refs: NSData, NSNumber, UIImage
 DYVal hook_or_fn_0x3f7558(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4, r5, r6, r7, r8;
-    r1 = [NSNumber numberWithUnsignedLongLong:arg2];
+    r1 = DYMsg(objc_getClass("NSNumber"), @selector(numberWithUnsignedLongLong:), arg2);
     r2 = hook_or_fn_0x3f7638(r1, arg1, arg2, arg3);
-    r3 = [(id)r2 objectForKey:r1];
+    r3 = DYMsg(r2, @selector(objectForKey:), r1);
     if (!r3) goto label_0x3f75b8;
     goto label_0x3f7624;
 
 label_0x3f75b8: ;
-    r4 = [NSData dataWithBytesNoCopy:r3 length:arg1 freeWhenDone:0];
-    r5 = [UIImage imageWithData:r4 scale:arg1];
-    r6 = [(id)r5 imageWithRenderingMode:2];
+    r4 = DYMsg(objc_getClass("NSData"), @selector(dataWithBytesNoCopy:length:freeWhenDone:), r3, arg1, 0);
+    r5 = DYMsg(objc_getClass("UIImage"), @selector(imageWithData:scale:), r4, arg1);
+    r6 = DYMsg(r5, @selector(imageWithRenderingMode:), 2);
     if (!r6) goto label_0x3f7620;
     r7 = hook_or_fn_0x3f7638(r5, 2, arg1);
-    r8 = [(id)r7 setObject:r6 forKey:r1];
+    r8 = DYMsg(r7, @selector(setObject:forKey:), r6, r1);
     return r6;
 
 label_0x3f7620: ;
@@ -60,43 +60,43 @@ label_0x3f7624: ;
     DYVal r1, r2, r3, r4, r5, r6, r7, r8, r9, r10, r11, r12, r13, r14, r15, r16;
     DYVal r17, r18, r19, r20, r21, r22, r23, r24, r25, r26, r27, r28, r29, r30;
     double d1 = 0.0, d2 = 0.0, d3 = 0.0;
-    r1 = [super initWithFrame:CGRectMake(frame, d1, d2, d3)];
+    r1 = DYMsgSuper(self, class_getSuperclass(objc_getClass("DIInsHomeHeaderView")), @selector(initWithFrame:), CGRectMake(frame, d1, d2, d3));
     if (!r1) goto label_0x3f6b08;
-    r2 = [UIColor clearColor];
-    r3 = [(id)r1 setBackgroundColor:r2];
+    r2 = DYMsg(objc_getClass("UIColor"), @selector(clearColor));
+    r3 = DYMsg(r1, @selector(setBackgroundColor:), r2);
     r4 = hook_or_fn_0x3f76a8(r2, @selector(initWithFrame:), r2);
-    r5 = [[DIInsHomeHeaderButton alloc] initWithFrame:CGRectMake(0.0, 0.0, d2, d3)];
-    r1->_plusBtn = r5;
-    r6 = [r1->_plusBtn setAccessibilityLabel:@"创建"];
-    r7 = [r1->_plusBtn addTarget:r1 action:@selector(handlePlus) forControlEvents:64];
-    r8 = [(id)r1 addSubview:r1->_plusBtn];
-    r9 = [UIButton buttonWithType:0];
-    r1->_logoBtn = r9;
-    r10 = [r1->_logoBtn addTarget:r1 action:@selector(handleLogo) forControlEvents:64];
-    r11 = [(id)r1 addSubview:r1->_logoBtn];
-    r12 = [UIImageView new];
-    r1->_wordmarkIV = r12;
-    r13 = [r1->_wordmarkIV setUserInteractionEnabled:0];
-    r14 = [r1->_wordmarkIV setContentMode:1];
-    r15 = [r1->_logoBtn addSubview:r1->_wordmarkIV];
-    r16 = [UILabel new];
-    r1->_customLogoLbl = r16;
-    r17 = [r1->_customLogoLbl setUserInteractionEnabled:0];
-    r18 = [r1->_customLogoLbl setTextAlignment:1];
-    r19 = [r1->_logoBtn addSubview:r1->_customLogoLbl];
-    r20 = [UIImageView new];
-    r1->_chevronIV = r20;
-    r21 = [r1->_chevronIV setUserInteractionEnabled:0];
-    r22 = [r1->_chevronIV setContentMode:1];
-    r23 = [r1->_logoBtn addSubview:r1->_chevronIV];
-    r24 = [[DIInsHomeHeaderButton alloc] initWithFrame:CGRectMake(0.0, 0.0, d2, d3)];
-    r1->_heartBtn = r24;
-    r25 = [r1->_heartBtn setAccessibilityLabel:@"互动消息"];
-    r26 = [r1->_heartBtn badgeCutout];
-    r27 = [(id)r26 setHidden:0];
-    r28 = [r1->_heartBtn addTarget:r1 action:@selector(handleHeart) forControlEvents:64];
-    r29 = [(id)r1 addSubview:r1->_heartBtn];
-    r30 = [(id)r1 refreshAppearanceAndLogo];
+    r5 = DYMsg(DYMsg(objc_getClass("DIInsHomeHeaderButton"), @selector(alloc)), @selector(initWithFrame:), CGRectMake(0.0, 0.0, d2, d3));
+    ((DIInsHomeHeaderView *)(id)DYVal(r1))->_plusBtn = r5;
+    r6 = DYMsg(((DIInsHomeHeaderView *)(id)DYVal(r1))->_plusBtn, @selector(setAccessibilityLabel:), @"创建");
+    r7 = DYMsg(((DIInsHomeHeaderView *)(id)DYVal(r1))->_plusBtn, @selector(addTarget:action:forControlEvents:), r1, @selector(handlePlus), 64);
+    r8 = DYMsg(r1, @selector(addSubview:), ((DIInsHomeHeaderView *)(id)DYVal(r1))->_plusBtn);
+    r9 = DYMsg(objc_getClass("UIButton"), @selector(buttonWithType:), 0);
+    ((DIInsHomeHeaderView *)(id)DYVal(r1))->_logoBtn = r9;
+    r10 = DYMsg(((DIInsHomeHeaderView *)(id)DYVal(r1))->_logoBtn, @selector(addTarget:action:forControlEvents:), r1, @selector(handleLogo), 64);
+    r11 = DYMsg(r1, @selector(addSubview:), ((DIInsHomeHeaderView *)(id)DYVal(r1))->_logoBtn);
+    r12 = DYMsg(objc_getClass("UIImageView"), @selector(new));
+    ((DIInsHomeHeaderView *)(id)DYVal(r1))->_wordmarkIV = r12;
+    r13 = DYMsg(((DIInsHomeHeaderView *)(id)DYVal(r1))->_wordmarkIV, @selector(setUserInteractionEnabled:), 0);
+    r14 = DYMsg(((DIInsHomeHeaderView *)(id)DYVal(r1))->_wordmarkIV, @selector(setContentMode:), 1);
+    r15 = DYMsg(((DIInsHomeHeaderView *)(id)DYVal(r1))->_logoBtn, @selector(addSubview:), ((DIInsHomeHeaderView *)(id)DYVal(r1))->_wordmarkIV);
+    r16 = DYMsg(objc_getClass("UILabel"), @selector(new));
+    ((DIInsHomeHeaderView *)(id)DYVal(r1))->_customLogoLbl = r16;
+    r17 = DYMsg(((DIInsHomeHeaderView *)(id)DYVal(r1))->_customLogoLbl, @selector(setUserInteractionEnabled:), 0);
+    r18 = DYMsg(((DIInsHomeHeaderView *)(id)DYVal(r1))->_customLogoLbl, @selector(setTextAlignment:), 1);
+    r19 = DYMsg(((DIInsHomeHeaderView *)(id)DYVal(r1))->_logoBtn, @selector(addSubview:), ((DIInsHomeHeaderView *)(id)DYVal(r1))->_customLogoLbl);
+    r20 = DYMsg(objc_getClass("UIImageView"), @selector(new));
+    ((DIInsHomeHeaderView *)(id)DYVal(r1))->_chevronIV = r20;
+    r21 = DYMsg(((DIInsHomeHeaderView *)(id)DYVal(r1))->_chevronIV, @selector(setUserInteractionEnabled:), 0);
+    r22 = DYMsg(((DIInsHomeHeaderView *)(id)DYVal(r1))->_chevronIV, @selector(setContentMode:), 1);
+    r23 = DYMsg(((DIInsHomeHeaderView *)(id)DYVal(r1))->_logoBtn, @selector(addSubview:), ((DIInsHomeHeaderView *)(id)DYVal(r1))->_chevronIV);
+    r24 = DYMsg(DYMsg(objc_getClass("DIInsHomeHeaderButton"), @selector(alloc)), @selector(initWithFrame:), CGRectMake(0.0, 0.0, d2, d3));
+    ((DIInsHomeHeaderView *)(id)DYVal(r1))->_heartBtn = r24;
+    r25 = DYMsg(((DIInsHomeHeaderView *)(id)DYVal(r1))->_heartBtn, @selector(setAccessibilityLabel:), @"互动消息");
+    r26 = DYMsg(((DIInsHomeHeaderView *)(id)DYVal(r1))->_heartBtn, @selector(badgeCutout));
+    r27 = DYMsg(r26, @selector(setHidden:), 0);
+    r28 = DYMsg(((DIInsHomeHeaderView *)(id)DYVal(r1))->_heartBtn, @selector(addTarget:action:forControlEvents:), r1, @selector(handleHeart), 64);
+    r29 = DYMsg(r1, @selector(addSubview:), ((DIInsHomeHeaderView *)(id)DYVal(r1))->_heartBtn);
+    r30 = DYMsg(r1, @selector(refreshAppearanceAndLogo));
 
 label_0x3f6b08: ;
     return r1;
@@ -105,16 +105,16 @@ label_0x3f6b08: ;
 // [0x3f6b14..0x3f6b60]
 - (id)hitTest:(CGPoint)hitTest withEvent:(id)withEvent {
     DYVal r1;
-    r1 = [super hitTest:hitTest withEvent:withEvent];
-    return ((r1 == self) ? 0 : r1);
+    r1 = DYMsgSuper(self, class_getSuperclass(objc_getClass("DIInsHomeHeaderView")), @selector(hitTest:withEvent:), hitTest, withEvent);
+    return ((r1 == self) ? DYVal(0 ) : DYVal(r1));
 }
 
 // [0x3f6b60..0x3f6bac]
 - (void)handlePlus {
     DYVal r1, r2;
-    r1 = [self onPlusTap];
+    r1 = DYMsg(self, @selector(onPlusTap));
     if (!r1) goto label_0x3f6ba4;
-    r2 = [self onPlusTap];
+    r2 = DYMsg(self, @selector(onPlusTap));
     (r2[0x10])(r2, _cmd);
     return;
     return;
@@ -126,9 +126,9 @@ label_0x3f6ba4: ;
 // [0x3f6bac..0x3f6bf8]
 - (void)handleLogo {
     DYVal r1, r2;
-    r1 = [self onLogoTap];
+    r1 = DYMsg(self, @selector(onLogoTap));
     if (!r1) goto label_0x3f6bf0;
-    r2 = [self onLogoTap];
+    r2 = DYMsg(self, @selector(onLogoTap));
     (r2[0x10])(r2, _cmd);
     return;
     return;
@@ -140,9 +140,9 @@ label_0x3f6bf0: ;
 // [0x3f6bf8..0x3f6c44]
 - (void)handleHeart {
     DYVal r1, r2;
-    r1 = [self onHeartTap];
+    r1 = DYMsg(self, @selector(onHeartTap));
     if (!r1) goto label_0x3f6c3c;
-    r2 = [self onHeartTap];
+    r2 = DYMsg(self, @selector(onHeartTap));
     (r2[0x10])(r2, _cmd);
     return;
     return;
@@ -158,17 +158,17 @@ label_0x3f6c3c: ;
     r1 = hook_or_fn_0x3f76a8(officialCustomLogoFontForText, officialCustomLogoFontForText);
     r2 = officialCustomLogoFontForText.length;
     if (0 >= r2) goto label_0x3f6c9c;
-    r3 = [officialCustomLogoFontForText characterAtIndex:0];
-    if (r3 ls 0x7f) goto label_0x3f6c60;
+    r3 = DYMsg(officialCustomLogoFontForText, @selector(characterAtIndex:), 0);
+    if (r3 <= 0x7f) goto label_0x3f6c60;
 
 label_0x3f6c80: ;
-    r4 = [UIFont systemFontOfSize:v2 weight:v3];
+    r4 = DYMsg(objc_getClass("UIFont"), @selector(systemFontOfSize:weight:), v2, v3);
     goto label_0x3f6cdc;
 
 label_0x3f6c9c: ;
-    r5 = [UIFont fontWithName:@"InstagramSansHeadline-Bold" size:v3];
+    r5 = DYMsg(objc_getClass("UIFont"), @selector(fontWithName:size:), @"InstagramSansHeadline-Bold", v3);
     if (r5) goto label_0x3f6cdc;
-    r6 = [UIFont fontWithName:@"CosmopolitanScript-Regular" size:v3];
+    r6 = DYMsg(objc_getClass("UIFont"), @selector(fontWithName:size:), @"CosmopolitanScript-Regular", v3);
     if (!r6) goto label_0x3f6c80;
     return r6;
 
@@ -187,72 +187,72 @@ label_0x3f6cdc: ;
     DYVal stack_chk_guard, v3, v30, v4, v8;
     r1 = hook_or_fn_0x3f5004(self, v30);
     r2 = hook_or_fn_0x3f50fc(r1, v30);
-    r3 = [self plusBtn];
-    r4 = [UIGraphicsImageRendererFormat preferredFormat];
-    r5 = [(id)r4 setOpaque:0];
-    r6 = [[UIGraphicsImageRenderer alloc] initWithSize:r4 format:v3];
-    r7 = [(id)r6 imageWithActions:&local_0x0];
-    r8 = [(id)r7 imageWithRenderingMode:1];
-    r9 = [(id)r3 applyThemeDark:r1 icon:r8 iconSize:v4];
-    r10 = [self heartBtn];
+    r3 = DYMsg(self, @selector(plusBtn));
+    r4 = DYMsg(objc_getClass("UIGraphicsImageRendererFormat"), @selector(preferredFormat));
+    r5 = DYMsg(r4, @selector(setOpaque:), 0);
+    r6 = DYMsg(DYMsg(objc_getClass("UIGraphicsImageRenderer"), @selector(alloc)), @selector(initWithSize:format:), r4, v3);
+    r7 = DYMsg(r6, @selector(imageWithActions:), &local_0x0);
+    r8 = DYMsg(r7, @selector(imageWithRenderingMode:), 1);
+    r9 = DYMsg(r3, @selector(applyThemeDark:icon:iconSize:), r1, r8, v4);
+    r10 = DYMsg(self, @selector(heartBtn));
     r11 = hook_or_fn_0x3f7558(/* Embedded Asset: Resources/asset_png_01_0x5d3f87.png */ &kAsset_0x5d3f87, 0x417, r1, r8);
-    r12 = [(id)r10 applyThemeDark:r1 icon:r11 iconSize:v4];
-    r13 = NSUserDefaults.standardUserDefaults;
-    r14 = [(id)r13 stringForKey:@"DYInsStyleHomeLogoText"];
-    r15 = [NSString class];
-    r16 = DY_SDK_CALL(objc_opt_isKindOfClass, r14, r15, @"DYInsStyleHomeLogoText", r11);
+    r12 = DYMsg(r10, @selector(applyThemeDark:icon:iconSize:), r1, r11, v4);
+    r13 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r14 = DYMsg(r13, @selector(stringForKey:), @"DYInsStyleHomeLogoText");
+    r15 = DYMsg(objc_getClass("NSString"), @selector(class));
+    r16 = DYCallSDK(objc_opt_isKindOfClass, r14, r15, @"DYInsStyleHomeLogoText", r11);
     if (!(r16 & 1)) goto label_0x3f6e80;
-    r17 = [NSCharacterSet whitespaceAndNewlineCharacterSet];
-    r18 = [(id)r14 stringByTrimmingCharactersInSet:r17];
+    r17 = DYMsg(objc_getClass("NSCharacterSet"), @selector(whitespaceAndNewlineCharacterSet));
+    r18 = DYMsg(r14, @selector(stringByTrimmingCharactersInSet:), r17);
     goto label_0x3f6e84;
-    r19 = [@"" length];
+    r19 = DYMsg(@"", @selector(length));
     if (!r19) goto label_0x3f6ea0;
-    r20 = [@"" isEqualToString:@"Instagram"];
+    r20 = DYMsg(@"", @selector(isEqualToString:), @"Instagram");
     if (!r20) goto label_0x3f6f24;
 
 label_0x3f6ea0: ;
-    r21 = [self wordmarkIV];
-    r22 = [(id)r21 setHidden:0];
-    r23 = [self customLogoLbl];
-    r24 = [(id)r23 setHidden:1];
+    r21 = DYMsg(self, @selector(wordmarkIV));
+    r22 = DYMsg(r21, @selector(setHidden:), 0);
+    r23 = DYMsg(self, @selector(customLogoLbl));
+    r24 = DYMsg(r23, @selector(setHidden:), 1);
     r25 = hook_or_fn_0x3f7558(/* Embedded Asset: Resources/asset_png_02_0x5d439e.png */ &kAsset_0x5d439e, 0xbf5, 1);
-    r26 = [self wordmarkIV];
-    r27 = [(id)r26 setImage:r25];
-    r28 = [self wordmarkIV];
-    r29 = [(id)r28 setTintColor:r2];
+    r26 = DYMsg(self, @selector(wordmarkIV));
+    r27 = DYMsg(r26, @selector(setImage:), r25);
+    r28 = DYMsg(self, @selector(wordmarkIV));
+    r29 = DYMsg(r28, @selector(setTintColor:), r2);
     goto label_0x3f6fe4;
 
 label_0x3f6f24: ;
-    r30 = [self wordmarkIV];
-    r31 = [(id)r30 setHidden:1];
-    r32 = [self customLogoLbl];
-    r33 = [(id)r32 setHidden:0];
-    r34 = [self officialCustomLogoFontForText:@""];
-    r35 = [NSDictionary dictionaryWithObjects:&local_0x40 forKeys:&local_0x28 count:3];
-    r36 = [[NSAttributedString alloc] initWithString:@"" attributes:r35];
-    r37 = [self customLogoLbl];
-    r38 = [(id)r37 setAttributedText:r36];
+    r30 = DYMsg(self, @selector(wordmarkIV));
+    r31 = DYMsg(r30, @selector(setHidden:), 1);
+    r32 = DYMsg(self, @selector(customLogoLbl));
+    r33 = DYMsg(r32, @selector(setHidden:), 0);
+    r34 = DYMsg(self, @selector(officialCustomLogoFontForText:), @"");
+    r35 = DYMsg(objc_getClass("NSDictionary"), @selector(dictionaryWithObjects:forKeys:count:), &local_0x40, &local_0x28, 3);
+    r36 = DYMsg(DYMsg(objc_getClass("NSAttributedString"), @selector(alloc)), @selector(initWithString:attributes:), @"", r35);
+    r37 = DYMsg(self, @selector(customLogoLbl));
+    r38 = DYMsg(r37, @selector(setAttributedText:), r36);
 
 label_0x3f6fe4: ;
     r39 = hook_or_fn_0x45c7b8();
     if (!r39) goto label_0x3f7088;
-    r40 = NSUserDefaults.standardUserDefaults;
-    r41 = [(id)r40 boolForKey:@"DYInsStyleHomeLogoChevron"];
-    r42 = [self chevronIV];
-    r43 = [(id)r42 setHidden:r40];
+    r40 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r41 = DYMsg(r40, @selector(boolForKey:), @"DYInsStyleHomeLogoChevron");
+    r42 = DYMsg(self, @selector(chevronIV));
+    r43 = DYMsg(r42, @selector(setHidden:), r40);
     if ((r40 & 1)) goto label_0x3f70a0;
     r44 = hook_or_fn_0x41eef4(@"chevron_down", r2, r40);
-    r45 = [self chevronIV];
-    r46 = [(id)r45 setImage:r44];
-    r47 = [self chevronIV];
-    r48 = [(id)r47 setTintColor:r2];
+    r45 = DYMsg(self, @selector(chevronIV));
+    r46 = DYMsg(r45, @selector(setImage:), r44);
+    r47 = DYMsg(self, @selector(chevronIV));
+    r48 = DYMsg(r47, @selector(setTintColor:), r2);
     goto label_0x3f709c;
 
 label_0x3f7088: ;
-    r49 = [self chevronIV];
-    r50 = [(id)r49 setHidden:1];
-    r51 = [self setNeedsLayout];
-    if ((*stack_chk_guard) != v8) goto label_0x3f70bc;
+    r49 = DYMsg(self, @selector(chevronIV));
+    r50 = DYMsg(r49, @selector(setHidden:), 1);
+    r51 = DYMsg(self, @selector(setNeedsLayout));
+    if (stack_chk_guard != v8) goto label_0x3f70bc;
     return;
 
 label_0x3f70bc: ;
@@ -270,40 +270,40 @@ label_0x3f70a0: ;
     DYVal r17, r18, r19, r20, r21, r22, r23, r24, r25, r26;
     DYVal v0, v2;
     double d0 = 0.0, d1 = 0.0, d2 = 0.0, d3 = 0.0, d8 = 0.0;
-    r1 = [super layoutSubviews];
-    r2 = [self bounds];
-    r3 = DY_SDK_CALL(CGRectGetWidth, r2, @selector(layoutSubviews));
-    r4 = [self bounds];
-    r5 = DY_SDK_CALL(CGRectGetHeight, r4, @selector(layoutSubviews));
-    r6 = [self plusBtn];
-    r7 = [(id)r6 setFrame:CGRectMake(14, -50, d2, d3)];
-    r8 = [self heartBtn];
-    r9 = [(id)r8 setFrame:CGRectMake((d8 + -14), -44, d2, d3)];
-    r10 = [self chevronIV];
-    r11 = [(id)r10 isHidden];
-    r12 = [self wordmarkIV];
-    r13 = [(id)r12 isHidden];
+    r1 = DYMsgSuper(self, class_getSuperclass(objc_getClass("DIInsHomeHeaderView")), @selector(layoutSubviews));
+    r2 = DYMsg(self, @selector(bounds));
+    r3 = DYCallSDK(CGRectGetWidth, r2, @selector(layoutSubviews));
+    r4 = DYMsg(self, @selector(bounds));
+    r5 = DYCallSDK(CGRectGetHeight, r4, @selector(layoutSubviews));
+    r6 = DYMsg(self, @selector(plusBtn));
+    r7 = DYMsg(r6, @selector(setFrame:), CGRectMake(14, -50, d2, d3));
+    r8 = DYMsg(self, @selector(heartBtn));
+    r9 = DYMsg(r8, @selector(setFrame:), CGRectMake((d8 + -14), -44, d2, d3));
+    r10 = DYMsg(self, @selector(chevronIV));
+    r11 = DYMsg(r10, @selector(isHidden));
+    r12 = DYMsg(self, @selector(wordmarkIV));
+    r13 = DYMsg(r12, @selector(isHidden));
     if (!(r13 & 1)) goto label_0x3f725c;
-    r14 = [self customLogoLbl];
-    r15 = [(id)r14 sizeThatFits:v2];
-    r16 = [self logoBtn];
-    r17 = [(id)r16 setFrame:CGRectMake(11, 0.5, d2, d3)];
-    r18 = [self customLogoLbl];
-    r19 = [(id)r18 setFrame:CGRectMake(0.0, 0.0, d2, d3)];
+    r14 = DYMsg(self, @selector(customLogoLbl));
+    r15 = DYMsg(r14, @selector(sizeThatFits:), v2);
+    r16 = DYMsg(self, @selector(logoBtn));
+    r17 = DYMsg(r16, @selector(setFrame:), CGRectMake(11, 0.5, d2, d3));
+    r18 = DYMsg(self, @selector(customLogoLbl));
+    r19 = DYMsg(r18, @selector(setFrame:), CGRectMake(0.0, 0.0, d2, d3));
     if ((r11 & 1)) goto label_0x3f72f4;
-    r20 = [self chevronIV];
+    r20 = DYMsg(self, @selector(chevronIV));
     goto label_0x3f72ec;
 
 label_0x3f725c: ;
-    r21 = [(id)r20 logoBtn];
-    r22 = [(id)r21 setFrame:CGRectMake(12.67, 0.5, d2, d3)];
-    r23 = [(id)r20 wordmarkIV];
-    r24 = [(id)r23 setFrame:CGRectMake(0.0, 0.0, d2, d3)];
+    r21 = DYMsg(r20, @selector(logoBtn));
+    r22 = DYMsg(r21, @selector(setFrame:), CGRectMake(12.67, 0.5, d2, d3));
+    r23 = DYMsg(r20, @selector(wordmarkIV));
+    r24 = DYMsg(r23, @selector(setFrame:), CGRectMake(0.0, 0.0, d2, d3));
     if ((r11 & 1)) goto label_0x3f72f4;
-    r25 = [(id)r20 chevronIV];
+    r25 = DYMsg(r20, @selector(chevronIV));
 
 label_0x3f72ec: ;
-    r26 = [(id)v0 setFrame:CGRectMake(d0, d1, d2, d3)];
+    r26 = DYMsg(v0, @selector(setFrame:), CGRectMake(d0, d1, d2, d3));
 
 label_0x3f72f4: ;
     return;
@@ -408,10 +408,5 @@ label_0x3f72f4: ;
     return;
 }
 
-// [0x3f7494..0x3f74dc]
-- (void).cxx_destruct {
-    // Compiler-synthesized ARC ivar destructor (.cxx_destruct)
-    return;
-}
 
 @end

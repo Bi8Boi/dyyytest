@@ -17,19 +17,19 @@
 - (CGSize)intrinsicContentSize {
     DYVal r1, r2, r3, r4, r5;
     double d0 = 0.0, d2 = 0.0, d9 = 0.0;
-    r1 = [super intrinsicContentSize];
-    r2 = [self textInsets];
-    r3 = [self textInsets];
-    r4 = [self textInsets];
-    r5 = [self textInsets];
+    r1 = DYMsgSuper(self, class_getSuperclass(objc_getClass("DY778LAStatusLabel")), @selector(intrinsicContentSize));
+    r2 = DYMsg(self, @selector(textInsets));
+    r3 = DYMsg(self, @selector(textInsets));
+    r4 = DYMsg(self, @selector(textInsets));
+    r5 = DYMsg(self, @selector(textInsets));
     return CGSizeMake(d0, ((d9 + d0) + d2));
 }
 
 // [0x2c042c..0x2c0480]
 - (void)drawTextInRect:(CGRect)drawTextInRect {
     DYVal r1, r2;
-    r1 = [self textInsets];
-    r2 = [super drawTextInRect:drawTextInRect];
+    r1 = DYMsg(self, @selector(textInsets));
+    r2 = DYMsgSuper(self, class_getSuperclass(objc_getClass("DY778LAStatusLabel")), @selector(drawTextInRect:), drawTextInRect);
     return;
 }
 

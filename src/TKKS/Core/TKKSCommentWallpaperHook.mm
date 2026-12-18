@@ -42,24 +42,24 @@ DYVal hook_or_fn_0x07f7a0(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     return (arg0[0x20][0x8][0x18])(arg1, arg0[0x28], arg2, arg3);
 
 label_0x07f7c4: ;
-    r1 = [(id)arg1 window];
+    r1 = DYMsg(arg1, @selector(window));
     if (!r1) goto label_0x07f87c;
-    r2 = [(id)arg1 superview];
+    r2 = DYMsg(arg1, @selector(superview));
     if (!r2) goto label_0x07f878;
 
 label_0x07f7f8: ;
-    r3 = DY_SDK_CALL(objc_getAssociatedObject, r2, g_data_0x88b280);
+    r3 = DYCallSDK(objc_getAssociatedObject, r2, g_data_0x88b280);
     if (r3) goto label_0x07f830;
-    r4 = [(id)r2 superview];
+    r4 = DYMsg(r2, @selector(superview));
     if (!r4) goto label_0x07f878;
     goto label_0x07f7f8;
 
 label_0x07f830: ;
-    r5 = [(id)v0 imageView];
-    r6 = [(id)r5 superview];
+    r5 = DYMsg(v0, @selector(imageView));
+    r6 = DYMsg(r5, @selector(superview));
     if (r6 != r4) goto label_0x07f874;
-    r7 = [(id)v0 clearBackgroundOfView:arg1];
-    r8 = [(id)v0 clearCoversInView:arg1 panel:r4 depth:10];
+    r7 = DYMsg(v0, @selector(clearBackgroundOfView:), arg1);
+    r8 = DYMsg(v0, @selector(clearCoversInView:panel:depth:), arg1, r4, 10);
 
 label_0x07f87c: ;
     return arg1;
@@ -79,24 +79,24 @@ label_0x07f878: ;
     DYVal local_0x0, local_0x30, local_0x50, local_0x80, local_0xa0;
     DYVal v0, v29;
     if ((g_data_0x88bdda & 1)) goto label_0x07f6cc;
-    r1 = [TKKSConfig shared];
-    r2 = [(id)r1 hasCustomWallpaperForSlot:8];
+    r1 = DYMsg(objc_getClass("TKKSConfig"), @selector(shared));
+    r2 = DYMsg(r1, @selector(hasCustomWallpaperForSlot:), 8);
     if (!(r2 & 1)) goto label_0x07f6bc;
     g_data_0x88bdda = 1;
-    if (DY_SDK_CALL(NSClassFromString, @"AWECommentPanelContainerSwiftImpl.CommentContainerInnerViewController")) goto label_0x07f5bc;
-    if (!DY_SDK_CALL(NSClassFromString, @"_TtC33AWECommentPanelContainerSwiftImpl35CommentContainerInnerViewController")) goto label_0x07f6cc;
+    if (DYCallSDK(NSClassFromString, @"AWECommentPanelContainerSwiftImpl.CommentContainerInnerViewController")) goto label_0x07f5bc;
+    if (!DYCallSDK(NSClassFromString, @"_TtC33AWECommentPanelContainerSwiftImpl35CommentContainerInnerViewController")) goto label_0x07f6cc;
 
 label_0x07f5bc: ;
-    r3 = [TKKSRuntime hookInstanceMethod:v0 selector:@selector(viewDidLayoutSubviews) withBlock:&local_0xa0];
+    r3 = DYMsg(objc_getClass("TKKSRuntime"), @selector(hookInstanceMethod:selector:withBlock:), v0, @selector(viewDidLayoutSubviews), &local_0xa0);
     *((v29 - 0x70) + 0x18) = r3;
-    r4 = [TKKSRuntime hookInstanceMethod:v0 selector:@selector(viewDidAppear:) withBlock:&local_0x50];
+    r4 = DYMsg(objc_getClass("TKKSRuntime"), @selector(hookInstanceMethod:selector:withBlock:), v0, @selector(viewDidAppear:), &local_0x50);
     *(&local_0x80 + 0x18) = r4;
-    if (!DY_SDK_CALL(NSClassFromString, @"AWEListKitMagicCollectionView")) goto label_0x07f6b0;
-    r5 = [TKKSRuntime hookInstanceMethod:NSClassFromString(@"AWEListKitMagicCollectionView") selector:@selector(layoutSubviews) withBlock:&local_0x0];
+    if (!DYCallSDK(NSClassFromString, @"AWEListKitMagicCollectionView")) goto label_0x07f6b0;
+    r5 = DYMsg(objc_getClass("TKKSRuntime"), @selector(hookInstanceMethod:selector:withBlock:), NSClassFromString(@"AWEListKitMagicCollectionView"), @selector(layoutSubviews), &local_0x0);
     *(&local_0x30 + 0x18) = r5;
-    r6 = __Block_object_dispose(&local_0x30, 8, DY_SDK_CALL(NSClassFromString, @"AWEListKitMagicCollectionView"), @selector(layoutSubviews));
-    r7 = __Block_object_dispose(&local_0x80, 8, DY_SDK_CALL(NSClassFromString, @"AWEListKitMagicCollectionView"), @selector(layoutSubviews));
-    r8 = __Block_object_dispose((v29 - 0x70), 8, DY_SDK_CALL(NSClassFromString, @"AWEListKitMagicCollectionView"), @selector(layoutSubviews));
+    r6 = __Block_object_dispose(&local_0x30, 8, DYCallSDK(NSClassFromString, @"AWEListKitMagicCollectionView"), @selector(layoutSubviews));
+    r7 = __Block_object_dispose(&local_0x80, 8, DYCallSDK(NSClassFromString, @"AWEListKitMagicCollectionView"), @selector(layoutSubviews));
+    r8 = __Block_object_dispose((v29 - 0x70), 8, DYCallSDK(NSClassFromString, @"AWEListKitMagicCollectionView"), @selector(layoutSubviews));
     goto label_0x07f6cc;
 
 label_0x07f6bc: ;
@@ -106,7 +106,7 @@ label_0x07f6cc: ;
     return;
 
 label_0x07f6e8: ;
-    DY_SDK_CALL(dispatch_once, 0x88cfc0, __global_block_0x07f974);
+    DYCallSDK(dispatch_once, 0x88cfc0, __global_block_0x07f974);
     return;
     r9 = __Block_object_dispose(&local_0x30, 8);
     goto label_0x07f728;

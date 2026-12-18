@@ -17,23 +17,23 @@ DYVal hook_or_fn_0x2c021c(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4, r5, r6, r7, r8, r9, r10, r11, r12, r13, r14, r15, r16;
     DYVal local_0x28;
     DYVal stack_chk_guard;
-    r1 = [(id)arg0 setTranslatesAutoresizingMaskIntoConstraints:0];
-    r2 = [(id)arg1 addSubview:arg0];
-    r3 = [(id)arg0 leadingAnchor];
-    r4 = [(id)arg1 leadingAnchor];
-    r5 = [(id)r3 constraintEqualToAnchor:r4 constant:arg3];
-    r6 = [(id)arg0 trailingAnchor];
-    r7 = [(id)arg1 trailingAnchor];
-    r8 = [(id)r6 constraintEqualToAnchor:r7 constant:arg3];
-    r9 = [(id)arg0 topAnchor];
-    r10 = [(id)arg1 topAnchor];
-    r11 = [(id)r9 constraintEqualToAnchor:r10 constant:arg3];
-    r12 = [(id)arg0 bottomAnchor];
-    r13 = [(id)arg1 bottomAnchor];
-    r14 = [(id)r12 constraintEqualToAnchor:r13 constant:arg3];
-    r15 = [NSArray arrayWithObjects:&local_0x28 count:4];
-    r16 = [NSLayoutConstraint activateConstraints:r15];
-    if ((*stack_chk_guard) != (*stack_chk_guard)) goto label_0x2c03cc;
+    r1 = DYMsg(arg0, @selector(setTranslatesAutoresizingMaskIntoConstraints:), 0);
+    r2 = DYMsg(arg1, @selector(addSubview:), arg0);
+    r3 = DYMsg(arg0, @selector(leadingAnchor));
+    r4 = DYMsg(arg1, @selector(leadingAnchor));
+    r5 = DYMsg(r3, @selector(constraintEqualToAnchor:constant:), r4, arg3);
+    r6 = DYMsg(arg0, @selector(trailingAnchor));
+    r7 = DYMsg(arg1, @selector(trailingAnchor));
+    r8 = DYMsg(r6, @selector(constraintEqualToAnchor:constant:), r7, arg3);
+    r9 = DYMsg(arg0, @selector(topAnchor));
+    r10 = DYMsg(arg1, @selector(topAnchor));
+    r11 = DYMsg(r9, @selector(constraintEqualToAnchor:constant:), r10, arg3);
+    r12 = DYMsg(arg0, @selector(bottomAnchor));
+    r13 = DYMsg(arg1, @selector(bottomAnchor));
+    r14 = DYMsg(r12, @selector(constraintEqualToAnchor:constant:), r13, arg3);
+    r15 = DYMsg(objc_getClass("NSArray"), @selector(arrayWithObjects:count:), &local_0x28, 4);
+    r16 = DYMsg(objc_getClass("NSLayoutConstraint"), @selector(activateConstraints:), r15);
+    if (stack_chk_guard != stack_chk_guard) goto label_0x2c03cc;
     return r3;
 
 label_0x2c03cc: ;
@@ -48,31 +48,31 @@ label_0x2c03cc: ;
 - (id)initWithStyle:(NSInteger)style reuseIdentifier:(id)reuseIdentifier {
     DYVal r1, r2, r3, r4, r5, r6, r7, r8, r9, r10, r11, r12, r13, r14, r15, r16;
     DYVal r17, r18, r19, r20, r21, r22;
-    r1 = [super initWithStyle:style reuseIdentifier:reuseIdentifier];
+    r1 = DYMsgSuper(self, class_getSuperclass(objc_getClass("DY778LAStateCell")), @selector(initWithStyle:reuseIdentifier:), style, reuseIdentifier);
     if (!r1) goto label_0x2c0094;
-    r2 = [UIColor clearColor];
-    r3 = [(id)r1 setBackgroundColor:r2];
-    r4 = [UIColor clearColor];
-    r5 = [(id)r1 contentView];
-    r6 = [(id)r5 setBackgroundColor:r4];
-    r7 = [(id)r1 setSelectionStyle:0];
-    r8 = [UIBackgroundConfiguration clearConfiguration];
-    r9 = [(id)r1 setBackgroundConfiguration:r8];
-    r10 = [UIView new];
-    r11 = [(id)r1 setBackgroundView:r10];
-    r12 = [UIColor clearColor];
-    r13 = [(id)r1 backgroundView];
-    r14 = [(id)r13 setBackgroundColor:r12];
-    r15 = [(id)r1 contentView];
-    r16 = [[DY778LAGroupSurface alloc] initIn:r15];
-    r1->_card = r16;
-    r17 = [[DY778LAStateView alloc] initCompact:1];
-    r1->_state = r17;
-    r18 = hook_or_fn_0x2c021c(r1->_state, r1->_card, 1, reuseIdentifier);
-    r19 = [r1->_state heightAnchor];
-    r20 = [(id)r19 constraintGreaterThanOrEqualToConstant:1];
-    r21 = [(id)r20 setPriority:1];
-    r22 = [(id)r20 setActive:1];
+    r2 = DYMsg(objc_getClass("UIColor"), @selector(clearColor));
+    r3 = DYMsg(r1, @selector(setBackgroundColor:), r2);
+    r4 = DYMsg(objc_getClass("UIColor"), @selector(clearColor));
+    r5 = DYMsg(r1, @selector(contentView));
+    r6 = DYMsg(r5, @selector(setBackgroundColor:), r4);
+    r7 = DYMsg(r1, @selector(setSelectionStyle:), 0);
+    r8 = DYMsg(UIBackgroundConfiguration, @selector(clearConfiguration));
+    r9 = DYMsg(r1, @selector(setBackgroundConfiguration:), r8);
+    r10 = DYMsg(objc_getClass("UIView"), @selector(new));
+    r11 = DYMsg(r1, @selector(setBackgroundView:), r10);
+    r12 = DYMsg(objc_getClass("UIColor"), @selector(clearColor));
+    r13 = DYMsg(r1, @selector(backgroundView));
+    r14 = DYMsg(r13, @selector(setBackgroundColor:), r12);
+    r15 = DYMsg(r1, @selector(contentView));
+    r16 = DYMsg(DYMsg(objc_getClass("DY778LAGroupSurface"), @selector(alloc)), @selector(initIn:), r15);
+    ((DY778LAStateCell *)(id)DYVal(r1))->_card = r16;
+    r17 = DYMsg(DYMsg(objc_getClass("DY778LAStateView"), @selector(alloc)), @selector(initCompact:), 1);
+    ((DY778LAStateCell *)(id)DYVal(r1))->_state = r17;
+    r18 = hook_or_fn_0x2c021c(((DY778LAStateCell *)(id)DYVal(r1))->_state, ((DY778LAStateCell *)(id)DYVal(r1))->_card, 1, reuseIdentifier);
+    r19 = DYMsg(((DY778LAStateCell *)(id)DYVal(r1))->_state, @selector(heightAnchor));
+    r20 = DYMsg(r19, @selector(constraintGreaterThanOrEqualToConstant:), 1);
+    r21 = DYMsg(r20, @selector(setPriority:), 1);
+    r22 = DYMsg(r20, @selector(setActive:), 1);
 
 label_0x2c0094: ;
     return r1;
@@ -81,25 +81,25 @@ label_0x2c0094: ;
 // [0x2c00a0..0x2c00dc]
 - (void)setGrouped:(BOOL)grouped last:(BOOL)last {
     DYVal r1, r2;
-    r1 = [self card];
-    r2 = [(id)r1 setGrouped:grouped last:last];
+    r1 = DYMsg(self, @selector(card));
+    r2 = DYMsg(r1, @selector(setGrouped:last:), grouped, last);
     return;
 }
 
 // [0x2c00dc..0x2c012c]
 - (void)setTitle:(id)title detail:(id)detail loading:(BOOL)loading {
     DYVal r1, r2;
-    r1 = [self state];
-    r2 = [(id)r1 setTitle:title detail:detail loading:loading];
+    r1 = DYMsg(self, @selector(state));
+    r2 = DYMsg(r1, @selector(setTitle:detail:loading:), title, detail, loading);
     return;
 }
 
 // [0x2c012c..0x2c0180]
 - (void)prepareForReuse {
     DYVal r1, r2, r3;
-    r1 = [super prepareForReuse];
-    r2 = [self state];
-    r3 = [(id)r2 setTitle:0 detail:0 loading:0];
+    r1 = DYMsgSuper(self, class_getSuperclass(objc_getClass("DY778LAStateCell")), @selector(prepareForReuse));
+    r2 = DYMsg(self, @selector(state));
+    r3 = DYMsg(r2, @selector(setTitle:detail:loading:), 0, 0, 0);
     return;
 }
 
@@ -125,10 +125,5 @@ label_0x2c0094: ;
     return;
 }
 
-// [0x2c01f0..0x2c021c]
-- (void).cxx_destruct {
-    // Compiler-synthesized ARC ivar destructor (.cxx_destruct)
-    return;
-}
 
 @end

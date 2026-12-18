@@ -15,7 +15,7 @@
 // [0x0f693c..0x0f6968] // GlobalBlock struct @ 0x73dbf8 | Refs: TKKSCardDataBus
 DYVal __global_block_invoke_0x0f693c(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1;
-    r1 = [[TKKSCardDataBus alloc] init];
+    r1 = DYMsg(DYMsg(objc_getClass("TKKSCardDataBus"), @selector(alloc)), @selector(init));
     g_data_0x88d198 = r1;
     return g_data_0x88d198;
 }
@@ -68,10 +68,5 @@ DYVal __global_block_invoke_0x0f693c(DYVal arg0, DYVal arg1, DYVal arg2, DYVal a
     return;
 }
 
-// [0x0f69a0..0x0f69c4]
-- (void).cxx_destruct {
-    // Compiler-synthesized ARC ivar destructor (.cxx_destruct)
-    return;
-}
 
 @end

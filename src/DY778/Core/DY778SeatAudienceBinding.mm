@@ -15,10 +15,10 @@
 // [0x3424f4..0x342538] // Refs: NSString
 DYVal hook_or_fn_0x3424f4(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3;
-    r1 = [NSString class];
-    r2 = DY_SDK_CALL(objc_opt_isKindOfClass, arg0, r1, arg2, arg3);
+    r1 = DYMsg(objc_getClass("NSString"), @selector(class));
+    r2 = DYCallSDK(objc_opt_isKindOfClass, arg0, r1, arg2, arg3);
     if (!(r2 & 1)) goto label_0x342520;
-    r3 = [(id)arg0 length];
+    r3 = DYMsg(arg0, @selector(length));
     goto label_0x342524;
 
 label_0x342520: ;
@@ -36,45 +36,45 @@ DYVal hook_or_fn_0x342538(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal v30;
     double d0 = 0.0, d8 = 0.0;
     if (!arg1) goto label_0x342638;
-    r1 = [NSThread isMainThread];
+    r1 = DYMsg(objc_getClass("NSThread"), @selector(isMainThread));
     if (!(r1 & 1)) goto label_0x342600;
-    r2 = [(id)arg0 webView];
-    r3 = [(id)arg0 identified];
+    r2 = DYMsg(arg0, @selector(webView));
+    r3 = DYMsg(arg0, @selector(identified));
     if (!r3) goto label_0x3425f4;
-    r4 = [(id)arg0 complete];
+    r4 = DYMsg(arg0, @selector(complete));
     if (!r4) goto label_0x3425f4;
-    r5 = [(id)arg0 blocked];
+    r5 = DYMsg(arg0, @selector(blocked));
     if ((r5 & 1)) goto label_0x3425f4;
-    r6 = [(id)arg0 cancelled];
+    r6 = DYMsg(arg0, @selector(cancelled));
     if ((r6 & 1)) goto label_0x3425f4;
-    r7 = [(id)arg0 targets];
+    r7 = DYMsg(arg0, @selector(targets));
     if (r7 != 1) goto label_0x3425f4;
-    r8 = [(id)arg0 claimAttempted];
+    r8 = DYMsg(arg0, @selector(claimAttempted));
     if ((r8 & 1)) goto label_0x3425f4;
-    r9 = [(id)arg0 binding];
+    r9 = DYMsg(arg0, @selector(binding));
     if (!r9) goto label_0x3425f0;
     r10 = hook_or_fn_0x341da4(r2, arg1, v30, arg3);
     if (!r10) goto label_0x3425f0;
-    r11 = DY_SDK_CALL(CACurrentMediaTime, r10, arg1, v30, arg3);
-    r12 = [(id)arg0 observedAt];
+    r11 = DYCallSDK(CACurrentMediaTime, r10, arg1, v30, arg3);
+    r12 = DYMsg(arg0, @selector(observedAt));
     if ((d8 - d0) <= 3) goto label_0x342648;
     return (arg1[0x10])(arg1, 0, v30, arg3);
     goto label_0x342634;
-    r13 = DY_SDK_CALL(dispatch_async, dispatch_main_q, &local_0x30, v30, arg3);
+    r13 = DYCallSDK(dispatch_async, dispatch_main_q, &local_0x30, v30, arg3);
     return arg0;
 
 label_0x342648: ;
-    r14 = [(id)arg0 documentURL];
-    r15 = [(id)arg0 URL];
-    r16 = [(id)r15 absoluteString];
-    r17 = [(id)r14 isEqual:((r16 == 0) ? @"" : r16)];
+    r14 = DYMsg(arg0, @selector(documentURL));
+    r15 = DYMsg(arg0, @selector(URL));
+    r16 = DYMsg(r15, @selector(absoluteString));
+    r17 = DYMsg(r14, @selector(isEqual:), ((r16 == 0) ? DYVal(@"" ) : DYVal(r16)));
     if (!(r17 & 1)) goto label_0x3425f4;
-    r18 = [(id)arg0 binding];
-    r19 = hook_or_fn_0x341e24(r18, ((r16 == 0) ? @"" : r16));
+    r18 = DYMsg(arg0, @selector(binding));
+    r19 = hook_or_fn_0x341e24(r18, ((r16 == 0) ? DYVal(@"" ) : DYVal(r16)));
     if (!r19) goto label_0x342724;
-    r20 = [(id)arg0 setClaimAttempted:1];
-    r21 = [WKContentWorld worldWithName:@"DY778RedEnvelopeWeb"];
-    r22 = [(id)arg0 evaluateJavaScript:r19 inFrame:0 inContentWorld:r21 completionHandler:&local_0x8];
+    r20 = DYMsg(arg0, @selector(setClaimAttempted:), 1);
+    r21 = DYMsg(WKContentWorld, @selector(worldWithName:), @"DY778RedEnvelopeWeb");
+    r22 = DYMsg(arg0, @selector(evaluateJavaScript:inFrame:inContentWorld:completionHandler:), r19, 0, r21, &local_0x8);
     goto label_0x34272c;
     return (arg1[0x10])(arg1, 0, r19, 0);
     goto label_0x342634;
@@ -99,11 +99,11 @@ DYVal hook_or_fn_0x342734(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
 DYVal hook_or_fn_0x342740(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4, r5;
     if (arg2) goto label_0x34279c;
-    r1 = [NSDictionary class];
-    r2 = DY_SDK_CALL(objc_opt_isKindOfClass, arg1, r1, arg2, arg3);
+    r1 = DYMsg(objc_getClass("NSDictionary"), @selector(class));
+    r2 = DYCallSDK(objc_opt_isKindOfClass, arg1, r1, arg2, arg3);
     if (!(r2 & 1)) goto label_0x34279c;
-    r3 = [(id)arg1 objectForKeyedSubscript:@"delivered"];
-    r4 = [(id)r3 isEqual:kCFBooleanTrue];
+    r3 = DYMsg(arg1, @selector(objectForKeyedSubscript:), @"delivered");
+    r4 = DYMsg(r3, @selector(isEqual:), kCFBooleanTrue);
     goto label_0x3427a4;
 
 label_0x34279c: ;
@@ -120,11 +120,11 @@ label_0x3427b4: ;
 DYVal hook_or_fn_0x3427c4(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4, r5;
     if (arg2) goto label_0x342820;
-    r1 = [NSDictionary class];
-    r2 = DY_SDK_CALL(objc_opt_isKindOfClass, arg1, r1, arg2, arg3);
+    r1 = DYMsg(objc_getClass("NSDictionary"), @selector(class));
+    r2 = DYCallSDK(objc_opt_isKindOfClass, arg1, r1, arg2, arg3);
     if (!(r2 & 1)) goto label_0x342820;
-    r3 = [(id)arg1 objectForKeyedSubscript:@"delivered"];
-    r4 = [(id)r3 isEqual:kCFBooleanTrue];
+    r3 = DYMsg(arg1, @selector(objectForKeyedSubscript:), @"delivered");
+    r4 = DYMsg(r3, @selector(isEqual:), kCFBooleanTrue);
     goto label_0x342828;
 
 label_0x342820: ;
@@ -142,30 +142,30 @@ DYVal hook_or_fn_0x342848(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4, r5, r6, r7, r8, r9, r10, r11, r12, r13, r14, r15;
     DYVal local_0x8;
     DYVal v30;
-    r1 = [NSThread isMainThread];
+    r1 = DYMsg(objc_getClass("NSThread"), @selector(isMainThread));
     if (!(r1 & 1)) goto label_0x342948;
     if (!arg0) goto label_0x342970;
-    r2 = [(id)arg0 cancelled];
+    r2 = DYMsg(arg0, @selector(cancelled));
     if ((r2 & 1)) goto label_0x342970;
-    r3 = [(id)arg0 setCancelled:1];
-    r4 = [(id)arg0 setClaimAttempted:1];
-    r5 = [(id)arg0 setTargets:0];
-    r6 = [(id)arg0 setReason:@"cancelled"];
-    r7 = [(id)arg0 webView];
+    r3 = DYMsg(arg0, @selector(setCancelled:), 1);
+    r4 = DYMsg(arg0, @selector(setClaimAttempted:), 1);
+    r5 = DYMsg(arg0, @selector(setTargets:), 0);
+    r6 = DYMsg(arg0, @selector(setReason:), @"cancelled");
+    r7 = DYMsg(arg0, @selector(webView));
     if (!r7) goto label_0x342940;
-    r8 = [(id)arg0 binding];
+    r8 = DYMsg(arg0, @selector(binding));
     if (!r8) goto label_0x342940;
-    r9 = [(id)arg0 binding];
-    r10 = [(id)r9 mutableCopy];
-    r11 = [(id)r10 setObject:@"cancel" forKeyedSubscript:@"mode"];
+    r9 = DYMsg(arg0, @selector(binding));
+    r10 = DYMsg(r9, @selector(mutableCopy));
+    r11 = DYMsg(r10, @selector(setObject:forKeyedSubscript:), @"cancel", @"mode");
     r12 = hook_or_fn_0x341e24(r10, v30, @"cancel", @"mode");
     if (!r12) goto label_0x342938;
-    r13 = [WKContentWorld worldWithName:@"DY778RedEnvelopeWeb"];
-    r14 = [(id)r7 evaluateJavaScript:r12 inFrame:0 inContentWorld:r13 completionHandler:0];
+    r13 = DYMsg(WKContentWorld, @selector(worldWithName:), @"DY778RedEnvelopeWeb");
+    r14 = DYMsg(r7, @selector(evaluateJavaScript:inFrame:inContentWorld:completionHandler:), r12, 0, r13, 0);
 
 label_0x342940: ;
     goto label_0x34296c;
-    r15 = DY_SDK_CALL(dispatch_async, dispatch_main_q, &local_0x8);
+    r15 = DYCallSDK(dispatch_async, dispatch_main_q, &local_0x8);
 
 label_0x34296c: ;
     return arg0;
@@ -262,10 +262,5 @@ DYVal hook_or_fn_0x34297c(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     return;
 }
 
-// [0x3429f4..0x342a20]
-- (void).cxx_destruct {
-    // Compiler-synthesized ARC ivar destructor (.cxx_destruct)
-    return;
-}
 
 @end

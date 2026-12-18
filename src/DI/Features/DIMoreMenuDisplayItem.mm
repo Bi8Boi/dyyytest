@@ -16,16 +16,16 @@
 // [0x3b3794..0x3b3818] // Refs: NSCharacterSet, NSNumber, NSString
 DYVal hook_or_fn_0x3b3794(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4, r5, r6, r7;
-    r1 = [NSString class];
-    r2 = DY_SDK_CALL(objc_opt_isKindOfClass, arg0, r1, arg2, arg3);
+    r1 = DYMsg(objc_getClass("NSString"), @selector(class));
+    r2 = DYCallSDK(objc_opt_isKindOfClass, arg0, r1, arg2, arg3);
     if (!(r2 & 1)) goto label_0x3b37dc;
-    r3 = [NSCharacterSet whitespaceAndNewlineCharacterSet];
-    r4 = [(id)arg0 stringByTrimmingCharactersInSet:r3];
+    r3 = DYMsg(objc_getClass("NSCharacterSet"), @selector(whitespaceAndNewlineCharacterSet));
+    r4 = DYMsg(arg0, @selector(stringByTrimmingCharactersInSet:), r3);
     goto label_0x3b3808;
-    r5 = [NSNumber class];
-    r6 = DY_SDK_CALL(objc_opt_isKindOfClass, arg0, r5, r3, arg3);
+    r5 = DYMsg(objc_getClass("NSNumber"), @selector(class));
+    r6 = DYCallSDK(objc_opt_isKindOfClass, arg0, r5, r3, arg3);
     if (!(r6 & 1)) goto label_0x3b3800;
-    r7 = [(id)arg0 stringValue];
+    r7 = DYMsg(arg0, @selector(stringValue));
     goto label_0x3b3808;
 
 label_0x3b3800: ;
@@ -47,14 +47,14 @@ DYVal hook_or_fn_0x3b3818(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
 label_0x3b382c: ;
     if (!v0[0x20]) goto label_0x3b385c;
     if (!v0[0x40][0x8][0x28]) goto label_0x3b38a8;
-    r1 = [v0[0x40][0x8][0x28] dismiss];
+    r1 = DYMsg(v0[0x40][0x8][0x28], @selector(dismiss));
     goto label_0x3b38b0;
-    r2 = [DKPromptContent new];
-    r3 = [(id)r2 setTitle:@"获取失败"];
-    r4 = [(id)r2 setSubtitle:((v0[0x30] == 0) ? @"请稍后重试" : v0[0x30])];
-    r5 = [(id)r2 setTone:4];
+    r2 = DYMsg(objc_getClass("DKPromptContent"), @selector(new));
+    r3 = DYMsg(r2, @selector(setTitle:), @"获取失败");
+    r4 = DYMsg(r2, @selector(setSubtitle:), ((v0[0x30] == 0) ? DYVal(@"请稍后重试" ) : DYVal(v0[0x30])));
+    r5 = DYMsg(r2, @selector(setTone:), 4);
     if (!v0[0x40][0x8][0x28]) goto label_0x3b392c;
-    r6 = [v0[0x40][0x8][0x28] finish:r2];
+    r6 = DYMsg(v0[0x40][0x8][0x28], @selector(finish:), r2);
     goto label_0x3b3948;
 
 label_0x3b38a8: ;
@@ -63,14 +63,14 @@ label_0x3b38a8: ;
 label_0x3b38b0: ;
     r8 = hook_or_fn_0x3aef90(v0[0x28]);
     if (!r8) goto label_0x3b3948;
-    r9 = [(id)r8 bounds];
-    r10 = [[DIInsCustomParseCardOverlay alloc] initWithFrame:CGRectMake(d0, d1, d2, d3)];
+    r9 = DYMsg(r8, @selector(bounds));
+    r10 = DYMsg(DYMsg(objc_getClass("DIInsCustomParseCardOverlay"), @selector(alloc)), @selector(initWithFrame:), CGRectMake(d0, d1, d2, d3));
     if (v0[0x28]) goto label_0x3b3900;
-    r11 = [(id)r8 windowScene];
-    r12 = [(id)r10 setTargetScene:r11];
+    r11 = DYMsg(r8, @selector(windowScene));
+    r12 = DYMsg(r10, @selector(setTargetScene:), r11);
     if (v0[0x28]) goto label_0x3b3910;
-    r13 = [(id)r10 showLoadingInWindow:r8];
-    r14 = [(id)r10 updateWithResult:v0[0x20] error:0];
+    r13 = DYMsg(r10, @selector(showLoadingInWindow:), r8);
+    r14 = DYMsg(r10, @selector(updateWithResult:error:), v0[0x20], 0);
     goto label_0x3b3948;
 
 label_0x3b392c: ;
@@ -105,24 +105,24 @@ DYVal hook_or_fn_0x3b39a8(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4, r5, r6, r7, r8, r9, r10, r11, r12, r13;
     DYVal v4;
     r1 = hook_or_fn_0x3b3794(arg3, arg1, arg2, arg3);
-    r2 = [(id)r1 length];
+    r2 = DYMsg(r1, @selector(length));
     if (!r2) goto label_0x3b3a64;
-    r3 = [(id)r1 hasPrefix:@"http://"];
+    r3 = DYMsg(r1, @selector(hasPrefix:), @"http://");
     if ((r3 & 1)) goto label_0x3b3a04;
-    r4 = [(id)r1 hasPrefix:@"https://"];
+    r4 = DYMsg(r1, @selector(hasPrefix:), @"https://");
     if (!r4) goto label_0x3b3a64;
 
 label_0x3b3a04: ;
-    r5 = [arg0[0x20] containsObject:r1];
+    r5 = DYMsg(arg0[0x20], @selector(containsObject:), r1);
     if ((r5 & 1)) goto label_0x3b3a64;
-    r6 = [arg0[0x20] addObject:r1];
-    r7 = [DIInsParsedStream new];
-    r8 = [(id)arg1 length];
-    r9 = [(id)r7 setLabel:((r8 == 0) ? @"默认画质" : arg1)];
-    r10 = [(id)r7 setDetail:((arg2 == 0) ? @"" : arg2)];
-    r11 = [(id)r7 setUrlString:r1];
-    r12 = [(id)r7 setKind:v4];
-    r13 = [arg0[0x28] addObject:r7];
+    r6 = DYMsg(arg0[0x20], @selector(addObject:), r1);
+    r7 = DYMsg(objc_getClass("DIInsParsedStream"), @selector(new));
+    r8 = DYMsg(arg1, @selector(length));
+    r9 = DYMsg(r7, @selector(setLabel:), ((r8 == 0) ? DYVal(@"默认画质" ) : DYVal(arg1)));
+    r10 = DYMsg(r7, @selector(setDetail:), ((arg2 == 0) ? DYVal(@"" ) : DYVal(arg2)));
+    r11 = DYMsg(r7, @selector(setUrlString:), r1);
+    r12 = DYMsg(r7, @selector(setKind:), v4);
+    r13 = DYMsg(arg0[0x28], @selector(addObject:), r7);
     return arg1;
 
 label_0x3b3a64: ;
@@ -146,16 +146,16 @@ label_0x3b3ab4: ;
     if (v0 < 0x400) goto label_0x3b3a90;
 
 label_0x3b3ac8: ;
-    r1 = [NSString stringWithFormat:v2];
+    r1 = DYMsg(objc_getClass("NSString"), @selector(stringWithFormat:), v2);
     return r1;
 }
 
 // [0x3b3b00..0x3b3b34] // GlobalBlock struct @ 0x749db8 | Refs: NSDateFormatter
 DYVal __global_block_invoke_0x3b3b00(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1;
-    r1 = [NSDateFormatter new];
+    r1 = DYMsg(objc_getClass("NSDateFormatter"), @selector(new));
     g_data_0x88f330 = r1;
-    return [(id)g_data_0x88f330 setDateFormat:@"yyyy-MM-dd HH:mm:ss"];
+    return DYMsg(g_data_0x88f330, @selector(setDateFormat:), @"yyyy-MM-dd HH:mm:ss");
 }
 
 // [0x3b3b34..0x3b4940] // Keys: DYInsWorkDataAPIKey, DYInsWorkDataAPIURL | Refs: DIWorkDataPanelVC, DKPromptContent, NSArray, NSCharacterSet
@@ -176,7 +176,7 @@ DYVal hook_or_fn_0x3b3b34(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     if (!r1) goto label_0x3b482c;
     r2 = hook_or_fn_0x3b0b08(arg0, arg1, v30, arg3);
     if (!arg0) goto label_0x3b3bb4;
-    r3 = [(id)r2 length];
+    r3 = DYMsg(r2, @selector(length));
     if (!r3) goto label_0x3b3bb4;
     r4 = hook_or_fn_0x3aef90(arg1, arg1, v30, arg3);
     if (!arg1) goto label_0x3b3bcc;
@@ -187,60 +187,60 @@ label_0x3b3bb4: ;
     goto label_0x3b4824;
 
 label_0x3b3bcc: ;
-    r6 = [(id)v0 windowScene];
+    r6 = DYMsg(v0, @selector(windowScene));
     if (!r6) goto label_0x3b481c;
 
 label_0x3b3be0: ;
     r7 = hook_or_fn_0x3b0c80(arg0);
     r8 = hook_or_fn_0x4e303c(arg0);
-    r9 = hook_or_fn_0x4ea7a8(((r8 == 0) ? NSDictionary0__struct : r8));
-    r10 = [(id)arg0 valueForKey:@"author"];
-    r11 = [@[@"uniqueID", @"shortID"] countByEnumeratingWithState:&local_0x200 objects:&local_0x388 count:16];
+    r9 = hook_or_fn_0x4ea7a8(((r8 == 0) ? DYVal(NSDictionary0__struct ) : DYVal(r8)));
+    r10 = DYMsg(arg0, @selector(valueForKey:), @"author");
+    r11 = DYMsg(@[@"uniqueID", @"shortID"], @selector(countByEnumeratingWithState:objects:count:), &local_0x200, &local_0x388, 16);
     if (!r11) goto label_0x3b3d0c;
 
 label_0x3b3c8c: ;
 
 label_0x3b3c90: ;
-    if ((*v8) == (*&local_0x1c0)) goto label_0x3b3ca0;
-    r12 = DY_SDK_CALL(objc_enumerationMutation, @[@"uniqueID", @"shortID"]);
+    if ((*DYVal(v8)) == (*&local_0x1c0)) goto label_0x3b3ca0;
+    r12 = DYCallSDK(objc_enumerationMutation, @[@"uniqueID", @"shortID"]);
 
 label_0x3b3ca0: ;
-    r13 = [(id)r10 valueForKey:v8[0]];
+    r13 = DYMsg(r10, @selector(valueForKey:), v8[0]);
     r14 = hook_or_fn_0x3b3794(r13, v8[0]);
-    r15 = [(id)r14 length];
+    r15 = DYMsg(r14, @selector(length));
     if (!r15) goto label_0x3b3ce8;
-    r16 = [(id)r14 isEqualToString:@"0"];
+    r16 = DYMsg(r14, @selector(isEqualToString:), @"0");
     if (!(r16 & 1)) goto label_0x3b3d14;
     if ((0 + 1) < r11) goto label_0x3b3c90;
-    r17 = [@[@"uniqueID", @"shortID"] countByEnumeratingWithState:&local_0x200 objects:&local_0x388 count:16];
+    r17 = DYMsg(@[@"uniqueID", @"shortID"], @selector(countByEnumeratingWithState:objects:count:), &local_0x200, &local_0x388, 16);
     if (r17) goto label_0x3b3c8c;
     goto label_0x3b3d14;
 
 label_0x3b3d14: ;
-    r18 = [(id)r10 valueForKey:@"userID"];
+    r18 = DYMsg(r10, @selector(valueForKey:), @"userID");
     r19 = hook_or_fn_0x3b3794(r18, @"userID");
-    r20 = [(id)r10 valueForKey:@"secUid"];
+    r20 = DYMsg(r10, @selector(valueForKey:), @"secUid");
     r21 = hook_or_fn_0x3b3794(r20, @"secUid");
     if (!r10) goto label_0x3b4070;
-    r22 = [@[@"avatarLarger", @"avatar300", @"avatarMedium", @"avatarThumb"] countByEnumeratingWithState:&local_0x240 objects:&local_0x408 count:16];
+    r22 = DYMsg(@[@"avatarLarger", @"avatar300", @"avatarMedium", @"avatarThumb"], @selector(countByEnumeratingWithState:objects:count:), &local_0x240, &local_0x408, 16);
     if (!r22) goto label_0x3b4070;
 
 label_0x3b3dd8: ;
 
 label_0x3b3ddc: ;
-    if ((*v8) == v9) goto label_0x3b3df4;
-    r23 = DY_SDK_CALL(objc_enumerationMutation, @[@"avatarLarger", @"avatar300", @"avatarMedium", @"avatarThumb"]);
+    if ((*DYVal(v8)) == v9) goto label_0x3b3df4;
+    r23 = DYCallSDK(objc_enumerationMutation, @[@"avatarLarger", @"avatar300", @"avatarMedium", @"avatarThumb"]);
 
 label_0x3b3df4: ;
-    r24 = [(id)r10 valueForKey:v8[0]];
+    r24 = DYMsg(r10, @selector(valueForKey:), v8[0]);
     if (!r24) goto label_0x3b3ff8;
-    r25 = [NSString class];
-    r26 = DY_SDK_CALL(objc_opt_isKindOfClass, r24, r25, v8[0]);
+    r25 = DYMsg(objc_getClass("NSString"), @selector(class));
+    r26 = DYCallSDK(objc_opt_isKindOfClass, r24, r25, v8[0]);
     if (!(r26 & 1)) goto label_0x3b3e6c;
     r27 = hook_or_fn_0x3b3794(r24, r25, v8[0]);
-    r28 = [(id)r27 hasPrefix:@"http://"];
+    r28 = DYMsg(r27, @selector(hasPrefix:), @"http://");
     if ((r28 & 1)) goto label_0x3b3e58;
-    r29 = [(id)r27 hasPrefix:@"https://"];
+    r29 = DYMsg(r27, @selector(hasPrefix:), @"https://");
     if (!r29) goto label_0x3b3e5c;
 
 label_0x3b3e58: ;
@@ -249,37 +249,37 @@ label_0x3b3e5c: ;
     goto label_0x3b4000;
 
 label_0x3b3e6c: ;
-    r30 = [@[@"originURLList", @"URLList", @"urlList", @"url_list"] countByEnumeratingWithState:&local_0x2c0 objects:(v29 - 0xf8) count:16];
+    r30 = DYMsg(@[@"originURLList", @"URLList", @"urlList", @"url_list"], @selector(countByEnumeratingWithState:objects:count:), &local_0x2c0, (v29 - 0xf8), 16);
     if (!r30) goto label_0x3b3ff8;
 
 label_0x3b3ea4: ;
 
 label_0x3b3ea8: ;
-    if ((*v8) == (*&local_0x1c0)) goto label_0x3b3ec8;
-    r31 = DY_SDK_CALL(objc_enumerationMutation, @[@"originURLList", @"URLList", @"urlList", @"url_list"]);
+    if ((*DYVal(v8)) == (*&local_0x1c0)) goto label_0x3b3ec8;
+    r31 = DYCallSDK(objc_enumerationMutation, @[@"originURLList", @"URLList", @"urlList", @"url_list"]);
 
 label_0x3b3ec8: ;
-    r32 = [(id)r24 valueForKey:v8[0]];
-    r33 = [NSArray class];
-    r34 = DY_SDK_CALL(objc_opt_isKindOfClass, r32, r33, v8[0]);
+    r32 = DYMsg(r24, @selector(valueForKey:), v8[0]);
+    r33 = DYMsg(objc_getClass("NSArray"), @selector(class));
+    r34 = DYCallSDK(objc_opt_isKindOfClass, r32, r33, v8[0]);
     if (!(r34 & 1)) goto label_0x3b3f8c;
-    r35 = [(id)r32 countByEnumeratingWithState:&local_0x280 objects:&local_0x488 count:16];
+    r35 = DYMsg(r32, @selector(countByEnumeratingWithState:objects:count:), &local_0x280, &local_0x488, 16);
     if (!r35) goto label_0x3b3f84;
 
 label_0x3b3f24: ;
 
 label_0x3b3f28: ;
-    if ((*v8) == (*&local_0x1c0)) goto label_0x3b3f38;
-    r36 = DY_SDK_CALL(objc_enumerationMutation, r32);
+    if ((*DYVal(v8)) == (*&local_0x1c0)) goto label_0x3b3f38;
+    r36 = DYCallSDK(objc_enumerationMutation, r32);
 
 label_0x3b3f38: ;
     r37 = hook_or_fn_0x3b3794(v8[0]);
-    r38 = [(id)r37 hasPrefix:@"http://"];
+    r38 = DYMsg(r37, @selector(hasPrefix:), @"http://");
     if ((r38 & 1)) goto label_0x3b3f94;
-    r39 = [(id)r37 hasPrefix:@"https://"];
+    r39 = DYMsg(r37, @selector(hasPrefix:), @"https://");
     if ((r39 & 1)) goto label_0x3b3f94;
     if ((0 + 1) < r35) goto label_0x3b3f28;
-    r40 = [(id)r32 countByEnumeratingWithState:&local_0x280 objects:&local_0x488 count:16];
+    r40 = DYMsg(r32, @selector(countByEnumeratingWithState:objects:count:), &local_0x280, &local_0x488, 16);
     if (r40) goto label_0x3b3f24;
 
 label_0x3b3f84: ;
@@ -297,14 +297,14 @@ label_0x3b3f94: ;
 
 label_0x3b3fc4: ;
     if (w1 != 1) goto label_0x3b4040;
-    r41 = DY_SDK_CALL(objc_begin_catch, v0);
-    r42 = DY_SDK_CALL(objc_end_catch, r41);
+    r41 = DYCallSDK(objc_begin_catch, v0);
+    r42 = DYCallSDK(objc_end_catch, r41);
     goto label_0x3b3fa8;
 
 label_0x3b3fdc: ;
-    r43 = [@[@"originURLList", @"URLList", @"urlList", @"url_list"] countByEnumeratingWithState:&local_0x2c0 objects:(v29 - 0xf8) count:16];
+    r43 = DYMsg(@[@"originURLList", @"URLList", @"urlList", @"url_list"], @selector(countByEnumeratingWithState:objects:count:), &local_0x2c0, (v29 - 0xf8), 16);
     if (r43) goto label_0x3b3ea4;
-    r44 = [@"" length];
+    r44 = DYMsg(@"", @selector(length));
     if (r44) goto label_0x3b4078;
 
 label_0x3b4018: ;
@@ -317,54 +317,54 @@ label_0x3b403c: ;
 
 label_0x3b4040: ;
     if (w1 != 1) goto label_0x3b491c;
-    r45 = DY_SDK_CALL(objc_begin_catch, v0);
-    r46 = DY_SDK_CALL(objc_end_catch, r45);
+    r45 = DYCallSDK(objc_begin_catch, v0);
+    r46 = DYCallSDK(objc_end_catch, r45);
     goto label_0x3b4018;
 
 label_0x3b4054: ;
-    r47 = [@[@"avatarLarger", @"avatar300", @"avatarMedium", @"avatarThumb"] countByEnumeratingWithState:&local_0x240 objects:&local_0x408 count:16];
+    r47 = DYMsg(@[@"avatarLarger", @"avatar300", @"avatarMedium", @"avatarThumb"], @selector(countByEnumeratingWithState:objects:count:), &local_0x240, &local_0x408, 16);
     if (r47) goto label_0x3b3dd8;
-    r48 = [@[@"ipAttribution", @"ipLocation", @"city"] countByEnumeratingWithState:&local_0x1c0 objects:&local_0x308 count:16];
+    r48 = DYMsg(@[@"ipAttribution", @"ipLocation", @"city"], @selector(countByEnumeratingWithState:objects:count:), &local_0x1c0, &local_0x308, 16);
     if (!r48) goto label_0x3b4180;
 
 label_0x3b40bc: ;
 
 label_0x3b40c0: ;
-    if ((*v8) == (*&local_0x1c0)) goto label_0x3b40d0;
-    r49 = DY_SDK_CALL(objc_enumerationMutation, @[@"ipAttribution", @"ipLocation", @"city"]);
+    if ((*DYVal(v8)) == (*&local_0x1c0)) goto label_0x3b40d0;
+    r49 = DYCallSDK(objc_enumerationMutation, @[@"ipAttribution", @"ipLocation", @"city"]);
 
 label_0x3b40d0: ;
-    r50 = [(id)arg0 valueForKey:v8[0]];
+    r50 = DYMsg(arg0, @selector(valueForKey:), v8[0]);
     r51 = hook_or_fn_0x3b3794(r50, v8[0]);
-    r52 = [(id)r51 length];
+    r52 = DYMsg(r51, @selector(length));
     if (r52) goto label_0x3b4128;
     if ((0 + 1) < r48) goto label_0x3b40c0;
-    r53 = [@[@"ipAttribution", @"ipLocation", @"city"] countByEnumeratingWithState:&local_0x1c0 objects:&local_0x308 count:16];
+    r53 = DYMsg(@[@"ipAttribution", @"ipLocation", @"city"], @selector(countByEnumeratingWithState:objects:count:), &local_0x1c0, &local_0x308, 16);
     if (r53) goto label_0x3b40bc;
     goto label_0x3b4188;
 
 label_0x3b4128: ;
-    r54 = [(id)r51 stringByReplacingOccurrencesOfString:@"IP属地：" withString:@""];
-    r55 = [NSCharacterSet whitespaceAndNewlineCharacterSet];
-    r56 = [(id)r54 stringByTrimmingCharactersInSet:r55];
+    r54 = DYMsg(r51, @selector(stringByReplacingOccurrencesOfString:withString:), @"IP属地：", @"");
+    r55 = DYMsg(objc_getClass("NSCharacterSet"), @selector(whitespaceAndNewlineCharacterSet));
+    r56 = DYMsg(r54, @selector(stringByTrimmingCharactersInSet:), r55);
     goto label_0x3b4188;
 
 label_0x3b4188: ;
-    r57 = [(id)arg0 valueForKey:@"shareInfo"];
-    r58 = [(id)r57 valueForKey:@"shareUrl"];
+    r57 = DYMsg(arg0, @selector(valueForKey:), @"shareInfo");
+    r58 = DYMsg(r57, @selector(valueForKey:), @"shareUrl");
     r59 = hook_or_fn_0x3b3794(r58, @"shareUrl");
-    r60 = [(id)r59 hasPrefix:@"http://"];
+    r60 = DYMsg(r59, @selector(hasPrefix:), @"http://");
     if ((r60 & 1)) goto label_0x3b41ec;
-    r61 = [(id)r59 hasPrefix:@"https://"];
+    r61 = DYMsg(r59, @selector(hasPrefix:), @"https://");
     if (!r61) goto label_0x3b41f8;
     goto label_0x3b41fc;
 
 label_0x3b41fc: ;
-    r62 = [(id)arg0 valueForKey:@"statistics"];
+    r62 = DYMsg(arg0, @selector(valueForKey:), @"statistics");
     if (!r62) goto label_0x3b4278;
-    r63 = [(id)r62 valueForKey:@"playCount"];
+    r63 = DYMsg(r62, @selector(valueForKey:), @"playCount");
     r64 = hook_or_fn_0x3afa98(r63, 0, @"playCount");
-    r65 = [(id)r62 valueForKey:@"downloadCount"];
+    r65 = DYMsg(r62, @selector(valueForKey:), @"downloadCount");
     r66 = hook_or_fn_0x3afa98(r65, 0, @"downloadCount");
     goto label_0x3b4280;
 
@@ -374,89 +374,89 @@ label_0x3b428c: ;
     if (g_data_0x88f328 != -1) goto label_0x3b4858;
 
 label_0x3b429c: ;
-    r67 = [DIWorkDataPanelVC new];
-    r68 = [(id)r67 setTargetScene:r6];
-    r69 = [(id)r67 setAweme:arg0];
-    r70 = [(id)r67 setAwemeID:r2];
-    r71 = [(id)r67 setWorkTypeTag:((r9 != 0) ? @"图集" : @"视频")];
-    r72 = [(id)r7 objectForKeyedSubscript:@"author"];
+    r67 = DYMsg(objc_getClass("DIWorkDataPanelVC"), @selector(new));
+    r68 = DYMsg(r67, @selector(setTargetScene:), r6);
+    r69 = DYMsg(r67, @selector(setAweme:), arg0);
+    r70 = DYMsg(r67, @selector(setAwemeID:), r2);
+    r71 = DYMsg(r67, @selector(setWorkTypeTag:), ((r9 != 0) ? DYVal(@"图集" ) : DYVal(@"视频")));
+    r72 = DYMsg(r7, @selector(objectForKeyedSubscript:), @"author");
     r73 = hook_or_fn_0x3b3794(r72, @"author");
-    r74 = [(id)r67 setNickname:r73];
-    r75 = [(id)r67 setDouyinID:@""];
-    r76 = [(id)r67 setUid:r19];
-    r77 = [(id)r67 setSecUID:r21];
-    r78 = [(id)r67 setAvatarURL:@""];
-    r79 = [NSDate date];
-    r80 = [(id)g_data_0x88f320 stringFromDate:r79];
-    r81 = [(id)r67 setFetchTime:((r80 == 0) ? @"" : r80)];
-    r82 = [(id)r7 objectForKeyedSubscript:@"title"];
+    r74 = DYMsg(r67, @selector(setNickname:), r73);
+    r75 = DYMsg(r67, @selector(setDouyinID:), @"");
+    r76 = DYMsg(r67, @selector(setUid:), r19);
+    r77 = DYMsg(r67, @selector(setSecUID:), r21);
+    r78 = DYMsg(r67, @selector(setAvatarURL:), @"");
+    r79 = DYMsg(objc_getClass("NSDate"), @selector(date));
+    r80 = DYMsg(g_data_0x88f320, @selector(stringFromDate:), r79);
+    r81 = DYMsg(r67, @selector(setFetchTime:), ((r80 == 0) ? DYVal(@"" ) : DYVal(r80)));
+    r82 = DYMsg(r7, @selector(objectForKeyedSubscript:), @"title");
     r83 = hook_or_fn_0x3b3794(r82, @"title");
-    r84 = [(id)r67 setDescText:r83];
-    r85 = [(id)r67 setIpLocation:@""];
-    r86 = [(id)r7 objectForKeyedSubscript:@"createTime"];
+    r84 = DYMsg(r67, @selector(setDescText:), r83);
+    r85 = DYMsg(r67, @selector(setIpLocation:), @"");
+    r86 = DYMsg(r7, @selector(objectForKeyedSubscript:), @"createTime");
     r87 = hook_or_fn_0x3b3794(r86, @"createTime");
-    r88 = [(id)r67 setPublishTime:r87];
-    r89 = [@"" length];
+    r88 = DYMsg(r67, @selector(setPublishTime:), r87);
+    r89 = DYMsg(@"", @selector(length));
     if (r89) goto label_0x3b4448;
-    r90 = [NSString stringWithFormat:@"https://www.douyin.com/video/%@"];
+    r90 = DYMsg(objc_getClass("NSString"), @selector(stringWithFormat:), @"https://www.douyin.com/video/%@");
 
 label_0x3b4448: ;
-    r91 = [(id)r67 setWorkLink:r90];
+    r91 = DYMsg(r67, @selector(setWorkLink:), r90);
     if (!(r89 == 0)) goto label_0x3b4460;
-    r92 = [(id)r67 setPlayCount:0];
-    r93 = [(id)r7 objectForKeyedSubscript:@"digg"];
-    r94 = [(id)r93 longLongValue];
-    r95 = [(id)r67 setDiggCount:r94];
-    r96 = [(id)r7 objectForKeyedSubscript:@"comment"];
-    r97 = [(id)r96 longLongValue];
-    r98 = [(id)r67 setCommentCount:r97];
-    r99 = [(id)r7 objectForKeyedSubscript:@"collect"];
-    r100 = [(id)r99 longLongValue];
-    r101 = [(id)r67 setCollectCount:r100];
-    r102 = [(id)r7 objectForKeyedSubscript:@"share"];
-    r103 = [(id)r102 longLongValue];
-    r104 = [(id)r67 setShareCount:r103];
-    r105 = [(id)r67 setDownloadCount:0];
-    r106 = NSUserDefaults.standardUserDefaults;
-    r107 = [(id)r106 stringForKey:@"DYInsWorkDataAPIURL"];
-    r108 = [NSCharacterSet whitespaceAndNewlineCharacterSet];
-    r109 = [(id)r107 stringByTrimmingCharactersInSet:r108];
-    r110 = [(id)r106 stringForKey:@"DYInsWorkDataAPIKey"];
-    r111 = [NSCharacterSet whitespaceAndNewlineCharacterSet];
-    r112 = [(id)r110 stringByTrimmingCharactersInSet:r111];
-    r113 = [((r109 == 0) ? @"" : r109) length];
+    r92 = DYMsg(r67, @selector(setPlayCount:), 0);
+    r93 = DYMsg(r7, @selector(objectForKeyedSubscript:), @"digg");
+    r94 = DYMsg(r93, @selector(longLongValue));
+    r95 = DYMsg(r67, @selector(setDiggCount:), r94);
+    r96 = DYMsg(r7, @selector(objectForKeyedSubscript:), @"comment");
+    r97 = DYMsg(r96, @selector(longLongValue));
+    r98 = DYMsg(r67, @selector(setCommentCount:), r97);
+    r99 = DYMsg(r7, @selector(objectForKeyedSubscript:), @"collect");
+    r100 = DYMsg(r99, @selector(longLongValue));
+    r101 = DYMsg(r67, @selector(setCollectCount:), r100);
+    r102 = DYMsg(r7, @selector(objectForKeyedSubscript:), @"share");
+    r103 = DYMsg(r102, @selector(longLongValue));
+    r104 = DYMsg(r67, @selector(setShareCount:), r103);
+    r105 = DYMsg(r67, @selector(setDownloadCount:), 0);
+    r106 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r107 = DYMsg(r106, @selector(stringForKey:), @"DYInsWorkDataAPIURL");
+    r108 = DYMsg(objc_getClass("NSCharacterSet"), @selector(whitespaceAndNewlineCharacterSet));
+    r109 = DYMsg(r107, @selector(stringByTrimmingCharactersInSet:), r108);
+    r110 = DYMsg(r106, @selector(stringForKey:), @"DYInsWorkDataAPIKey");
+    r111 = DYMsg(objc_getClass("NSCharacterSet"), @selector(whitespaceAndNewlineCharacterSet));
+    r112 = DYMsg(r110, @selector(stringByTrimmingCharactersInSet:), r111);
+    r113 = DYMsg(((r109 == 0) ? DYVal(@"" ) : DYVal(r109)), @selector(length));
     if (r113) goto label_0x3b461c;
-    r114 = [((r112 == 0) ? @"" : r112) length];
+    r114 = DYMsg(((r112 == 0) ? DYVal(@"" ) : DYVal(r112)), @selector(length));
     if (!r114) goto label_0x3b4848;
 
 label_0x3b461c: ;
-    r115 = hook_or_fn_0x3af1bc(r2, ((r109 == 0) ? @"" : r109), ((r112 == 0) ? @"" : r112), &local_0x18f);
-    r116 = [(id)r115 count];
+    r115 = hook_or_fn_0x3af1bc(r2, ((r109 == 0) ? DYVal(@"" ) : DYVal(r109)), ((r112 == 0) ? DYVal(@"" ) : DYVal(r112)), &local_0x18f);
+    r116 = DYMsg(r115, @selector(count));
     if (!r116) goto label_0x3b47c4;
-    r117 = [DKPromptContent new];
-    r118 = [(id)r117 setTitle:@"正在解析"];
-    r119 = [(id)r117 setTone:0];
-    r120 = [(id)r117 setProgressMode:2];
-    r121 = [(id)r117 setProgressText:@"请求中"];
-    r122 = [(id)r117 setCardAction:&local_0x100];
+    r117 = DYMsg(objc_getClass("DKPromptContent"), @selector(new));
+    r118 = DYMsg(r117, @selector(setTitle:), @"正在解析");
+    r119 = DYMsg(r117, @selector(setTone:), 0);
+    r120 = DYMsg(r117, @selector(setProgressMode:), 2);
+    r121 = DYMsg(r117, @selector(setProgressText:), @"请求中");
+    r122 = DYMsg(r117, @selector(setCardAction:), &local_0x100);
     r123 = hook_or_fn_0x02dd28(r117, r6, @"di_work_data_load", &local_0x18f);
     *(&local_0x138 + 0x28) = r123;
-    r124 = hook_or_fn_0x3af4c8(r115, 0, ((r112 == 0) ? @"" : r112), r6);
-    r125 = __Block_object_dispose(&local_0x138, 8, ((r112 == 0) ? @"" : r112), r6);
-    r126 = __Block_object_dispose(&local_0x168, 8, ((r112 == 0) ? @"" : r112), r6);
+    r124 = hook_or_fn_0x3af4c8(r115, 0, ((r112 == 0) ? DYVal(@"" ) : DYVal(r112)), r6);
+    r125 = __Block_object_dispose(&local_0x138, 8, ((r112 == 0) ? DYVal(@"" ) : DYVal(r112)), r6);
+    r126 = __Block_object_dispose(&local_0x168, 8, ((r112 == 0) ? DYVal(@"" ) : DYVal(r112)), r6);
     goto label_0x3b47d0;
 
 label_0x3b47c4: ;
-    return (&local_0x190[0x10])(&local_0x190, 0, 0, 0);
-    if ((*stack_chk_guard) != &local_0x190[0x10]) goto label_0x3b4870;
+    return (DYVal(&local_0x190[0x10]))(&local_0x190, 0, 0, 0);
+    if (stack_chk_guard != &local_0x190[0x10]) goto label_0x3b4870;
     return arg0;
 
 label_0x3b4848: ;
-    return (&local_0x190[0x10])(&local_0x190, 0, 0, 0);
+    return (DYVal(&local_0x190[0x10]))(&local_0x190, 0, 0, 0);
     goto label_0x3b47d4;
 
 label_0x3b4858: ;
-    r127 = DY_SDK_CALL(dispatch_once, 0x88f328, __global_block_0x3b4b78);
+    r127 = DYCallSDK(dispatch_once, 0x88f328, __global_block_0x3b4b78);
     goto label_0x3b429c;
 
 label_0x3b4870: ;
@@ -485,16 +485,16 @@ label_0x3b48e0: ;
 
 label_0x3b48f0: ;
     if (w1 != 1) goto label_0x3b493c;
-    r130 = DY_SDK_CALL(objc_begin_catch, v0);
-    r131 = DY_SDK_CALL(objc_end_catch, r130);
+    r130 = DYCallSDK(objc_begin_catch, v0);
+    r131 = DYCallSDK(objc_end_catch, r130);
     goto label_0x3b428c;
 
 label_0x3b4908: ;
 
 label_0x3b491c: ;
     if (w1 != 1) goto label_0x3b493c;
-    r132 = DY_SDK_CALL(objc_begin_catch, v0);
-    r133 = DY_SDK_CALL(objc_end_catch, r132);
+    r132 = DYCallSDK(objc_begin_catch, v0);
+    r133 = DYCallSDK(objc_end_catch, r132);
     goto label_0x3b4080;
     r134 = __Unwind_Resume(r133);
 
@@ -527,7 +527,7 @@ DYVal hook_or_fn_0x3b4940(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4, r5, r6, r7, r8, r9, r10, r11, r12, r13, r14, r15, r16;
     DYVal r17, r18, r19, r20, r21, r22;
     if (arg1 < 1) goto label_0x3b496c;
-    r1 = [arg0[0x20] setPlayCount:arg1];
+    r1 = DYMsg(arg0[0x20], @selector(setPlayCount:), arg1);
 
 label_0x3b496c: ;
     if (!arg2) goto label_0x3b4a0c;
@@ -537,39 +537,39 @@ label_0x3b496c: ;
     r5 = hook_or_fn_0x3af844(arg2, @[@"share_count", @"shareCount"], 0);
     r6 = hook_or_fn_0x3af844(arg2, @[@"download_count", @"downloadCount"], 0);
     if (!r2) goto label_0x3b49d0;
-    r7 = [arg0[0x20] setDiggCount:r2];
+    r7 = DYMsg(arg0[0x20], @selector(setDiggCount:), r2);
 
 label_0x3b49d0: ;
     if (!r3) goto label_0x3b49e0;
-    r8 = [arg0[0x20] setCommentCount:r3];
+    r8 = DYMsg(arg0[0x20], @selector(setCommentCount:), r3);
 
 label_0x3b49e0: ;
     if (!r4) goto label_0x3b49f0;
-    r9 = [arg0[0x20] setCollectCount:r4];
+    r9 = DYMsg(arg0[0x20], @selector(setCollectCount:), r4);
 
 label_0x3b49f0: ;
     if (!r5) goto label_0x3b4a00;
-    r10 = [arg0[0x20] setShareCount:r5];
+    r10 = DYMsg(arg0[0x20], @selector(setShareCount:), r5);
 
 label_0x3b4a00: ;
     if (!r6) goto label_0x3b4a0c;
-    r11 = [arg0[0x20] setDownloadCount:r6];
+    r11 = DYMsg(arg0[0x20], @selector(setDownloadCount:), r6);
 
 label_0x3b4a0c: ;
-    r12 = [arg0[0x20] setRemoteFailed:arg3];
-    r13 = [arg0[0x20] setSkipInitialRemoteQuery:1];
+    r12 = DYMsg(arg0[0x20], @selector(setRemoteFailed:), arg3);
+    r13 = DYMsg(arg0[0x20], @selector(setSkipInitialRemoteQuery:), 1);
     if (!g_data_0x88bc40) goto label_0x3b4a44;
-    r14 = [(id)g_data_0x88bc40 setHidden:1];
-    r15 = [(id)g_data_0x88bc40 setRootViewController:0];
+    r14 = DYMsg(g_data_0x88bc40, @selector(setHidden:), 1);
+    r15 = DYMsg(g_data_0x88bc40, @selector(setRootViewController:), 0);
     g_data_0x88bc40 = 0;
-    r16 = [[DIWorkDataWindow alloc] initWithWindowScene:arg0[0x28]];
-    r17 = [(id)r16 setAllowKeyInput:0];
-    r18 = [(id)r16 setWindowLevel:0];
-    r19 = [UIColor clearColor];
-    r20 = [(id)r16 setBackgroundColor:r19];
-    r21 = [(id)r16 setRootViewController:arg0[0x20]];
+    r16 = DYMsg(DYMsg(objc_getClass("DIWorkDataWindow"), @selector(alloc)), @selector(initWithWindowScene:), arg0[0x28]);
+    r17 = DYMsg(r16, @selector(setAllowKeyInput:), 0);
+    r18 = DYMsg(r16, @selector(setWindowLevel:), 0);
+    r19 = DYMsg(objc_getClass("UIColor"), @selector(clearColor));
+    r20 = DYMsg(r16, @selector(setBackgroundColor:), r19);
+    r21 = DYMsg(r16, @selector(setRootViewController:), arg0[0x20]);
     g_data_0x88bc40 = r16;
-    r22 = [(id)r16 setHidden:0];
+    r22 = DYMsg(r16, @selector(setHidden:), 0);
     return arg2;
 
 label_0x3b4a44: ;
@@ -585,11 +585,11 @@ DYVal hook_or_fn_0x3b4ab0(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
 
 label_0x3b4ac4: ;
     *(v8 + 0x18) = 1;
-    r1 = [DKPromptContent new];
-    r2 = [(id)r1 setTitle:@"已取消"];
-    r3 = [(id)r1 setTone:5];
+    r1 = DYMsg(objc_getClass("DKPromptContent"), @selector(new));
+    r2 = DYMsg(r1, @selector(setTitle:), @"已取消");
+    r3 = DYMsg(r1, @selector(setTone:), 5);
     if (!v0[0x30][0x8][0x28]) goto label_0x3b4b00;
-    r4 = [v0[0x30][0x8][0x28] finish:r1];
+    r4 = DYMsg(v0[0x30][0x8][0x28], @selector(finish:), r1);
     goto label_0x3b4b08;
 
 label_0x3b4b00: ;
@@ -609,7 +609,7 @@ DYVal hook_or_fn_0x3b4b18(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3;
     if ((arg0[0x30][0x8][0x18] & 1)) goto label_0x3b4b6c;
     if (!arg0[0x38][0x8][0x28]) goto label_0x3b4b4c;
-    r1 = [arg0[0x38][0x8][0x28] dismiss];
+    r1 = DYMsg(arg0[0x38][0x8][0x28], @selector(dismiss));
     goto label_0x3b4b54;
 
 label_0x3b4b4c: ;
@@ -625,9 +625,9 @@ label_0x3b4b6c: ;
 // [0x3b4b78..0x3b4bac] // GlobalBlock struct @ 0x749ac8 | Refs: NSDateFormatter
 DYVal __global_block_invoke_0x3b4b78(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1;
-    r1 = [NSDateFormatter new];
+    r1 = DYMsg(objc_getClass("NSDateFormatter"), @selector(new));
     g_data_0x88f320 = r1;
-    return [(id)g_data_0x88f320 setDateFormat:@"yyyy-MM-dd HH:mm:ss"];
+    return DYMsg(g_data_0x88f320, @selector(setDateFormat:), @"yyyy-MM-dd HH:mm:ss");
 }
 
 #pragma mark - @implementation DIMoreMenuDisplayItem
@@ -689,10 +689,5 @@ DYVal __global_block_invoke_0x3b4b78(DYVal arg0, DYVal arg1, DYVal arg2, DYVal a
     return;
 }
 
-// [0x3b4bd4..0x3b4bf8]
-- (void).cxx_destruct {
-    // Compiler-synthesized ARC ivar destructor (.cxx_destruct)
-    return;
-}
 
 @end

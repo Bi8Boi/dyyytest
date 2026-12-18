@@ -15,9 +15,9 @@
 // [0x117814..0x11785c] // Refs: TKKSConfig
 DYVal hook_or_fn_0x117814(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3;
-    r1 = [TKKSConfig shared];
-    r2 = [(id)r1 setMessageFilterTitle:arg1 forTab:arg0[0x28]];
-    r3 = [(id)*(arg0 + 0x20) notifyUpdated];
+    r1 = DYMsg(objc_getClass("TKKSConfig"), @selector(shared));
+    r2 = DYMsg(r1, @selector(setMessageFilterTitle:forTab:), arg1, arg0[0x28]);
+    r3 = DYMsg(*(arg0 + 0x20), @selector(notifyUpdated));
     return *(arg0 + 0x20);
 }
 
@@ -25,22 +25,22 @@ DYVal hook_or_fn_0x117814(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
 DYVal hook_or_fn_0x11785c(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4, r5, r6, r7, r8, r9, r10, r11, r12, r13;
     DYVal local_0x0;
-    r1 = [DIDYskinFriendSelectVC new];
-    r2 = [(id)r1 setPageTitle:@"选择特别关心好友"];
-    r3 = [(id)r1 setMutualPriorityMode:1];
-    r4 = [TKKSConfig shared];
-    r5 = [(id)r4 specialCareMemberIDsForStyle:arg0[0x28]];
-    r6 = [NSMutableSet setWithArray:r5];
-    r7 = [(id)r1 setSelectedIDs:r6];
-    r8 = [(id)r1 setOnSave:&local_0x0];
-    r9 = [(id)*(arg0 + 0x20) navigationController];
+    r1 = DYMsg(objc_getClass("DIDYskinFriendSelectVC"), @selector(new));
+    r2 = DYMsg(r1, @selector(setPageTitle:), @"选择特别关心好友");
+    r3 = DYMsg(r1, @selector(setMutualPriorityMode:), 1);
+    r4 = DYMsg(objc_getClass("TKKSConfig"), @selector(shared));
+    r5 = DYMsg(r4, @selector(specialCareMemberIDsForStyle:), arg0[0x28]);
+    r6 = DYMsg(objc_getClass("NSMutableSet"), @selector(setWithArray:), r5);
+    r7 = DYMsg(r1, @selector(setSelectedIDs:), r6);
+    r8 = DYMsg(r1, @selector(setOnSave:), &local_0x0);
+    r9 = DYMsg(*(arg0 + 0x20), @selector(navigationController));
     if (!r9) goto label_0x117960;
-    r10 = [(id)*(arg0 + 0x20) navigationController];
-    r11 = [(id)r10 pushViewController:r1 animated:1];
+    r10 = DYMsg(*(arg0 + 0x20), @selector(navigationController));
+    r11 = DYMsg(r10, @selector(pushViewController:animated:), r1, 1);
     goto label_0x117968;
 
 label_0x117960: ;
-    r12 = [(id)*(arg0 + 0x20) presentViewController:r1 animated:1 completion:0];
+    r12 = DYMsg(*(arg0 + 0x20), @selector(presentViewController:animated:completion:), r1, 1, 0);
     return r1;
     goto label_0x117980;
     r13 = __Unwind_Resume(r1, r1, 1);
@@ -53,11 +53,11 @@ label_0x117980: ;
 // [0x117988..0x1179f0] // Refs: TKKSConfig
 DYVal hook_or_fn_0x117988(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4, r5;
-    r1 = [TKKSConfig shared];
-    r2 = [(id)r1 specialCareEnabled];
-    r3 = [TKKSConfig shared];
-    r4 = [(id)r3 setSpecialCareEnabled:arg2];
-    r5 = [(id)*(arg0 + 0x20) notifyUpdated];
+    r1 = DYMsg(objc_getClass("TKKSConfig"), @selector(shared));
+    r2 = DYMsg(r1, @selector(specialCareEnabled));
+    r3 = DYMsg(objc_getClass("TKKSConfig"), @selector(shared));
+    r4 = DYMsg(r3, @selector(setSpecialCareEnabled:), arg2);
+    r5 = DYMsg(*(arg0 + 0x20), @selector(notifyUpdated));
     return *(arg0 + 0x20);
 }
 
@@ -65,7 +65,7 @@ DYVal hook_or_fn_0x117988(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
 DYVal hook_or_fn_0x1179f0(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2;
     DYVal local_0x0;
-    r1 = [(id)*(arg0 + 0x28) promptRenameTitle:@"重命名特别关心" current:arg0[0x20] placeholder:@"留空默认显示 特别关心" onSave:&local_0x0];
+    r1 = DYMsg(*(arg0 + 0x28), @selector(promptRenameTitle:current:placeholder:onSave:), @"重命名特别关心", arg0[0x20], @"留空默认显示 特别关心", &local_0x0);
     return (&local_0x0 + 0x20);
     r2 = __Unwind_Resume((&local_0x0 + 0x20), (arg0 + 0x28), @"重命名特别关心", arg0[0x20]);
     return (DYVal)DYVal();
@@ -75,21 +75,21 @@ DYVal hook_or_fn_0x1179f0(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
 DYVal hook_or_fn_0x117a78(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4, r5, r6, r7, r8, r9, r10, r11, r12;
     DYVal local_0x8;
-    r1 = [DIDYskinFriendSelectVC new];
-    r2 = [NSString stringWithFormat:@"选择「%@」好友"];
-    r3 = [(id)r1 setPageTitle:r2];
-    r4 = [(id)r1 setMutualPriorityMode:0];
-    r5 = [NSMutableSet setWithArray:arg0[0x28]];
-    r6 = [(id)r1 setSelectedIDs:r5];
-    r7 = [(id)r1 setOnSave:&local_0x8];
-    r8 = [(id)*(arg0 + 0x38) navigationController];
+    r1 = DYMsg(objc_getClass("DIDYskinFriendSelectVC"), @selector(new));
+    r2 = DYMsg(objc_getClass("NSString"), @selector(stringWithFormat:), @"选择「%@」好友");
+    r3 = DYMsg(r1, @selector(setPageTitle:), r2);
+    r4 = DYMsg(r1, @selector(setMutualPriorityMode:), 0);
+    r5 = DYMsg(objc_getClass("NSMutableSet"), @selector(setWithArray:), arg0[0x28]);
+    r6 = DYMsg(r1, @selector(setSelectedIDs:), r5);
+    r7 = DYMsg(r1, @selector(setOnSave:), &local_0x8);
+    r8 = DYMsg(*(arg0 + 0x38), @selector(navigationController));
     if (!r8) goto label_0x117b78;
-    r9 = [(id)*(arg0 + 0x38) navigationController];
-    r10 = [(id)r9 pushViewController:r1 animated:1];
+    r9 = DYMsg(*(arg0 + 0x38), @selector(navigationController));
+    r10 = DYMsg(r9, @selector(pushViewController:animated:), r1, 1);
     goto label_0x117b80;
 
 label_0x117b78: ;
-    r11 = [(id)*(arg0 + 0x38) presentViewController:r1 animated:1 completion:0];
+    r11 = DYMsg(*(arg0 + 0x38), @selector(presentViewController:animated:completion:), r1, 1, 0);
     return r1;
     goto label_0x117b9c;
     r12 = __Unwind_Resume(r1, r1, 1);
@@ -104,7 +104,7 @@ DYVal hook_or_fn_0x117ba4(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2;
     DYVal local_0x8;
     DYVal v21, v22;
-    r1 = [(id)*(arg0 + 0x30) promptRenameTitle:@"重命名自定义分组" current:v21 placeholder:@"输入新分组名" onSave:&local_0x8];
+    r1 = DYMsg(*(arg0 + 0x30), @selector(promptRenameTitle:current:placeholder:onSave:), @"重命名自定义分组", v21, @"输入新分组名", &local_0x8);
     return v22;
     r2 = __Unwind_Resume(v22, (arg0 + 0x30), @"重命名自定义分组", v21);
     return (DYVal)DYVal();
@@ -113,18 +113,18 @@ DYVal hook_or_fn_0x117ba4(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
 // [0x117c34..0x117c78] // Refs: TKKSConfig
 DYVal hook_or_fn_0x117c34(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3;
-    r1 = [TKKSConfig shared];
-    r2 = [(id)r1 deleteCustomMessageGroupId:arg0[0x20] style:arg0[0x30]];
-    r3 = [(id)*(arg0 + 0x28) notifyUpdated];
+    r1 = DYMsg(objc_getClass("TKKSConfig"), @selector(shared));
+    r2 = DYMsg(r1, @selector(deleteCustomMessageGroupId:style:), arg0[0x20], arg0[0x30]);
+    r3 = DYMsg(*(arg0 + 0x28), @selector(notifyUpdated));
     return *(arg0 + 0x28);
 }
 
 // [0x117c78..0x117cc0] // Refs: TKKSConfig
 DYVal hook_or_fn_0x117c78(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3;
-    r1 = [TKKSConfig shared];
-    r2 = [(id)r1 setMessageSectionTitle:arg1 forId:arg0[0x20] style:arg0[0x30]];
-    r3 = [(id)*(arg0 + 0x28) notifyUpdated];
+    r1 = DYMsg(objc_getClass("TKKSConfig"), @selector(shared));
+    r2 = DYMsg(r1, @selector(setMessageSectionTitle:forId:style:), arg1, arg0[0x20], arg0[0x30]);
+    r3 = DYMsg(*(arg0 + 0x28), @selector(notifyUpdated));
     return *(arg0 + 0x28);
 }
 
@@ -141,113 +141,113 @@ DYVal hook_or_fn_0x117c78(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r65, r66, r67, r68, r69;
     DYVal v5;
     double d2 = 0.0, d3 = 0.0;
-    r1 = [super viewDidLoad];
-    r2 = [DAITheme canvasBg];
-    r3 = [self view];
-    r4 = [(id)r3 setBackgroundColor:r2];
-    r5 = [self reloadStateFromConfig];
-    r6 = [self view];
-    r7 = [(id)r6 bounds];
-    r8 = [[UIView alloc] initWithFrame:CGRectMake(0.0, 0.0, d2, d3)];
-    r9 = [(id)r8 setAutoresizingMask:2];
-    r10 = [DAITheme canvasBg];
-    r11 = [(id)r8 setBackgroundColor:r10];
-    r12 = [UIButton buttonWithType:1];
-    r13 = [(id)r12 setFrame:CGRectMake(12, 10, d2, d3)];
-    r14 = [(id)r12 setTitle:@"返回" forState:0];
-    r15 = [DAITheme primaryText];
-    r16 = [(id)r12 setTitleColor:r15 forState:0];
-    r17 = [UIFont systemFontOfSize:r15 weight:0];
-    r18 = [(id)r12 titleLabel];
-    r19 = [(id)r18 setFont:r17];
-    r20 = [(id)r12 addTarget:self action:@selector(handleBack) forControlEvents:64];
-    r21 = [(id)r8 addSubview:r12];
-    r22 = [self view];
-    r23 = [(id)r22 bounds];
-    r24 = [[UILabel alloc] initWithFrame:CGRectMake(72, 10, (d2 + -168), d3)];
-    r25 = [(id)r24 setAutoresizingMask:2];
-    r26 = [(id)r24 setText:@"消息分组管理"];
-    r27 = [(id)r24 setTextAlignment:1];
-    r28 = [UIFont systemFontOfSize:1 weight:@selector(handleBack)];
-    r29 = [(id)r24 setFont:r28];
-    r30 = [DAITheme primaryText];
-    r31 = [(id)r24 setTextColor:r30];
-    r32 = [(id)r8 addSubview:r24];
-    r33 = [UIButton buttonWithType:1];
-    r34 = [self view];
-    r35 = [(id)r34 bounds];
-    r36 = [(id)r33 setFrame:CGRectMake(((d2 + -168) + -96), 10, 84, d3)];
-    r37 = [(id)r33 setAutoresizingMask:1];
-    r38 = [(id)r33 setTitle:@"＋ 新建分组" forState:0];
-    r39 = [UIColor colorWithRed:@"＋ 新建分组" green:0 blue:64 alpha:v5];
-    r40 = [(id)r33 setTitleColor:r39 forState:0];
-    r41 = [UIFont systemFontOfSize:r39 weight:0];
-    r42 = [(id)r33 titleLabel];
-    r43 = [(id)r42 setFont:r41];
-    r44 = [(id)r33 addTarget:self action:@selector(handleCreateCustomGroup) forControlEvents:64];
-    r45 = [(id)r8 addSubview:r33];
-    r46 = [self view];
-    r47 = [(id)r46 addSubview:r8];
-    r48 = [self view];
-    r49 = [(id)r48 bounds];
-    r50 = [self view];
-    r51 = [(id)r50 bounds];
-    r52 = [[UITableView alloc] initWithFrame:2 style:@selector(handleCreateCustomGroup)];
-    r53 = [self setTableView:r52];
-    r54 = [self tableView];
-    r55 = [(id)r54 setAutoresizingMask:18];
-    r56 = [DAITheme canvasBg];
-    r57 = [self tableView];
-    r58 = [(id)r57 setBackgroundColor:r56];
-    r59 = [self tableView];
-    r60 = [(id)r59 setDataSource:self];
-    r61 = [self tableView];
-    r62 = [(id)r61 setDelegate:self];
-    r63 = [self tableView];
-    r64 = [(id)r63 setEditing:1];
-    r65 = [self tableView];
-    r66 = [(id)r65 setAllowsSelectionDuringEditing:1];
-    r67 = [self view];
-    r68 = [self tableView];
-    r69 = [(id)r67 addSubview:r68];
+    r1 = DYMsgSuper(self, class_getSuperclass(objc_getClass("DIDYskinMessageGroupManagerVC")), @selector(viewDidLoad));
+    r2 = DYMsg(objc_getClass("DAITheme"), @selector(canvasBg));
+    r3 = DYMsg(self, @selector(view));
+    r4 = DYMsg(r3, @selector(setBackgroundColor:), r2);
+    r5 = DYMsg(self, @selector(reloadStateFromConfig));
+    r6 = DYMsg(self, @selector(view));
+    r7 = DYMsg(r6, @selector(bounds));
+    r8 = DYMsg(DYMsg(objc_getClass("UIView"), @selector(alloc)), @selector(initWithFrame:), CGRectMake(0.0, 0.0, d2, d3));
+    r9 = DYMsg(r8, @selector(setAutoresizingMask:), 2);
+    r10 = DYMsg(objc_getClass("DAITheme"), @selector(canvasBg));
+    r11 = DYMsg(r8, @selector(setBackgroundColor:), r10);
+    r12 = DYMsg(objc_getClass("UIButton"), @selector(buttonWithType:), 1);
+    r13 = DYMsg(r12, @selector(setFrame:), CGRectMake(12, 10, d2, d3));
+    r14 = DYMsg(r12, @selector(setTitle:forState:), @"返回", 0);
+    r15 = DYMsg(objc_getClass("DAITheme"), @selector(primaryText));
+    r16 = DYMsg(r12, @selector(setTitleColor:forState:), r15, 0);
+    r17 = DYMsg(objc_getClass("UIFont"), @selector(systemFontOfSize:weight:), r15, 0);
+    r18 = DYMsg(r12, @selector(titleLabel));
+    r19 = DYMsg(r18, @selector(setFont:), r17);
+    r20 = DYMsg(r12, @selector(addTarget:action:forControlEvents:), self, @selector(handleBack), 64);
+    r21 = DYMsg(r8, @selector(addSubview:), r12);
+    r22 = DYMsg(self, @selector(view));
+    r23 = DYMsg(r22, @selector(bounds));
+    r24 = DYMsg(DYMsg(objc_getClass("UILabel"), @selector(alloc)), @selector(initWithFrame:), CGRectMake(72, 10, (d2 + -168), d3));
+    r25 = DYMsg(r24, @selector(setAutoresizingMask:), 2);
+    r26 = DYMsg(r24, @selector(setText:), @"消息分组管理");
+    r27 = DYMsg(r24, @selector(setTextAlignment:), 1);
+    r28 = DYMsg(objc_getClass("UIFont"), @selector(systemFontOfSize:weight:), 1, @selector(handleBack));
+    r29 = DYMsg(r24, @selector(setFont:), r28);
+    r30 = DYMsg(objc_getClass("DAITheme"), @selector(primaryText));
+    r31 = DYMsg(r24, @selector(setTextColor:), r30);
+    r32 = DYMsg(r8, @selector(addSubview:), r24);
+    r33 = DYMsg(objc_getClass("UIButton"), @selector(buttonWithType:), 1);
+    r34 = DYMsg(self, @selector(view));
+    r35 = DYMsg(r34, @selector(bounds));
+    r36 = DYMsg(r33, @selector(setFrame:), CGRectMake(((d2 + -168) + -96), 10, 84, d3));
+    r37 = DYMsg(r33, @selector(setAutoresizingMask:), 1);
+    r38 = DYMsg(r33, @selector(setTitle:forState:), @"＋ 新建分组", 0);
+    r39 = DYMsg(objc_getClass("UIColor"), @selector(colorWithRed:green:blue:alpha:), @"＋ 新建分组", 0, 64, v5);
+    r40 = DYMsg(r33, @selector(setTitleColor:forState:), r39, 0);
+    r41 = DYMsg(objc_getClass("UIFont"), @selector(systemFontOfSize:weight:), r39, 0);
+    r42 = DYMsg(r33, @selector(titleLabel));
+    r43 = DYMsg(r42, @selector(setFont:), r41);
+    r44 = DYMsg(r33, @selector(addTarget:action:forControlEvents:), self, @selector(handleCreateCustomGroup), 64);
+    r45 = DYMsg(r8, @selector(addSubview:), r33);
+    r46 = DYMsg(self, @selector(view));
+    r47 = DYMsg(r46, @selector(addSubview:), r8);
+    r48 = DYMsg(self, @selector(view));
+    r49 = DYMsg(r48, @selector(bounds));
+    r50 = DYMsg(self, @selector(view));
+    r51 = DYMsg(r50, @selector(bounds));
+    r52 = DYMsg(DYMsg(objc_getClass("UITableView"), @selector(alloc)), @selector(initWithFrame:style:), 2, @selector(handleCreateCustomGroup));
+    r53 = DYMsg(self, @selector(setTableView:), r52);
+    r54 = DYMsg(self, @selector(tableView));
+    r55 = DYMsg(r54, @selector(setAutoresizingMask:), 18);
+    r56 = DYMsg(objc_getClass("DAITheme"), @selector(canvasBg));
+    r57 = DYMsg(self, @selector(tableView));
+    r58 = DYMsg(r57, @selector(setBackgroundColor:), r56);
+    r59 = DYMsg(self, @selector(tableView));
+    r60 = DYMsg(r59, @selector(setDataSource:), self);
+    r61 = DYMsg(self, @selector(tableView));
+    r62 = DYMsg(r61, @selector(setDelegate:), self);
+    r63 = DYMsg(self, @selector(tableView));
+    r64 = DYMsg(r63, @selector(setEditing:), 1);
+    r65 = DYMsg(self, @selector(tableView));
+    r66 = DYMsg(r65, @selector(setAllowsSelectionDuringEditing:), 1);
+    r67 = DYMsg(self, @selector(view));
+    r68 = DYMsg(self, @selector(tableView));
+    r69 = DYMsg(r67, @selector(addSubview:), r68);
     return;
 }
 
 // [0x11617c..0x1161f0]
 - (void)viewWillAppear:(BOOL)viewWillAppear {
     DYVal r1, r2, r3, r4, r5, r6;
-    r1 = [super viewWillAppear:viewWillAppear];
-    r2 = [self navigationController];
-    r3 = [(id)r2 setNavigationBarHidden:1 animated:viewWillAppear];
-    r4 = [self reloadStateFromConfig];
-    r5 = [self tableView];
-    r6 = [(id)r5 reloadData];
+    r1 = DYMsgSuper(self, class_getSuperclass(objc_getClass("DIDYskinMessageGroupManagerVC")), @selector(viewWillAppear:), viewWillAppear);
+    r2 = DYMsg(self, @selector(navigationController));
+    r3 = DYMsg(r2, @selector(setNavigationBarHidden:animated:), 1, viewWillAppear);
+    r4 = DYMsg(self, @selector(reloadStateFromConfig));
+    r5 = DYMsg(self, @selector(tableView));
+    r6 = DYMsg(r5, @selector(reloadData));
     return;
 }
 
 // [0x1161f0..0x116270]
 - (void)reloadStateFromConfig {
     DYVal r1, r2, r3, r4, r5, r6, r7, r8;
-    r1 = [TKKSConfig shared];
-    r2 = [(id)r1 messageFilterOrder];
-    r3 = [(id)r2 mutableCopy];
-    r4 = [self setFilterOrder:r3];
-    r5 = [self groupStyleScope];
-    r6 = [(id)r1 messageSectionOrderForStyle:r5];
-    r7 = [(id)r6 mutableCopy];
-    r8 = [self setSectionOrder:r7];
+    r1 = DYMsg(objc_getClass("TKKSConfig"), @selector(shared));
+    r2 = DYMsg(r1, @selector(messageFilterOrder));
+    r3 = DYMsg(r2, @selector(mutableCopy));
+    r4 = DYMsg(self, @selector(setFilterOrder:), r3);
+    r5 = DYMsg(self, @selector(groupStyleScope));
+    r6 = DYMsg(r1, @selector(messageSectionOrderForStyle:), r5);
+    r7 = DYMsg(r6, @selector(mutableCopy));
+    r8 = DYMsg(self, @selector(setSectionOrder:), r7);
     return;
 }
 
 // [0x116270..0x1162dc]
 - (void)notifyUpdated {
     DYVal r1, r2, r3, r4, r5;
-    r1 = [self reloadStateFromConfig];
-    r2 = [self tableView];
-    r3 = [(id)r2 reloadData];
-    r4 = [self onDidChange];
+    r1 = DYMsg(self, @selector(reloadStateFromConfig));
+    r2 = DYMsg(self, @selector(tableView));
+    r3 = DYMsg(r2, @selector(reloadData));
+    r4 = DYMsg(self, @selector(onDidChange));
     if (!r4) goto label_0x1162d4;
-    r5 = [self onDidChange];
+    r5 = DYMsg(self, @selector(onDidChange));
     (r5[0x10])(r5, _cmd);
     return;
     return;
@@ -259,16 +259,16 @@ label_0x1162d4: ;
 // [0x1162dc..0x116374]
 - (void)handleBack {
     DYVal r1, r2, r3, r4, r5, r6;
-    r1 = [self navigationController];
+    r1 = DYMsg(self, @selector(navigationController));
     if (!r1) goto label_0x116368;
-    r2 = [self navigationController];
-    r3 = [(id)r2 viewControllers];
-    r4 = [(id)r3 count];
+    r2 = DYMsg(self, @selector(navigationController));
+    r3 = DYMsg(r2, @selector(viewControllers));
+    r4 = DYMsg(r3, @selector(count));
     if (r4 < 2) goto label_0x116368;
-    r5 = [self navigationController];
-    r6 = [(id)r5 popViewControllerAnimated:1];
+    r5 = DYMsg(self, @selector(navigationController));
+    r6 = DYMsg(r5, @selector(popViewControllerAnimated:), 1);
     return;
-    [(id)r5 dismissViewControllerAnimated:1 completion:0];
+    DYMsg(r5, @selector(dismissViewControllerAnimated:completion:), 1, 0);
     return;
 
 label_0x116368: ;
@@ -280,14 +280,14 @@ label_0x116368: ;
     DYVal r1, r2, r3, r4, r5, r6, r7, r8;
     DYVal local_0x8;
     DYVal v29;
-    r1 = [UIAlertController alertControllerWithTitle:@"新建消息分组" message:0 preferredStyle:1];
-    r2 = [(id)r1 addTextFieldWithConfigurationHandler:__global_block_0x118138];
-    r3 = [UIAlertAction actionWithTitle:@"取消" style:1 handler:0];
-    r4 = [(id)r1 addAction:r3];
+    r1 = DYMsg(objc_getClass("UIAlertController"), @selector(alertControllerWithTitle:message:preferredStyle:), @"新建消息分组", 0, 1);
+    r2 = DYMsg(r1, @selector(addTextFieldWithConfigurationHandler:), __global_block_0x118138);
+    r3 = DYMsg(objc_getClass("UIAlertAction"), @selector(actionWithTitle:style:handler:), @"取消", 1, 0);
+    r4 = DYMsg(r1, @selector(addAction:), r3);
     *(v29 - 0x28) = /* weak */ self;
-    r5 = [UIAlertAction actionWithTitle:@"下一步：选择好友" style:0 handler:&local_0x8];
-    r6 = [(id)r1 addAction:r5];
-    r7 = [self presentViewController:r1 animated:1 completion:0];
+    r5 = DYMsg(objc_getClass("UIAlertAction"), @selector(actionWithTitle:style:handler:), @"下一步：选择好友", 0, &local_0x8);
+    r6 = DYMsg(r1, @selector(addAction:), r5);
+    r7 = DYMsg(self, @selector(presentViewController:animated:completion:), r1, 1, 0);
     return;
     goto label_0x116450;
     r8 = __Unwind_Resume(r1, (v29 - 0x28), r1, 1);
@@ -299,7 +299,7 @@ label_0x116450: ;
 // [0x11645c..0x11647c]
 - (NSInteger)numberOfSectionsInTableView:(id)numberOfSectionsInTableView {
     DYVal r1;
-    r1 = [self groupStyleScope];
+    r1 = DYMsg(self, @selector(groupStyleScope));
     return ((r1 != 0) ? 1 : (1 + 1));
 }
 
@@ -307,22 +307,22 @@ label_0x116450: ;
 - (id)tableView:(id)tableView titleForHeaderInSection:(NSInteger)titleForHeaderInSection {
     DYVal r1;
     DYVal v9;
-    r1 = [self groupStyleScope];
-    return ((v9 == 0) ? @"顶部筛选胶囊（按住右侧手柄拖动排序 · 点按改名）" : @"消息列表分组（按住右侧手柄拖动排序 · 点按改名或管理好友）");
+    r1 = DYMsg(self, @selector(groupStyleScope));
+    return ((v9 == 0) ? DYVal(@"顶部筛选胶囊（按住右侧手柄拖动排序 · 点按改名）" ) : DYVal(@"消息列表分组（按住右侧手柄拖动排序 · 点按改名或管理好友）"));
 }
 
 // [0x1164b4..0x116508]
 - (NSInteger)tableView:(id)tableView numberOfRowsInSection:(NSInteger)numberOfRowsInSection {
     DYVal r1, r2, r3, r4;
     DYVal v8;
-    r1 = [self groupStyleScope];
+    r1 = DYMsg(self, @selector(groupStyleScope));
     if (!v8) goto label_0x1164e4;
-    r2 = [self sectionOrder];
+    r2 = DYMsg(self, @selector(sectionOrder));
     goto label_0x1164f4;
 
 label_0x1164e4: ;
-    r3 = [self filterOrder];
-    r4 = [(id)r3 count];
+    r3 = DYMsg(self, @selector(filterOrder));
+    r4 = DYMsg(r3, @selector(count));
     return r4;
 
 label_0x1164f4: ;
@@ -337,123 +337,123 @@ label_0x1164f4: ;
     DYVal r49, r50, r51, r52, r53, r54, r55, r56, r57, r58, r59, r60, r61;
     DYVal local_0x30, local_0x70;
     DYVal stack_chk_guard, v3, v8;
-    r1 = [tableView dequeueReusableCellWithIdentifier:@"GroupMgrCell"];
+    r1 = DYMsg(tableView, @selector(dequeueReusableCellWithIdentifier:), @"GroupMgrCell");
     if (r1) goto label_0x116560;
-    r2 = [[UITableViewCell alloc] initWithStyle:1 reuseIdentifier:@"GroupMgrCell"];
+    r2 = DYMsg(DYMsg(objc_getClass("UITableViewCell"), @selector(alloc)), @selector(initWithStyle:reuseIdentifier:), 1, @"GroupMgrCell");
 
 label_0x116560: ;
-    r3 = [DAITheme cardBg];
-    r4 = [(id)r2 setBackgroundColor:r3];
-    r5 = [UIFont systemFontOfSize:r3 weight:v3];
-    r6 = [(id)r2 textLabel];
-    r7 = [(id)r6 setFont:r5];
-    r8 = [DAITheme primaryText];
-    r9 = [(id)r2 textLabel];
-    r10 = [(id)r9 setTextColor:r8];
-    r11 = [UIFont systemFontOfSize:r8 weight:v3];
-    r12 = [(id)r2 detailTextLabel];
-    r13 = [(id)r12 setFont:r11];
-    r14 = [DAITheme secondaryText];
-    r15 = [(id)r2 detailTextLabel];
-    r16 = [(id)r15 setTextColor:r14];
-    r17 = [TKKSConfig shared];
-    r18 = [self groupStyleScope];
+    r3 = DYMsg(objc_getClass("DAITheme"), @selector(cardBg));
+    r4 = DYMsg(r2, @selector(setBackgroundColor:), r3);
+    r5 = DYMsg(objc_getClass("UIFont"), @selector(systemFontOfSize:weight:), r3, v3);
+    r6 = DYMsg(r2, @selector(textLabel));
+    r7 = DYMsg(r6, @selector(setFont:), r5);
+    r8 = DYMsg(objc_getClass("DAITheme"), @selector(primaryText));
+    r9 = DYMsg(r2, @selector(textLabel));
+    r10 = DYMsg(r9, @selector(setTextColor:), r8);
+    r11 = DYMsg(objc_getClass("UIFont"), @selector(systemFontOfSize:weight:), r8, v3);
+    r12 = DYMsg(r2, @selector(detailTextLabel));
+    r13 = DYMsg(r12, @selector(setFont:), r11);
+    r14 = DYMsg(objc_getClass("DAITheme"), @selector(secondaryText));
+    r15 = DYMsg(r2, @selector(detailTextLabel));
+    r16 = DYMsg(r15, @selector(setTextColor:), r14);
+    r17 = DYMsg(objc_getClass("TKKSConfig"), @selector(shared));
+    r18 = DYMsg(self, @selector(groupStyleScope));
     if (r18) goto label_0x116670;
-    r19 = [cellForRowAtIndexPath section];
+    r19 = DYMsg(cellForRowAtIndexPath, @selector(section));
     if (!r19) goto label_0x116860;
 
 label_0x116670: ;
-    r20 = [self sectionOrder];
-    r21 = [cellForRowAtIndexPath row];
-    r22 = [(id)r20 objectAtIndexedSubscript:r21];
-    r23 = [(id)r17 messageSectionTitleForId:r22 style:r18];
-    r24 = [(id)r2 textLabel];
-    r25 = [(id)r24 setText:r23];
-    r26 = [(id)r22 isEqualToString:@"special"];
+    r20 = DYMsg(self, @selector(sectionOrder));
+    r21 = DYMsg(cellForRowAtIndexPath, @selector(row));
+    r22 = DYMsg(r20, @selector(objectAtIndexedSubscript:), r21);
+    r23 = DYMsg(r17, @selector(messageSectionTitleForId:style:), r22, r18);
+    r24 = DYMsg(r2, @selector(textLabel));
+    r25 = DYMsg(r24, @selector(setText:), r23);
+    r26 = DYMsg(r22, @selector(isEqualToString:), @"special");
     if (!r26) goto label_0x116724;
-    r27 = [(id)r17 specialCareMemberIDsForStyle:r18];
-    r28 = [(id)r27 count];
+    r27 = DYMsg(r17, @selector(specialCareMemberIDsForStyle:), r18);
+    r28 = DYMsg(r27, @selector(count));
     if (r28 <= 0) goto label_0x11681c;
-    r29 = [NSString stringWithFormat:@"已配置 · %ld人"];
+    r29 = DYMsg(objc_getClass("NSString"), @selector(stringWithFormat:), @"已配置 · %ld人");
     goto label_0x116838;
-    r30 = [(id)r22 hasPrefix:@"custom_"];
+    r30 = DYMsg(r22, @selector(hasPrefix:), @"custom_");
     if (!r30) goto label_0x1167f8;
-    r31 = [(id)r17 customMessageGroupsForStyle:r29];
-    r32 = [(id)r31 countByEnumeratingWithState:&local_0x30 objects:&local_0x70 count:16];
+    r31 = DYMsg(r17, @selector(customMessageGroupsForStyle:), r29);
+    r32 = DYMsg(r31, @selector(countByEnumeratingWithState:objects:count:), &local_0x30, &local_0x70, 16);
     if (!r32) goto label_0x1168e4;
 
 label_0x11676c: ;
-    if ((*v8) == @selector(iconOnlyMode)) goto label_0x11677c;
-    r33 = DY_SDK_CALL(objc_enumerationMutation, r31);
+    if ((*DYVal(v8)) == @selector(iconOnlyMode)) goto label_0x11677c;
+    r33 = DYCallSDK(objc_enumerationMutation, r31);
 
 label_0x11677c: ;
-    r34 = [v8[0] objectForKeyedSubscript:@"id"];
-    r35 = [(id)r34 isEqualToString:r22];
+    r34 = DYMsg(v8[0], @selector(objectForKeyedSubscript:), @"id");
+    r35 = DYMsg(r34, @selector(isEqualToString:), r22);
     if (!(r35 & 1)) goto label_0x1167d4;
-    r36 = [v8[0] objectForKeyedSubscript:@"members"];
-    r37 = [NSArray class];
-    r38 = DY_SDK_CALL(objc_opt_isKindOfClass, r36, r37, @"members");
+    r36 = DYMsg(v8[0], @selector(objectForKeyedSubscript:), @"members");
+    r37 = DYMsg(objc_getClass("NSArray"), @selector(class));
+    r38 = DYCallSDK(objc_opt_isKindOfClass, r36, r37, @"members");
     if ((r38 & 1)) goto label_0x1168bc;
     goto label_0x1167d8;
     if ((0 + 1) < r32) goto label_0x116770;
-    r39 = [(id)r31 countByEnumeratingWithState:&local_0x30 objects:&local_0x70 count:16];
+    r39 = DYMsg(r31, @selector(countByEnumeratingWithState:objects:count:), &local_0x30, &local_0x70, 16);
     if (r39) goto label_0x11676c;
     goto label_0x1168d8;
 
 label_0x1167f8: ;
-    r40 = [v8[0] detailTextLabel];
-    r41 = [(id)r40 setText:@"点按改名"];
+    r40 = DYMsg(v8[0], @selector(detailTextLabel));
+    r41 = DYMsg(r40, @selector(setText:), @"点按改名");
     goto label_0x1169b4;
 
 label_0x11681c: ;
     if (r31) goto label_0x11682c;
-    r42 = [(id)r36 specialCareEnabled];
+    r42 = DYMsg(r36, @selector(specialCareEnabled));
     if (r42) goto label_0x1166fc;
 
 label_0x11682c: ;
 
 label_0x116838: ;
-    r43 = [v8[0] detailTextLabel];
-    r44 = [(id)r43 setText:@"未配置（点此选择）"];
+    r43 = DYMsg(v8[0], @selector(detailTextLabel));
+    r44 = DYMsg(r43, @selector(setText:), @"未配置（点此选择）");
     if (!0) goto label_0x1169bc;
     goto label_0x1169b8;
 
 label_0x116860: ;
-    r45 = [(id)r22 filterOrder];
-    r46 = [(0 + 1) row];
-    r47 = [(id)r45 objectAtIndexedSubscript:r46];
-    r48 = [(id)r47 integerValue];
-    if (r48 hi 3) goto label_0x11692c;
-    r49 = [@[@"全部", @"未读", @"置顶", @"群聊"] objectAtIndexedSubscript:r48];
+    r45 = DYMsg(r22, @selector(filterOrder));
+    r46 = DYMsg((0 + 1), @selector(row));
+    r47 = DYMsg(r45, @selector(objectAtIndexedSubscript:), r46);
+    r48 = DYMsg(r47, @selector(integerValue));
+    if (r48 > 3) goto label_0x11692c;
+    r49 = DYMsg(@[@"全部", @"未读", @"置顶", @"群聊"], @selector(objectAtIndexedSubscript:), r48);
     goto label_0x116930;
-    r50 = [v8[0] objectForKeyedSubscript:@"members"];
-    r51 = [(id)r50 count];
+    r50 = DYMsg(v8[0], @selector(objectForKeyedSubscript:), @"members");
+    r51 = DYMsg(r50, @selector(count));
 
 label_0x1168d8: ;
     goto label_0x1168e8;
 
 label_0x1168e4: ;
-    r52 = [NSString stringWithFormat:@"自定义 · %ld人"];
-    r53 = [v8[0] detailTextLabel];
-    r54 = [(id)r53 setText:r52];
+    r52 = DYMsg(objc_getClass("NSString"), @selector(stringWithFormat:), @"自定义 · %ld人");
+    r53 = DYMsg(v8[0], @selector(detailTextLabel));
+    r54 = DYMsg(r53, @selector(setText:), r52);
     goto label_0x1169bc;
-    r55 = [(id)r17 messageFilterTitleForTab:r52];
-    r56 = [v8[0] textLabel];
-    r57 = [(id)r56 setText:r55];
-    r58 = [(id)r55 isEqualToString:@""];
+    r55 = DYMsg(r17, @selector(messageFilterTitleForTab:), r52);
+    r56 = DYMsg(v8[0], @selector(textLabel));
+    r57 = DYMsg(r56, @selector(setText:), r55);
+    r58 = DYMsg(r55, @selector(isEqualToString:), @"");
     if (!(r58 & 1)) goto label_0x116974;
     goto label_0x116994;
-    r59 = [NSString stringWithFormat:@"原:%@"];
+    r59 = DYMsg(objc_getClass("NSString"), @selector(stringWithFormat:), @"原:%@");
 
 label_0x116994: ;
-    r60 = [v8[0] detailTextLabel];
-    r61 = [(id)r60 setText:r59];
+    r60 = DYMsg(v8[0], @selector(detailTextLabel));
+    r61 = DYMsg(r60, @selector(setText:), r59);
     if ((r58 & 1)) goto label_0x1169bc;
 
 label_0x1169b4: ;
 
 label_0x1169b8: ;
-    if ((*stack_chk_guard) != v8) goto label_0x1169e0;
+    if (stack_chk_guard != v8) goto label_0x1169e0;
     return v8[0];
 
 label_0x1169e0: ;
@@ -475,18 +475,18 @@ label_0x1169bc: ;
 // [0x1169e4..0x116a90]
 - (NSInteger)tableView:(id)tableView editingStyleForRowAtIndexPath:(id)editingStyleForRowAtIndexPath {
     DYVal r1, r2, r3, r4, r5, r6, r7, r8, r9;
-    r1 = [self groupStyleScope];
+    r1 = DYMsg(self, @selector(groupStyleScope));
     if (r1) goto label_0x116a14;
-    r2 = [editingStyleForRowAtIndexPath section];
+    r2 = DYMsg(editingStyleForRowAtIndexPath, @selector(section));
     if (r2 != 1) goto label_0x116a7c;
-    r3 = [editingStyleForRowAtIndexPath row];
-    r4 = [self sectionOrder];
-    r5 = [(id)r4 count];
+    r3 = DYMsg(editingStyleForRowAtIndexPath, @selector(row));
+    r4 = DYMsg(self, @selector(sectionOrder));
+    r5 = DYMsg(r4, @selector(count));
     if (r3 >= r5) goto label_0x116a7c;
-    r6 = [self sectionOrder];
-    r7 = [editingStyleForRowAtIndexPath row];
-    r8 = [(id)r6 objectAtIndexedSubscript:r7];
-    r9 = [(id)r8 hasPrefix:@"custom_"];
+    r6 = DYMsg(self, @selector(sectionOrder));
+    r7 = DYMsg(editingStyleForRowAtIndexPath, @selector(row));
+    r8 = DYMsg(r6, @selector(objectAtIndexedSubscript:), r7);
+    r9 = DYMsg(r8, @selector(hasPrefix:), @"custom_");
     if (!(r9 & 1)) goto label_0x116a7c;
     goto label_0x116a80;
 
@@ -511,9 +511,9 @@ label_0x116a80: ;
 // [0x116a98..0x116ae4]
 - (id)tableView:(id)tableView targetIndexPathForMoveFromRowAtIndexPath:(id)targetIndexPathForMoveFromRowAtIndexPath toProposedIndexPath:(id)toProposedIndexPath {
     DYVal r1, r2;
-    r1 = [targetIndexPathForMoveFromRowAtIndexPath section];
-    r2 = [toProposedIndexPath section];
-    return ((r1 == r2) ? toProposedIndexPath : targetIndexPathForMoveFromRowAtIndexPath);
+    r1 = DYMsg(targetIndexPathForMoveFromRowAtIndexPath, @selector(section));
+    r2 = DYMsg(toProposedIndexPath, @selector(section));
+    return ((r1 == r2) ? DYVal(toProposedIndexPath ) : DYVal(targetIndexPathForMoveFromRowAtIndexPath));
 }
 
 // [0x116ae4..0x116cc4]
@@ -521,51 +521,51 @@ label_0x116a80: ;
     DYVal r1, r2, r3, r4, r5, r6, r7, r8, r9, r10, r11, r12, r13, r14, r15, r16;
     DYVal r17, r18, r19, r20, r21, r22, r23, r24, r25, r26, r27, r28, r29, r30, r31, r32;
     DYVal r33;
-    r1 = [moveRowAtIndexPath section];
-    r2 = [toIndexPath section];
+    r1 = DYMsg(moveRowAtIndexPath, @selector(section));
+    r2 = DYMsg(toIndexPath, @selector(section));
     if (r1 != r2) goto label_0x116c18;
-    r3 = [moveRowAtIndexPath row];
-    r4 = [toIndexPath row];
+    r3 = DYMsg(moveRowAtIndexPath, @selector(row));
+    r4 = DYMsg(toIndexPath, @selector(row));
     if (r3 == r4) goto label_0x116c18;
-    r5 = [self groupStyleScope];
+    r5 = DYMsg(self, @selector(groupStyleScope));
     if (r5) goto label_0x116b3c;
-    r6 = [moveRowAtIndexPath section];
+    r6 = DYMsg(moveRowAtIndexPath, @selector(section));
     if (!r6) goto label_0x116c28;
 
 label_0x116b3c: ;
-    r7 = [self sectionOrder];
-    r8 = [moveRowAtIndexPath row];
-    r9 = [(id)r7 objectAtIndexedSubscript:r8];
-    r10 = [self sectionOrder];
-    r11 = [moveRowAtIndexPath row];
-    r12 = [(id)r10 removeObjectAtIndex:r11];
-    r13 = [self sectionOrder];
-    r14 = [toIndexPath row];
-    r15 = [(id)r13 insertObject:r9 atIndex:r14];
-    r16 = [TKKSConfig shared];
-    r17 = [self sectionOrder];
-    r18 = [self groupStyleScope];
-    r19 = [(id)r16 setMessageSectionOrder:r17 forStyle:r18];
-    r20 = [self onDidChange];
+    r7 = DYMsg(self, @selector(sectionOrder));
+    r8 = DYMsg(moveRowAtIndexPath, @selector(row));
+    r9 = DYMsg(r7, @selector(objectAtIndexedSubscript:), r8);
+    r10 = DYMsg(self, @selector(sectionOrder));
+    r11 = DYMsg(moveRowAtIndexPath, @selector(row));
+    r12 = DYMsg(r10, @selector(removeObjectAtIndex:), r11);
+    r13 = DYMsg(self, @selector(sectionOrder));
+    r14 = DYMsg(toIndexPath, @selector(row));
+    r15 = DYMsg(r13, @selector(insertObject:atIndex:), r9, r14);
+    r16 = DYMsg(objc_getClass("TKKSConfig"), @selector(shared));
+    r17 = DYMsg(self, @selector(sectionOrder));
+    r18 = DYMsg(self, @selector(groupStyleScope));
+    r19 = DYMsg(r16, @selector(setMessageSectionOrder:forStyle:), r17, r18);
+    r20 = DYMsg(self, @selector(onDidChange));
     if (!r20) goto label_0x116c18;
-    r21 = [self onDidChange];
+    r21 = DYMsg(self, @selector(onDidChange));
     (r21[0x10])(r21, r17, r18);
     return;
     return;
 
 label_0x116c28: ;
-    r22 = [(id)r21 filterOrder];
-    r23 = [moveRowAtIndexPath row];
-    r24 = [(id)r22 objectAtIndexedSubscript:r23];
-    r25 = [(id)r21 filterOrder];
-    r26 = [moveRowAtIndexPath row];
-    r27 = [(id)r25 removeObjectAtIndex:r26];
-    r28 = [(id)r21 filterOrder];
-    r29 = [toIndexPath row];
-    r30 = [(id)r28 insertObject:r24 atIndex:r29];
-    r31 = [(id)r21 filterOrder];
-    r32 = [TKKSConfig shared];
-    r33 = [(id)r32 setMessageFilterOrder:r31];
+    r22 = DYMsg(r21, @selector(filterOrder));
+    r23 = DYMsg(moveRowAtIndexPath, @selector(row));
+    r24 = DYMsg(r22, @selector(objectAtIndexedSubscript:), r23);
+    r25 = DYMsg(r21, @selector(filterOrder));
+    r26 = DYMsg(moveRowAtIndexPath, @selector(row));
+    r27 = DYMsg(r25, @selector(removeObjectAtIndex:), r26);
+    r28 = DYMsg(r21, @selector(filterOrder));
+    r29 = DYMsg(toIndexPath, @selector(row));
+    r30 = DYMsg(r28, @selector(insertObject:atIndex:), r24, r29);
+    r31 = DYMsg(r21, @selector(filterOrder));
+    r32 = DYMsg(objc_getClass("TKKSConfig"), @selector(shared));
+    r33 = DYMsg(r32, @selector(setMessageFilterOrder:), r31);
     goto label_0x116bdc;
 
 label_0x116bdc: ;
@@ -577,23 +577,23 @@ label_0x116c18: ;
 - (void)tableView:(id)tableView commitEditingStyle:(NSInteger)commitEditingStyle forRowAtIndexPath:(id)forRowAtIndexPath {
     DYVal r1, r2, r3, r4, r5, r6, r7, r8, r9, r10;
     DYVal w8;
-    r1 = [self groupStyleScope];
+    r1 = DYMsg(self, @selector(groupStyleScope));
     if (!r1) goto label_0x116cf0;
     goto label_0x116cfc;
-    r2 = [forRowAtIndexPath section];
+    r2 = DYMsg(forRowAtIndexPath, @selector(section));
 
 label_0x116cfc: ;
     if (commitEditingStyle != 1) goto label_0x116d70;
     if (!w8) goto label_0x116d70;
-    r3 = [self sectionOrder];
-    r4 = [forRowAtIndexPath row];
-    r5 = [(id)r3 objectAtIndexedSubscript:r4];
-    r6 = [(id)r5 hasPrefix:@"custom_"];
+    r3 = DYMsg(self, @selector(sectionOrder));
+    r4 = DYMsg(forRowAtIndexPath, @selector(row));
+    r5 = DYMsg(r3, @selector(objectAtIndexedSubscript:), r4);
+    r6 = DYMsg(r5, @selector(hasPrefix:), @"custom_");
     if (!r6) goto label_0x116d6c;
-    r7 = [TKKSConfig shared];
-    r8 = [self groupStyleScope];
-    r9 = [(id)r7 deleteCustomMessageGroupId:r5 style:r8];
-    r10 = [self notifyUpdated];
+    r7 = DYMsg(objc_getClass("TKKSConfig"), @selector(shared));
+    r8 = DYMsg(self, @selector(groupStyleScope));
+    r9 = DYMsg(r7, @selector(deleteCustomMessageGroupId:style:), r5, r8);
+    r10 = DYMsg(self, @selector(notifyUpdated));
 
 label_0x116d70: ;
     return;
@@ -607,15 +607,15 @@ label_0x116d6c: ;
 - (void)promptRenameTitle:(id)promptRenameTitle current:(id)current placeholder:(id)placeholder onSave:(id /* block */)onSave {
     DYVal r1, r2, r3, r4, r5, r6, r7, r8, r9;
     DYVal local_0x38, local_0x60, local_0x8;
-    r1 = [UIAlertController alertControllerWithTitle:promptRenameTitle message:0 preferredStyle:1];
-    r2 = [(id)r1 addTextFieldWithConfigurationHandler:&local_0x60];
-    r3 = [UIAlertAction actionWithTitle:@"取消" style:1 handler:0];
-    r4 = [(id)r1 addAction:r3];
-    r5 = [UIAlertAction actionWithTitle:@"恢复默认" style:2 handler:&local_0x38];
-    r6 = [(id)r1 addAction:r5];
-    r7 = [UIAlertAction actionWithTitle:@"保存" style:0 handler:&local_0x8];
-    r8 = [(id)r1 addAction:r7];
-    r9 = [self presentViewController:r1 animated:1 completion:0];
+    r1 = DYMsg(objc_getClass("UIAlertController"), @selector(alertControllerWithTitle:message:preferredStyle:), promptRenameTitle, 0, 1);
+    r2 = DYMsg(r1, @selector(addTextFieldWithConfigurationHandler:), &local_0x60);
+    r3 = DYMsg(objc_getClass("UIAlertAction"), @selector(actionWithTitle:style:handler:), @"取消", 1, 0);
+    r4 = DYMsg(r1, @selector(addAction:), r3);
+    r5 = DYMsg(objc_getClass("UIAlertAction"), @selector(actionWithTitle:style:handler:), @"恢复默认", 2, &local_0x38);
+    r6 = DYMsg(r1, @selector(addAction:), r5);
+    r7 = DYMsg(objc_getClass("UIAlertAction"), @selector(actionWithTitle:style:handler:), @"保存", 0, &local_0x8);
+    r8 = DYMsg(r1, @selector(addAction:), r7);
+    r9 = DYMsg(self, @selector(presentViewController:animated:completion:), r1, 1, 0);
     return;
 }
 
@@ -627,92 +627,92 @@ label_0x116d6c: ;
     DYVal r49, r50, r51, r52, r53, r54, r55;
     DYVal local_0x140, local_0x180, local_0x1b8, local_0x1e0, local_0x210, local_0x48, local_0x80, local_0xb8, local_0xf8;
     DYVal stack_chk_guard, v29, v8;
-    r1 = [tableView deselectRowAtIndexPath:didSelectRowAtIndexPath animated:1];
-    r2 = [TKKSConfig shared];
+    r1 = DYMsg(tableView, @selector(deselectRowAtIndexPath:animated:), didSelectRowAtIndexPath, 1);
+    r2 = DYMsg(objc_getClass("TKKSConfig"), @selector(shared));
     *(v29 - 0x100) = /* weak */ self;
-    r3 = [self groupStyleScope];
+    r3 = DYMsg(self, @selector(groupStyleScope));
     if (r3) goto label_0x116f4c;
-    r4 = [didSelectRowAtIndexPath section];
+    r4 = DYMsg(didSelectRowAtIndexPath, @selector(section));
     if (!r4) goto label_0x1172d8;
 
 label_0x116f4c: ;
-    r5 = [self groupStyleScope];
-    r6 = [self sectionOrder];
-    r7 = [didSelectRowAtIndexPath row];
-    r8 = [(id)r6 objectAtIndexedSubscript:r7];
-    r9 = [(id)r2 messageSectionTitleForId:r8 style:r5];
-    r10 = [(id)r8 isEqualToString:@"special"];
+    r5 = DYMsg(self, @selector(groupStyleScope));
+    r6 = DYMsg(self, @selector(sectionOrder));
+    r7 = DYMsg(didSelectRowAtIndexPath, @selector(row));
+    r8 = DYMsg(r6, @selector(objectAtIndexedSubscript:), r7);
+    r9 = DYMsg(r2, @selector(messageSectionTitleForId:style:), r8, r5);
+    r10 = DYMsg(r8, @selector(isEqualToString:), @"special");
     if (!r10) goto label_0x117158;
-    r11 = [NSMutableArray array];
-    r12 = [DAIInsDialogAction actionWithTitle:@"选择特别关心好友" style:0 handler:&local_0x1e0];
-    r13 = [(id)r11 addObject:r12];
+    r11 = DYMsg(objc_getClass("NSMutableArray"), @selector(array));
+    r12 = DYMsg(objc_getClass("DAIInsDialogAction"), @selector(actionWithTitle:style:handler:), @"选择特别关心好友", 0, &local_0x1e0);
+    r13 = DYMsg(r11, @selector(addObject:), r12);
     if (r5) goto label_0x1170ac;
-    r14 = [(id)r2 specialCareEnabled];
-    r15 = [DAIInsDialogAction actionWithTitle:((r14 != 0) ? @"关闭特别关心分组" : @"开启特别关心分组") style:1 handler:&local_0x1b8];
-    r16 = [(id)r11 addObject:r15];
-    r17 = [DAIInsDialogAction actionWithTitle:@"重命名分组" style:1 handler:&local_0x180];
-    r18 = [(id)r11 addObject:r17];
-    r19 = [DAIInsDialogAction actionWithTitle:@"取消" style:3 handler:0];
-    r20 = [(id)r11 addObject:r19];
-    r21 = [DAITheme presentInsActionsDialogFromViewController:self symbolName:@"star" title:r9 message:0 actions:r11];
+    r14 = DYMsg(r2, @selector(specialCareEnabled));
+    r15 = DYMsg(objc_getClass("DAIInsDialogAction"), @selector(actionWithTitle:style:handler:), ((r14 != 0) ? DYVal(@"关闭特别关心分组" ) : DYVal(@"开启特别关心分组")), 1, &local_0x1b8);
+    r16 = DYMsg(r11, @selector(addObject:), r15);
+    r17 = DYMsg(objc_getClass("DAIInsDialogAction"), @selector(actionWithTitle:style:handler:), @"重命名分组", 1, &local_0x180);
+    r18 = DYMsg(r11, @selector(addObject:), r17);
+    r19 = DYMsg(objc_getClass("DAIInsDialogAction"), @selector(actionWithTitle:style:handler:), @"取消", 3, 0);
+    r20 = DYMsg(r11, @selector(addObject:), r19);
+    r21 = DYMsg(objc_getClass("DAITheme"), @selector(presentInsActionsDialogFromViewController:symbolName:title:message:actions:), self, @"star", r9, 0, r11);
     goto label_0x117618;
-    r22 = [&local_0x180 hasPrefix:@"custom_"];
+    r22 = DYMsg(&local_0x180, @selector(hasPrefix:), @"custom_");
     if (!r22) goto label_0x117244;
-    r23 = [(id)r2 customMessageGroupsForStyle:r5];
-    r24 = [(id)r23 countByEnumeratingWithState:&local_0x140 objects:(v29 - 0xf8) count:16];
+    r23 = DYMsg(r2, @selector(customMessageGroupsForStyle:), r5);
+    r24 = DYMsg(r23, @selector(countByEnumeratingWithState:objects:count:), &local_0x140, (v29 - 0xf8), 16);
     if (!r24) goto label_0x117424;
 
 label_0x1171b4: ;
 
 label_0x1171b8: ;
-    if ((*v8) == (*&local_0x140)) goto label_0x1171c8;
-    r25 = DY_SDK_CALL(objc_enumerationMutation, r23);
+    if ((*DYVal(v8)) == (*&local_0x140)) goto label_0x1171c8;
+    r25 = DYCallSDK(objc_enumerationMutation, r23);
 
 label_0x1171c8: ;
-    r26 = [v8[0] objectForKeyedSubscript:@"id"];
-    r27 = [(id)r26 isEqualToString:r8];
+    r26 = DYMsg(v8[0], @selector(objectForKeyedSubscript:), @"id");
+    r27 = DYMsg(r26, @selector(isEqualToString:), r8);
     if (!(r27 & 1)) goto label_0x117220;
-    r28 = [v8[0] objectForKeyedSubscript:@"members"];
-    r29 = [NSArray class];
-    r30 = DY_SDK_CALL(objc_opt_isKindOfClass, r28, r29, @"members");
+    r28 = DYMsg(v8[0], @selector(objectForKeyedSubscript:), @"members");
+    r29 = DYMsg(objc_getClass("NSArray"), @selector(class));
+    r30 = DYCallSDK(objc_opt_isKindOfClass, r28, r29, @"members");
     if (!(r30 & 1)) goto label_0x117224;
     goto label_0x117408;
     if ((0 + 1) < r24) goto label_0x1171b8;
-    r31 = [(id)r23 countByEnumeratingWithState:&local_0x140 objects:(v29 - 0xf8) count:16];
+    r31 = DYMsg(r23, @selector(countByEnumeratingWithState:objects:count:), &local_0x140, (v29 - 0xf8), 16);
     if (!r31) goto label_0x11742c;
     goto label_0x1171b4;
-    r32 = [NSString stringWithFormat:@"重命名「%@」"];
-    r33 = [self promptRenameTitle:r32 current:r9 placeholder:@"留空恢复默认名称" onSave:&local_0x48];
+    r32 = DYMsg(objc_getClass("NSString"), @selector(stringWithFormat:), @"重命名「%@」");
+    r33 = DYMsg(self, @selector(promptRenameTitle:current:placeholder:onSave:), r32, r9, @"留空恢复默认名称", &local_0x48);
     goto label_0x117618;
 
 label_0x1172d8: ;
-    r34 = [(id)r32 filterOrder];
-    r35 = [didSelectRowAtIndexPath row];
-    r36 = [(id)r34 objectAtIndexedSubscript:r35];
-    r37 = [(id)r36 integerValue];
-    if (r37 hi 3) goto label_0x117338;
-    r38 = [@[@"全部", @"未读", @"置顶", @"群聊"] objectAtIndexedSubscript:r37];
+    r34 = DYMsg(r32, @selector(filterOrder));
+    r35 = DYMsg(didSelectRowAtIndexPath, @selector(row));
+    r36 = DYMsg(r34, @selector(objectAtIndexedSubscript:), r35);
+    r37 = DYMsg(r36, @selector(integerValue));
+    if (r37 > 3) goto label_0x117338;
+    r38 = DYMsg(@[@"全部", @"未读", @"置顶", @"群聊"], @selector(objectAtIndexedSubscript:), r37);
 
 label_0x117338: ;
-    r39 = [(id)r2 messageFilterTitleForTab:r37];
-    r40 = [NSString stringWithFormat:@"自定义「%@」名称"];
-    r41 = [(id)r39 isEqualToString:r38];
-    r42 = [NSString stringWithFormat:@"留空默认显示 %@"];
-    r43 = [self promptRenameTitle:r40 current:((r41 != 0) ? @"" : r39) placeholder:r42 onSave:&local_0x210];
+    r39 = DYMsg(r2, @selector(messageFilterTitleForTab:), r37);
+    r40 = DYMsg(objc_getClass("NSString"), @selector(stringWithFormat:), @"自定义「%@」名称");
+    r41 = DYMsg(r39, @selector(isEqualToString:), r38);
+    r42 = DYMsg(objc_getClass("NSString"), @selector(stringWithFormat:), @"留空默认显示 %@");
+    r43 = DYMsg(self, @selector(promptRenameTitle:current:placeholder:onSave:), r40, ((r41 != 0) ? DYVal(@"" ) : DYVal(r39)), r42, &local_0x210);
     goto label_0x11761c;
-    r44 = [(id)r40 objectForKeyedSubscript:@"members"];
+    r44 = DYMsg(r40, @selector(objectForKeyedSubscript:), @"members");
     goto label_0x11742c;
-    r45 = [NSMutableArray array];
-    r46 = [DAIInsDialogAction actionWithTitle:@"管理分组好友" style:0 handler:&local_0xf8];
-    r47 = [(id)r45 addObject:r46];
-    r48 = [DAIInsDialogAction actionWithTitle:@"重命名分组" style:1 handler:&local_0xb8];
-    r49 = [(id)r45 addObject:r48];
-    r50 = [DAIInsDialogAction actionWithTitle:@"删除此分组" style:2 handler:&local_0x80];
-    r51 = [(id)r45 addObject:r50];
-    r52 = [DAIInsDialogAction actionWithTitle:@"取消" style:3 handler:0];
-    r53 = [(id)r45 addObject:r52];
-    r54 = [DAITheme presentInsActionsDialogFromViewController:self symbolName:@"folder" title:r39 message:0 actions:r45];
-    if ((*stack_chk_guard) != @selector(iconOnlyMode)) goto label_0x117648;
+    r45 = DYMsg(objc_getClass("NSMutableArray"), @selector(array));
+    r46 = DYMsg(objc_getClass("DAIInsDialogAction"), @selector(actionWithTitle:style:handler:), @"管理分组好友", 0, &local_0xf8);
+    r47 = DYMsg(r45, @selector(addObject:), r46);
+    r48 = DYMsg(objc_getClass("DAIInsDialogAction"), @selector(actionWithTitle:style:handler:), @"重命名分组", 1, &local_0xb8);
+    r49 = DYMsg(r45, @selector(addObject:), r48);
+    r50 = DYMsg(objc_getClass("DAIInsDialogAction"), @selector(actionWithTitle:style:handler:), @"删除此分组", 2, &local_0x80);
+    r51 = DYMsg(r45, @selector(addObject:), r50);
+    r52 = DYMsg(objc_getClass("DAIInsDialogAction"), @selector(actionWithTitle:style:handler:), @"取消", 3, 0);
+    r53 = DYMsg(r45, @selector(addObject:), r52);
+    r54 = DYMsg(objc_getClass("DAITheme"), @selector(presentInsActionsDialogFromViewController:symbolName:title:message:actions:), self, @"folder", r39, 0, r45);
+    if (stack_chk_guard != @selector(iconOnlyMode)) goto label_0x117648;
     return;
 
 label_0x117648: ;
@@ -817,10 +817,5 @@ label_0x117708: ;
     return;
 }
 
-// [0x1177e4..0x117814]
-- (void).cxx_destruct {
-    // Compiler-synthesized ARC ivar destructor (.cxx_destruct)
-    return;
-}
 
 @end

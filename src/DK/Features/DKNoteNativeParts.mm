@@ -22,26 +22,26 @@ DYVal hook_or_fn_0x4effa4(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
 label_0x4effd8: ;
 
 label_0x4effdc: ;
-    r2 = DY_SDK_CALL(objc_getAssociatedObject, arg0, 0x88bd4a);
+    r2 = DYCallSDK(objc_getAssociatedObject, arg0, 0x88bd4a);
     if (!r2) goto label_0x4f004c;
     if (!0) goto label_0x4f001c;
-    r3 = [(id)r2 scroller];
+    r3 = DYMsg(r2, @selector(scroller));
     if (r3 == 0) goto label_0x4f007c;
-    r4 = [(id)r2 clipsToBounds];
-    r5 = [(id)r2 scroller];
-    r6 = [(id)r5 setClipsToBounds:r4];
-    r7 = DY_SDK_CALL(objc_setAssociatedObject, arg0, 0x88bd4a, 0, 1);
+    r4 = DYMsg(r2, @selector(clipsToBounds));
+    r5 = DYMsg(r2, @selector(scroller));
+    r6 = DYMsg(r5, @selector(setClipsToBounds:), r4);
+    r7 = DYCallSDK(objc_setAssociatedObject, arg0, 0x88bd4a, 0, 1);
 
 label_0x4f004c: ;
     if (!0) goto label_0x4f0090;
-    r8 = [DKNoteScrollerClipping new];
-    r9 = [(id)r8 setScroller:0];
-    r10 = [0 clipsToBounds];
-    r11 = [(id)r8 setClipsToBounds:r10];
-    r12 = DY_SDK_CALL(objc_setAssociatedObject, arg0, 0x88bd4a, r8, 1);
-    r13 = [0 clipsToBounds];
+    r8 = DYMsg(objc_getClass("DKNoteScrollerClipping"), @selector(new));
+    r9 = DYMsg(r8, @selector(setScroller:), 0);
+    r10 = DYMsg(0, @selector(clipsToBounds));
+    r11 = DYMsg(r8, @selector(setClipsToBounds:), r10);
+    r12 = DYCallSDK(objc_setAssociatedObject, arg0, 0x88bd4a, r8, 1);
+    r13 = DYMsg(0, @selector(clipsToBounds));
     if (!r13) goto label_0x4f0094;
-    r14 = [0 setClipsToBounds:0];
+    r14 = DYMsg(0, @selector(setClipsToBounds:), 0);
     goto label_0x4f0094;
 
 label_0x4f0090: ;
@@ -63,24 +63,24 @@ label_0x4f0094: ;
     DYVal local_0x0;
     DYVal stack_chk_guard, v0;
     double d0 = 0.0, d8 = 0.0;
-    r1 = [self author];
-    r2 = [self recommend];
-    r3 = [self segmented];
+    r1 = DYMsg(self, @selector(author));
+    r2 = DYMsg(self, @selector(recommend));
+    r3 = DYMsg(self, @selector(segmented));
 
 label_0x4f0114: ;
     if (0 == 24) goto label_0x4f0158;
-    r4 = [&local_0x0[0] isHidden];
+    r4 = DYMsg(&local_0x0[0], @selector(isHidden));
     if ((r4 & 1)) goto label_0x4f014c;
-    r5 = [&local_0x0[0] alpha];
-    if (d0 ls d8) goto label_0x4f014c;
-    r6 = [&local_0x0[0] alpha];
+    r5 = DYMsg(&local_0x0[0], @selector(alpha));
+    if (d0 <= d8) goto label_0x4f014c;
+    r6 = DYMsg(&local_0x0[0], @selector(alpha));
     goto label_0x4f0114;
 
 label_0x4f0158: ;
 
 label_0x4f0160: ;
     if ((16 - 8) != -8) goto label_0x4f0160;
-    if ((*stack_chk_guard) != (*stack_chk_guard)) goto label_0x4f0194;
+    if (stack_chk_guard != stack_chk_guard) goto label_0x4f0194;
     return &local_0x0[0];
 
 label_0x4f0194: ;
@@ -216,10 +216,5 @@ label_0x4f01b4: ;
     return;
 }
 
-// [0x4f02c0..0x4f0300]
-- (void).cxx_destruct {
-    // Compiler-synthesized ARC ivar destructor (.cxx_destruct)
-    return;
-}
 
 @end

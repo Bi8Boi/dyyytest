@@ -18,9 +18,9 @@ DYVal hook_or_fn_0x1204d0(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal v0;
     double d8 = 0.0;
     if (d8 <= 40) goto label_0x120524;
-    r1 = [(id)*(arg0 + 0x20) setSlotHeight:arg2];
-    r2 = [(id)*(arg0 + 0x20) view];
-    r3 = [(id)r2 setNeedsLayout];
+    r1 = DYMsg(*(arg0 + 0x20), @selector(setSlotHeight:), arg2);
+    r2 = DYMsg(*(arg0 + 0x20), @selector(view));
+    r3 = DYMsg(r2, @selector(setNeedsLayout));
     return *(arg0 + 0x20);
 
 label_0x120524: ;
@@ -42,114 +42,114 @@ label_0x120524: ;
     DYVal local_0x20, local_0x48;
     DYVal v0, v3, v6;
     double d0 = 0.0, d2 = 0.0, d3 = 0.0;
-    r1 = [super viewDidLoad];
-    r2 = [DAITheme canvasBg];
-    r3 = [self view];
-    r4 = [(id)r3 setBackgroundColor:r2];
-    r5 = [self->_cardTemplate defaultHeight];
+    r1 = DYMsgSuper(self, class_getSuperclass(objc_getClass("TKKSExternalCardPreviewVC")), @selector(viewDidLoad));
+    r2 = DYMsg(objc_getClass("DAITheme"), @selector(canvasBg));
+    r3 = DYMsg(self, @selector(view));
+    r4 = DYMsg(r3, @selector(setBackgroundColor:), r2);
+    r5 = DYMsg(self->_cardTemplate, @selector(defaultHeight));
     if (d0 <= 0.0) goto label_0x11f908;
-    r6 = [self->_cardTemplate defaultHeight];
+    r6 = DYMsg(self->_cardTemplate, @selector(defaultHeight));
     goto label_0x11f910;
 
 label_0x11f908: ;
 
 label_0x11f910: ;
     self->_slotHeight = d0;
-    r7 = [self view];
-    r8 = [(id)r7 bounds];
-    r9 = [[TKKSBackgroundView alloc] initWithFrame:CGRectMake(d0, 140, d2, d3)];
+    r7 = DYMsg(self, @selector(view));
+    r8 = DYMsg(r7, @selector(bounds));
+    r9 = DYMsg(DYMsg(objc_getClass("TKKSBackgroundView"), @selector(alloc)), @selector(initWithFrame:), CGRectMake(d0, 140, d2, d3));
     self->_bgView = r9;
-    r10 = [self->_bgView setWallpaperScope:1];
-    r11 = [self->_bgView setAutoresizingMask:18];
-    r12 = [self view];
-    r13 = [(id)r12 addSubview:self->_bgView];
-    r14 = [[UIScrollView alloc] initWithFrame:CGRectMake(d0, 140, d2, d3)];
+    r10 = DYMsg(self->_bgView, @selector(setWallpaperScope:), 1);
+    r11 = DYMsg(self->_bgView, @selector(setAutoresizingMask:), 18);
+    r12 = DYMsg(self, @selector(view));
+    r13 = DYMsg(r12, @selector(addSubview:), self->_bgView);
+    r14 = DYMsg(DYMsg(objc_getClass("UIScrollView"), @selector(alloc)), @selector(initWithFrame:), CGRectMake(d0, 140, d2, d3));
     self->_scrollView = r14;
-    r15 = [self->_scrollView setAlwaysBounceVertical:1];
-    r16 = [self->_scrollView setShowsVerticalScrollIndicator:0];
-    r17 = [self view];
-    r18 = [(id)r17 addSubview:self->_scrollView];
-    r19 = [self->_cardTemplate cardId];
-    r20 = DY_SDK_CALL(arc4random_uniform, 0x1869f, self->_scrollView);
-    r21 = [NSString stringWithFormat:@"__ext_preview_%@_%u__"];
-    r22 = [self->_cardTemplate cardId];
-    r23 = [[TKKSCardWebSlotView alloc] initWithInstanceId:r21 cardId:r22 isPrimaryInstance:0 initialHeight:self->_glassMode glassMode:v6];
+    r15 = DYMsg(self->_scrollView, @selector(setAlwaysBounceVertical:), 1);
+    r16 = DYMsg(self->_scrollView, @selector(setShowsVerticalScrollIndicator:), 0);
+    r17 = DYMsg(self, @selector(view));
+    r18 = DYMsg(r17, @selector(addSubview:), self->_scrollView);
+    r19 = DYMsg(self->_cardTemplate, @selector(cardId));
+    r20 = DYCallSDK(arc4random_uniform, 0x1869f, self->_scrollView);
+    r21 = DYMsg(objc_getClass("NSString"), @selector(stringWithFormat:), @"__ext_preview_%@_%u__");
+    r22 = DYMsg(self->_cardTemplate, @selector(cardId));
+    r23 = DYMsg(DYMsg(objc_getClass("TKKSCardWebSlotView"), @selector(alloc)), @selector(initWithInstanceId:cardId:isPrimaryInstance:initialHeight:glassMode:), r21, r22, 0, self->_glassMode, v6);
     self->_slotView = r23;
     *&local_0x48 = /* weak */ self;
-    r24 = [self->_slotView setOnPreferredHeightChanged:&local_0x20];
-    r25 = [self->_scrollView addSubview:self->_slotView];
-    r26 = [[UIView alloc] initWithFrame:CGRectMake(1.60807e-314, 140, d2, d3)];
+    r24 = DYMsg(self->_slotView, @selector(setOnPreferredHeightChanged:), &local_0x20);
+    r25 = DYMsg(self->_scrollView, @selector(addSubview:), self->_slotView);
+    r26 = DYMsg(DYMsg(objc_getClass("UIView"), @selector(alloc)), @selector(initWithFrame:), CGRectMake(1.60807e-314, 140, d2, d3));
     self->_topBar = r26;
-    r27 = [DAITheme canvasBg];
-    r28 = [(id)r27 colorWithAlphaComponent:self->_slotView];
-    r29 = [self->_topBar setBackgroundColor:r28];
-    r30 = [self view];
-    r31 = [(id)r30 addSubview:self->_topBar];
-    r32 = [UIButton buttonWithType:1];
+    r27 = DYMsg(objc_getClass("DAITheme"), @selector(canvasBg));
+    r28 = DYMsg(r27, @selector(colorWithAlphaComponent:), self->_slotView);
+    r29 = DYMsg(self->_topBar, @selector(setBackgroundColor:), r28);
+    r30 = DYMsg(self, @selector(view));
+    r31 = DYMsg(r30, @selector(addSubview:), self->_topBar);
+    r32 = DYMsg(objc_getClass("UIButton"), @selector(buttonWithType:), 1);
     self->_closeBtn = r32;
-    r33 = [DAITheme cardBg];
-    r34 = [self->_closeBtn setBackgroundColor:r33];
-    r35 = [self->_closeBtn layer];
-    r36 = [(id)r35 setCornerRadius:18];
-    r37 = [DAITheme primaryText];
-    r38 = [self->_closeBtn setTintColor:r37];
-    r39 = [UIImageSymbolConfiguration configurationWithPointSize:6 weight:r22];
-    r40 = [UIImage systemImageNamed:@"xmark" withConfiguration:r39];
-    r41 = [self->_closeBtn setImage:r40 forState:0];
-    r42 = [self->_closeBtn addTarget:self action:@selector(closeTapped) forControlEvents:64];
-    r43 = [self->_topBar addSubview:self->_closeBtn];
-    r44 = [[UILabel alloc] initWithFrame:CGRectMake(14, 140, d2, d3)];
+    r33 = DYMsg(objc_getClass("DAITheme"), @selector(cardBg));
+    r34 = DYMsg(self->_closeBtn, @selector(setBackgroundColor:), r33);
+    r35 = DYMsg(self->_closeBtn, @selector(layer));
+    r36 = DYMsg(r35, @selector(setCornerRadius:), 18);
+    r37 = DYMsg(objc_getClass("DAITheme"), @selector(primaryText));
+    r38 = DYMsg(self->_closeBtn, @selector(setTintColor:), r37);
+    r39 = DYMsg(UIImageSymbolConfiguration, @selector(configurationWithPointSize:weight:), 6, r22);
+    r40 = DYMsg(objc_getClass("UIImage"), @selector(systemImageNamed:withConfiguration:), @"xmark", r39);
+    r41 = DYMsg(self->_closeBtn, @selector(setImage:forState:), r40, 0);
+    r42 = DYMsg(self->_closeBtn, @selector(addTarget:action:forControlEvents:), self, @selector(closeTapped), 64);
+    r43 = DYMsg(self->_topBar, @selector(addSubview:), self->_closeBtn);
+    r44 = DYMsg(DYMsg(objc_getClass("UILabel"), @selector(alloc)), @selector(initWithFrame:), CGRectMake(14, 140, d2, d3));
     self->_titleLbl = r44;
-    r45 = [self->_cardTemplate name];
-    r46 = [(id)r45 length];
+    r45 = DYMsg(self->_cardTemplate, @selector(name));
+    r46 = DYMsg(r45, @selector(length));
     if (!r46) goto label_0x11fc68;
-    r47 = [self->_cardTemplate name];
-    r48 = [NSString stringWithFormat:@"预览 · %@"];
+    r47 = DYMsg(self->_cardTemplate, @selector(name));
+    r48 = DYMsg(objc_getClass("NSString"), @selector(stringWithFormat:), @"预览 · %@");
     goto label_0x11fc70;
 
 label_0x11fc68: ;
 
 label_0x11fc70: ;
-    r49 = [self->_titleLbl setText:@"外置卡片预览"];
+    r49 = DYMsg(self->_titleLbl, @selector(setText:), @"外置卡片预览");
     if (!r46) goto label_0x11fc84;
-    r50 = [UIFont systemFontOfSize:@"外置卡片预览" weight:v3];
-    r51 = [self->_titleLbl setFont:r50];
-    r52 = [DAITheme primaryText];
-    r53 = [self->_titleLbl setTextColor:r52];
-    r54 = [self->_titleLbl setTextAlignment:1];
-    r55 = [self->_topBar addSubview:self->_titleLbl];
-    r56 = [UIButton buttonWithType:1];
+    r50 = DYMsg(objc_getClass("UIFont"), @selector(systemFontOfSize:weight:), @"外置卡片预览", v3);
+    r51 = DYMsg(self->_titleLbl, @selector(setFont:), r50);
+    r52 = DYMsg(objc_getClass("DAITheme"), @selector(primaryText));
+    r53 = DYMsg(self->_titleLbl, @selector(setTextColor:), r52);
+    r54 = DYMsg(self->_titleLbl, @selector(setTextAlignment:), 1);
+    r55 = DYMsg(self->_topBar, @selector(addSubview:), self->_titleLbl);
+    r56 = DYMsg(objc_getClass("UIButton"), @selector(buttonWithType:), 1);
     self->_glassToggleBtn = r56;
-    r57 = [DAITheme monoSoftBg];
-    r58 = [self->_glassToggleBtn setBackgroundColor:r57];
-    r59 = [self->_glassToggleBtn layer];
-    r60 = [(id)r59 setCornerRadius:15];
-    r61 = [UIFont systemFontOfSize:r57 weight:v3];
-    r62 = [self->_glassToggleBtn titleLabel];
-    r63 = [(id)r62 setFont:r61];
-    r64 = [DAITheme primaryText];
-    r65 = [self->_glassToggleBtn setTitleColor:r64 forState:0];
-    r66 = [self->_glassToggleBtn setTitle:((self->_glassMode != 0) ? @"液态底" : @"纯色底") forState:0];
-    r67 = [self->_glassToggleBtn addTarget:self action:@selector(toggleGlassTapped) forControlEvents:64];
-    r68 = [self->_topBar addSubview:self->_glassToggleBtn];
+    r57 = DYMsg(objc_getClass("DAITheme"), @selector(monoSoftBg));
+    r58 = DYMsg(self->_glassToggleBtn, @selector(setBackgroundColor:), r57);
+    r59 = DYMsg(self->_glassToggleBtn, @selector(layer));
+    r60 = DYMsg(r59, @selector(setCornerRadius:), 15);
+    r61 = DYMsg(objc_getClass("UIFont"), @selector(systemFontOfSize:weight:), r57, v3);
+    r62 = DYMsg(self->_glassToggleBtn, @selector(titleLabel));
+    r63 = DYMsg(r62, @selector(setFont:), r61);
+    r64 = DYMsg(objc_getClass("DAITheme"), @selector(primaryText));
+    r65 = DYMsg(self->_glassToggleBtn, @selector(setTitleColor:forState:), r64, 0);
+    r66 = DYMsg(self->_glassToggleBtn, @selector(setTitle:forState:), ((self->_glassMode != 0) ? DYVal(@"液态底" ) : DYVal(@"纯色底")), 0);
+    r67 = DYMsg(self->_glassToggleBtn, @selector(addTarget:action:forControlEvents:), self, @selector(toggleGlassTapped), 64);
+    r68 = DYMsg(self->_topBar, @selector(addSubview:), self->_glassToggleBtn);
     if (self->_showAddButton != 1) goto label_0x11fecc;
-    r69 = [UIButton buttonWithType:0];
+    r69 = DYMsg(objc_getClass("UIButton"), @selector(buttonWithType:), 0);
     self->_addBtn = r69;
-    r70 = [DAITheme monoAccentBg];
-    r71 = [self->_addBtn setBackgroundColor:r70];
-    r72 = [DAITheme monoAccentFg];
-    r73 = [self->_addBtn setTitleColor:r72 forState:0];
-    r74 = [UIFont systemFontOfSize:r72 weight:0];
-    r75 = [self->_addBtn titleLabel];
-    r76 = [(id)r75 setFont:r74];
-    r77 = [self->_addBtn setTitle:@"＋ 添加这张卡片到消息页" forState:0];
-    r78 = [self->_addBtn layer];
-    r79 = [(id)r78 setCornerRadius:22];
-    r80 = [self->_addBtn layer];
-    r81 = [(id)r80 setCornerCurve:(*kCACornerCurveContinuous)];
-    r82 = [self->_addBtn addTarget:self action:@selector(addTapped) forControlEvents:64];
-    r83 = [self view];
-    r84 = [(id)r83 addSubview:self->_addBtn];
+    r70 = DYMsg(objc_getClass("DAITheme"), @selector(monoAccentBg));
+    r71 = DYMsg(self->_addBtn, @selector(setBackgroundColor:), r70);
+    r72 = DYMsg(objc_getClass("DAITheme"), @selector(monoAccentFg));
+    r73 = DYMsg(self->_addBtn, @selector(setTitleColor:forState:), r72, 0);
+    r74 = DYMsg(objc_getClass("UIFont"), @selector(systemFontOfSize:weight:), r72, 0);
+    r75 = DYMsg(self->_addBtn, @selector(titleLabel));
+    r76 = DYMsg(r75, @selector(setFont:), r74);
+    r77 = DYMsg(self->_addBtn, @selector(setTitle:forState:), @"＋ 添加这张卡片到消息页", 0);
+    r78 = DYMsg(self->_addBtn, @selector(layer));
+    r79 = DYMsg(r78, @selector(setCornerRadius:), 22);
+    r80 = DYMsg(self->_addBtn, @selector(layer));
+    r81 = DYMsg(r80, @selector(setCornerCurve:), DYVal(kCACornerCurveContinuous));
+    r82 = DYMsg(self->_addBtn, @selector(addTarget:action:forControlEvents:), self, @selector(addTapped), 64);
+    r83 = DYMsg(self, @selector(view));
+    r84 = DYMsg(r83, @selector(addSubview:), self->_addBtn);
     return;
     goto label_0x11fef8;
     goto label_0x11fef8;
@@ -165,25 +165,25 @@ label_0x11fecc: ;
 // [0x11ff08..0x11ff4c]
 - (void)viewDidAppear:(BOOL)viewDidAppear {
     DYVal r1, r2, r3;
-    r1 = [super viewDidAppear:viewDidAppear];
-    r2 = [self->_slotView setSlotVisibleOnScreen:1];
-    r3 = [self->_slotView pushLatestDataFromBus];
+    r1 = DYMsgSuper(self, class_getSuperclass(objc_getClass("TKKSExternalCardPreviewVC")), @selector(viewDidAppear:), viewDidAppear);
+    r2 = DYMsg(self->_slotView, @selector(setSlotVisibleOnScreen:), 1);
+    r3 = DYMsg(self->_slotView, @selector(pushLatestDataFromBus));
     return;
 }
 
 // [0x11ff4c..0x11ff8c]
 - (void)viewWillDisappear:(BOOL)viewWillDisappear {
     DYVal r1, r2;
-    r1 = [super viewWillDisappear:viewWillDisappear];
-    r2 = [self->_slotView setSlotVisibleOnScreen:0];
+    r1 = DYMsgSuper(self, class_getSuperclass(objc_getClass("TKKSExternalCardPreviewVC")), @selector(viewWillDisappear:), viewWillDisappear);
+    r2 = DYMsg(self->_slotView, @selector(setSlotVisibleOnScreen:), 0);
     return;
 }
 
 // [0x11ff8c..0x11ffd0]
 - (void)dealloc {
     DYVal r1, r2;
-    r1 = [self->_slotView teardown];
-    r2 = [super dealloc];
+    r1 = DYMsg(self->_slotView, @selector(teardown));
+    r2 = DYMsgSuper(self, class_getSuperclass(objc_getClass("TKKSExternalCardPreviewVC")), @selector(dealloc));
     return;
 }
 
@@ -193,26 +193,26 @@ label_0x11fecc: ;
     DYVal r17, r18, r19;
     DYVal v2;
     double d10 = 0.0, d12 = 0.0, d2 = 0.0, d3 = 0.0, d8 = 0.0, d9 = 0.0;
-    r1 = [super viewDidLayoutSubviews];
-    r2 = [self view];
-    r3 = [(id)r2 bounds];
-    r4 = DY_SDK_CALL(CGRectGetWidth, r3, @selector(viewDidLayoutSubviews));
-    r5 = [self view];
-    r6 = [(id)r5 bounds];
-    r7 = DY_SDK_CALL(CGRectGetHeight, r6, @selector(viewDidLayoutSubviews));
-    r8 = [self view];
-    r9 = [(id)r8 safeAreaInsets];
-    r10 = [self view];
-    r11 = [(id)r10 safeAreaInsets];
-    r12 = [self->_topBar setFrame:CGRectMake(0.0, 0.0, d2, d3)];
-    r13 = [self->_closeBtn setFrame:CGRectMake(16, (d12 + 8), 36, d3)];
-    r14 = [self->_glassToggleBtn setFrame:CGRectMake(((d8 + -16) + -64), (d12 + 11), 64, 30)];
-    r15 = [self->_titleLbl setFrame:CGRectMake(60, (d12 + 10), (d8 + -148), 32)];
-    r16 = [self->_scrollView setFrame:CGRectMake(0.0, 100, (d8 + -148), 32)];
-    r17 = [self->_slotView setFrame:CGRectMake(14, 18, (d8 + -28), self->_slotHeight)];
-    r18 = [self->_scrollView setContentSize:v2];
+    r1 = DYMsgSuper(self, class_getSuperclass(objc_getClass("TKKSExternalCardPreviewVC")), @selector(viewDidLayoutSubviews));
+    r2 = DYMsg(self, @selector(view));
+    r3 = DYMsg(r2, @selector(bounds));
+    r4 = DYCallSDK(CGRectGetWidth, r3, @selector(viewDidLayoutSubviews));
+    r5 = DYMsg(self, @selector(view));
+    r6 = DYMsg(r5, @selector(bounds));
+    r7 = DYCallSDK(CGRectGetHeight, r6, @selector(viewDidLayoutSubviews));
+    r8 = DYMsg(self, @selector(view));
+    r9 = DYMsg(r8, @selector(safeAreaInsets));
+    r10 = DYMsg(self, @selector(view));
+    r11 = DYMsg(r10, @selector(safeAreaInsets));
+    r12 = DYMsg(self->_topBar, @selector(setFrame:), CGRectMake(0.0, 0.0, d2, d3));
+    r13 = DYMsg(self->_closeBtn, @selector(setFrame:), CGRectMake(16, (d12 + 8), 36, d3));
+    r14 = DYMsg(self->_glassToggleBtn, @selector(setFrame:), CGRectMake(((d8 + -16) + -64), (d12 + 11), 64, 30));
+    r15 = DYMsg(self->_titleLbl, @selector(setFrame:), CGRectMake(60, (d12 + 10), (d8 + -148), 32));
+    r16 = DYMsg(self->_scrollView, @selector(setFrame:), CGRectMake(0.0, 100, (d8 + -148), 32));
+    r17 = DYMsg(self->_slotView, @selector(setFrame:), CGRectMake(14, 18, (d8 + -28), self->_slotHeight));
+    r18 = DYMsg(self->_scrollView, @selector(setContentSize:), v2);
     if (!self->_addBtn) goto label_0x120174;
-    r19 = [self->_addBtn setFrame:CGRectMake(20, ((d9 - d10) + -56), (d8 + -40), 44)];
+    r19 = DYMsg(self->_addBtn, @selector(setFrame:), CGRectMake(20, ((d9 - d10) + -56), (d8 + -40), 44));
 
 label_0x120174: ;
     return;
@@ -223,20 +223,20 @@ label_0x120174: ;
     DYVal r1;
     DYVal w9;
     self->_glassMode = w9;
-    r1 = [self->_glassToggleBtn setTitle:((self->_glassMode != 0) ? @"纯色底" : @"液态底") forState:0];
-    [self->_slotView applyGlassMode:self->_glassMode];
+    r1 = DYMsg(self->_glassToggleBtn, @selector(setTitle:forState:), ((self->_glassMode != 0) ? DYVal(@"纯色底" ) : DYVal(@"液态底")), 0);
+    DYMsg(self->_slotView, @selector(applyGlassMode:), self->_glassMode);
     return;
 }
 
 // [0x1201e0..0x120228]
 - (void)addTapped {
     DYVal r1, r2;
-    r1 = [self onAddToFeed];
+    r1 = DYMsg(self, @selector(onAddToFeed));
     if (!r1) goto label_0x12021c;
-    r2 = [self onAddToFeed];
+    r2 = DYMsg(self, @selector(onAddToFeed));
     (r2[0x10])(r2, _cmd);
     return;
-    [self dismissViewControllerAnimated:1 completion:0];
+    DYMsg(self, @selector(dismissViewControllerAnimated:completion:), 1, 0);
     return;
 
 label_0x12021c: ;
@@ -245,7 +245,7 @@ label_0x12021c: ;
 
 // [0x120228..0x12022c]
 - (void)closeTapped {
-    [self dismissViewControllerAnimated:1 completion:0];
+    DYMsg(self, @selector(dismissViewControllerAnimated:completion:), 1, 0);
     return;
 }
 
@@ -392,10 +392,5 @@ label_0x12021c: ;
     return;
 }
 
-// [0x120484..0x1204d0]
-- (void).cxx_destruct {
-    // Compiler-synthesized ARC ivar destructor (.cxx_destruct)
-    return;
-}
 
 @end

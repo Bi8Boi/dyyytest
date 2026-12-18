@@ -17,22 +17,22 @@ DYVal __global_block_invoke_0x2cf97c(DYVal arg0, DYVal arg1, DYVal arg2, DYVal a
     DYVal r1, r2, r3, r4, r5, r6, r7, r8;
     DYVal local_0x0, local_0x40, local_0x60;
     DYVal stack_chk_guard, v8;
-    r1 = [NSHashTable weakObjectsHashTable];
+    r1 = DYMsg(objc_getClass("NSHashTable"), @selector(weakObjectsHashTable));
     g_data_0x88e6d8 = r1;
-    r2 = [NSArray arrayWithObjects:&local_0x40 count:4];
-    r3 = [(id)r2 countByEnumeratingWithState:&local_0x0 objects:&local_0x60 count:16];
+    r2 = DYMsg(objc_getClass("NSArray"), @selector(arrayWithObjects:count:), &local_0x40, 4);
+    r3 = DYMsg(r2, @selector(countByEnumeratingWithState:objects:count:), &local_0x0, &local_0x60, 16);
     if (!r3) goto label_0x2cfa84;
 
 label_0x2cfa14: ;
-    if ((*v8) == @selector(iconOnlyMode)) goto label_0x2cfa24;
-    r4 = DY_SDK_CALL(objc_enumerationMutation, r2);
-    r5 = NSNotificationCenter.defaultCenter;
-    r6 = [NSOperationQueue mainQueue];
-    r7 = [(id)r5 addObserverForName:(*v8)[0] object:0 queue:r6 usingBlock:__global_block_0x2cfa9c];
+    if ((*DYVal(v8)) == @selector(iconOnlyMode)) goto label_0x2cfa24;
+    r4 = DYCallSDK(objc_enumerationMutation, r2);
+    r5 = objc_getClass("NSNotificationCenter").defaultCenter;
+    r6 = DYMsg(objc_getClass("NSOperationQueue"), @selector(mainQueue));
+    r7 = DYMsg(r5, @selector(addObserverForName:object:queue:usingBlock:), (*DYVal(v8))[0], 0, r6, __global_block_0x2cfa9c);
     if ((0 + 1) < r3) goto label_0x2cfa18;
-    r8 = [(id)r2 countByEnumeratingWithState:&local_0x0 objects:&local_0x60 count:16];
+    r8 = DYMsg(r2, @selector(countByEnumeratingWithState:objects:count:), &local_0x0, &local_0x60, 16);
     if (r8) goto label_0x2cfa14;
-    if ((*stack_chk_guard) != (*v8)) goto label_0x2cfa98;
+    if (stack_chk_guard != (*DYVal(v8))) goto label_0x2cfa98;
     return r2;
 
 label_0x2cfa98: ;
@@ -48,27 +48,27 @@ DYVal __global_block_invoke_0x2cfa9c(DYVal arg0, DYVal arg1, DYVal arg2, DYVal a
     DYVal r1, r2, r3, r4, r5, r6, r7, r8, r9, r10;
     DYVal local_0x0, local_0x48;
     DYVal stack_chk_guard, v8;
-    r1 = [(id)g_data_0x88e6d8 allObjects];
-    r2 = [(id)r1 countByEnumeratingWithState:&local_0x0 objects:&local_0x48 count:16];
+    r1 = DYMsg(g_data_0x88e6d8, @selector(allObjects));
+    r2 = DYMsg(r1, @selector(countByEnumeratingWithState:objects:count:), &local_0x0, &local_0x48, 16);
     if (!r2) goto label_0x2cfb5c;
 
 label_0x2cfae8: ;
-    if ((*v8) == g_data_0x88e000) goto label_0x2cfaf8;
-    r3 = DY_SDK_CALL(objc_enumerationMutation, r1);
-    r4 = [(id)arg1 name];
-    r5 = [(id)r4 isEqualToString:(*UIApplicationWillResignActiveNotification)];
+    if ((*DYVal(v8)) == g_data_0x88e000) goto label_0x2cfaf8;
+    r3 = DYCallSDK(objc_enumerationMutation, r1);
+    r4 = DYMsg(arg1, @selector(name));
+    r5 = DYMsg(r4, @selector(isEqualToString:), DYVal(UIApplicationWillResignActiveNotification));
     if (!r5) goto label_0x2cfb40;
-    r6 = [(*v8)[0] close];
-    r7 = [(*v8)[0] button];
-    r8 = [(id)r7 setHidden:1];
+    r6 = DYMsg((*DYVal(v8))[0], @selector(close));
+    r7 = DYMsg((*DYVal(v8))[0], @selector(button));
+    r8 = DYMsg(r7, @selector(setHidden:), 1);
     goto label_0x2cfb48;
 
 label_0x2cfb40: ;
-    r9 = [(id)r7 queueRefresh];
+    r9 = DYMsg(r7, @selector(queueRefresh));
     if ((0 + 1) < r2) goto label_0x2cfaec;
-    r10 = [(id)r1 countByEnumeratingWithState:&local_0x0 objects:&local_0x48 count:16];
+    r10 = DYMsg(r1, @selector(countByEnumeratingWithState:objects:count:), &local_0x0, &local_0x48, 16);
     if (r10) goto label_0x2cfae8;
-    if ((*stack_chk_guard) != v8) goto label_0x2cfb74;
+    if (stack_chk_guard != v8) goto label_0x2cfb74;
     return arg1;
 
 label_0x2cfb74: ;
@@ -85,11 +85,11 @@ DYVal hook_or_fn_0x2cfd0c(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4;
     DYVal local_0x0;
     DYVal v19, v29;
-    r1 = [arg0[0x20] startAccessingSecurityScopedResource];
+    r1 = DYMsg(arg0[0x20], @selector(startAccessingSecurityScopedResource));
     r2 = hook_or_fn_0x2d10b0(arg0[0x20], (v29 - 0x28), arg2, arg3);
     if (!r1) goto label_0x2cfd5c;
-    r3 = [arg0[0x20] stopAccessingSecurityScopedResource];
-    r4 = DY_SDK_CALL(dispatch_async, dispatch_main_q, &local_0x0, arg2, arg3);
+    r3 = DYMsg(arg0[0x20], @selector(stopAccessingSecurityScopedResource));
+    r4 = DYCallSDK(dispatch_async, dispatch_main_q, &local_0x0, arg2, arg3);
     return v19;
 
 label_0x2cfd5c: ;
@@ -108,43 +108,43 @@ DYVal hook_or_fn_0x2cfdb0(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal local_0x18, local_0x40, local_0x80;
     DYVal stack_chk_guard, v8;
     if (!arg0[0x20]) goto label_0x2cfedc;
-    r1 = [arg0[0x20] registeredTypeIdentifiers];
-    r2 = [(id)r1 countByEnumeratingWithState:&local_0x40 objects:&local_0x80 count:16];
+    r1 = DYMsg(arg0[0x20], @selector(registeredTypeIdentifiers));
+    r2 = DYMsg(r1, @selector(countByEnumeratingWithState:objects:count:), &local_0x40, &local_0x80, 16);
     if (!r2) goto label_0x2cff04;
 
 label_0x2cfe2c: ;
-    if ((*v8) == (*(*stack_chk_guard))) goto label_0x2cfe3c;
-    r3 = DY_SDK_CALL(objc_enumerationMutation, r1);
+    if ((*DYVal(v8)) == (*stack_chk_guard)) goto label_0x2cfe3c;
+    r3 = DYCallSDK(objc_enumerationMutation, r1);
 
 label_0x2cfe3c: ;
-    r4 = [UTType typeWithIdentifier:v8[0]];
-    r5 = [(id)r4 conformsToType:(*UTTypeGIF)];
+    r4 = DYMsg(UTType, @selector(typeWithIdentifier:), v8[0]);
+    r5 = DYMsg(r4, @selector(conformsToType:), DYVal(UTTypeGIF));
     if ((r5 & 1)) goto label_0x2cfec4;
-    r6 = [(id)r4 conformsToType:(*UTTypePNG)];
+    r6 = DYMsg(r4, @selector(conformsToType:), DYVal(UTTypePNG));
     if ((r6 & 1)) goto label_0x2cfec4;
-    r7 = [@"public.image" isEqual:@"public.image"];
+    r7 = DYMsg(@"public.image", @selector(isEqual:), @"public.image");
     if (!r7) goto label_0x2cfea0;
-    r8 = [(id)r4 conformsToType:@"public.image"];
+    r8 = DYMsg(r4, @selector(conformsToType:), @"public.image");
     if (!r8) goto label_0x2cfea0;
     if ((0 + 1) < r2) goto label_0x2cfe30;
-    r9 = [(id)r1 countByEnumeratingWithState:&local_0x40 objects:&local_0x80 count:16];
+    r9 = DYMsg(r1, @selector(countByEnumeratingWithState:objects:count:), &local_0x40, &local_0x80, 16);
     if (r9) goto label_0x2cfe2c;
     goto label_0x2cff0c;
     goto label_0x2cff0c;
 
 label_0x2cfedc: ;
-    if ((*stack_chk_guard) != v8) goto label_0x2cff98;
+    if (stack_chk_guard != v8) goto label_0x2cff98;
     return ((0 + 1)[0x28][0x10])((0 + 1)[0x28], 0, 0, (0 + 1)[0x28][0x10]);
 
 label_0x2cff04: ;
-    r10 = [(0 + 1)[0x20] hasItemConformingToTypeIdentifier:@"public.image"];
+    r10 = DYMsg((0 + 1)[0x20], @selector(hasItemConformingToTypeIdentifier:), @"public.image");
     if (!(r10 & 1)) goto label_0x2cff6c;
-    r11 = [(id)r1 loadFileRepresentationForTypeIdentifier:@"public.image" completionHandler:&local_0x18];
+    r11 = DYMsg(r1, @selector(loadFileRepresentationForTypeIdentifier:completionHandler:), @"public.image", &local_0x18);
     goto label_0x2cff84;
 
 label_0x2cff6c: ;
     r12 = ((0 + 1)[0x28][0x10])((0 + 1)[0x28], 0, @"请选择可读取的图片");
-    if ((*stack_chk_guard) != (0 + 1)[0x28][0x10]) goto label_0x2cff98;
+    if (stack_chk_guard != (0 + 1)[0x28][0x10]) goto label_0x2cff98;
     return @"public.image";
 
 label_0x2cff98: ;
@@ -161,13 +161,13 @@ label_0x2cff84: ;
 DYVal hook_or_fn_0x2cff9c(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3;
     DYVal local_0x0, local_0x38;
-    r1 = [(id)arg2 localizedDescription];
+    r1 = DYMsg(arg2, @selector(localizedDescription));
     if (!arg2) goto label_0x2cffd8;
     goto label_0x2d0004;
 
 label_0x2cffd8: ;
     r2 = hook_or_fn_0x2d10b0(arg1, &local_0x38);
-    r3 = DY_SDK_CALL(dispatch_async, dispatch_main_q, &local_0x0);
+    r3 = DYCallSDK(dispatch_async, dispatch_main_q, &local_0x0);
     return arg1;
 
 label_0x2d0004: ;
@@ -195,7 +195,7 @@ DYVal hook_or_fn_0x2d02a8(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     return (g_data_0x88e6f8)(arg0, arg1, arg2, arg3);
     r3 = hook_or_fn_0x2abff4(arg0, arg1, arg2, arg3);
     if (!0) goto label_0x2d02f8;
-    r4 = DY_SDK_CALL(objc_exception_rethrow, r3, arg1, arg2, arg3);
+    r4 = DYCallSDK(objc_exception_rethrow, r3, arg1, arg2, arg3);
 
 label_0x2d02ec: ;
     return (g_data_0x88e6f8)(arg0, 0, arg2);
@@ -206,10 +206,10 @@ label_0x2d02f8: ;
     if (!0) goto label_0x2d0318;
 
 label_0x2d0314: ;
-    r5 = DY_SDK_CALL(objc_end_catch);
+    r5 = DYCallSDK(objc_end_catch);
     r6 = __Unwind_Resume(arg2);
     r7 = hook_or_fn_0x53d99c(r6);
-    r8 = DY_SDK_CALL(objc_begin_catch, r7);
+    r8 = DYCallSDK(objc_begin_catch, r7);
     goto label_0x2d02dc;
 
 label_0x2d02dc: ;
@@ -228,18 +228,18 @@ DYVal hook_or_fn_0x2d032c(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
 
 label_0x2d0360: ;
     return (g_data_0x88e700)(arg0, 0, g_data_0x88e700);
-    r3 = DY_SDK_CALL(objc_begin_catch, arg0, 0, g_data_0x88e700);
+    r3 = DYCallSDK(objc_begin_catch, arg0, 0, g_data_0x88e700);
     r4 = hook_or_fn_0x2abff4(arg0, 0, g_data_0x88e700);
     if (1) goto label_0x2d038c;
     return r4;
 
 label_0x2d038c: ;
-    r5 = DY_SDK_CALL(objc_exception_rethrow);
+    r5 = DYCallSDK(objc_exception_rethrow);
     goto label_0x2d03a4;
     if (!1) goto label_0x2d03a8;
 
 label_0x2d03a4: ;
-    r6 = DY_SDK_CALL(objc_end_catch);
+    r6 = DYCallSDK(objc_end_catch);
     r7 = __Unwind_Resume(r5);
     r8 = hook_or_fn_0x53d99c(r7);
 
@@ -253,21 +253,21 @@ DYVal hook_or_fn_0x2d03b0(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4, r5, r6, r7, r8, r9, r10, r11, r12, r13, r14, r15;
     r1 = hook_or_fn_0x2ac118(arg0, arg1, arg2, arg3);
     if (!r1) goto label_0x2d049c;
-    r2 = [NSThread isMainThread];
+    r2 = DYMsg(objc_getClass("NSThread"), @selector(isMainThread));
     if (!r2) goto label_0x2d0498;
-    r3 = [(id)arg0 contentLabel];
+    r3 = DYMsg(arg0, @selector(contentLabel));
     r4 = hook_or_fn_0x2ab380(arg0, arg1, arg2, arg3);
-    r5 = DY_SDK_CALL(objc_setAssociatedObject, r3, 0x88be68, 0, 1);
+    r5 = DYCallSDK(objc_setAssociatedObject, r3, 0x88be68, 0, 1);
     r6 = hook_or_fn_0x2ab30c(arg0, 0x88be68, 0, 1);
-    r7 = [(id)r6 diggNumLabel];
-    r8 = DY_SDK_CALL(objc_setAssociatedObject, r7, 0x88be68, 0, 1);
+    r7 = DYMsg(r6, @selector(diggNumLabel));
+    r8 = DYCallSDK(objc_setAssociatedObject, r7, 0x88be68, 0, 1);
     r9 = hook_or_fn_0x2ab30c(arg0, 0x88be68, 0, 1);
-    r10 = [(id)r9 diggImageView];
-    r11 = DY_SDK_CALL(objc_setAssociatedObject, r10, 0x88be69, 0, 1);
-    r12 = DY_SDK_CALL(objc_setAssociatedObject, arg0, 0x88be67, 0, 1);
-    r13 = DY_SDK_CALL(objc_setAssociatedObject, arg0, 0x88be66, 0, 1);
+    r10 = DYMsg(r9, @selector(diggImageView));
+    r11 = DYCallSDK(objc_setAssociatedObject, r10, 0x88be69, 0, 1);
+    r12 = DYCallSDK(objc_setAssociatedObject, arg0, 0x88be67, 0, 1);
+    r13 = DYCallSDK(objc_setAssociatedObject, arg0, 0x88be66, 0, 1);
     r14 = hook_or_fn_0x2abf74(r13, 0x88be66, 0, 1);
-    r15 = [(id)r14 removeObject:arg0];
+    r15 = DYMsg(r14, @selector(removeObject:), arg0);
 
 label_0x2d049c: ;
     return (g_data_0x88e708)(arg0, arg1, g_data_0x88e708);
@@ -283,11 +283,11 @@ DYVal hook_or_fn_0x2d04b0(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     r1 = (g_data_0x88e710)(arg0, arg1, arg2, arg3);
     r2 = hook_or_fn_0x2ac118(arg0, arg1, arg2, arg3);
     if (!r2) goto label_0x2d0524;
-    r3 = [NSThread isMainThread];
+    r3 = DYMsg(objc_getClass("NSThread"), @selector(isMainThread));
     if (!r3) goto label_0x2d0518;
     r4 = hook_or_fn_0x2abf74(r3, arg1, arg2, arg3);
-    r5 = [(id)r4 addObject:arg0];
-    r6 = [(id)arg0 window];
+    r5 = DYMsg(r4, @selector(addObject:), arg0);
+    r6 = DYMsg(arg0, @selector(window));
     if (!r6) goto label_0x2d0518;
     r7 = hook_or_fn_0x2aa710(arg0, 0, arg0, arg3);
 
@@ -306,12 +306,12 @@ label_0x2d0524: ;
 - (void)picker:(id)picker didFinishPicking:(id)didFinishPicking {
     DYVal r1, r2, r3, r4, r5;
     DYVal local_0x0;
-    r1 = [self completion];
-    r2 = [self setCompletion:0];
+    r1 = DYMsg(self, @selector(completion));
+    r2 = DYMsg(self, @selector(setCompletion:), 0);
     if (!r1) goto label_0x2cfc10;
     r3 = didFinishPicking.firstObject;
-    r4 = [(id)r3 itemProvider];
-    r5 = [picker dismissViewControllerAnimated:1 completion:&local_0x0];
+    r4 = DYMsg(r3, @selector(itemProvider));
+    r5 = DYMsg(picker, @selector(dismissViewControllerAnimated:completion:), 1, &local_0x0);
     return;
 
 label_0x2cfc10: ;
@@ -321,8 +321,8 @@ label_0x2cfc10: ;
 // [0x2cfc24..0x2cfc60]
 - (void)documentPickerWasCancelled:(id)documentPickerWasCancelled {
     DYVal r1, r2;
-    r1 = [self completion];
-    r2 = [self setCompletion:0];
+    r1 = DYMsg(self, @selector(completion));
+    r2 = DYMsg(self, @selector(setCompletion:), 0);
     if (!r1) goto label_0x2cfc54;
     (r1[0x10])(r1, 0, 0);
     return;
@@ -335,12 +335,12 @@ label_0x2cfc54: ;
 - (void)documentPicker:(id)documentPicker didPickDocumentsAtURLs:(id)didPickDocumentsAtURLs {
     DYVal r1, r2, r3, r4, r5;
     DYVal local_0x0;
-    r1 = [self completion];
-    r2 = [self setCompletion:0];
+    r1 = DYMsg(self, @selector(completion));
+    r2 = DYMsg(self, @selector(setCompletion:), 0);
     if (!r1) goto label_0x2cfcf0;
     r3 = didPickDocumentsAtURLs.firstObject;
-    r4 = DY_SDK_CALL(dispatch_get_global_queue, 17, 0, 0, didPickDocumentsAtURLs);
-    r5 = DY_SDK_CALL(dispatch_async, r4, &local_0x0, 0, didPickDocumentsAtURLs);
+    r4 = DYCallSDK(dispatch_get_global_queue, 17, 0, 0, didPickDocumentsAtURLs);
+    r5 = DYCallSDK(dispatch_async, r4, &local_0x0, 0, didPickDocumentsAtURLs);
     return;
 
 label_0x2cfcf0: ;
@@ -358,10 +358,5 @@ label_0x2cfcf0: ;
     return;
 }
 
-// [0x2cfd08..0x2cfd0c]
-- (void).cxx_destruct {
-    // Compiler-synthesized ARC ivar destructor (.cxx_destruct)
-    return;
-}
 
 @end

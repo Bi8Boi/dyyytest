@@ -15,7 +15,7 @@
 // [0x30abc0..0x30ace8] // Refs: NetworkProviderDomain
 DYVal hook_or_fn_0x30abc0(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4, r5, r6, r7, r8, r9;
-    r1 = hook_or_fn_0x31301c(DY_SDK_CALL(NSClassFromString, @"NetworkProviderDomain"), @"apiDomain", NSArray0__struct, arg3);
+    r1 = hook_or_fn_0x31301c(DYCallSDK(NSClassFromString, @"NetworkProviderDomain"), @"apiDomain", NSArray0__struct, arg3);
     r2 = hook_or_fn_0x30af44(r1, @"apiDomain", NSArray0__struct, arg3);
     if (!r2) goto label_0x30ac24;
     goto label_0x30ac54;
@@ -30,7 +30,7 @@ label_0x30ac24: ;
     r8 = hook_or_fn_0x30af44(r7, @"likeRequestURL", NSArray0__struct);
 
 label_0x30acb4: ;
-    r9 = [((r8 == 0) ? @"https://aweme.snssdk.com" : r8) stringByAppendingString:arg0];
+    r9 = DYMsg(((r8 == 0) ? DYVal(@"https) : DYVal(//aweme.snssdk.com" : r8)), @selector(stringByAppendingString:), arg0);
     return r9;
 
 label_0x30ac54: ;
@@ -44,56 +44,56 @@ DYVal hook_or_fn_0x30ace8(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal local_0x8;
     DYVal v30;
     if (arg2) goto label_0x30ad5c;
-    r1 = [arg0[0x20] current];
+    r1 = DYMsg(arg0[0x20], @selector(current));
     if (!(r1 & 1)) goto label_0x30ad5c;
-    r2 = [arg0[0x20] handle];
+    r2 = DYMsg(arg0[0x20], @selector(handle));
     r3 = hook_or_fn_0x30eb58(arg1, r2, &local_0x8, v30);
     if (!0) goto label_0x30ad74;
-    r4 = [arg0[0x20] finish:0 error:0];
+    r4 = DYMsg(arg0[0x20], @selector(finish:error:), 0, 0);
     goto label_0x30af3c;
 
 label_0x30ad5c: ;
-    r5 = [arg0[0x20] finish:0 error:0];
+    r5 = DYMsg(arg0[0x20], @selector(finish:error:), 0, 0);
     return arg1;
 
 label_0x30ad74: ;
-    r6 = [(id)r3 objectForKeyedSubscript:@"count"];
-    r7 = [(id)r6 unsignedIntegerValue];
-    r8 = [arg0[0x20] recognized];
-    r9 = [arg0[0x20] setRecognized:(r8 + r7)];
-    r10 = [(id)r3 objectForKeyedSubscript:@"profile"];
-    r11 = [(id)r10 objectForKeyedSubscript:@"uid"];
+    r6 = DYMsg(r3, @selector(objectForKeyedSubscript:), @"count");
+    r7 = DYMsg(r6, @selector(unsignedIntegerValue));
+    r8 = DYMsg(arg0[0x20], @selector(recognized));
+    r9 = DYMsg(arg0[0x20], @selector(setRecognized:), (r8 + r7));
+    r10 = DYMsg(r3, @selector(objectForKeyedSubscript:), @"profile");
+    r11 = DYMsg(r10, @selector(objectForKeyedSubscript:), @"uid");
     r12 = hook_or_fn_0x312eb0(r11, @"uid");
     if (!r12) goto label_0x30adf8;
-    r13 = [arg0[0x20] profile:r10];
+    r13 = DYMsg(arg0[0x20], @selector(profile:), r10);
     goto label_0x30af38;
 
 label_0x30adf8: ;
     r14 = hook_or_fn_0x30dfd4(arg1);
-    r15 = [(id)r14 objectForKeyedSubscript:@"cursor"];
-    r16 = [(id)r14 objectForKeyedSubscript:@"searchID"];
-    r17 = [(id)r16 length];
+    r15 = DYMsg(r14, @selector(objectForKeyedSubscript:), @"cursor");
+    r16 = DYMsg(r14, @selector(objectForKeyedSubscript:), @"searchID");
+    r17 = DYMsg(r16, @selector(length));
     if (!r17) goto label_0x30ae74;
-    r18 = [(id)r14 objectForKeyedSubscript:@"searchID"];
-    r19 = [arg0[0x20] setSearchID:r18];
+    r18 = DYMsg(r14, @selector(objectForKeyedSubscript:), @"searchID");
+    r19 = DYMsg(arg0[0x20], @selector(setSearchID:), r18);
 
 label_0x30ae74: ;
-    if (arg0[0x30] hi 1) goto label_0x30aed8;
-    r20 = [(id)r14 objectForKeyedSubscript:@"more"];
-    r21 = [(id)r20 boolValue];
+    if (arg0[0x30] > 1) goto label_0x30aed8;
+    r20 = DYMsg(r14, @selector(objectForKeyedSubscript:), @"more");
+    r21 = DYMsg(r20, @selector(boolValue));
     if (!(r21 & 1)) goto label_0x30aed4;
-    r22 = [(id)r15 longLongValue];
-    r23 = [arg0[0x28] longLongValue];
+    r22 = DYMsg(r15, @selector(longLongValue));
+    r23 = DYMsg(arg0[0x28], @selector(longLongValue));
     if (r22 <= r23) goto label_0x30aed8;
-    r24 = [arg0[0x20] rawPage:(arg0[0x30] + 1) cursor:r15];
+    r24 = DYMsg(arg0[0x20], @selector(rawPage:cursor:), (arg0[0x30] + 1), r15);
     goto label_0x30af30;
 
 label_0x30aed8: ;
-    r25 = [arg0[0x20] recognized];
-    r26 = [arg0[0x20] recognized];
-    tmp27 = ((r26 == 0) ? @"抖音搜索暂未返回可核对的用户资料，可改用用户 UID 或主页分享链接。" : @"搜索结果中未匹配到完整抖音号，可改用用户 UID 或主页分享链接。");
-    r28 = hook_or_fn_0x313cb0(((r25 == 0) ? 502 : 404), tmp27);
-    r29 = [arg0[0x20] finish:0 error:r28];
+    r25 = DYMsg(arg0[0x20], @selector(recognized));
+    r26 = DYMsg(arg0[0x20], @selector(recognized));
+    tmp27 = ((r26 == 0) ? DYVal(@"抖音搜索暂未返回可核对的用户资料，可改用用户 UID 或主页分享链接。" ) : DYVal(@"搜索结果中未匹配到完整抖音号，可改用用户 UID 或主页分享链接。"));
+    r28 = hook_or_fn_0x313cb0(((r25 == 0) ? DYVal(502 ) : DYVal(404)), tmp27);
+    r29 = DYMsg(arg0[0x20], @selector(finish:error:), 0, r28);
     goto label_0x30ad64;
 
 label_0x30ad64: ;
@@ -108,48 +108,48 @@ label_0x30af3c: ;
 DYVal hook_or_fn_0x30af44(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4, r5, r6, r7, r8, r9, r10, r11, r12, r13, r14, r15, r16;
     DYVal r17, r18, r19;
-    r1 = [NSURL class];
-    r2 = DY_SDK_CALL(objc_opt_isKindOfClass, arg0, r1, arg2, arg3);
+    r1 = DYMsg(objc_getClass("NSURL"), @selector(class));
+    r2 = DYCallSDK(objc_opt_isKindOfClass, arg0, r1, arg2, arg3);
     if (!(r2 & 1)) goto label_0x30af88;
-    r3 = [(id)arg0 absoluteString];
+    r3 = DYMsg(arg0, @selector(absoluteString));
     goto label_0x30af98;
 
 label_0x30af88: ;
     r4 = hook_or_fn_0x312d38(arg0);
-    r5 = [(id)r4 length];
+    r5 = DYMsg(r4, @selector(length));
     if (!r5) goto label_0x30afb4;
-    r6 = [(id)r4 hasPrefix:@"/"];
+    r6 = DYMsg(r4, @selector(hasPrefix:), @"/");
     if (!(r6 & 1)) goto label_0x30afbc;
 
 label_0x30afb4: ;
     goto label_0x30b060;
 
 label_0x30afbc: ;
-    r7 = [(id)r4 containsString:@"://"];
+    r7 = DYMsg(r4, @selector(containsString:), @"://");
     if ((r7 & 1)) goto label_0x30afec;
-    r8 = [@"https://" stringByAppendingString:r4];
+    r8 = DYMsg(@"https://", @selector(stringByAppendingString:), r4);
 
 label_0x30afec: ;
-    r9 = [NSURLComponents componentsWithString:r8];
-    r10 = [(id)r9 scheme];
-    r11 = [(id)r10 isEqualToString:@"https"];
+    r9 = DYMsg(objc_getClass("NSURLComponents"), @selector(componentsWithString:), r8);
+    r10 = DYMsg(r9, @selector(scheme));
+    r11 = DYMsg(r10, @selector(isEqualToString:), @"https");
     if (!(r11 & 1)) goto label_0x30b054;
-    r12 = [(id)r9 host];
-    r13 = [(id)r12 length];
+    r12 = DYMsg(r9, @selector(host));
+    r13 = DYMsg(r12, @selector(length));
     if (!r13) goto label_0x30b050;
-    r14 = [(id)r9 user];
+    r14 = DYMsg(r9, @selector(user));
     if (!r14) goto label_0x30b070;
 
 label_0x30b058: ;
     return 0;
 
 label_0x30b070: ;
-    r15 = [(id)r9 password];
+    r15 = DYMsg(r9, @selector(password));
     if (r15) goto label_0x30b058;
-    r16 = [(id)r9 setPath:@""];
-    r17 = [(id)r9 setQuery:0];
-    r18 = [(id)r9 setFragment:0];
-    r19 = [(id)r9 string];
+    r16 = DYMsg(r9, @selector(setPath:), @"");
+    r17 = DYMsg(r9, @selector(setQuery:), 0);
+    r18 = DYMsg(r9, @selector(setFragment:), 0);
+    r19 = DYMsg(r9, @selector(string));
     goto label_0x30b05c;
 
 label_0x30af98: ;
@@ -163,13 +163,13 @@ label_0x30b060: ;
 // [0x30b0c8..0x30b148] // Refs: AWEUserLikesDataManager
 DYVal hook_or_fn_0x30b0c8(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4, r5;
-    r1 = hook_or_fn_0x312f84([DY_SDK_CALL(NSClassFromString, @"AWEUserLikesDataManager") alloc], @"initWithUserID:", "@", "@");
+    r1 = hook_or_fn_0x312f84(DYMsg(DYCallSDK(NSClassFromString, @"AWEUserLikesDataManager"), @selector(alloc)), @"initWithUserID:", "@", "@");
     if (!r1) goto label_0x30b12c;
-    r2 = [[DY_SDK_CALL(NSClassFromString, @"AWEUserLikesDataManager") alloc] initWithUserID:arg0];
+    r2 = DYMsg(DYMsg(DYCallSDK(NSClassFromString, @"AWEUserLikesDataManager"), @selector(alloc)), @selector(initWithUserID:), arg0);
     goto label_0x30b130;
     if (@"initWithUserID:" != 1) goto label_0x30b144;
-    r3 = DY_SDK_CALL(objc_begin_catch, r2, @"initWithUserID:", arg0, "@");
-    r4 = DY_SDK_CALL(objc_end_catch, r3, @"initWithUserID:", arg0, "@");
+    r3 = DYCallSDK(objc_begin_catch, r2, @"initWithUserID:", arg0, "@");
+    r4 = DYCallSDK(objc_end_catch, r3, @"initWithUserID:", arg0, "@");
 
 label_0x30b12c: ;
     return 0;
@@ -194,11 +194,11 @@ DYVal hook_or_fn_0x30b148(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
 
 label_0x30b1d0: ;
     *&local_0x68 = /* weak */ v1;
-    r5 = [(*arg0) handle];
-    r6 = [NSNumber numberWithInt:(0x746f78 == 0)];
-    r7 = [NSArray arrayWithObjects:&local_0x70 count:4];
-    r8 = hook_or_fn_0x31301c((*arg0), arg0[0x30], r7, 4);
-    if ((*stack_chk_guard) != &local_0x28) goto label_0x30b330;
+    r5 = DYMsg((*DYVal(arg0)), @selector(handle));
+    r6 = DYMsg(objc_getClass("NSNumber"), @selector(numberWithInt:), (0x746f78 == 0));
+    r7 = DYMsg(objc_getClass("NSArray"), @selector(arrayWithObjects:count:), &local_0x70, 4);
+    r8 = hook_or_fn_0x31301c((*DYVal(arg0)), arg0[0x30], r7, 4);
+    if (stack_chk_guard != &local_0x28) goto label_0x30b330;
     return &local_0x0;
 
 label_0x30b330: ;
@@ -216,19 +216,19 @@ label_0x30b34c: ;
 // [0x30a624..0x30a69c]
 - (BOOL)current {
     DYVal r1, r2, r3, r4, r5, r6;
-    r1 = [self finished];
+    r1 = DYMsg(self, @selector(finished));
     if (!(r1 & 1)) goto label_0x30a648;
     goto label_0x30a690;
 
 label_0x30a648: ;
-    r2 = UIApplication.sharedApplication;
-    r3 = [(id)r2 applicationState];
+    r2 = objc_getClass("UIApplication").sharedApplication;
+    r3 = DYMsg(r2, @selector(applicationState));
     if (!r3) goto label_0x30a66c;
     goto label_0x30a68c;
 
 label_0x30a66c: ;
-    r4 = [0 account];
-    r5 = [0 accountGeneration];
+    r4 = DYMsg(0, @selector(account));
+    r5 = DYMsg(0, @selector(accountGeneration));
     r6 = hook_or_fn_0x211eb8(r4, r5);
 
 label_0x30a690: ;
@@ -241,17 +241,17 @@ label_0x30a68c: ;
 // [0x30a69c..0x30a740]
 - (void)finish:(id)finish error:(id)error {
     DYVal r1, r2, r3, r4, r5, r6, r7, r8;
-    r1 = [self finished];
+    r1 = DYMsg(self, @selector(finished));
     if ((r1 & 1)) goto label_0x30a730;
-    r2 = [self current];
+    r2 = DYMsg(self, @selector(current));
     if ((r2 & 1)) goto label_0x30a6ec;
     r3 = hook_or_fn_0x313cb0(-999, @"账号或前台状态已变化，请重新查找。", finish, error);
-    r4 = [self setFinished:1];
-    r5 = [self setManager:0];
-    r6 = [self completion];
-    r7 = [self setCompletion:0];
+    r4 = DYMsg(self, @selector(setFinished:), 1);
+    r5 = DYMsg(self, @selector(setManager:), 0);
+    r6 = DYMsg(self, @selector(completion));
+    r7 = DYMsg(self, @selector(setCompletion:), 0);
     if (!r6) goto label_0x30a72c;
-    r8 = (r6[0x10])(r6, ((r3 == 0) ? 0 : 0), r3, error);
+    r8 = (r6[0x10])(r6, ((r3 == 0) ? DYVal(0 ) : DYVal(0)), r3, error);
     return;
 
 label_0x30a6ec: ;
@@ -264,13 +264,13 @@ label_0x30a730: ;
 - (void)profile:(id)profile {
     DYVal r1, r2, r3, r4, r5;
     DYVal local_0x8;
-    r1 = [self current];
+    r1 = DYMsg(self, @selector(current));
     if (!(r1 & 1)) goto label_0x30a7b0;
-    r2 = [self handle];
-    r3 = [self owner];
+    r2 = DYMsg(self, @selector(handle));
+    r3 = DYMsg(self, @selector(owner));
     r4 = hook_or_fn_0x30b8e0(profile, r2, r3, &local_0x8);
     goto label_0x30a7b8;
-    r5 = [self finish:0 error:0];
+    r5 = DYMsg(self, @selector(finish:error:), 0, 0);
     return;
 
 label_0x30a7b0: ;
@@ -282,13 +282,13 @@ label_0x30a7b8: ;
 - (void)link:(id)link {
     DYVal r1, r2, r3, r4, r5;
     DYVal local_0x0, local_0x28;
-    r1 = [self current];
+    r1 = DYMsg(self, @selector(current));
     if (!(r1 & 1)) goto label_0x30a874;
-    r2 = [DY778RadarNetwork shared];
-    r3 = [self owner];
-    r4 = [(id)r2 perform:@"DY778Radar.homepageRedirect" owner:r3 start:&local_0x28 completion:&local_0x0];
+    r2 = DYMsg(objc_getClass("DY778RadarNetwork"), @selector(shared));
+    r3 = DYMsg(self, @selector(owner));
+    r4 = DYMsg(r2, @selector(perform:owner:start:completion:), @"DY778Radar.homepageRedirect", r3, &local_0x28, &local_0x0);
     goto label_0x30a87c;
-    r5 = [self finish:0 error:0];
+    r5 = DYMsg(self, @selector(finish:error:), 0, 0);
     return;
 
 label_0x30a874: ;
@@ -300,9 +300,9 @@ label_0x30a87c: ;
 - (void)nativePage:(NSUInteger)nativePage {
     DYVal r1, r2, r3, r4, r5, r6, r7, r8, r9, r10;
     DYVal local_0x0, local_0x38;
-    r1 = [self current];
+    r1 = DYMsg(self, @selector(current));
     if (!(r1 & 1)) goto label_0x30a9f4;
-    r2 = [self manager];
+    r2 = DYMsg(self, @selector(manager));
     r3 = hook_or_fn_0x312f84(r2, @"fetchUsersWithKeyword:cursor:isPullToRefresh:completion:", "v", "@@B@");
     if ((r3 & 1)) goto label_0x30a8f8;
     r4 = hook_or_fn_0x312f84(r2, @"fetchUsersWithKeyword:cursor:isPullToRefresh:completion:", "v", "@@c@");
@@ -311,15 +311,15 @@ label_0x30a87c: ;
 label_0x30a8f8: ;
     r5 = hook_or_fn_0x312bd4(r2, @"cursor");
     r6 = hook_or_fn_0x312dd4(r5, @"cursor");
-    r7 = [DY778RadarNetwork shared];
-    r8 = [self owner];
-    r9 = [(id)r7 perform:@"AWESearchUserManager.fetchUsersWithKeyword" owner:r8 start:&local_0x38 completion:&local_0x0];
+    r7 = DYMsg(objc_getClass("DY778RadarNetwork"), @selector(shared));
+    r8 = DYMsg(self, @selector(owner));
+    r9 = DYMsg(r7, @selector(perform:owner:start:completion:), @"AWESearchUserManager.fetchUsersWithKeyword", r8, &local_0x38, &local_0x0);
     goto label_0x30aa24;
-    [self finish:0 error:0];
+    DYMsg(self, @selector(finish:error:), 0, 0);
     return;
 
 label_0x30aa14: ;
-    r10 = [self rawPage:0 cursor:@(9007199261256542)];
+    r10 = DYMsg(self, @selector(rawPage:cursor:), 0, @(9007199261256542));
     return;
 
 label_0x30a9f4: ;
@@ -332,17 +332,17 @@ label_0x30aa24: ;
     DYVal r1, r2, r3, r4, r5, r6, r7, r8, r9;
     DYVal local_0x8;
     DYVal v2;
-    r1 = [self current];
+    r1 = DYMsg(self, @selector(current));
     if (!(r1 & 1)) goto label_0x30ab20;
-    r2 = [self handle];
-    r3 = [self searchID];
+    r2 = DYMsg(self, @selector(handle));
+    r3 = DYMsg(self, @selector(searchID));
     r4 = hook_or_fn_0x30ddac(r2, cursor, r3, cursor);
     r5 = hook_or_fn_0x30abc0(@"/aweme/v2/search/discover/", cursor, r3, cursor);
-    r6 = [DY778RadarNetwork shared];
-    r7 = [self owner];
-    r8 = [(id)r6 get:r5 parameters:r4 owner:r7 completion:&local_0x8];
+    r6 = DYMsg(objc_getClass("DY778RadarNetwork"), @selector(shared));
+    r7 = DYMsg(self, @selector(owner));
+    r8 = DYMsg(r6, @selector(get:parameters:owner:completion:), r5, r4, r7, &local_0x8);
     goto label_0x30ab28;
-    r9 = [self finish:0 error:0];
+    r9 = DYMsg(self, @selector(finish:error:), 0, 0);
     return;
 
 label_0x30ab20: ;
@@ -449,10 +449,5 @@ label_0x30ab28: ;
     return;
 }
 
-// [0x30ab94..0x30abc0]
-- (void).cxx_destruct {
-    // Compiler-synthesized ARC ivar destructor (.cxx_destruct)
-    return;
-}
 
 @end

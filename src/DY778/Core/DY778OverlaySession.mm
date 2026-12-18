@@ -16,9 +16,9 @@
 DYVal hook_or_fn_0x2e2910(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4, r5, r6, r7, r8, r9, r10, r11, r12, r13, r14, r15, r16;
     DYVal r17, r18, r19, r20, r21, r22, r23, r24, r25, r26, r27, r28;
-    r1 = [(id)arg0 viewIfLoaded];
+    r1 = DYMsg(arg0, @selector(viewIfLoaded));
     if (!arg1) goto label_0x2e2954;
-    r2 = [(id)arg1 type];
+    r2 = DYMsg(arg1, @selector(type));
     if (!r2) goto label_0x2e295c;
 
 label_0x2e294c: ;
@@ -28,63 +28,63 @@ label_0x2e2954: ;
     goto label_0x2e2aa4;
 
 label_0x2e295c: ;
-    r3 = [(id)arg1 view];
+    r3 = DYMsg(arg1, @selector(view));
     if (r3 == r1) goto label_0x2e299c;
-    r4 = [(id)arg1 view];
-    r5 = [(id)r4 isDescendantOfView:r1];
+    r4 = DYMsg(arg1, @selector(view));
+    r5 = DYMsg(r4, @selector(isDescendantOfView:), r1);
     if (!r5) goto label_0x2e294c;
     goto label_0x2e29a0;
 
 label_0x2e29a0: ;
-    r6 = [(id)arg1 view];
+    r6 = DYMsg(arg1, @selector(view));
     if (!r6) goto label_0x2e2a90;
-    r7 = [(id)r6 class];
-    r8 = DY_SDK_CALL(NSStringFromClass, r7);
-    r9 = [(id)r8 lowercaseString];
-    r10 = [UIControl class];
-    r11 = DY_SDK_CALL(objc_opt_isKindOfClass, r6, r10);
+    r7 = DYMsg(r6, @selector(class));
+    r8 = DYCallSDK(NSStringFromClass, r7);
+    r9 = DYMsg(r8, @selector(lowercaseString));
+    r10 = DYMsg(objc_getClass("UIControl"), @selector(class));
+    r11 = DYCallSDK(objc_opt_isKindOfClass, r6, r10);
     if ((r11 & 1)) goto label_0x2e2a98;
-    r12 = [(id)r6 conformsToProtocol:g_data_0x878b68];
+    r12 = DYMsg(r6, @selector(conformsToProtocol:), g_data_0x878b68);
     if ((r12 & 1)) goto label_0x2e2a98;
-    r13 = [(id)r9 containsString:@"flex"];
+    r13 = DYMsg(r9, @selector(containsString:), @"flex");
     if ((r13 & 1)) goto label_0x2e2a98;
-    r14 = [(id)r9 containsString:@"popup"];
+    r14 = DYMsg(r9, @selector(containsString:), @"popup");
     if ((r14 & 1)) goto label_0x2e2a98;
-    r15 = [(id)r9 containsString:@"alert"];
+    r15 = DYMsg(r9, @selector(containsString:), @"alert");
     if ((r15 & 1)) goto label_0x2e2a98;
-    r16 = [(id)r9 containsString:@"keyboard"];
+    r16 = DYMsg(r9, @selector(containsString:), @"keyboard");
     if ((r16 & 1)) goto label_0x2e2a98;
-    r17 = [(id)r9 containsString:@"sheet"];
+    r17 = DYMsg(r9, @selector(containsString:), @"sheet");
     if (r17) goto label_0x2e2a98;
     if (r6 == r1) goto label_0x2e2a90;
-    r18 = [(id)r6 superview];
+    r18 = DYMsg(r6, @selector(superview));
     if (r18) goto label_0x2e29d0;
 
 label_0x2e2a90: ;
     goto label_0x2e2aa0;
 
 label_0x2e2aa4: ;
-    r19 = [(id)r1 window];
+    r19 = DYMsg(r1, @selector(window));
     if (!r19) goto label_0x2e2ac4;
-    r20 = [(id)arg0 isBeingDismissed];
+    r20 = DYMsg(arg0, @selector(isBeingDismissed));
     if (!(r20 & 1)) goto label_0x2e2acc;
 
 label_0x2e2ac4: ;
     goto label_0x2e2ad4;
-    r21 = [(id)arg0 isMovingFromParentViewController];
-    r22 = UIApplication.sharedApplication;
-    r23 = [(id)r22 applicationState];
+    r21 = DYMsg(arg0, @selector(isMovingFromParentViewController));
+    r22 = objc_getClass("UIApplication").sharedApplication;
+    r23 = DYMsg(r22, @selector(applicationState));
     if (!arg0) goto label_0x2e2b5c;
 
 label_0x2e2b00: ;
-    r24 = [(id)arg0 presentedViewController];
+    r24 = DYMsg(arg0, @selector(presentedViewController));
     if (!r24) goto label_0x2e2b38;
-    r25 = [(id)arg0 presentedViewController];
-    r26 = [(id)r25 isBeingDismissed];
+    r25 = DYMsg(arg0, @selector(presentedViewController));
+    r26 = DYMsg(r25, @selector(isBeingDismissed));
     if (!r26) goto label_0x2e2b58;
 
 label_0x2e2b38: ;
-    r27 = [(id)arg0 parentViewController];
+    r27 = DYMsg(arg0, @selector(parentViewController));
     if (!r27) goto label_0x2e2b5c;
     goto label_0x2e2b00;
     r28 = hook_or_fn_0x2e2ba4(r1);
@@ -109,38 +109,38 @@ DYVal hook_or_fn_0x2e2ba4(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal stack_chk_guard, v8;
     double d0 = 0.0;
     if (!arg0) goto label_0x2e2bdc;
-    r1 = [(id)arg0 isHidden];
+    r1 = DYMsg(arg0, @selector(isHidden));
     if ((r1 & 1)) goto label_0x2e2bdc;
-    r2 = [(id)arg0 alpha];
+    r2 = DYMsg(arg0, @selector(alpha));
     if (d0 <= 0.01) goto label_0x2e2bf8;
 
 label_0x2e2bdc: ;
-    if ((*stack_chk_guard) != v8) goto label_0x2e2ca4;
+    if (stack_chk_guard != v8) goto label_0x2e2ca4;
     return 0;
-    r3 = [(id)arg0 isFirstResponder];
+    r3 = DYMsg(arg0, @selector(isFirstResponder));
     if (!r3) goto label_0x2e2c44;
-    r4 = [(id)arg0 conformsToProtocol:g_data_0x878b68];
+    r4 = DYMsg(arg0, @selector(conformsToProtocol:), g_data_0x878b68);
     if ((r4 & 1)) goto label_0x2e2c3c;
-    r5 = [UITextField class];
-    r6 = DY_SDK_CALL(objc_opt_isKindOfClass, arg0, r5, g_data_0x878b68);
+    r5 = DYMsg(objc_getClass("UITextField"), @selector(class));
+    r6 = DYCallSDK(objc_opt_isKindOfClass, arg0, r5, g_data_0x878b68);
     if ((r6 & 1)) goto label_0x2e2c3c;
-    r7 = [UITextView class];
-    r8 = DY_SDK_CALL(objc_opt_isKindOfClass, arg0, r7, g_data_0x878b68);
+    r7 = DYMsg(objc_getClass("UITextView"), @selector(class));
+    r8 = DYCallSDK(objc_opt_isKindOfClass, arg0, r7, g_data_0x878b68);
     if (!(r8 & 1)) goto label_0x2e2c44;
 
 label_0x2e2c3c: ;
     goto label_0x2e2be0;
-    r9 = [(id)arg0 subviews];
-    r10 = [(id)r9 countByEnumeratingWithState:&local_0x0 objects:&local_0x48 count:16];
+    r9 = DYMsg(arg0, @selector(subviews));
+    r10 = DYMsg(r9, @selector(countByEnumeratingWithState:objects:count:), &local_0x0, &local_0x48, 16);
     if (!r10) goto label_0x2e2c9c;
 
 label_0x2e2c64: ;
-    if ((*v8) == (*v8)) goto label_0x2e2c74;
-    r11 = DY_SDK_CALL(objc_enumerationMutation, r9);
-    r12 = hook_or_fn_0x2e2ba4((*v8)[0]);
+    if ((*DYVal(v8)) == (*DYVal(v8))) goto label_0x2e2c74;
+    r11 = DYCallSDK(objc_enumerationMutation, r9);
+    r12 = hook_or_fn_0x2e2ba4((*DYVal(v8))[0]);
     if ((r12 & 1)) goto label_0x2e2c98;
     if ((0 + 1) < r10) goto label_0x2e2c68;
-    r13 = [(id)r9 countByEnumeratingWithState:&local_0x0 objects:&local_0x48 count:16];
+    r13 = DYMsg(r9, @selector(countByEnumeratingWithState:objects:count:), &local_0x0, &local_0x48, 16);
     if (r13) goto label_0x2e2c64;
     goto label_0x2e2c9c;
 
@@ -165,48 +165,48 @@ DYVal hook_or_fn_0x2e2ca8(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal local_0x100, local_0x40, local_0x80;
     DYVal stack_chk_guard, v30, v8;
     double d0 = 0.0, d10 = 0.0, d8 = 0.0, d9 = 0.0;
-    r1 = [(id)arg0 superview];
+    r1 = DYMsg(arg0, @selector(superview));
     if (!r1) goto label_0x2e2e40;
-    r2 = [(id)r1 bounds];
-    r3 = [(id)r1 safeAreaInsets];
+    r2 = DYMsg(r1, @selector(bounds));
+    r3 = DYMsg(r1, @selector(safeAreaInsets));
     r4 = hook_or_fn_0x2e3018(r3, v30, arg2, arg3);
-    r5 = DY_SDK_CALL(CGRectInset, r4, v30, arg2, arg3);
-    r6 = [(id)r1 subviews];
-    r7 = [(id)r6 countByEnumeratingWithState:&local_0x40 objects:&local_0x80 count:16];
+    r5 = DYCallSDK(CGRectInset, r4, v30, arg2, arg3);
+    r6 = DYMsg(r1, @selector(subviews));
+    r7 = DYMsg(r6, @selector(countByEnumeratingWithState:objects:count:), &local_0x40, &local_0x80, 16);
     if (!r7) goto label_0x2e2e5c;
 
 label_0x2e2d5c: ;
-    if ((*v8) == (*(*stack_chk_guard))) goto label_0x2e2d6c;
-    r8 = DY_SDK_CALL(objc_enumerationMutation, r6);
+    if ((*DYVal(v8)) == (*stack_chk_guard)) goto label_0x2e2d6c;
+    r8 = DYCallSDK(objc_enumerationMutation, r6);
 
 label_0x2e2d6c: ;
     if (v8[0] == arg0) goto label_0x2e2e24;
-    r9 = [v8[0] isHidden];
+    r9 = DYMsg(v8[0], @selector(isHidden));
     if ((r9 & 1)) goto label_0x2e2e24;
-    r10 = [v8[0] alpha];
+    r10 = DYMsg(v8[0], @selector(alpha));
     if (d0 > d8) goto label_0x2e2e24;
-    r11 = [v8[0] frame];
-    r12 = DY_SDK_CALL(CGRectIsEmpty, r11);
+    r11 = DYMsg(v8[0], @selector(frame));
+    r12 = DYCallSDK(CGRectIsEmpty, r11);
     if ((r12 & 1)) goto label_0x2e2e24;
-    r13 = DY_SDK_CALL(objc_opt_isKindOfClass, v8[0], DY_SDK_CALL(NSClassFromString, @"DY778LiveFloatingButton"));
+    r13 = DYCallSDK(objc_opt_isKindOfClass, v8[0], DYCallSDK(NSClassFromString, @"DY778LiveFloatingButton"));
     if ((r13 & 1)) goto label_0x2e2dbc;
-    r14 = DY_SDK_CALL(objc_opt_isKindOfClass, v8[0], DY_SDK_CALL(NSClassFromString, @"DY778LuckyCard"));
+    r14 = DYCallSDK(objc_opt_isKindOfClass, v8[0], DYCallSDK(NSClassFromString, @"DY778LuckyCard"));
     if (!(r14 & 1)) goto label_0x2e2e24;
 
 label_0x2e2dbc: ;
     if (0 == 16) goto label_0x2e2e4c;
-    r15 = DY_SDK_CALL(objc_getAssociatedObject, v8[0], 0x88be71);
-    r16 = [(id)r15 placed];
+    r15 = DYCallSDK(objc_getAssociatedObject, v8[0], 0x88be71);
+    r16 = DYMsg(r15, @selector(placed));
     if (!r16) goto label_0x2e2df0;
-    r17 = [(id)r15 interacting];
+    r17 = DYMsg(r15, @selector(interacting));
     if (!(r17 & 1)) goto label_0x2e2df8;
-    r18 = [v8[0] frame];
+    r18 = DYMsg(v8[0], @selector(frame));
     goto label_0x2e2e00;
 
 label_0x2e2df8: ;
-    r19 = [(id)r15 restingFrame];
+    r19 = DYMsg(r15, @selector(restingFrame));
     if ((0 + 1) < r7) goto label_0x2e2d60;
-    r20 = [(id)r6 countByEnumeratingWithState:&local_0x40 objects:&local_0x80 count:16];
+    r20 = DYMsg(r6, @selector(countByEnumeratingWithState:objects:count:), &local_0x40, &local_0x80, 16);
     if (r20) goto label_0x2e2d5c;
     goto label_0x2e2e60;
     goto label_0x2e2fd4;
@@ -235,7 +235,7 @@ label_0x2e2fc0: ;
     goto label_0x2e2fd4;
 
 label_0x2e2fc8: ;
-    if ((*stack_chk_guard) != v8) goto label_0x2e3014;
+    if (stack_chk_guard != v8) goto label_0x2e3014;
     return v30;
 
 label_0x2e3000: ;
@@ -281,17 +281,17 @@ DYVal hook_or_fn_0x2e3068(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     r1 = hook_or_fn_0x2e301c(arg0, arg1, v30, arg3);
     if (!r1) goto label_0x2e32d8;
     r2 = hook_or_fn_0x2e301c(r1, arg1, v30, arg3);
-    if (arg1 hi 16) goto label_0x2e32d8;
+    if (arg1 > 16) goto label_0x2e32d8;
     if (!r2) goto label_0x2e32d8;
     if (d4 > d15) goto label_0x2e32dc;
-    r3 = DY_SDK_CALL(bzero, (&local_0x140 + 0x18), 256, v30, arg3);
-    r4 = DY_SDK_CALL(bzero, (&local_0x28 + 0x18), 256, v30, arg3);
+    r3 = DYCallSDK(bzero, (&local_0x140 + 0x18), 256, v30, arg3);
+    r4 = DYCallSDK(bzero, (&local_0x28 + 0x18), 256, v30, arg3);
     if (!arg1) goto label_0x2e31c0;
 
 label_0x2e315c: ;
     r5 = hook_or_fn_0x2e301c();
     if (!r5) goto label_0x2e32d4;
-    (&local_0x140)[3] = ((d12 - d21) + -8);
+    (&local_0x140)[3] = ((d12 - 0.0) + -8);
     (&local_0x28)[3] = ((d9 - d10) + -8);
     (&local_0x140)[(3 + 1)] = ((d12 + d14) + 8);
     (&local_0x28)[(3 + 1)] = ((d9 + d13) + 8);
@@ -309,8 +309,8 @@ label_0x2e321c: ;
 
 label_0x2e3248: ;
     if (arg1 == v15) goto label_0x2e3294;
-    if (d5 <= ((d18 + (*v16)) + d4)) goto label_0x2e3288;
-    if (d16 > ((((d18 + (*v16)) + d4) + v16[0x8]) + d4)) goto label_0x2e3298;
+    if (d5 <= ((0.0 + (*DYVal(v16))) + d4)) goto label_0x2e3288;
+    if (0.0 > ((((0.0 + (*DYVal(v16))) + d4) + v16[0x8]) + d4)) goto label_0x2e3298;
 
 label_0x2e3288: ;
     goto label_0x2e3248;
@@ -329,7 +329,7 @@ label_0x2e32cc: ;
 label_0x2e32d4: ;
 
 label_0x2e32dc: ;
-    if ((*stack_chk_guard) != v8) goto label_0x2e3304;
+    if (stack_chk_guard != v8) goto label_0x2e3304;
     return v30;
 
 label_0x2e3304: ;
@@ -345,20 +345,20 @@ label_0x2e32d8: ;
 // [0x2e2688..0x2e275c]
 - (void)toggle:(id)toggle {
     DYVal r1, r2, r3, r4, r5, r6, r7, r8, r9, r10, r11;
-    r1 = [toggle state];
+    r1 = DYMsg(toggle, @selector(state));
     if (r1 != 3) goto label_0x2e2754;
-    r2 = [self host];
-    r3 = [self roomID];
+    r2 = DYMsg(self, @selector(host));
+    r3 = DYMsg(self, @selector(roomID));
     r4 = hook_or_fn_0x302d00(r2, r3, toggle);
     if (!r4) goto label_0x2e2744;
-    r5 = [self host];
+    r5 = DYMsg(self, @selector(host));
     r6 = hook_or_fn_0x2e2910(r5, 0, toggle);
     if (!r6) goto label_0x2e2754;
-    r7 = [self hidden];
-    r8 = [self setHidden:toggle];
-    r9 = NSNotificationCenter.defaultCenter;
-    r10 = [self root];
-    r11 = [(id)r9 postNotificationName:@"DY778LiveOverlaysVisibilityDidChange" object:r10];
+    r7 = DYMsg(self, @selector(hidden));
+    r8 = DYMsg(self, @selector(setHidden:), toggle);
+    r9 = objc_getClass("NSNotificationCenter").defaultCenter;
+    r10 = DYMsg(self, @selector(root));
+    r11 = DYMsg(r9, @selector(postNotificationName:object:), @"DY778LiveOverlaysVisibilityDidChange", r10);
     return;
 
 label_0x2e2754: ;
@@ -371,11 +371,11 @@ label_0x2e2744: ;
 // [0x2e275c..0x2e27d0]
 - (BOOL)gestureRecognizerShouldBegin:(id)gestureRecognizerShouldBegin {
     DYVal r1, r2, r3, r4, r5;
-    r1 = [self host];
-    r2 = [self roomID];
+    r1 = DYMsg(self, @selector(host));
+    r2 = DYMsg(self, @selector(roomID));
     r3 = hook_or_fn_0x302d00(r1, r2, gestureRecognizerShouldBegin);
     if (!r3) goto label_0x2e27b8;
-    r4 = [self host];
+    r4 = DYMsg(self, @selector(host));
     r5 = hook_or_fn_0x2e2910(r4, 0, gestureRecognizerShouldBegin);
     goto label_0x2e27bc;
 
@@ -389,17 +389,17 @@ label_0x2e27bc: ;
 // [0x2e27d0..0x2e2868]
 - (BOOL)gestureRecognizer:(id)gestureRecognizer shouldReceiveTouch:(id)shouldReceiveTouch {
     DYVal r1, r2, r3, r4, r5, r6;
-    r1 = [self host];
-    r2 = [self roomID];
+    r1 = DYMsg(self, @selector(host));
+    r2 = DYMsg(self, @selector(roomID));
     r3 = hook_or_fn_0x302d00(r1, r2, gestureRecognizer, shouldReceiveTouch);
     if (!r3) goto label_0x2e283c;
-    r4 = [self host];
+    r4 = DYMsg(self, @selector(host));
     r5 = hook_or_fn_0x2e2910(r4, shouldReceiveTouch, gestureRecognizer, shouldReceiveTouch);
     goto label_0x2e2840;
 
 label_0x2e283c: ;
     if ((0 & 1)) goto label_0x2e2854;
-    r6 = [gestureRecognizer setState:5];
+    r6 = DYMsg(gestureRecognizer, @selector(setState:), 5);
     return 0;
 
 label_0x2e2840: ;
@@ -489,10 +489,5 @@ label_0x2e2854: ;
     return;
 }
 
-// [0x2e28ec..0x2e2910]
-- (void).cxx_destruct {
-    // Compiler-synthesized ARC ivar destructor (.cxx_destruct)
-    return;
-}
 
 @end

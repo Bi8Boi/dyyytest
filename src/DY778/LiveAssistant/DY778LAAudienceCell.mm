@@ -15,8 +15,8 @@
 DYVal hook_or_fn_0x27d294(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2;
     DYVal v19;
-    r1 = [(id)arg0 label];
-    r2 = [(id)r1 setText:v19];
+    r1 = DYMsg(arg0, @selector(label));
+    r2 = DYMsg(r1, @selector(setText:), v19);
     return r1;
 }
 
@@ -27,8 +27,8 @@ DYVal hook_or_fn_0x27d294(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
 // [0x27d2c0..0x27d2fc]
 - (void)prepareForReuse {
     DYVal r1, r2;
-    r1 = [super prepareForReuse];
-    r2 = [self setAudienceRow:0];
+    r1 = DYMsgSuper(self, class_getSuperclass(objc_getClass("DY778LAAudienceCell")), @selector(prepareForReuse));
+    r2 = DYMsg(self, @selector(setAudienceRow:), 0);
     return;
 }
 
@@ -43,10 +43,5 @@ DYVal hook_or_fn_0x27d294(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     return;
 }
 
-// [0x27d314..0x27d320]
-- (void).cxx_destruct {
-    // Compiler-synthesized ARC ivar destructor (.cxx_destruct)
-    return;
-}
 
 @end

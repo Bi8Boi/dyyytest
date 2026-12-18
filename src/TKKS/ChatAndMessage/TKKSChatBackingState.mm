@@ -21,8 +21,8 @@ DYVal __global_block_invoke_0x0529fc(DYVal arg0, DYVal arg1, DYVal arg2, DYVal a
 // [0x052a34..0x052a6c] // GlobalBlock struct @ 0x73b5c8 | Refs: TKKSConfig
 DYVal __global_block_invoke_0x052a34(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2;
-    r1 = [TKKSConfig shared];
-    r2 = [(id)r1 setTelegramSmallTimeFontSize:arg2];
+    r1 = DYMsg(objc_getClass("TKKSConfig"), @selector(shared));
+    r2 = DYMsg(r1, @selector(setTelegramSmallTimeFontSize:), arg2);
     return r1;
 }
 
@@ -38,8 +38,8 @@ DYVal __global_block_invoke_0x052a6c(DYVal arg0, DYVal arg1, DYVal arg2, DYVal a
 DYVal __global_block_invoke_0x052ac0(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3;
     r1 = DKPrefBool(@"DYInsDYskinChatTgSmallTime", arg1, arg2, arg3);
-    r2 = [TKKSConfig shared];
-    r3 = [(id)r2 setTelegramSmallTimeEnabled:r1];
+    r2 = DYMsg(objc_getClass("TKKSConfig"), @selector(shared));
+    r3 = DYMsg(r2, @selector(setTelegramSmallTimeEnabled:), r1);
     return r2;
 }
 
@@ -51,8 +51,8 @@ DYVal __global_block_invoke_0x052afc(DYVal arg0, DYVal arg1, DYVal arg2, DYVal a
 // [0x052b30..0x052b68] // GlobalBlock struct @ 0x73b548 | Refs: TKKSConfig
 DYVal __global_block_invoke_0x052b30(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2;
-    r1 = [TKKSConfig shared];
-    r2 = [(id)r1 setTelegramBubbleMargin:arg2];
+    r1 = DYMsg(objc_getClass("TKKSConfig"), @selector(shared));
+    r2 = DYMsg(r1, @selector(setTelegramBubbleMargin:), arg2);
     return r1;
 }
 
@@ -64,8 +64,8 @@ DYVal __global_block_invoke_0x052b68(DYVal arg0, DYVal arg1, DYVal arg2, DYVal a
 // [0x052b9c..0x052bd4] // GlobalBlock struct @ 0x73b508 | Refs: TKKSConfig
 DYVal __global_block_invoke_0x052b9c(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2;
-    r1 = [TKKSConfig shared];
-    r2 = [(id)r1 setTelegramMessageSpacing:arg2];
+    r1 = DYMsg(objc_getClass("TKKSConfig"), @selector(shared));
+    r2 = DYMsg(r1, @selector(setTelegramMessageSpacing:), arg2);
     return r1;
 }
 
@@ -77,8 +77,8 @@ DYVal __global_block_invoke_0x052bd4(DYVal arg0, DYVal arg1, DYVal arg2, DYVal a
 // [0x052c0c..0x052c44] // GlobalBlock struct @ 0x73b4c8 | Refs: TKKSConfig
 DYVal __global_block_invoke_0x052c0c(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2;
-    r1 = [TKKSConfig shared];
-    r2 = [(id)r1 setTelegramGroupSpacing:arg2];
+    r1 = DYMsg(objc_getClass("TKKSConfig"), @selector(shared));
+    r2 = DYMsg(r1, @selector(setTelegramGroupSpacing:), arg2);
     return r1;
 }
 
@@ -93,25 +93,25 @@ DYVal __global_block_invoke_0x052c44(DYVal arg0, DYVal arg1, DYVal arg2, DYVal a
 // [0x052ca0..0x052cf0] // GlobalBlock struct @ 0x73b488 | Refs: TKKSConfig
 DYVal __global_block_invoke_0x052ca0(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3;
-    r1 = [TKKSConfig shared];
-    r2 = [(id)r1 telegramHeaderColorHex];
-    r3 = [(id)r2 length];
-    return ((r3 == 0) ? @"自动" : r2);
+    r1 = DYMsg(objc_getClass("TKKSConfig"), @selector(shared));
+    r2 = DYMsg(r1, @selector(telegramHeaderColorHex));
+    r3 = DYMsg(r2, @selector(length));
+    return ((r3 == 0) ? DYVal(@"自动" ) : DYVal(r2));
 }
 
 // [0x052cf0..0x052d80] // GlobalBlock struct @ 0x73b468 | Refs: TKKSConfig
 DYVal __global_block_invoke_0x052cf0(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3;
     DYVal local_0x8;
-    r1 = [TKKSConfig shared];
-    r2 = [(id)r1 telegramHeaderColorHex];
+    r1 = DYMsg(objc_getClass("TKKSConfig"), @selector(shared));
+    r2 = DYMsg(r1, @selector(telegramHeaderColorHex));
     r3 = hook_or_fn_0x05259c(arg2, @"Duo 式组头日期颜色", r2, &local_0x8);
     return r1;
 }
 
 // [0x052d80..0x052d8c]
 DYVal hook_or_fn_0x052d80(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
-    return [arg0[0x20] setTelegramHeaderColorHex:arg1];
+    return DYMsg(arg0[0x20], @selector(setTelegramHeaderColorHex:), arg1);
 }
 
 // [0x052d8c..0x052dc0] // GlobalBlock struct @ 0x73b408 | Keys: DYInsDYskinChatTgHeaderFont
@@ -122,8 +122,8 @@ DYVal __global_block_invoke_0x052d8c(DYVal arg0, DYVal arg1, DYVal arg2, DYVal a
 // [0x052dc0..0x052df8] // GlobalBlock struct @ 0x73b428 | Refs: TKKSConfig
 DYVal __global_block_invoke_0x052dc0(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2;
-    r1 = [TKKSConfig shared];
-    r2 = [(id)r1 setTelegramHeaderFontSize:arg2];
+    r1 = DYMsg(objc_getClass("TKKSConfig"), @selector(shared));
+    r2 = DYMsg(r1, @selector(setTelegramHeaderFontSize:), arg2);
     return r1;
 }
 
@@ -139,8 +139,8 @@ DYVal __global_block_invoke_0x052df8(DYVal arg0, DYVal arg1, DYVal arg2, DYVal a
 DYVal __global_block_invoke_0x052e50(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3;
     r1 = hook_or_fn_0x0516e4(@"DYInsDYskinChatTgDateFormat", arg1, arg2, arg3);
-    r2 = [TKKSConfig shared];
-    r3 = [(id)r2 setTelegramDateFormat:r1];
+    r2 = DYMsg(objc_getClass("TKKSConfig"), @selector(shared));
+    r3 = DYMsg(r2, @selector(setTelegramDateFormat:), r1);
     return r2;
 }
 
@@ -156,8 +156,8 @@ DYVal __global_block_invoke_0x052e8c(DYVal arg0, DYVal arg1, DYVal arg2, DYVal a
 DYVal __global_block_invoke_0x052ee4(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3;
     r1 = hook_or_fn_0x0516e4(@"DYInsDYskinChatTgAvatarAlign", arg1, arg2, arg3);
-    r2 = [TKKSConfig shared];
-    r3 = [(id)r2 setTelegramAvatarAlign:r1];
+    r2 = DYMsg(objc_getClass("TKKSConfig"), @selector(shared));
+    r3 = DYMsg(r2, @selector(setTelegramAvatarAlign:), r1);
     return r2;
 }
 
@@ -169,8 +169,8 @@ DYVal __global_block_invoke_0x052f20(DYVal arg0, DYVal arg1, DYVal arg2, DYVal a
 // [0x052f58..0x052f90] // GlobalBlock struct @ 0x73b368 | Refs: TKKSConfig
 DYVal __global_block_invoke_0x052f58(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2;
-    r1 = [TKKSConfig shared];
-    r2 = [(id)r1 setTelegramAvatarSize:arg2];
+    r1 = DYMsg(objc_getClass("TKKSConfig"), @selector(shared));
+    r2 = DYMsg(r1, @selector(setTelegramAvatarSize:), arg2);
     return r1;
 }
 
@@ -186,8 +186,8 @@ DYVal __global_block_invoke_0x052f90(DYVal arg0, DYVal arg1, DYVal arg2, DYVal a
 DYVal __global_block_invoke_0x052fe8(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3;
     r1 = hook_or_fn_0x0516e4(@"DYInsDYskinChatTgAvatarShapeMode", arg1, arg2, arg3);
-    r2 = [TKKSConfig shared];
-    r3 = [(id)r2 setTelegramAvatarShapeMode:r1];
+    r2 = DYMsg(objc_getClass("TKKSConfig"), @selector(shared));
+    r3 = DYMsg(r2, @selector(setTelegramAvatarShapeMode:), r1);
     return r2;
 }
 
@@ -199,8 +199,8 @@ DYVal __global_block_invoke_0x053024(DYVal arg0, DYVal arg1, DYVal arg2, DYVal a
 // [0x05305c..0x053090] // GlobalBlock struct @ 0x73b2e8 | Refs: TKKSConfig
 DYVal __global_block_invoke_0x05305c(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2;
-    r1 = [TKKSConfig shared];
-    r2 = [(id)r1 setTelegramAvatarShape:arg1];
+    r1 = DYMsg(objc_getClass("TKKSConfig"), @selector(shared));
+    r2 = DYMsg(r1, @selector(setTelegramAvatarShape:), arg1);
     return r1;
 }
 
@@ -216,8 +216,8 @@ DYVal __global_block_invoke_0x053090(DYVal arg0, DYVal arg1, DYVal arg2, DYVal a
 DYVal __global_block_invoke_0x0530e4(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3;
     r1 = DKPrefBool(@"DYInsDYskinChatTgGroupHeader", arg1, arg2, arg3);
-    r2 = [TKKSConfig shared];
-    r3 = [(id)r2 setTelegramGroupHeaderEnabled:r1];
+    r2 = DYMsg(objc_getClass("TKKSConfig"), @selector(shared));
+    r3 = DYMsg(r2, @selector(setTelegramGroupHeaderEnabled:), r1);
     return r2;
 }
 
@@ -233,8 +233,8 @@ DYVal __global_block_invoke_0x053120(DYVal arg0, DYVal arg1, DYVal arg2, DYVal a
 DYVal __global_block_invoke_0x053174(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3;
     r1 = DKPrefBool(@"DYInsDYskinChatInputMarquee", arg1, arg2, arg3);
-    r2 = [TKKSConfig shared];
-    r3 = [(id)r2 setChatInputMarqueeEnabled:r1];
+    r2 = DYMsg(objc_getClass("TKKSConfig"), @selector(shared));
+    r3 = DYMsg(r2, @selector(setChatInputMarqueeEnabled:), r1);
     return r2;
 }
 
@@ -250,8 +250,8 @@ DYVal __global_block_invoke_0x0531b0(DYVal arg0, DYVal arg1, DYVal arg2, DYVal a
 DYVal __global_block_invoke_0x053204(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3;
     r1 = DKPrefBool(@"DYInsDYskinChatNicknameMarquee", arg1, arg2, arg3);
-    r2 = [TKKSConfig shared];
-    r3 = [(id)r2 setChatNicknameMarqueeEnabled:r1];
+    r2 = DYMsg(objc_getClass("TKKSConfig"), @selector(shared));
+    r3 = DYMsg(r2, @selector(setChatNicknameMarqueeEnabled:), r1);
     return r2;
 }
 
@@ -267,8 +267,8 @@ DYVal __global_block_invoke_0x053240(DYVal arg0, DYVal arg1, DYVal arg2, DYVal a
 DYVal __global_block_invoke_0x053294(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3;
     r1 = DKPrefBool(@"DYInsDYskinChatHideQuickBar", arg1, arg2, arg3);
-    r2 = [TKKSConfig shared];
-    r3 = [(id)r2 setChatHideQuickActionBar:r1];
+    r2 = DYMsg(objc_getClass("TKKSConfig"), @selector(shared));
+    r3 = DYMsg(r2, @selector(setChatHideQuickActionBar:), r1);
     return r2;
 }
 
@@ -284,8 +284,8 @@ DYVal __global_block_invoke_0x0532d0(DYVal arg0, DYVal arg1, DYVal arg2, DYVal a
 DYVal __global_block_invoke_0x053324(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3;
     r1 = DKPrefBool(@"DYInsDYskinChatHidePushGuide", arg1, arg2, arg3);
-    r2 = [TKKSConfig shared];
-    r3 = [(id)r2 setChatHidePushGuide:r1];
+    r2 = DYMsg(objc_getClass("TKKSConfig"), @selector(shared));
+    r3 = DYMsg(r2, @selector(setChatHidePushGuide:), r1);
     return r2;
 }
 
@@ -300,25 +300,25 @@ DYVal __global_block_invoke_0x053360(DYVal arg0, DYVal arg1, DYVal arg2, DYVal a
 // [0x0533bc..0x05340c] // GlobalBlock struct @ 0x73b168 | Refs: TKKSConfig
 DYVal __global_block_invoke_0x0533bc(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3;
-    r1 = [TKKSConfig shared];
-    r2 = [(id)r1 chatTimelineNicknameColorHex];
-    r3 = [(id)r2 length];
-    return ((r3 == 0) ? @"自动" : r2);
+    r1 = DYMsg(objc_getClass("TKKSConfig"), @selector(shared));
+    r2 = DYMsg(r1, @selector(chatTimelineNicknameColorHex));
+    r3 = DYMsg(r2, @selector(length));
+    return ((r3 == 0) ? DYVal(@"自动" ) : DYVal(r2));
 }
 
 // [0x05340c..0x05349c] // GlobalBlock struct @ 0x73b148 | Refs: TKKSConfig
 DYVal __global_block_invoke_0x05340c(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3;
     DYVal local_0x8;
-    r1 = [TKKSConfig shared];
-    r2 = [(id)r1 chatTimelineNicknameColorHex];
+    r1 = DYMsg(objc_getClass("TKKSConfig"), @selector(shared));
+    r2 = DYMsg(r1, @selector(chatTimelineNicknameColorHex));
     r3 = hook_or_fn_0x05259c(arg2, @"时间轴昵称自定义颜色", r2, &local_0x8);
     return r1;
 }
 
 // [0x05349c..0x0534a8]
 DYVal hook_or_fn_0x05349c(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
-    return [arg0[0x20] setChatTimelineNicknameColorHex:arg1];
+    return DYMsg(arg0[0x20], @selector(setChatTimelineNicknameColorHex:), arg1);
 }
 
 // [0x0534a8..0x0534fc] // GlobalBlock struct @ 0x73b0e8 | Keys: DYInsDYskinChatTimelineAxis
@@ -333,8 +333,8 @@ DYVal __global_block_invoke_0x0534a8(DYVal arg0, DYVal arg1, DYVal arg2, DYVal a
 DYVal __global_block_invoke_0x0534fc(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3;
     r1 = DKPrefBool(@"DYInsDYskinChatTimelineAxis", arg1, arg2, arg3);
-    r2 = [TKKSConfig shared];
-    r3 = [(id)r2 setChatShowTimelineAxisLine:r1];
+    r2 = DYMsg(objc_getClass("TKKSConfig"), @selector(shared));
+    r3 = DYMsg(r2, @selector(setChatShowTimelineAxisLine:), r1);
     return r2;
 }
 
@@ -353,17 +353,17 @@ DYVal hook_or_fn_0x0535c4(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     if (!arg2) goto label_0x053658;
     r1 = hook_or_fn_0x0516e4(@"DYInsDYskinChatStyle", arg1, arg2, arg3);
     if (((r1 >> 63) & 1)) goto label_0x0535f8;
-    r2 = [arg0[0x20] count];
+    r2 = DYMsg(arg0[0x20], @selector(count));
     goto label_0x0535fc;
 
 label_0x0535f8: ;
-    r3 = [[DIDYskinPresetPreviewVC alloc] initWithTitle:@"聊天对话装扮与预览" kind:4 options:arg0[0x20] selectedIndex:0 onApply:__global_block_0x0536d0];
-    r4 = [(id)arg2 navigationController];
+    r3 = DYMsg(DYMsg(objc_getClass("DIDYskinPresetPreviewVC"), @selector(alloc)), @selector(initWithTitle:kind:options:selectedIndex:onApply:), @"聊天对话装扮与预览", 4, arg0[0x20], 0, __global_block_0x0536d0);
+    r4 = DYMsg(arg2, @selector(navigationController));
     if (!r4) goto label_0x053650;
-    r5 = [(id)arg2 navigationController];
-    r6 = [(id)r5 pushViewController:r3 animated:1];
+    r5 = DYMsg(arg2, @selector(navigationController));
+    r6 = DYMsg(r5, @selector(pushViewController:animated:), r3, 1);
     goto label_0x053654;
-    r7 = [(id)r5 presentViewController:r3 animated:1 completion:0];
+    r7 = DYMsg(r5, @selector(presentViewController:animated:completion:), r3, 1, 0);
 
 label_0x053658: ;
     return arg2;
@@ -380,17 +380,17 @@ DYVal hook_or_fn_0x053664(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal v0;
     r1 = hook_or_fn_0x0516e4(@"DYInsDYskinChatStyle", arg1, arg2, arg3);
     if (((r1 >> 63) & 1)) goto label_0x053690;
-    r2 = [arg0[0x20] count];
+    r2 = DYMsg(arg0[0x20], @selector(count));
     goto label_0x053694;
 
 label_0x053690: ;
-    r3 = [arg0[0x20] count];
+    r3 = DYMsg(arg0[0x20], @selector(count));
     if (0 >= r3) goto label_0x0536bc;
-    r4 = [arg0[0x20] objectAtIndexedSubscript:0];
+    r4 = DYMsg(arg0[0x20], @selector(objectAtIndexedSubscript:), 0);
     goto label_0x0536c8;
 
 label_0x0536bc: ;
-    r5 = [(id)v0 firstObject];
+    r5 = DYMsg(v0, @selector(firstObject));
 
 label_0x0536c8: ;
     return v0;
@@ -402,14 +402,14 @@ label_0x053694: ;
 // [0x0536d0..0x053760] // GlobalBlock struct @ 0x73b0c8 | Keys: DYInsDYskinChatStyle | Refs: NSUserDefaults, TKKSConfig
 DYVal __global_block_invoke_0x0536d0(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4, r5, r6, r7, r8;
-    r1 = NSUserDefaults.standardUserDefaults;
-    r2 = [(id)r1 setInteger:arg1 forKey:@"DYInsDYskinChatStyle"];
-    r3 = NSUserDefaults.standardUserDefaults;
-    r4 = [(id)r3 synchronize];
-    r5 = [TKKSConfig shared];
-    r6 = [(id)r5 setChatMessageStyleEnabled:1];
-    r7 = [TKKSConfig shared];
-    r8 = [(id)r7 setChatStyle:arg1];
+    r1 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r2 = DYMsg(r1, @selector(setInteger:forKey:), arg1, @"DYInsDYskinChatStyle");
+    r3 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r4 = DYMsg(r3, @selector(synchronize));
+    r5 = DYMsg(objc_getClass("TKKSConfig"), @selector(shared));
+    r6 = DYMsg(r5, @selector(setChatMessageStyleEnabled:), 1);
+    r7 = DYMsg(objc_getClass("TKKSConfig"), @selector(shared));
+    r8 = DYMsg(r7, @selector(setChatStyle:), arg1);
     return hook_or_fn_0x4b5278(r7, arg1, arg1, @"DYInsDYskinChatStyle");
 }
 
@@ -430,23 +430,23 @@ DYVal __global_block_invoke_0x0537cc(DYVal arg0, DYVal arg1, DYVal arg2, DYVal a
     r1 = hook_or_fn_0x05115c(v30, arg1, arg2, arg3);
     r2 = DKPrefBool(@"DYInsDYskinChatEnabled", arg1, arg2, arg3);
     if (!(r2 & 1)) goto label_0x053864;
-    r3 = NSUserDefaults.standardUserDefaults;
-    r4 = [(id)r3 boolForKey:@"DYInsChatInputGlass"];
-    r5 = [(id)r3 integerForKey:@"DYInsChatTopCenter"];
+    r3 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r4 = DYMsg(r3, @selector(boolForKey:), @"DYInsChatInputGlass");
+    r5 = DYMsg(r3, @selector(integerForKey:), @"DYInsChatTopCenter");
     if ((r4 & 1)) goto label_0x0538a8;
     if (r5 == 1) goto label_0x0538a8;
-    r6 = [TKKSConfig shared];
-    r7 = [(id)r6 setChatGlassEnabled:1];
+    r6 = DYMsg(objc_getClass("TKKSConfig"), @selector(shared));
+    r7 = DYMsg(r6, @selector(setChatGlassEnabled:), 1);
     r8 = hook_or_fn_0x4b5278(r6, arg1, 1, arg3);
     r9 = hook_or_fn_0x37222c(@"聊天页液态装扮", 1, 1, arg3);
     goto label_0x05392c;
-    r10 = [TKKSConfig shared];
-    r11 = [(id)r10 setChatGlassEnabled:0];
+    r10 = DYMsg(objc_getClass("TKKSConfig"), @selector(shared));
+    r11 = DYMsg(r10, @selector(setChatGlassEnabled:), 0);
     r12 = hook_or_fn_0x4b5278(r10, 1, 0, arg3);
     return hook_or_fn_0x37222c(@"聊天页液态装扮", 0, 0, arg3);
 
 label_0x0538a8: ;
-    r13 = hook_or_fn_0x4c3bac(@"DySkin 聊天页液态装扮", ((r6 != 0) ? ((v0 == 1) ? @"聊天页液态玻璃与居中显示聊天头像" : @"聊天页液态玻璃") : @"居中显示聊天头像"), &local_0x28, &local_0x0);
+    r13 = hook_or_fn_0x4c3bac(@"DySkin 聊天页液态装扮", ((r6 != 0) ? ((v0 == 1) ? DYVal(@"聊天页液态玻璃与居中显示聊天头像" ) : DYVal(@"聊天页液态玻璃")) : @"居中显示聊天头像"), &local_0x28, &local_0x0);
     return r10;
 
 label_0x053864: ;
@@ -457,16 +457,16 @@ label_0x05392c: ;
 // [0x053938..0x0539f0] // Keys: DYInsChatInputGlass, DYInsChatInputGlassClear, DYInsChatTopCenter | Refs: TKKSConfig
 DYVal hook_or_fn_0x053938(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4, r5, r6, r7, r8, r9, r10, r11;
-    r1 = [arg0[0x20] setBool:0 forKey:@"DYInsChatInputGlass"];
-    r2 = [arg0[0x20] setBool:0 forKey:@"DYInsChatInputGlassClear"];
-    r3 = [@"DYInsChatInputGlass" stringByAppendingString:@".DISeg"];
-    r4 = [arg0[0x20] setInteger:0 forKey:r3];
-    r5 = [arg0[0x20] setInteger:0 forKey:@"DYInsChatTopCenter"];
-    r6 = [arg0[0x20] synchronize];
+    r1 = DYMsg(arg0[0x20], @selector(setBool:forKey:), 0, @"DYInsChatInputGlass");
+    r2 = DYMsg(arg0[0x20], @selector(setBool:forKey:), 0, @"DYInsChatInputGlassClear");
+    r3 = DYMsg(@"DYInsChatInputGlass", @selector(stringByAppendingString:), @".DISeg");
+    r4 = DYMsg(arg0[0x20], @selector(setInteger:forKey:), 0, r3);
+    r5 = DYMsg(arg0[0x20], @selector(setInteger:forKey:), 0, @"DYInsChatTopCenter");
+    r6 = DYMsg(arg0[0x20], @selector(synchronize));
     r7 = hook_or_fn_0x4e4ed8(r6, arg1, 0, @"DYInsChatTopCenter");
     r8 = hook_or_fn_0x027b74(r7, arg1, 0, @"DYInsChatTopCenter");
-    r9 = [TKKSConfig shared];
-    r10 = [(id)r9 setChatGlassEnabled:1];
+    r9 = DYMsg(objc_getClass("TKKSConfig"), @selector(shared));
+    r10 = DYMsg(r9, @selector(setChatGlassEnabled:), 1);
     r11 = hook_or_fn_0x4b5278(r9, arg1, 1, @"DYInsChatTopCenter");
     return hook_or_fn_0x37222c(@"聊天页液态装扮", 1, 1, @"DYInsChatTopCenter");
 }
@@ -474,10 +474,10 @@ DYVal hook_or_fn_0x053938(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
 // [0x0539f0..0x053a34] // Keys: DYInsDYskinChatEnabled | Refs: TKKSConfig
 DYVal hook_or_fn_0x0539f0(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4;
-    r1 = [arg0[0x20] setBool:0 forKey:@"DYInsDYskinChatEnabled"];
-    r2 = [arg0[0x20] synchronize];
-    r3 = [TKKSConfig shared];
-    r4 = [(id)r3 setChatGlassEnabled:0];
+    r1 = DYMsg(arg0[0x20], @selector(setBool:forKey:), 0, @"DYInsDYskinChatEnabled");
+    r2 = DYMsg(arg0[0x20], @selector(synchronize));
+    r3 = DYMsg(objc_getClass("TKKSConfig"), @selector(shared));
+    r4 = DYMsg(r3, @selector(setChatGlassEnabled:), 0);
     return hook_or_fn_0x4b5278(r3, arg1, 0, @"DYInsDYskinChatEnabled");
 }
 
@@ -490,17 +490,17 @@ DYVal __global_block_invoke_0x053a34(DYVal arg0, DYVal arg1, DYVal arg2, DYVal a
 DYVal __global_block_invoke_0x053a58(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4, r5, r6, r7;
     if (!arg2) goto label_0x053ad0;
-    r1 = [[TKKSCardStudioViewController alloc] init];
-    r2 = [(id)arg2 navigationController];
+    r1 = DYMsg(DYMsg(objc_getClass("TKKSCardStudioViewController"), @selector(alloc)), @selector(init));
+    r2 = DYMsg(arg2, @selector(navigationController));
     if (!r2) goto label_0x053aac;
-    r3 = [(id)arg2 navigationController];
-    r4 = [(id)r3 pushViewController:r1 animated:1];
+    r3 = DYMsg(arg2, @selector(navigationController));
+    r4 = DYMsg(r3, @selector(pushViewController:animated:), r1, 1);
     goto label_0x053ac8;
 
 label_0x053aac: ;
-    r5 = [[UINavigationController alloc] initWithRootViewController:r1];
-    r6 = [(id)r5 setModalPresentationStyle:0];
-    r7 = [(id)arg2 presentViewController:r5 animated:1 completion:0];
+    r5 = DYMsg(DYMsg(objc_getClass("UINavigationController"), @selector(alloc)), @selector(initWithRootViewController:), r1);
+    r6 = DYMsg(r5, @selector(setModalPresentationStyle:), 0);
+    r7 = DYMsg(arg2, @selector(presentViewController:animated:completion:), r5, 1, 0);
 
 label_0x053ad0: ;
     return arg2;
@@ -520,9 +520,9 @@ DYVal __global_block_invoke_0x053adc(DYVal arg0, DYVal arg1, DYVal arg2, DYVal a
 // [0x053b38..0x053b98] // GlobalBlock struct @ 0x73b008 | Refs: TKKSConfig
 DYVal __global_block_invoke_0x053b38(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2;
-    r1 = [TKKSConfig shared];
-    r2 = [(id)r1 messageInteractIconImage];
-    return ((r2 == 0) ? @"默认" : @"已设置");
+    r1 = DYMsg(objc_getClass("TKKSConfig"), @selector(shared));
+    r2 = DYMsg(r1, @selector(messageInteractIconImage));
+    return ((r2 == 0) ? DYVal(@"默认" ) : DYVal(@"已设置"));
 }
 
 // [0x053b98..0x053bac] // GlobalBlock struct @ 0x73afe8
@@ -541,22 +541,22 @@ DYVal hook_or_fn_0x053bb4(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal local_0x0, local_0x38, local_0x78;
     DYVal stack_chk_guard, v0;
     if (!arg0) goto label_0x053d7c;
-    r1 = [TKKSConfig shared];
+    r1 = DYMsg(objc_getClass("TKKSConfig"), @selector(shared));
     if (!(arg2 & 1)) goto label_0x053c0c;
-    r2 = [(id)r1 messageInteractIconImage];
+    r2 = DYMsg(r1, @selector(messageInteractIconImage));
     goto label_0x053c18;
 
 label_0x053c0c: ;
-    r3 = [(id)v0 messageDressIconImage];
+    r3 = DYMsg(v0, @selector(messageDressIconImage));
     if (!r3) goto label_0x053d60;
-    r4 = [DAIInsDialogAction actionWithTitle:@"更换图标" style:0 handler:&local_0x38];
-    r5 = [DAIInsDialogAction actionWithTitle:@"恢复默认" style:2 handler:&local_0x0];
-    r6 = [DAIInsDialogAction actionWithTitle:@"取消" style:3 handler:0];
-    r7 = [NSArray arrayWithObjects:&local_0x78 count:3];
-    r8 = [DAITheme presentInsActionsDialogFromViewController:arg0 symbolName:@"sparkles" title:arg1 message:@"当前已设置自定义图标，可更换图片或恢复默认。" actions:r7];
+    r4 = DYMsg(objc_getClass("DAIInsDialogAction"), @selector(actionWithTitle:style:handler:), @"更换图标", 0, &local_0x38);
+    r5 = DYMsg(objc_getClass("DAIInsDialogAction"), @selector(actionWithTitle:style:handler:), @"恢复默认", 2, &local_0x0);
+    r6 = DYMsg(objc_getClass("DAIInsDialogAction"), @selector(actionWithTitle:style:handler:), @"取消", 3, 0);
+    r7 = DYMsg(objc_getClass("NSArray"), @selector(arrayWithObjects:count:), &local_0x78, 3);
+    r8 = DYMsg(objc_getClass("DAITheme"), @selector(presentInsActionsDialogFromViewController:symbolName:title:message:actions:), arg0, @"sparkles", arg1, @"当前已设置自定义图标，可更换图片或恢复默认。", r7);
     goto label_0x053d68;
-    r9 = (&local_0x38[0x10])(&local_0x38, arg0, @"sparkles");
-    if ((*stack_chk_guard) != &local_0x38[0x10]) goto label_0x053d98;
+    r9 = (DYVal(&local_0x38[0x10]))(&local_0x38, arg0, @"sparkles");
+    if (stack_chk_guard != &local_0x38[0x10]) goto label_0x053d98;
     return arg0;
 
 label_0x053d98: ;
@@ -582,11 +582,11 @@ DYVal hook_or_fn_0x053e04(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3;
     DYVal v0;
     if (arg0[0x30] != 1) goto label_0x053e2c;
-    r1 = [arg0[0x20] saveMessageInteractIconImage:0];
+    r1 = DYMsg(arg0[0x20], @selector(saveMessageInteractIconImage:), 0);
     goto label_0x053e34;
 
 label_0x053e2c: ;
-    r2 = [(id)v0 saveMessageDressIconImage:0];
+    r2 = DYMsg(v0, @selector(saveMessageDressIconImage:), 0);
 
 label_0x053e34: ;
     r3 = hook_or_fn_0x4b5278();
@@ -603,11 +603,11 @@ DYVal hook_or_fn_0x053e54(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal v0, v2;
     if (!arg1) goto label_0x053e94;
     if (arg0[0x30] != 1) goto label_0x053e80;
-    r1 = [arg0[0x20] saveMessageInteractIconImage:arg1];
+    r1 = DYMsg(arg0[0x20], @selector(saveMessageInteractIconImage:), arg1);
     goto label_0x053e84;
 
 label_0x053e80: ;
-    r2 = [(id)v0 saveMessageDressIconImage:v2];
+    r2 = DYMsg(v0, @selector(saveMessageDressIconImage:), v2);
 
 label_0x053e84: ;
     r3 = hook_or_fn_0x4b5278();
@@ -629,9 +629,9 @@ DYVal __global_block_invoke_0x053ea0(DYVal arg0, DYVal arg1, DYVal arg2, DYVal a
 // [0x053efc..0x053f5c] // GlobalBlock struct @ 0x73afa8 | Refs: TKKSConfig
 DYVal __global_block_invoke_0x053efc(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2;
-    r1 = [TKKSConfig shared];
-    r2 = [(id)r1 messageDressIconImage];
-    return ((r2 == 0) ? @"默认" : @"已设置");
+    r1 = DYMsg(objc_getClass("TKKSConfig"), @selector(shared));
+    r2 = DYMsg(r1, @selector(messageDressIconImage));
+    return ((r2 == 0) ? DYVal(@"默认" ) : DYVal(@"已设置"));
 }
 
 // [0x053f5c..0x053f70] // GlobalBlock struct @ 0x73af88
@@ -651,8 +651,8 @@ DYVal __global_block_invoke_0x053f70(DYVal arg0, DYVal arg1, DYVal arg2, DYVal a
 DYVal __global_block_invoke_0x053fc4(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3;
     r1 = DKPrefBool(@"DYInsDYskinMsgShowCountdown", arg1, arg2, arg3);
-    r2 = [TKKSConfig shared];
-    r3 = [(id)r2 setShowCountdownBar:r1];
+    r2 = DYMsg(objc_getClass("TKKSConfig"), @selector(shared));
+    r3 = DYMsg(r2, @selector(setShowCountdownBar:), r1);
     return r2;
 }
 
@@ -668,8 +668,8 @@ DYVal __global_block_invoke_0x054000(DYVal arg0, DYVal arg1, DYVal arg2, DYVal a
 DYVal __global_block_invoke_0x054054(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3;
     r1 = DKPrefBool(@"DYInsDYskinMsgShowCouple", arg1, arg2, arg3);
-    r2 = [TKKSConfig shared];
-    r3 = [(id)r2 setShowCoupleCard:r1];
+    r2 = DYMsg(objc_getClass("TKKSConfig"), @selector(shared));
+    r3 = DYMsg(r2, @selector(setShowCoupleCard:), r1);
     return r2;
 }
 
@@ -685,8 +685,8 @@ DYVal __global_block_invoke_0x054090(DYVal arg0, DYVal arg1, DYVal arg2, DYVal a
 DYVal __global_block_invoke_0x0540e4(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3;
     r1 = DKPrefBool(@"DYInsDYskinMsgShowBoardPieces", arg1, arg2, arg3);
-    r2 = [TKKSConfig shared];
-    r3 = [(id)r2 setShowBoardPiecesCard:r1];
+    r2 = DYMsg(objc_getClass("TKKSConfig"), @selector(shared));
+    r3 = DYMsg(r2, @selector(setShowBoardPiecesCard:), r1);
     return r2;
 }
 
@@ -702,8 +702,8 @@ DYVal __global_block_invoke_0x054120(DYVal arg0, DYVal arg1, DYVal arg2, DYVal a
 DYVal __global_block_invoke_0x054174(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3;
     r1 = DKPrefBool(@"DYInsDYskinMsgShowDaily", arg1, arg2, arg3);
-    r2 = [TKKSConfig shared];
-    r3 = [(id)r2 setShowDailySkylightCard:r1];
+    r2 = DYMsg(objc_getClass("TKKSConfig"), @selector(shared));
+    r3 = DYMsg(r2, @selector(setShowDailySkylightCard:), r1);
     return r2;
 }
 
@@ -719,8 +719,8 @@ DYVal __global_block_invoke_0x0541b0(DYVal arg0, DYVal arg1, DYVal arg2, DYVal a
 DYVal __global_block_invoke_0x054204(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3;
     r1 = DKPrefBool(@"DYInsDYskinMsgBubbleGravity", arg1, arg2, arg3);
-    r2 = [TKKSConfig shared];
-    r3 = [(id)r2 setBubbleWallGravityEnabled:r1];
+    r2 = DYMsg(objc_getClass("TKKSConfig"), @selector(shared));
+    r3 = DYMsg(r2, @selector(setBubbleWallGravityEnabled:), r1);
     return r2;
 }
 
@@ -736,8 +736,8 @@ DYVal __global_block_invoke_0x054240(DYVal arg0, DYVal arg1, DYVal arg2, DYVal a
 DYVal __global_block_invoke_0x054294(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3;
     r1 = DKPrefBool(@"DYInsDYskinMsgBubbleWall", arg1, arg2, arg3);
-    r2 = [TKKSConfig shared];
-    r3 = [(id)r2 setShowBubbleWall:r1];
+    r2 = DYMsg(objc_getClass("TKKSConfig"), @selector(shared));
+    r3 = DYMsg(r2, @selector(setShowBubbleWall:), r1);
     return r2;
 }
 
@@ -755,13 +755,13 @@ DYVal hook_or_fn_0x05435c(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4, r5, r6;
     if (!arg2) goto label_0x0543d8;
     r1 = hook_or_fn_0x0516e4(@"DYInsDYskinMsgBoardCardStyle", arg1, arg2, arg3);
-    r2 = [[DIDYskinPresetPreviewVC alloc] initWithTitle:@"手账主题卡片样式" kind:1 options:arg0[0x20] selectedIndex:r1 onApply:__global_block_0x054438];
-    r3 = [(id)arg2 navigationController];
+    r2 = DYMsg(DYMsg(objc_getClass("DIDYskinPresetPreviewVC"), @selector(alloc)), @selector(initWithTitle:kind:options:selectedIndex:onApply:), @"手账主题卡片样式", 1, arg0[0x20], r1, __global_block_0x054438);
+    r3 = DYMsg(arg2, @selector(navigationController));
     if (!r3) goto label_0x0543d0;
-    r4 = [(id)arg2 navigationController];
-    r5 = [(id)r4 pushViewController:r2 animated:1];
+    r4 = DYMsg(arg2, @selector(navigationController));
+    r5 = DYMsg(r4, @selector(pushViewController:animated:), r2, 1);
     goto label_0x0543d4;
-    r6 = [(id)r4 presentViewController:r2 animated:1 completion:0];
+    r6 = DYMsg(r4, @selector(presentViewController:animated:completion:), r2, 1, 0);
 
 label_0x0543d8: ;
     return arg2;
@@ -777,13 +777,13 @@ DYVal hook_or_fn_0x0543e4(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal v0;
     r1 = hook_or_fn_0x0516e4(@"DYInsDYskinMsgBoardCardStyle", arg1, arg2, arg3);
     if (((r1 >> 63) & 1)) goto label_0x054420;
-    r2 = [arg0[0x20] count];
+    r2 = DYMsg(arg0[0x20], @selector(count));
     if (r1 >= r2) goto label_0x054420;
-    r3 = [arg0[0x20] objectAtIndexedSubscript:r1];
+    r3 = DYMsg(arg0[0x20], @selector(objectAtIndexedSubscript:), r1);
     goto label_0x054430;
 
 label_0x054420: ;
-    r4 = [arg0[0x20] firstObject];
+    r4 = DYMsg(arg0[0x20], @selector(firstObject));
 
 label_0x054430: ;
     return v0;
@@ -792,12 +792,12 @@ label_0x054430: ;
 // [0x054438..0x0544a8] // GlobalBlock struct @ 0x73adc8 | Keys: DYInsDYskinMsgBoardCardStyle | Refs: NSUserDefaults, TKKSConfig
 DYVal __global_block_invoke_0x054438(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4, r5, r6;
-    r1 = NSUserDefaults.standardUserDefaults;
-    r2 = [(id)r1 setInteger:arg1 forKey:@"DYInsDYskinMsgBoardCardStyle"];
-    r3 = NSUserDefaults.standardUserDefaults;
-    r4 = [(id)r3 synchronize];
-    r5 = [TKKSConfig shared];
-    r6 = [(id)r5 setBoardCardStyle:arg1];
+    r1 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r2 = DYMsg(r1, @selector(setInteger:forKey:), arg1, @"DYInsDYskinMsgBoardCardStyle");
+    r3 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r4 = DYMsg(r3, @selector(synchronize));
+    r5 = DYMsg(objc_getClass("TKKSConfig"), @selector(shared));
+    r6 = DYMsg(r5, @selector(setBoardCardStyle:), arg1);
     return hook_or_fn_0x4b5278(r5, arg1, arg1, @"DYInsDYskinMsgBoardCardStyle");
 }
 
@@ -814,15 +814,15 @@ DYVal __global_block_invoke_0x0544a8(DYVal arg0, DYVal arg1, DYVal arg2, DYVal a
 DYVal hook_or_fn_0x054534(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4, r5, r6, r7;
     if (!arg2) goto label_0x0545c8;
-    r1 = [TKKSConfig shared];
-    r2 = [(id)r1 messageListStyle];
-    r3 = [[DIDYskinPresetPreviewVC alloc] initWithTitle:@"消息列表样式" kind:5 options:arg0[0x20] selectedIndex:r2 onApply:__global_block_0x05463c];
-    r4 = [(id)arg2 navigationController];
+    r1 = DYMsg(objc_getClass("TKKSConfig"), @selector(shared));
+    r2 = DYMsg(r1, @selector(messageListStyle));
+    r3 = DYMsg(DYMsg(objc_getClass("DIDYskinPresetPreviewVC"), @selector(alloc)), @selector(initWithTitle:kind:options:selectedIndex:onApply:), @"消息列表样式", 5, arg0[0x20], r2, __global_block_0x05463c);
+    r4 = DYMsg(arg2, @selector(navigationController));
     if (!r4) goto label_0x0545c0;
-    r5 = [(id)arg2 navigationController];
-    r6 = [(id)r5 pushViewController:r3 animated:1];
+    r5 = DYMsg(arg2, @selector(navigationController));
+    r6 = DYMsg(r5, @selector(pushViewController:animated:), r3, 1);
     goto label_0x0545c4;
-    r7 = [(id)r5 presentViewController:r3 animated:1 completion:0];
+    r7 = DYMsg(r5, @selector(presentViewController:animated:completion:), r3, 1, 0);
 
 label_0x0545c8: ;
     return arg2;
@@ -836,16 +836,16 @@ label_0x0545c4: ;
 DYVal hook_or_fn_0x0545d4(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4, r5;
     DYVal v0;
-    r1 = [TKKSConfig shared];
-    r2 = [(id)r1 messageListStyle];
+    r1 = DYMsg(objc_getClass("TKKSConfig"), @selector(shared));
+    r2 = DYMsg(r1, @selector(messageListStyle));
     if (((r2 >> 63) & 1)) goto label_0x054624;
-    r3 = [arg0[0x20] count];
+    r3 = DYMsg(arg0[0x20], @selector(count));
     if (r2 >= r3) goto label_0x054624;
-    r4 = [arg0[0x20] objectAtIndexedSubscript:r2];
+    r4 = DYMsg(arg0[0x20], @selector(objectAtIndexedSubscript:), r2);
     goto label_0x054634;
 
 label_0x054624: ;
-    r5 = [arg0[0x20] firstObject];
+    r5 = DYMsg(arg0[0x20], @selector(firstObject));
 
 label_0x054634: ;
     return v0;
@@ -854,12 +854,12 @@ label_0x054634: ;
 // [0x05463c..0x0546ac] // GlobalBlock struct @ 0x73ad88 | Keys: DYInsDYskinMsgListStyle | Refs: NSUserDefaults, TKKSConfig
 DYVal __global_block_invoke_0x05463c(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4, r5, r6;
-    r1 = NSUserDefaults.standardUserDefaults;
-    r2 = [(id)r1 setInteger:arg1 forKey:@"DYInsDYskinMsgListStyle"];
-    r3 = NSUserDefaults.standardUserDefaults;
-    r4 = [(id)r3 synchronize];
-    r5 = [TKKSConfig shared];
-    r6 = [(id)r5 setMessageListStyle:arg1];
+    r1 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r2 = DYMsg(r1, @selector(setInteger:forKey:), arg1, @"DYInsDYskinMsgListStyle");
+    r3 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r4 = DYMsg(r3, @selector(synchronize));
+    r5 = DYMsg(objc_getClass("TKKSConfig"), @selector(shared));
+    r6 = DYMsg(r5, @selector(setMessageListStyle:), arg1);
     return hook_or_fn_0x4b5278(r5, arg1, arg1, @"DYInsDYskinMsgListStyle");
 }
 
@@ -877,13 +877,13 @@ DYVal hook_or_fn_0x054738(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4, r5, r6;
     if (!arg2) goto label_0x0547b4;
     r1 = hook_or_fn_0x0516e4(@"DYInsDYskinMsgHeaderMode", arg1, arg2, arg3);
-    r2 = [[DIDYskinPresetPreviewVC alloc] initWithTitle:@"消息列表顶部卡片与预览" kind:0 options:arg0[0x20] selectedIndex:r1 onApply:__global_block_0x054814];
-    r3 = [(id)arg2 navigationController];
+    r2 = DYMsg(DYMsg(objc_getClass("DIDYskinPresetPreviewVC"), @selector(alloc)), @selector(initWithTitle:kind:options:selectedIndex:onApply:), @"消息列表顶部卡片与预览", 0, arg0[0x20], r1, __global_block_0x054814);
+    r3 = DYMsg(arg2, @selector(navigationController));
     if (!r3) goto label_0x0547ac;
-    r4 = [(id)arg2 navigationController];
-    r5 = [(id)r4 pushViewController:r2 animated:1];
+    r4 = DYMsg(arg2, @selector(navigationController));
+    r5 = DYMsg(r4, @selector(pushViewController:animated:), r2, 1);
     goto label_0x0547b0;
-    r6 = [(id)r4 presentViewController:r2 animated:1 completion:0];
+    r6 = DYMsg(r4, @selector(presentViewController:animated:completion:), r2, 1, 0);
 
 label_0x0547b4: ;
     return arg2;
@@ -899,13 +899,13 @@ DYVal hook_or_fn_0x0547c0(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal v0;
     r1 = hook_or_fn_0x0516e4(@"DYInsDYskinMsgHeaderMode", arg1, arg2, arg3);
     if (((r1 >> 63) & 1)) goto label_0x0547fc;
-    r2 = [arg0[0x20] count];
+    r2 = DYMsg(arg0[0x20], @selector(count));
     if (r1 >= r2) goto label_0x0547fc;
-    r3 = [arg0[0x20] objectAtIndexedSubscript:r1];
+    r3 = DYMsg(arg0[0x20], @selector(objectAtIndexedSubscript:), r1);
     goto label_0x05480c;
 
 label_0x0547fc: ;
-    r4 = [arg0[0x20] firstObject];
+    r4 = DYMsg(arg0[0x20], @selector(firstObject));
 
 label_0x05480c: ;
     return v0;
@@ -914,12 +914,12 @@ label_0x05480c: ;
 // [0x054814..0x054884] // GlobalBlock struct @ 0x73ad18 | Keys: DYInsDYskinMsgHeaderMode | Refs: NSUserDefaults, TKKSConfig
 DYVal __global_block_invoke_0x054814(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4, r5, r6;
-    r1 = NSUserDefaults.standardUserDefaults;
-    r2 = [(id)r1 setInteger:arg1 forKey:@"DYInsDYskinMsgHeaderMode"];
-    r3 = NSUserDefaults.standardUserDefaults;
-    r4 = [(id)r3 synchronize];
-    r5 = [TKKSConfig shared];
-    r6 = [(id)r5 setHeaderMode:arg1];
+    r1 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r2 = DYMsg(r1, @selector(setInteger:forKey:), arg1, @"DYInsDYskinMsgHeaderMode");
+    r3 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r4 = DYMsg(r3, @selector(synchronize));
+    r5 = DYMsg(objc_getClass("TKKSConfig"), @selector(shared));
+    r6 = DYMsg(r5, @selector(setHeaderMode:), arg1);
     return hook_or_fn_0x4b5278(r5, arg1, arg1, @"DYInsDYskinMsgHeaderMode");
 }
 
@@ -937,8 +937,8 @@ DYVal __global_block_invoke_0x0548e8(DYVal arg0, DYVal arg1, DYVal arg2, DYVal a
     DYVal r1, r2, r3, r4;
     r1 = hook_or_fn_0x05115c(arg0, arg1, arg2, arg3);
     r2 = DKPrefBool(@"DYInsDYskinMsgEnabled", arg1, arg2, arg3);
-    r3 = [TKKSConfig shared];
-    r4 = [(id)r3 setEnabled:r2];
+    r3 = DYMsg(objc_getClass("TKKSConfig"), @selector(shared));
+    r4 = DYMsg(r3, @selector(setEnabled:), r2);
     return hook_or_fn_0x4b5278(r3, arg1, r2, arg3);
 }
 
@@ -958,13 +958,13 @@ DYVal hook_or_fn_0x05497c(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     r1 = hook_or_fn_0x4accec(arg0[0x20], arg1, arg2, arg3);
     if (!r1) goto label_0x054a10;
     r2 = hook_or_fn_0x4acdc0(arg0[0x20], arg1, arg2, arg3);
-    r3 = [TKKSConfig shared];
-    r4 = [(id)r3 notifyChange];
+    r3 = DYMsg(objc_getClass("TKKSConfig"), @selector(shared));
+    r4 = DYMsg(r3, @selector(notifyChange));
     r5 = hook_or_fn_0x4b5278(r3, arg1, arg2, arg3);
-    r6 = [DKPromptContent new];
-    r7 = [NSString stringWithFormat:@"已清除%@"];
-    r8 = [(id)r6 setTitle:r7];
-    r9 = [(id)r6 setTone:2];
+    r6 = DYMsg(objc_getClass("DKPromptContent"), @selector(new));
+    r7 = DYMsg(objc_getClass("NSString"), @selector(stringWithFormat:), @"已清除%@");
+    r8 = DYMsg(r6, @selector(setTitle:), r7);
+    r9 = DYMsg(r6, @selector(setTone:), 2);
     r10 = hook_or_fn_0x02e570(r6, 0, @"dyins.icon.slot", arg3);
     return r6;
 
@@ -977,14 +977,14 @@ DYVal hook_or_fn_0x054a18(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4, r5, r6, r7, r8, r9;
     DYVal v0;
     if (!arg1) goto label_0x054a98;
-    r1 = [TKKSConfig shared];
-    r2 = [(id)r1 notifyChange];
+    r1 = DYMsg(objc_getClass("TKKSConfig"), @selector(shared));
+    r2 = DYMsg(r1, @selector(notifyChange));
     r3 = hook_or_fn_0x4b5278(r1, arg1, arg2, arg3);
-    r4 = [DKPromptContent new];
-    r5 = [NSString stringWithFormat:@"已更新%@"];
-    r6 = [(id)r4 setTitle:r5];
-    r7 = [(id)r4 setSubtitle:@"长按此项可清除"];
-    r8 = [(id)r4 setTone:2];
+    r4 = DYMsg(objc_getClass("DKPromptContent"), @selector(new));
+    r5 = DYMsg(objc_getClass("NSString"), @selector(stringWithFormat:), @"已更新%@");
+    r6 = DYMsg(r4, @selector(setTitle:), r5);
+    r7 = DYMsg(r4, @selector(setSubtitle:), @"长按此项可清除");
+    r8 = DYMsg(r4, @selector(setTone:), 2);
     r9 = hook_or_fn_0x02e570(r4, 0, @"dyins.icon.slot", arg3);
     return r4;
 
@@ -1010,8 +1010,8 @@ DYVal __global_block_invoke_0x054ac8(DYVal arg0, DYVal arg1, DYVal arg2, DYVal a
 // [0x054afc..0x054b30] // GlobalBlock struct @ 0x73ac58 | Refs: TKKSConfig
 DYVal __global_block_invoke_0x054afc(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2;
-    r1 = [TKKSConfig shared];
-    r2 = [(id)r1 setHomeRailVerticalOffset:arg1];
+    r1 = DYMsg(objc_getClass("TKKSConfig"), @selector(shared));
+    r2 = DYMsg(r1, @selector(setHomeRailVerticalOffset:), arg1);
     return r1;
 }
 
@@ -1023,8 +1023,8 @@ DYVal __global_block_invoke_0x054b30(DYVal arg0, DYVal arg1, DYVal arg2, DYVal a
 // [0x054b60..0x054b94] // GlobalBlock struct @ 0x73ac18 | Refs: TKKSConfig
 DYVal __global_block_invoke_0x054b60(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2;
-    r1 = [TKKSConfig shared];
-    r2 = [(id)r1 setHomeRailAutoCollapseSeconds:arg1];
+    r1 = DYMsg(objc_getClass("TKKSConfig"), @selector(shared));
+    r2 = DYMsg(r1, @selector(setHomeRailAutoCollapseSeconds:), arg1);
     return r1;
 }
 
@@ -1040,8 +1040,8 @@ DYVal __global_block_invoke_0x054b94(DYVal arg0, DYVal arg1, DYVal arg2, DYVal a
 DYVal __global_block_invoke_0x054be8(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3;
     r1 = DKPrefBool(@"DYInsDYskinHomeRailAutoCollapse", arg1, arg2, arg3);
-    r2 = [TKKSConfig shared];
-    r3 = [(id)r2 setHomeRailAutoCollapse:r1];
+    r2 = DYMsg(objc_getClass("TKKSConfig"), @selector(shared));
+    r3 = DYMsg(r2, @selector(setHomeRailAutoCollapse:), r1);
     return hook_or_fn_0x4b5278(r2, arg1, r1, arg3);
 }
 
@@ -1057,8 +1057,8 @@ DYVal __global_block_invoke_0x054c24(DYVal arg0, DYVal arg1, DYVal arg2, DYVal a
 DYVal __global_block_invoke_0x054c7c(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3;
     r1 = hook_or_fn_0x0516e4(@"DYInsDYskinHomeRailIconStyle", arg1, arg2, arg3);
-    r2 = [TKKSConfig shared];
-    r3 = [(id)r2 setHomeRailIconStyle:r1];
+    r2 = DYMsg(objc_getClass("TKKSConfig"), @selector(shared));
+    r3 = DYMsg(r2, @selector(setHomeRailIconStyle:), r1);
     return hook_or_fn_0x4b5278(r2, arg1, r1, arg3);
 }
 
@@ -1074,8 +1074,8 @@ DYVal __global_block_invoke_0x054cb8(DYVal arg0, DYVal arg1, DYVal arg2, DYVal a
 DYVal __global_block_invoke_0x054d10(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3;
     r1 = hook_or_fn_0x0516e4(@"DYInsDYskinHomeRailGlassStyle", arg1, arg2, arg3);
-    r2 = [TKKSConfig shared];
-    r3 = [(id)r2 setHomeRailGlassStyle:r1];
+    r2 = DYMsg(objc_getClass("TKKSConfig"), @selector(shared));
+    r3 = DYMsg(r2, @selector(setHomeRailGlassStyle:), r1);
     return r2;
 }
 
@@ -1094,22 +1094,22 @@ DYVal __global_block_invoke_0x054db0(DYVal arg0, DYVal arg1, DYVal arg2, DYVal a
     r1 = DKPrefBool(@"DYInsDYskinHomeRailEnabled", arg1, arg2, arg3);
     if (!r1) goto label_0x054e3c;
     r2 = hook_or_fn_0x05115c(r1, arg1, arg2, arg3);
-    r3 = [TKKSConfig shared];
-    r4 = [(id)r3 homeRailGlassStyle];
+    r3 = DYMsg(objc_getClass("TKKSConfig"), @selector(shared));
+    r4 = DYMsg(r3, @selector(homeRailGlassStyle));
     if (r4) goto label_0x054e38;
-    r5 = [(id)r3 homeRailAutoCollapse];
+    r5 = DYMsg(r3, @selector(homeRailAutoCollapse));
     if ((r5 & 1)) goto label_0x054e38;
-    r6 = [(id)r3 homeRailVerticalOffset];
+    r6 = DYMsg(r3, @selector(homeRailVerticalOffset));
     if (r6) goto label_0x054e38;
-    r7 = [(id)r3 homeRailHasIconChoices];
+    r7 = DYMsg(r3, @selector(homeRailHasIconChoices));
     if ((r7 & 1)) goto label_0x054e38;
-    r8 = [(id)r3 setHomeRailGlassStyle:1];
-    r9 = NSUserDefaults.standardUserDefaults;
-    r10 = [(id)r9 setInteger:1 forKey:@"DYInsDYskinHomeRailGlassStyle"];
+    r8 = DYMsg(r3, @selector(setHomeRailGlassStyle:), 1);
+    r9 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r10 = DYMsg(r9, @selector(setInteger:forKey:), 1, @"DYInsDYskinHomeRailGlassStyle");
 
 label_0x054e3c: ;
-    r11 = NSNotificationCenter.defaultCenter;
-    r12 = [(id)r11 postNotificationName:@"TKKSConfigDidChangeNotification" object:0];
+    r11 = objc_getClass("NSNotificationCenter").defaultCenter;
+    r12 = DYMsg(r11, @selector(postNotificationName:object:), @"TKKSConfigDidChangeNotification", 0);
     return hook_or_fn_0x4b5278(r11, @"TKKSConfigDidChangeNotification", 0);
 
 label_0x054e38: ;
@@ -1128,8 +1128,8 @@ DYVal __global_block_invoke_0x054e68(DYVal arg0, DYVal arg1, DYVal arg2, DYVal a
 DYVal __global_block_invoke_0x054ec0(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3;
     r1 = hook_or_fn_0x0516e4(@"DYInsDYskinDockCollapseIcon", arg1, arg2, arg3);
-    r2 = [TKKSConfig shared];
-    r3 = [(id)r2 setDockCollapseIcon:r1];
+    r2 = DYMsg(objc_getClass("TKKSConfig"), @selector(shared));
+    r3 = DYMsg(r2, @selector(setDockCollapseIcon:), r1);
     return r2;
 }
 
@@ -1145,8 +1145,8 @@ DYVal __global_block_invoke_0x054efc(DYVal arg0, DYVal arg1, DYVal arg2, DYVal a
 DYVal __global_block_invoke_0x054f54(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3;
     r1 = hook_or_fn_0x0516e4(@"DYInsDYskinDockCollapseSide", arg1, arg2, arg3);
-    r2 = [TKKSConfig shared];
-    r3 = [(id)r2 setDockCollapseSide:r1];
+    r2 = DYMsg(objc_getClass("TKKSConfig"), @selector(shared));
+    r3 = DYMsg(r2, @selector(setDockCollapseSide:), r1);
     return r2;
 }
 
@@ -1158,8 +1158,8 @@ DYVal __global_block_invoke_0x054f90(DYVal arg0, DYVal arg1, DYVal arg2, DYVal a
 // [0x054fbc..0x054ff0] // GlobalBlock struct @ 0x73aa58 | Refs: TKKSConfig
 DYVal __global_block_invoke_0x054fbc(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2;
-    r1 = [TKKSConfig shared];
-    r2 = [(id)r1 setDockAutoCollapseSeconds:arg1];
+    r1 = DYMsg(objc_getClass("TKKSConfig"), @selector(shared));
+    r2 = DYMsg(r1, @selector(setDockAutoCollapseSeconds:), arg1);
     return hook_or_fn_0x4b5278(r1, arg1, arg1, arg3);
 }
 
@@ -1175,8 +1175,8 @@ DYVal __global_block_invoke_0x054ff0(DYVal arg0, DYVal arg1, DYVal arg2, DYVal a
 DYVal __global_block_invoke_0x055048(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3;
     r1 = hook_or_fn_0x0516e4(@"DYInsDYskinDockFabAction", arg1, arg2, arg3);
-    r2 = [TKKSConfig shared];
-    r3 = [(id)r2 setDockFabAction:r1];
+    r2 = DYMsg(objc_getClass("TKKSConfig"), @selector(shared));
+    r3 = DYMsg(r2, @selector(setDockFabAction:), r1);
     return r2;
 }
 
@@ -1192,8 +1192,8 @@ DYVal __global_block_invoke_0x055084(DYVal arg0, DYVal arg1, DYVal arg2, DYVal a
 DYVal __global_block_invoke_0x0550dc(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3;
     r1 = hook_or_fn_0x0516e4(@"DYInsDYskinDockFabMode", arg1, arg2, arg3);
-    r2 = [TKKSConfig shared];
-    r3 = [(id)r2 setDockFabMode:r1];
+    r2 = DYMsg(objc_getClass("TKKSConfig"), @selector(shared));
+    r3 = DYMsg(r2, @selector(setDockFabMode:), r1);
     return hook_or_fn_0x4b5278(r2, arg1, r1, arg3);
 }
 
@@ -1205,8 +1205,8 @@ DYVal __global_block_invoke_0x055118(DYVal arg0, DYVal arg1, DYVal arg2, DYVal a
 // [0x055150..0x05517c] // GlobalBlock struct @ 0x73a998 | Refs: TKKSConfig
 DYVal __global_block_invoke_0x055150(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2;
-    r1 = [TKKSConfig shared];
-    r2 = [(id)r1 notifyChange];
+    r1 = DYMsg(objc_getClass("TKKSConfig"), @selector(shared));
+    r2 = DYMsg(r1, @selector(notifyChange));
     return r1;
 }
 
@@ -1218,8 +1218,8 @@ DYVal __global_block_invoke_0x05517c(DYVal arg0, DYVal arg1, DYVal arg2, DYVal a
 // [0x0551b0..0x0551dc] // GlobalBlock struct @ 0x73a958 | Refs: TKKSConfig
 DYVal __global_block_invoke_0x0551b0(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2;
-    r1 = [TKKSConfig shared];
-    r2 = [(id)r1 notifyChange];
+    r1 = DYMsg(objc_getClass("TKKSConfig"), @selector(shared));
+    r2 = DYMsg(r1, @selector(notifyChange));
     return r1;
 }
 
@@ -1231,8 +1231,8 @@ DYVal __global_block_invoke_0x0551dc(DYVal arg0, DYVal arg1, DYVal arg2, DYVal a
 // [0x055210..0x05523c] // GlobalBlock struct @ 0x73a918 | Refs: TKKSConfig
 DYVal __global_block_invoke_0x055210(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2;
-    r1 = [TKKSConfig shared];
-    r2 = [(id)r1 notifyChange];
+    r1 = DYMsg(objc_getClass("TKKSConfig"), @selector(shared));
+    r2 = DYMsg(r1, @selector(notifyChange));
     return r1;
 }
 
@@ -1244,8 +1244,8 @@ DYVal __global_block_invoke_0x05523c(DYVal arg0, DYVal arg1, DYVal arg2, DYVal a
 // [0x055270..0x05529c] // GlobalBlock struct @ 0x73a8d8 | Refs: TKKSConfig
 DYVal __global_block_invoke_0x055270(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2;
-    r1 = [TKKSConfig shared];
-    r2 = [(id)r1 notifyChange];
+    r1 = DYMsg(objc_getClass("TKKSConfig"), @selector(shared));
+    r2 = DYMsg(r1, @selector(notifyChange));
     return r1;
 }
 
@@ -1262,8 +1262,8 @@ DYVal __global_block_invoke_0x0552c0(DYVal arg0, DYVal arg1, DYVal arg2, DYVal a
 // [0x0552f8..0x055324] // GlobalBlock struct @ 0x73a898 | Refs: TKKSConfig
 DYVal __global_block_invoke_0x0552f8(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2;
-    r1 = [TKKSConfig shared];
-    r2 = [(id)r1 notifyChange];
+    r1 = DYMsg(objc_getClass("TKKSConfig"), @selector(shared));
+    r2 = DYMsg(r1, @selector(notifyChange));
     return r1;
 }
 
@@ -1279,8 +1279,8 @@ DYVal __global_block_invoke_0x055324(DYVal arg0, DYVal arg1, DYVal arg2, DYVal a
 DYVal __global_block_invoke_0x05537c(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3;
     r1 = hook_or_fn_0x0516e4(@"DYInsDYskinDockFabSide", arg1, arg2, arg3);
-    r2 = [TKKSConfig shared];
-    r3 = [(id)r2 setDockFabSide:r1];
+    r2 = DYMsg(objc_getClass("TKKSConfig"), @selector(shared));
+    r3 = DYMsg(r2, @selector(setDockFabSide:), r1);
     return r2;
 }
 
@@ -1310,15 +1310,15 @@ DYVal hook_or_fn_0x055434(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     r1 = hook_or_fn_0x4accec(arg0[0x20], arg1, arg2, arg3);
     if (!r1) goto label_0x0554d0;
     r2 = hook_or_fn_0x4acdc0(arg0[0x20], arg1, arg2, arg3);
-    r3 = [TKKSConfig shared];
-    r4 = [(id)r3 notifyChange];
+    r3 = DYMsg(objc_getClass("TKKSConfig"), @selector(shared));
+    r4 = DYMsg(r3, @selector(notifyChange));
     r5 = hook_or_fn_0x4684d8(r3, arg1, arg2, arg3);
     r6 = hook_or_fn_0x4acb8c(0, arg1, arg2, arg3);
     r7 = hook_or_fn_0x4b5278(r6, arg1, arg2, arg3);
-    r8 = [DKPromptContent new];
-    r9 = [NSString stringWithFormat:@"已清除%@"];
-    r10 = [(id)r8 setTitle:r9];
-    r11 = [(id)r8 setTone:2];
+    r8 = DYMsg(objc_getClass("DKPromptContent"), @selector(new));
+    r9 = DYMsg(objc_getClass("NSString"), @selector(stringWithFormat:), @"已清除%@");
+    r10 = DYMsg(r8, @selector(setTitle:), r9);
+    r11 = DYMsg(r8, @selector(setTone:), 2);
     r12 = hook_or_fn_0x02e570(r8, 0, @"dyins.icon.slot", arg3);
     return r8;
 
@@ -1331,21 +1331,21 @@ DYVal hook_or_fn_0x0554d8(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4, r5, r6, r7, r8, r9, r10, r11, r12, r13, r14, r15;
     DYVal v0;
     if (!arg1) goto label_0x0555b8;
-    r1 = NSUserDefaults.standardUserDefaults;
-    r2 = [(id)r1 boolForKey:@"DYInsDockCustomIconsEnabled"];
+    r1 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r2 = DYMsg(r1, @selector(boolForKey:), @"DYInsDockCustomIconsEnabled");
     if ((r2 & 1)) goto label_0x055544;
-    r3 = NSUserDefaults.standardUserDefaults;
-    r4 = [(id)r3 setBool:1 forKey:@"DYInsDockCustomIconsEnabled"];
-    r5 = [TKKSConfig shared];
-    r6 = [(id)r5 notifyChange];
+    r3 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r4 = DYMsg(r3, @selector(setBool:forKey:), 1, @"DYInsDockCustomIconsEnabled");
+    r5 = DYMsg(objc_getClass("TKKSConfig"), @selector(shared));
+    r6 = DYMsg(r5, @selector(notifyChange));
     r7 = hook_or_fn_0x4684d8(r5, arg1, 1, @"DYInsDockCustomIconsEnabled");
     r8 = hook_or_fn_0x4acb8c(0, arg1, 1, @"DYInsDockCustomIconsEnabled");
     r9 = hook_or_fn_0x4b5278(r8, arg1, 1, @"DYInsDockCustomIconsEnabled");
-    r10 = [DKPromptContent new];
-    r11 = [NSString stringWithFormat:@"已更新%@"];
-    r12 = [(id)r10 setTitle:r11];
-    r13 = [(id)r10 setSubtitle:@"长按此项可清除"];
-    r14 = [(id)r10 setTone:2];
+    r10 = DYMsg(objc_getClass("DKPromptContent"), @selector(new));
+    r11 = DYMsg(objc_getClass("NSString"), @selector(stringWithFormat:), @"已更新%@");
+    r12 = DYMsg(r10, @selector(setTitle:), r11);
+    r13 = DYMsg(r10, @selector(setSubtitle:), @"长按此项可清除");
+    r14 = DYMsg(r10, @selector(setTone:), 2);
     r15 = hook_or_fn_0x02e570(r10, 0, @"dyins.icon.slot", @"DYInsDockCustomIconsEnabled");
     return r10;
 
@@ -1367,8 +1367,8 @@ DYVal __global_block_invoke_0x0555bc(DYVal arg0, DYVal arg1, DYVal arg2, DYVal a
 // [0x055610..0x055644] // GlobalBlock struct @ 0x73a7b8 | Refs: TKKSConfig
 DYVal __global_block_invoke_0x055610(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4;
-    r1 = [TKKSConfig shared];
-    r2 = [(id)r1 notifyChange];
+    r1 = DYMsg(objc_getClass("TKKSConfig"), @selector(shared));
+    r2 = DYMsg(r1, @selector(notifyChange));
     r3 = hook_or_fn_0x4684d8(r1, arg1, arg2, arg3);
     r4 = hook_or_fn_0x4acb8c(0, arg1, arg2, arg3);
     return hook_or_fn_0x4b5278(r4, arg1, arg2, arg3);
@@ -1386,8 +1386,8 @@ DYVal __global_block_invoke_0x055644(DYVal arg0, DYVal arg1, DYVal arg2, DYVal a
 DYVal __global_block_invoke_0x05569c(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3;
     r1 = hook_or_fn_0x0516e4(@"DYInsDYskinDockIconPreset", arg1, arg2, arg3);
-    r2 = [TKKSConfig shared];
-    r3 = [(id)r2 setDockIconPreset:r1];
+    r2 = DYMsg(objc_getClass("TKKSConfig"), @selector(shared));
+    r3 = DYMsg(r2, @selector(setDockIconPreset:), r1);
     return r2;
 }
 
@@ -1403,8 +1403,8 @@ DYVal __global_block_invoke_0x0556d8(DYVal arg0, DYVal arg1, DYVal arg2, DYVal a
 DYVal __global_block_invoke_0x05572c(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4;
     r1 = DKPrefBool(@"DYInsDYskinDockGlow", arg1, arg2, arg3);
-    r2 = [TKKSConfig shared];
-    r3 = [(id)r2 setHomeDockGlowEnabled:r1];
+    r2 = DYMsg(objc_getClass("TKKSConfig"), @selector(shared));
+    r3 = DYMsg(r2, @selector(setHomeDockGlowEnabled:), r1);
     r4 = hook_or_fn_0x4684d8(r2, arg1, r1, arg3);
     return hook_or_fn_0x4acb8c(0, arg1, r1, arg3);
 }
@@ -1421,8 +1421,8 @@ DYVal __global_block_invoke_0x055770(DYVal arg0, DYVal arg1, DYVal arg2, DYVal a
 DYVal __global_block_invoke_0x0557c4(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4;
     r1 = DKPrefBool(@"DYInsDYskinDockHideBadges", arg1, arg2, arg3);
-    r2 = [TKKSConfig shared];
-    r3 = [(id)r2 setDockHidesUnreadBadges:r1];
+    r2 = DYMsg(objc_getClass("TKKSConfig"), @selector(shared));
+    r3 = DYMsg(r2, @selector(setDockHidesUnreadBadges:), r1);
     r4 = hook_or_fn_0x4684d8(r2, arg1, r1, arg3);
     return hook_or_fn_0x487404(r4, arg1, r1, arg3);
 }
@@ -1430,8 +1430,8 @@ DYVal __global_block_invoke_0x0557c4(DYVal arg0, DYVal arg1, DYVal arg2, DYVal a
 // [0x055808..0x055834] // GlobalBlock struct @ 0x73a6b8 | Refs: TKKSConfig
 DYVal __global_block_invoke_0x055808(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2;
-    r1 = [TKKSConfig shared];
-    r2 = [(id)r1 notifyChange];
+    r1 = DYMsg(objc_getClass("TKKSConfig"), @selector(shared));
+    r2 = DYMsg(r1, @selector(notifyChange));
     return r1;
 }
 
@@ -1447,8 +1447,8 @@ DYVal __global_block_invoke_0x055834(DYVal arg0, DYVal arg1, DYVal arg2, DYVal a
 DYVal __global_block_invoke_0x055888(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3;
     r1 = DKPrefBool(@"DYInsDYskinDockShowTitles", arg1, arg2, arg3);
-    r2 = [TKKSConfig shared];
-    r3 = [(id)r2 setDockShowsTitles:r1];
+    r2 = DYMsg(objc_getClass("TKKSConfig"), @selector(shared));
+    r3 = DYMsg(r2, @selector(setDockShowsTitles:), r1);
     return hook_or_fn_0x4b5278(r2, arg1, r1, arg3);
 }
 
@@ -1460,8 +1460,8 @@ DYVal __global_block_invoke_0x0558c4(DYVal arg0, DYVal arg1, DYVal arg2, DYVal a
 // [0x0558ec..0x055918] // GlobalBlock struct @ 0x73a658 | Refs: TKKSConfig
 DYVal __global_block_invoke_0x0558ec(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2;
-    r1 = [TKKSConfig shared];
-    r2 = [(id)r1 notifyChange];
+    r1 = DYMsg(objc_getClass("TKKSConfig"), @selector(shared));
+    r2 = DYMsg(r1, @selector(notifyChange));
     return r1;
 }
 
@@ -1476,9 +1476,9 @@ DYVal __global_block_invoke_0x055918(DYVal arg0, DYVal arg1, DYVal arg2, DYVal a
 // [0x055974..0x0559b8] // GlobalBlock struct @ 0x73a618 | Refs: TKKSConfig
 DYVal __global_block_invoke_0x055974(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2;
-    r1 = [TKKSConfig shared];
-    r2 = [(id)r1 hasCustomWallpaperForSlot:8];
-    return ((r2 != 0) ? @"已设置" : @"默认");
+    r1 = DYMsg(objc_getClass("TKKSConfig"), @selector(shared));
+    r2 = DYMsg(r1, @selector(hasCustomWallpaperForSlot:), 8);
+    return ((r2 != 0) ? DYVal(@"已设置" ) : DYVal(@"默认"));
 }
 
 // [0x0559b8..0x0559f0] // GlobalBlock struct @ 0x73a5f8
@@ -1495,19 +1495,19 @@ DYVal hook_or_fn_0x0559f0(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal local_0x0, local_0x38, local_0x78;
     DYVal stack_chk_guard, v29, v8;
     if (!arg0) goto label_0x055b9c;
-    r1 = [TKKSConfig shared];
-    r2 = [(id)r1 hasCustomWallpaperForSlot:arg2];
+    r1 = DYMsg(objc_getClass("TKKSConfig"), @selector(shared));
+    r2 = DYMsg(r1, @selector(hasCustomWallpaperForSlot:), arg2);
     if (!(r2 & 1)) goto label_0x055b54;
-    r3 = [DAIInsDialogAction actionWithTitle:@"更换图片" style:0 handler:&local_0x38];
-    r4 = [DAIInsDialogAction actionWithTitle:@"恢复默认（清除）" style:2 handler:&local_0x0];
-    r5 = [DAIInsDialogAction actionWithTitle:@"取消" style:3 handler:0];
-    r6 = [NSArray arrayWithObjects:(v29 - 0x80) count:3];
-    r7 = [DAITheme presentInsActionsDialogFromViewController:arg0 symbolName:@"photo.artframe" title:arg1 message:@"当前已设置自定义壁纸，可更换图片或恢复默认。" actions:r6];
+    r3 = DYMsg(objc_getClass("DAIInsDialogAction"), @selector(actionWithTitle:style:handler:), @"更换图片", 0, &local_0x38);
+    r4 = DYMsg(objc_getClass("DAIInsDialogAction"), @selector(actionWithTitle:style:handler:), @"恢复默认（清除）", 2, &local_0x0);
+    r5 = DYMsg(objc_getClass("DAIInsDialogAction"), @selector(actionWithTitle:style:handler:), @"取消", 3, 0);
+    r6 = DYMsg(objc_getClass("NSArray"), @selector(arrayWithObjects:count:), (v29 - 0x80), 3);
+    r7 = DYMsg(objc_getClass("DAITheme"), @selector(presentInsActionsDialogFromViewController:symbolName:title:message:actions:), arg0, @"photo.artframe", arg1, @"当前已设置自定义壁纸，可更换图片或恢复默认。", r6);
     goto label_0x055b94;
     r8 = hook_or_fn_0x04f37c(arg0, &local_0x78, arg0, @"photo.artframe");
 
 label_0x055b94: ;
-    if ((*stack_chk_guard) != v8) goto label_0x055bb4;
+    if (stack_chk_guard != v8) goto label_0x055bb4;
     return arg0;
 
 label_0x055bb4: ;
@@ -1522,9 +1522,9 @@ DYVal hook_or_fn_0x055bb8(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3;
     DYVal v8;
     if (!arg1) goto label_0x055be8;
-    r1 = [(id)arg1 saveWallpaperImage:arg1 forSlot:arg3];
+    r1 = DYMsg(arg1, @selector(saveWallpaperImage:forSlot:), arg1, arg3);
     if (arg3 == v8) goto label_0x055be4;
-    r2 = [arg0[0x20] saveWallpaperImage:arg1 forSlot:arg3];
+    r2 = DYMsg(arg0[0x20], @selector(saveWallpaperImage:forSlot:), arg1, arg3);
 
 label_0x055be4: ;
     r3 = hook_or_fn_0x4b5278();
@@ -1546,9 +1546,9 @@ DYVal hook_or_fn_0x055bf4(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
 DYVal hook_or_fn_0x055c4c(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2;
     DYVal v8;
-    r1 = [arg0[0x20] saveWallpaperImage:0 forSlot:arg0[0x28]];
+    r1 = DYMsg(arg0[0x20], @selector(saveWallpaperImage:forSlot:), 0, arg0[0x28]);
     if (arg0[0x28] == v8) goto label_0x055c7c;
-    r2 = [arg0[0x20] saveWallpaperImage:0 forSlot:arg0[0x28]];
+    r2 = DYMsg(arg0[0x20], @selector(saveWallpaperImage:forSlot:), 0, arg0[0x28]);
 
 label_0x055c7c: ;
     return hook_or_fn_0x4b5278();
@@ -1559,9 +1559,9 @@ DYVal hook_or_fn_0x055c84(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3;
     DYVal v8;
     if (!arg1) goto label_0x055cb4;
-    r1 = [(id)arg1 saveWallpaperImage:arg1 forSlot:arg3];
+    r1 = DYMsg(arg1, @selector(saveWallpaperImage:forSlot:), arg1, arg3);
     if (arg3 == v8) goto label_0x055cb0;
-    r2 = [arg0[0x20] saveWallpaperImage:arg1 forSlot:arg3];
+    r2 = DYMsg(arg0[0x20], @selector(saveWallpaperImage:forSlot:), arg1, arg3);
 
 label_0x055cb0: ;
     r3 = hook_or_fn_0x4b5278();
@@ -1581,9 +1581,9 @@ DYVal __global_block_invoke_0x055cc0(DYVal arg0, DYVal arg1, DYVal arg2, DYVal a
 // [0x055d1c..0x055d68] // GlobalBlock struct @ 0x73a5b8 | Refs: TKKSConfig
 DYVal __global_block_invoke_0x055d1c(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2;
-    r1 = [TKKSConfig shared];
-    r2 = [(id)r1 hasCustomWallpaperForSlot:4];
-    return ((r2 != 0) ? @"已设置" : @"跟随共享");
+    r1 = DYMsg(objc_getClass("TKKSConfig"), @selector(shared));
+    r2 = DYMsg(r1, @selector(hasCustomWallpaperForSlot:), 4);
+    return ((r2 != 0) ? DYVal(@"已设置" ) : DYVal(@"跟随共享"));
 }
 
 // [0x055d68..0x055d80] // GlobalBlock struct @ 0x73a598
@@ -1602,9 +1602,9 @@ DYVal __global_block_invoke_0x055d80(DYVal arg0, DYVal arg1, DYVal arg2, DYVal a
 // [0x055ddc..0x055e24] // GlobalBlock struct @ 0x73a558 | Refs: TKKSConfig
 DYVal __global_block_invoke_0x055ddc(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2;
-    r1 = [TKKSConfig shared];
-    r2 = [(id)r1 hasCustomWallpaperForSlot:6];
-    return ((r2 != 0) ? @"已设置" : @"跟随共享");
+    r1 = DYMsg(objc_getClass("TKKSConfig"), @selector(shared));
+    r2 = DYMsg(r1, @selector(hasCustomWallpaperForSlot:), 6);
+    return ((r2 != 0) ? DYVal(@"已设置" ) : DYVal(@"跟随共享"));
 }
 
 // [0x055e24..0x055e3c] // GlobalBlock struct @ 0x73a538
@@ -1623,9 +1623,9 @@ DYVal __global_block_invoke_0x055e3c(DYVal arg0, DYVal arg1, DYVal arg2, DYVal a
 // [0x055e98..0x055ee0] // GlobalBlock struct @ 0x73a4f8 | Refs: TKKSConfig
 DYVal __global_block_invoke_0x055e98(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2;
-    r1 = [TKKSConfig shared];
-    r2 = [(id)r1 hasCustomWallpaperForSlot:2];
-    return ((r2 != 0) ? @"已设置" : @"跟随共享");
+    r1 = DYMsg(objc_getClass("TKKSConfig"), @selector(shared));
+    r2 = DYMsg(r1, @selector(hasCustomWallpaperForSlot:), 2);
+    return ((r2 != 0) ? DYVal(@"已设置" ) : DYVal(@"跟随共享"));
 }
 
 // [0x055ee0..0x055ef8] // GlobalBlock struct @ 0x73a4d8
@@ -1645,8 +1645,8 @@ DYVal __global_block_invoke_0x055ef8(DYVal arg0, DYVal arg1, DYVal arg2, DYVal a
 DYVal __global_block_invoke_0x055f4c(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3;
     r1 = DKPrefBool(@"DYInsDYskinSeparateWallpapers", arg1, arg2, arg3);
-    r2 = [TKKSConfig shared];
-    r3 = [(id)r2 setUseSeparatePageWallpapers:r1];
+    r2 = DYMsg(objc_getClass("TKKSConfig"), @selector(shared));
+    r3 = DYMsg(r2, @selector(setUseSeparatePageWallpapers:), r1);
     return hook_or_fn_0x4b5278(r2, arg1, r1, arg3);
 }
 
@@ -1662,15 +1662,15 @@ DYVal __global_block_invoke_0x055f88(DYVal arg0, DYVal arg1, DYVal arg2, DYVal a
 DYVal __global_block_invoke_0x055fdc(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4, r5, r6, r7, r8, r9, r10;
     r1 = DKPrefBool(@"DYInsDYskinFeatherMistAll", arg1, arg2, arg3);
-    r2 = [TKKSConfig shared];
-    r3 = [(id)r2 setChatTopMistEnabled:r1];
-    r4 = [(id)r2 setChatBottomMistEnabled:r1];
-    r5 = [(id)r2 setMsgTopMistEnabled:r1];
-    r6 = [(id)r2 setMsgBottomMistEnabled:r1];
-    r7 = [(id)r2 setProfileTopMistEnabled:r1];
-    r8 = [(id)r2 setProfileBottomMistEnabled:r1];
-    r9 = [(id)r2 setUserDetailTopMistEnabled:r1];
-    r10 = [(id)r2 setUserDetailBottomMistEnabled:0];
+    r2 = DYMsg(objc_getClass("TKKSConfig"), @selector(shared));
+    r3 = DYMsg(r2, @selector(setChatTopMistEnabled:), r1);
+    r4 = DYMsg(r2, @selector(setChatBottomMistEnabled:), r1);
+    r5 = DYMsg(r2, @selector(setMsgTopMistEnabled:), r1);
+    r6 = DYMsg(r2, @selector(setMsgBottomMistEnabled:), r1);
+    r7 = DYMsg(r2, @selector(setProfileTopMistEnabled:), r1);
+    r8 = DYMsg(r2, @selector(setProfileBottomMistEnabled:), r1);
+    r9 = DYMsg(r2, @selector(setUserDetailTopMistEnabled:), r1);
+    r10 = DYMsg(r2, @selector(setUserDetailBottomMistEnabled:), 0);
     return r2;
 }
 
@@ -1686,8 +1686,8 @@ DYVal __global_block_invoke_0x056050(DYVal arg0, DYVal arg1, DYVal arg2, DYVal a
 DYVal __global_block_invoke_0x0560a4(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3;
     r1 = DKPrefBool(@"DYInsDYskinSparkles", arg1, arg2, arg3);
-    r2 = [TKKSConfig shared];
-    r3 = [(id)r2 setSparklesEnabled:r1];
+    r2 = DYMsg(objc_getClass("TKKSConfig"), @selector(shared));
+    r3 = DYMsg(r2, @selector(setSparklesEnabled:), r1);
     return r2;
 }
 
@@ -1700,21 +1700,21 @@ DYVal __global_block_invoke_0x0560e0(DYVal arg0, DYVal arg1, DYVal arg2, DYVal a
 DYVal __global_block_invoke_0x056108(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4, r5, r6;
     DYVal v9;
-    r1 = [TKKSConfig shared];
-    r2 = [(id)r1 saveWallpaperImage:0 forSlot:0];
-    r3 = [TKKSConfig shared];
-    r4 = [(id)r3 saveWallpaperImage:0 forSlot:1];
+    r1 = DYMsg(objc_getClass("TKKSConfig"), @selector(shared));
+    r2 = DYMsg(r1, @selector(saveWallpaperImage:forSlot:), 0, 0);
+    r3 = DYMsg(objc_getClass("TKKSConfig"), @selector(shared));
+    r4 = DYMsg(r3, @selector(saveWallpaperImage:forSlot:), 0, 1);
     r5 = hook_or_fn_0x4b5278(r3, arg1, 0, 1);
-    r6 = [DAITheme presentInsDialogFromViewController:arg2 symbolName:@"trash" title:@"已清除壁纸" message:@"全局共享壁纸已恢复默认。" primaryButtonTitle:@"好的" secondaryButtonTitle:0 onPrimary:@selector(iconOnlyMode) onSecondary:v9];
+    r6 = DYMsg(objc_getClass("DAITheme"), @selector(presentInsDialogFromViewController:symbolName:title:message:primaryButtonTitle:secondaryButtonTitle:onPrimary:onSecondary:), arg2, @"trash", @"已清除壁纸", @"全局共享壁纸已恢复默认。", @"好的", 0, @selector(iconOnlyMode), v9);
     return arg2;
 }
 
 // [0x0561a8..0x05621c] // GlobalBlock struct @ 0x73a348 | Keys: DYInsDYskinWallpaperPick | Refs: TKKSConfig
 DYVal __global_block_invoke_0x0561a8(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3;
-    r1 = [TKKSConfig shared];
-    r2 = [(id)r1 hasCustomWallpaperForSlot:0];
-    r3 = hook_or_fn_0x4c2740(@"DYInsDYskinWallpaperPick", @"设置全局共享壁纸", ((r2 != 0) ? @"已设置" : @"选择图片"), __global_block_0x05621c);
+    r1 = DYMsg(objc_getClass("TKKSConfig"), @selector(shared));
+    r2 = DYMsg(r1, @selector(hasCustomWallpaperForSlot:), 0);
+    r3 = hook_or_fn_0x4c2740(@"DYInsDYskinWallpaperPick", @"设置全局共享壁纸", ((r2 != 0) ? DYVal(@"已设置" ) : DYVal(@"选择图片")), __global_block_0x05621c);
     return r3;
 }
 
@@ -1731,11 +1731,11 @@ DYVal hook_or_fn_0x05626c(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4, r5;
     DYVal v0;
     if (!arg1) goto label_0x0562ec;
-    r1 = [TKKSConfig shared];
-    r2 = [(id)r1 saveWallpaperImage:arg1 forSlot:0];
-    r3 = [TKKSConfig shared];
-    r4 = [(id)r3 saveWallpaperImage:arg1 forSlot:1];
-    r5 = [arg0[0x20] setDetail:@"已设置"];
+    r1 = DYMsg(objc_getClass("TKKSConfig"), @selector(shared));
+    r2 = DYMsg(r1, @selector(saveWallpaperImage:forSlot:), arg1, 0);
+    r3 = DYMsg(objc_getClass("TKKSConfig"), @selector(shared));
+    r4 = DYMsg(r3, @selector(saveWallpaperImage:forSlot:), arg1, 1);
+    r5 = DYMsg(arg0[0x20], @selector(setDetail:), @"已设置");
     return hook_or_fn_0x4b5278(r5, arg1, @"已设置", 1);
 
 label_0x0562ec: ;
@@ -1750,8 +1750,8 @@ DYVal __global_block_invoke_0x0562f0(DYVal arg0, DYVal arg1, DYVal arg2, DYVal a
 // [0x056328..0x056364] // GlobalBlock struct @ 0x73a328 | Refs: TKKSConfig
 DYVal __global_block_invoke_0x056328(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2;
-    r1 = [TKKSConfig shared];
-    r2 = [(id)r1 setBackgroundBlurIntensity:arg2];
+    r1 = DYMsg(objc_getClass("TKKSConfig"), @selector(shared));
+    r2 = DYMsg(r1, @selector(setBackgroundBlurIntensity:), arg2);
     return r1;
 }
 
@@ -1767,8 +1767,8 @@ DYVal __global_block_invoke_0x056364(DYVal arg0, DYVal arg1, DYVal arg2, DYVal a
 DYVal __global_block_invoke_0x0563bc(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3;
     r1 = hook_or_fn_0x0516e4(@"DYInsDYskinGlassMode", arg1, arg2, arg3);
-    r2 = [TKKSConfig shared];
-    r3 = [(id)r2 setLiquidGlassMode:r1];
+    r2 = DYMsg(objc_getClass("TKKSConfig"), @selector(shared));
+    r3 = DYMsg(r2, @selector(setLiquidGlassMode:), r1);
     return r2;
 }
 
@@ -1784,8 +1784,8 @@ DYVal __global_block_invoke_0x0563f8(DYVal arg0, DYVal arg1, DYVal arg2, DYVal a
 DYVal __global_block_invoke_0x056450(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3;
     r1 = hook_or_fn_0x0516e4(@"DYInsDYskinAppearanceMode", arg1, arg2, arg3);
-    r2 = [TKKSConfig shared];
-    r3 = [(id)r2 setAppearanceMode:r1];
+    r2 = DYMsg(objc_getClass("TKKSConfig"), @selector(shared));
+    r3 = DYMsg(r2, @selector(setAppearanceMode:), r1);
     return r2;
 }
 
@@ -1813,7 +1813,7 @@ label_0x056504: ;
 
 // [0x056520..0x056540]
 DYVal hook_or_fn_0x056520(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
-    return DY_SDK_CALL(objc_setAssociatedObject, arg0, 0x88b930, ((arg1 != 0) ? kCFBooleanTrue : 0), 1);
+    return DYCallSDK(objc_setAssociatedObject, arg0, 0x88b930, ((arg1 != 0) ? DYVal(kCFBooleanTrue ) : DYVal(0)), 1);
 }
 
 #pragma mark - @implementation TKKSChatBackingState
@@ -1897,10 +1897,5 @@ DYVal hook_or_fn_0x056520(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     return;
 }
 
-// [0x0565d8..0x0565fc]
-- (void).cxx_destruct {
-    // Compiler-synthesized ARC ivar destructor (.cxx_destruct)
-    return;
-}
 
 @end

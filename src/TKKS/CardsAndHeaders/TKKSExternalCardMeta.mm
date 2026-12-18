@@ -15,7 +15,7 @@
 // [0x0f9210..0x0f923c] // GlobalBlock struct @ 0x73dca8 | Refs: TKKSCardMediaServer
 DYVal __global_block_invoke_0x0f9210(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1;
-    r1 = [[TKKSCardMediaServer alloc] init];
+    r1 = DYMsg(DYMsg(objc_getClass("TKKSCardMediaServer"), @selector(alloc)), @selector(init));
     g_data_0x88d1a8 = r1;
     return g_data_0x88d1a8;
 }
@@ -178,10 +178,5 @@ DYVal __global_block_invoke_0x0f9210(DYVal arg0, DYVal arg1, DYVal arg2, DYVal a
     return;
 }
 
-// [0x0f92b4..0x0f92e8]
-- (void).cxx_destruct {
-    // Compiler-synthesized ARC ivar destructor (.cxx_destruct)
-    return;
-}
 
 @end

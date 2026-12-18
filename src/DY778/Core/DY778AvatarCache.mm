@@ -22,13 +22,13 @@ DYVal hook_or_fn_0x212ecc(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
 label_0x212ef4: ;
     r1 = hook_or_fn_0x212fdc(arg0[0x28]);
     if (!r1) goto label_0x212f8c;
-    r2 = DY_SDK_CALL(UIImageJPEGRepresentation, r1);
-    r3 = [arg0[0x30] root];
-    r4 = [arg0[0x38] url];
+    r2 = DYCallSDK(UIImageJPEGRepresentation, r1);
+    r3 = DYMsg(arg0[0x30], @selector(root));
+    r4 = DYMsg(arg0[0x38], @selector(url));
     r5 = hook_or_fn_0x2130b8(r4);
-    r6 = [(id)r3 URLByAppendingPathComponent:r5];
-    r7 = [(id)r2 writeToURL:r6 options:1 error:0];
-    r8 = DY_SDK_CALL(dispatch_async, dispatch_main_q, &local_0x18, r6, 1);
+    r6 = DYMsg(r3, @selector(URLByAppendingPathComponent:), r5);
+    r7 = DYMsg(r2, @selector(writeToURL:options:error:), r6, 1, 0);
+    r8 = DYCallSDK(dispatch_async, dispatch_main_q, &local_0x18, r6, 1);
     return r1;
 
 label_0x212f8c: ;
@@ -40,25 +40,25 @@ DYVal hook_or_fn_0x212fdc(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4, r5, r6, r7, r8;
     DYVal local_0x20, local_0x8;
     DYVal stack_chk_guard, v8;
-    r1 = [(id)arg0 length];
+    r1 = DYMsg(arg0, @selector(length));
     if (!r1) goto label_0x213088;
-    r2 = [(id)arg0 length];
-    if (r2 hi 0x400000) goto label_0x213088;
-    r3 = DY_SDK_CALL(CGImageSourceCreateWithData, arg0, 0, arg2, arg3);
+    r2 = DYMsg(arg0, @selector(length));
+    if (r2 > 0x400000) goto label_0x213088;
+    r3 = DYCallSDK(CGImageSourceCreateWithData, arg0, 0, arg2, arg3);
     if (!r3) goto label_0x213088;
-    r4 = [NSDictionary dictionaryWithObjects:&local_0x20 forKeys:&local_0x8 count:3];
-    r5 = DY_SDK_CALL(CGImageSourceCreateThumbnailAtIndex, r3, 0, r4, &local_0x8);
+    r4 = DYMsg(objc_getClass("NSDictionary"), @selector(dictionaryWithObjects:forKeys:count:), &local_0x20, &local_0x8, 3);
+    r5 = DYCallSDK(CGImageSourceCreateThumbnailAtIndex, r3, 0, r4, &local_0x8);
     if (!r5) goto label_0x2130a8;
-    r6 = [UIImage imageWithCGImage:r5 scale:0 orientation:3];
-    r7 = DY_SDK_CALL(CGImageRelease, r5, 0, r5, 0);
+    r6 = DYMsg(objc_getClass("UIImage"), @selector(imageWithCGImage:scale:orientation:), r5, 0, 3);
+    r7 = DYCallSDK(CGImageRelease, r5, 0, r5, 0);
     goto label_0x2130ac;
 
 label_0x213088: ;
-    if ((*stack_chk_guard) != v8) goto label_0x2130b4;
+    if (stack_chk_guard != v8) goto label_0x2130b4;
     return 0;
 
 label_0x2130a8: ;
-    r8 = DY_SDK_CALL(CFRelease, r3);
+    r8 = DYCallSDK(CFRelease, r3);
     goto label_0x21308c;
 
 label_0x2130b4: ;
@@ -73,17 +73,17 @@ DYVal hook_or_fn_0x2130b8(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4, r5, r6;
     DYVal local_0x8;
     DYVal stack_chk_guard;
-    r1 = [(id)arg0 dataUsingEncoding:4];
-    r2 = [(id)r1 bytes];
-    r3 = [(id)r1 length];
-    r4 = DY_SDK_CALL(CC_SHA256, r2, r3, &local_0x8, arg3);
-    r5 = [NSMutableString string];
+    r1 = DYMsg(arg0, @selector(dataUsingEncoding:), 4);
+    r2 = DYMsg(r1, @selector(bytes));
+    r3 = DYMsg(r1, @selector(length));
+    r4 = DYCallSDK(CC_SHA256, r2, r3, &local_0x8, arg3);
+    r5 = DYMsg(objc_getClass("NSMutableString"), @selector(string));
 
 label_0x21311c: ;
     if (0 == 32) goto label_0x21313c;
-    r6 = [(id)r5 appendFormat:@"%02x"];
+    r6 = DYMsg(r5, @selector(appendFormat:), @"%02x");
     goto label_0x21311c;
-    if ((*stack_chk_guard) != (*stack_chk_guard)) goto label_0x213158;
+    if (stack_chk_guard != stack_chk_guard) goto label_0x213158;
     return r5;
 
 label_0x213158: ;
@@ -95,16 +95,16 @@ label_0x21313c: ;
 // [0x21315c..0x21316c]
 DYVal hook_or_fn_0x21315c(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal v8;
-    return [(id)v8 complete:arg2 image:arg0[0x30]];
+    return DYMsg(v8, @selector(complete:image:), arg2, arg0[0x30]);
 }
 
 // [0x21316c..0x21320c] // Refs: NSData
 DYVal hook_or_fn_0x21316c(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3;
     DYVal local_0x10;
-    r1 = [NSData dataWithContentsOfURL:arg0[0x20] options:1 error:0];
+    r1 = DYMsg(objc_getClass("NSData"), @selector(dataWithContentsOfURL:options:error:), arg0[0x20], 1, 0);
     r2 = hook_or_fn_0x212fdc(r1, arg1, arg0[0x20], 1);
-    r3 = DY_SDK_CALL(dispatch_async, dispatch_main_q, &local_0x10, arg0[0x20], 1);
+    r3 = DYCallSDK(dispatch_async, dispatch_main_q, &local_0x10, arg0[0x20], 1);
     return r2;
 }
 
@@ -112,19 +112,19 @@ DYVal hook_or_fn_0x21316c(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
 DYVal hook_or_fn_0x21320c(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4, r5, r6, r7, r8, r9, r10;
     if (!arg0[0x20]) goto label_0x21323c;
-    return [(id)arg0 complete:arg2 image:arg0[0x20]];
+    return DYMsg(arg0, @selector(complete:image:), arg2, arg0[0x20]);
 
 label_0x21323c: ;
-    r1 = [NSMutableData data];
-    r2 = [arg0[0x30] setData:r1];
-    r3 = [arg0[0x28] session];
-    r4 = [NSURL URLWithString:arg0[0x38]];
-    r5 = [(id)r3 dataTaskWithURL:r4];
-    r6 = [(id)r3 tasks];
-    r7 = [(id)r5 taskIdentifier];
-    r8 = [NSNumber numberWithUnsignedInteger:r7];
-    r9 = [(id)r6 setObject:r3 forKeyedSubscript:r8];
-    r10 = [(id)r5 resume];
+    r1 = DYMsg(objc_getClass("NSMutableData"), @selector(data));
+    r2 = DYMsg(arg0[0x30], @selector(setData:), r1);
+    r3 = DYMsg(arg0[0x28], @selector(session));
+    r4 = DYMsg(objc_getClass("NSURL"), @selector(URLWithString:), arg0[0x38]);
+    r5 = DYMsg(r3, @selector(dataTaskWithURL:), r4);
+    r6 = DYMsg(r3, @selector(tasks));
+    r7 = DYMsg(r5, @selector(taskIdentifier));
+    r8 = DYMsg(objc_getClass("NSNumber"), @selector(numberWithUnsignedInteger:), r7);
+    r9 = DYMsg(r6, @selector(setObject:forKeyedSubscript:), r3, r8);
+    r10 = DYMsg(r5, @selector(resume));
     return r5;
 }
 
@@ -133,11 +133,11 @@ DYVal hook_or_fn_0x2132fc(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4;
     DYVal local_0x10, local_0x8;
     DYVal stack_chk_guard;
-    r1 = [NSFileManager defaultManager];
-    r2 = [arg0[0x20] root];
-    r3 = [NSDictionary dictionaryWithObjects:&local_0x10 forKeys:&local_0x8 count:1];
-    r4 = [(id)r1 createDirectoryAtURL:r2 withIntermediateDirectories:1 attributes:r3 error:0];
-    if ((*stack_chk_guard) != (*stack_chk_guard)) goto label_0x213394;
+    r1 = DYMsg(objc_getClass("NSFileManager"), @selector(defaultManager));
+    r2 = DYMsg(arg0[0x20], @selector(root));
+    r3 = DYMsg(objc_getClass("NSDictionary"), @selector(dictionaryWithObjects:forKeys:count:), &local_0x10, &local_0x8, 1);
+    r4 = DYMsg(r1, @selector(createDirectoryAtURL:withIntermediateDirectories:attributes:error:), r2, 1, r3, 0);
+    if (stack_chk_guard != stack_chk_guard) goto label_0x213394;
     return r1;
 
 label_0x213394: ;
@@ -153,34 +153,34 @@ label_0x213394: ;
     DYVal r1, r2, r3, r4, r5, r6, r7, r8, r9, r10, r11, r12, r13, r14, r15, r16;
     DYVal r17, r18, r19, r20;
     DYVal local_0x8;
-    r1 = [super init];
+    r1 = DYMsgSuper(self, class_getSuperclass(objc_getClass("DY778AvatarCache")), @selector(init));
     if (!r1) goto label_0x212778;
-    r2 = [NSCache new];
+    r2 = DYMsg(objc_getClass("NSCache"), @selector(new));
     *(r1 + 0x8) = r2;
-    r3 = [r1[0x8] setTotalCostLimit:0x1000000];
-    r4 = [NSMutableDictionary dictionary];
+    r3 = DYMsg(r1[0x8], @selector(setTotalCostLimit:), 0x1000000);
+    r4 = DYMsg(objc_getClass("NSMutableDictionary"), @selector(dictionary));
     *(r1 + 0x10) = r4;
-    r5 = [NSMutableDictionary dictionary];
+    r5 = DYMsg(objc_getClass("NSMutableDictionary"), @selector(dictionary));
     *(r1 + 0x18) = r5;
-    r6 = [NSMutableDictionary dictionary];
+    r6 = DYMsg(objc_getClass("NSMutableDictionary"), @selector(dictionary));
     *(r1 + 0x20) = r6;
-    r7 = DY_SDK_CALL(dispatch_queue_create, "com.dy778.avatar-files", 0, 0x1000000);
+    r7 = DYCallSDK(dispatch_queue_create, "com.dy778.avatar-files", 0, 0x1000000);
     *(r1 + 0x30) = r7;
-    r8 = [NSFileManager defaultManager];
-    r9 = [(id)r8 URLsForDirectory:13 inDomains:1];
-    r10 = [(id)r9 firstObject];
-    r11 = [(id)r10 URLByAppendingPathComponent:@"DY778/Avatars" isDirectory:1];
+    r8 = DYMsg(objc_getClass("NSFileManager"), @selector(defaultManager));
+    r9 = DYMsg(r8, @selector(URLsForDirectory:inDomains:), 13, 1);
+    r10 = DYMsg(r9, @selector(firstObject));
+    r11 = DYMsg(r10, @selector(URLByAppendingPathComponent:isDirectory:), @"DY778/Avatars", 1);
     *(r1 + 0x38) = r11;
-    r12 = [NSURLSessionConfiguration ephemeralSessionConfiguration];
-    r13 = [(id)r12 setURLCache:0];
-    r14 = [(id)r12 setHTTPShouldSetCookies:0];
-    r15 = [(id)r12 setHTTPMaximumConnectionsPerHost:3];
-    r16 = [(id)r12 setTimeoutIntervalForRequest:3];
-    r17 = [(id)r12 setTimeoutIntervalForResource:3];
-    r18 = [NSOperationQueue mainQueue];
-    r19 = [NSURLSession sessionWithConfiguration:r12 delegate:r1 delegateQueue:r18];
+    r12 = DYMsg(objc_getClass("NSURLSessionConfiguration"), @selector(ephemeralSessionConfiguration));
+    r13 = DYMsg(r12, @selector(setURLCache:), 0);
+    r14 = DYMsg(r12, @selector(setHTTPShouldSetCookies:), 0);
+    r15 = DYMsg(r12, @selector(setHTTPMaximumConnectionsPerHost:), 3);
+    r16 = DYMsg(r12, @selector(setTimeoutIntervalForRequest:), 3);
+    r17 = DYMsg(r12, @selector(setTimeoutIntervalForResource:), 3);
+    r18 = DYMsg(objc_getClass("NSOperationQueue"), @selector(mainQueue));
+    r19 = DYMsg(objc_getClass("NSURLSession"), @selector(sessionWithConfiguration:delegate:delegateQueue:), r12, r1, r18);
     *(r1 + 0x28) = r19;
-    r20 = DY_SDK_CALL(dispatch_async, r1[0x30], &local_0x8, r12, r1);
+    r20 = DYCallSDK(dispatch_async, r1[0x30], &local_0x8, r12, r1);
 
 label_0x212778: ;
     return r1;
@@ -194,39 +194,39 @@ label_0x212778: ;
     DYVal stack_chk_guard, v4, v8;
     double d0 = 0.0;
     if (!image) goto label_0x212800;
-    r1 = [self images];
-    r2 = [complete url];
-    r3 = [image size];
-    r4 = [image size];
-    r5 = [image scale];
-    r6 = [image scale];
-    r7 = [(id)r1 setObject:image forKey:r2 cost:v4];
+    r1 = DYMsg(self, @selector(images));
+    r2 = DYMsg(complete, @selector(url));
+    r3 = DYMsg(image, @selector(size));
+    r4 = DYMsg(image, @selector(size));
+    r5 = DYMsg(image, @selector(scale));
+    r6 = DYMsg(image, @selector(scale));
+    r7 = DYMsg(r1, @selector(setObject:forKey:cost:), image, r2, v4);
     goto label_0x212860;
 
 label_0x212800: ;
-    r8 = [NSDate date];
-    r9 = [(id)r8 timeIntervalSince1970];
-    r10 = [NSNumber numberWithDouble:d0];
-    r11 = [self failed];
-    r12 = [complete url];
-    r13 = [(id)r11 setObject:r10 forKeyedSubscript:r12];
-    r14 = [complete callbacks];
-    r15 = [(id)r14 copy];
-    r16 = [self requests];
-    r17 = [complete url];
-    r18 = [(id)r16 removeObjectForKey:r17];
-    r19 = [(id)r15 countByEnumeratingWithState:&local_0x0 objects:&local_0x48 count:16];
+    r8 = DYMsg(objc_getClass("NSDate"), @selector(date));
+    r9 = DYMsg(r8, @selector(timeIntervalSince1970));
+    r10 = DYMsg(objc_getClass("NSNumber"), @selector(numberWithDouble:), d0);
+    r11 = DYMsg(self, @selector(failed));
+    r12 = DYMsg(complete, @selector(url));
+    r13 = DYMsg(r11, @selector(setObject:forKeyedSubscript:), r10, r12);
+    r14 = DYMsg(complete, @selector(callbacks));
+    r15 = DYMsg(r14, @selector(copy));
+    r16 = DYMsg(self, @selector(requests));
+    r17 = DYMsg(complete, @selector(url));
+    r18 = DYMsg(r16, @selector(removeObjectForKey:), r17);
+    r19 = DYMsg(r15, @selector(countByEnumeratingWithState:objects:count:), &local_0x0, &local_0x48, 16);
     if (!r19) goto label_0x2128ec;
 
 label_0x2128c0: ;
-    if ((*v8) == @selector(iconOnlyMode)) goto label_0x2128d0;
-    r20 = DY_SDK_CALL(objc_enumerationMutation, r15);
-    ((*v8)[0][0x10])((*v8)[0], image);
+    if ((*DYVal(v8)) == @selector(iconOnlyMode)) goto label_0x2128d0;
+    r20 = DYCallSDK(objc_enumerationMutation, r15);
+    ((*DYVal(v8))[0][0x10])((*DYVal(v8))[0], image);
     return;
     if ((0 + 1) < r19) goto label_0x2128c4;
-    r21 = [(id)r15 countByEnumeratingWithState:&local_0x0 objects:&local_0x48 count:16];
+    r21 = DYMsg(r15, @selector(countByEnumeratingWithState:objects:count:), &local_0x0, &local_0x48, 16);
     if (r21) goto label_0x2128c0;
-    if ((*stack_chk_guard) != (*v8)[0][0x10]) goto label_0x21290c;
+    if (stack_chk_guard != (*DYVal(v8))[0][0x10]) goto label_0x21290c;
     return;
 
 label_0x21290c: ;
@@ -244,47 +244,47 @@ label_0x2128ec: ;
     DYVal r17, r18, r19, r20, r21, r22, r23, r24, r25, r26, r27, r28;
     DYVal local_0x0;
     double d0 = 0.0, d8 = 0.0;
-    r1 = [self images];
-    r2 = [(id)r1 objectForKey:load];
+    r1 = DYMsg(self, @selector(images));
+    r2 = DYMsg(r1, @selector(objectForKey:), load);
     if (!r2) goto label_0x212960;
     r3 = (completion[0x10])(completion, r2, load, completion);
     goto label_0x212b38;
 
 label_0x212960: ;
-    r4 = [self failed];
-    r5 = [(id)r4 objectForKeyedSubscript:load];
+    r4 = DYMsg(self, @selector(failed));
+    r5 = DYMsg(r4, @selector(objectForKeyedSubscript:), load);
     if (!r5) goto label_0x2129c0;
-    r6 = [NSDate date];
-    r7 = [(id)r6 timeIntervalSince1970];
-    r8 = [(id)r5 doubleValue];
+    r6 = DYMsg(objc_getClass("NSDate"), @selector(date));
+    r7 = DYMsg(r6, @selector(timeIntervalSince1970));
+    r8 = DYMsg(r5, @selector(doubleValue));
     if ((d8 - d0) <= 30) goto label_0x2129c0;
     r9 = (completion[0x10])(completion, 0, load);
     goto label_0x212b34;
 
 label_0x2129c0: ;
-    r10 = [self failed];
-    r11 = [(id)r10 removeObjectForKey:load];
-    r12 = [self requests];
-    r13 = [(id)r12 objectForKeyedSubscript:load];
+    r10 = DYMsg(self, @selector(failed));
+    r11 = DYMsg(r10, @selector(removeObjectForKey:), load);
+    r12 = DYMsg(self, @selector(requests));
+    r13 = DYMsg(r12, @selector(objectForKeyedSubscript:), load);
     if (!r13) goto label_0x212a30;
-    r14 = [(id)r13 callbacks];
+    r14 = DYMsg(r13, @selector(callbacks));
     r15 = completion.copy;
-    r16 = [(id)r14 addObject:r15];
+    r16 = DYMsg(r14, @selector(addObject:), r15);
     goto label_0x212b2c;
 
 label_0x212a30: ;
-    r17 = [DY778AvatarRequest new];
-    r18 = [(id)r17 setUrl:load];
+    r17 = DYMsg(objc_getClass("DY778AvatarRequest"), @selector(new));
+    r18 = DYMsg(r17, @selector(setUrl:), load);
     r19 = completion.copy;
-    r20 = [NSMutableArray arrayWithObject:r19];
-    r21 = [(id)r17 setCallbacks:r20];
-    r22 = [(id)r14 requests];
-    r23 = [(id)r22 setObject:r17 forKeyedSubscript:load];
-    r24 = [(id)r14 root];
+    r20 = DYMsg(objc_getClass("NSMutableArray"), @selector(arrayWithObject:), r19);
+    r21 = DYMsg(r17, @selector(setCallbacks:), r20);
+    r22 = DYMsg(r14, @selector(requests));
+    r23 = DYMsg(r22, @selector(setObject:forKeyedSubscript:), r17, load);
+    r24 = DYMsg(r14, @selector(root));
     r25 = hook_or_fn_0x2130b8(load, r17, load);
-    r26 = [(id)r24 URLByAppendingPathComponent:r25];
-    r27 = [(id)r14 io];
-    r28 = DY_SDK_CALL(dispatch_async, r27, &local_0x0, r25, load);
+    r26 = DYMsg(r24, @selector(URLByAppendingPathComponent:), r25);
+    r27 = DYMsg(r14, @selector(io));
+    r28 = DYCallSDK(dispatch_async, r27, &local_0x0, r25, load);
 
 label_0x212b2c: ;
     return;
@@ -297,12 +297,12 @@ label_0x212b38: ;
 // [0x212b4c..0x212bb8]
 - (void)URLSession:(id)URLSession dataTask:(id)dataTask didReceiveResponse:(id)didReceiveResponse completionHandler:(id /* block */)completionHandler {
     DYVal r1, r2, r3, r4;
-    r1 = [NSHTTPURLResponse class];
-    r2 = DY_SDK_CALL(objc_opt_isKindOfClass, didReceiveResponse, r1, URLSession, dataTask);
+    r1 = DYMsg(objc_getClass("NSHTTPURLResponse"), @selector(class));
+    r2 = DYCallSDK(objc_opt_isKindOfClass, didReceiveResponse, r1, URLSession, dataTask);
     if (!(r2 & 1)) goto label_0x212ba0;
-    r3 = [didReceiveResponse statusCode];
-    if ((r3 - 0xc8) hi 0x63) goto label_0x212ba0;
-    r4 = [didReceiveResponse expectedContentLength];
+    r3 = DYMsg(didReceiveResponse, @selector(statusCode));
+    if ((r3 - 0xc8) > 0x63) goto label_0x212ba0;
+    r4 = DYMsg(didReceiveResponse, @selector(expectedContentLength));
     goto label_0x212ba4;
 
 label_0x212ba0: ;
@@ -317,20 +317,20 @@ label_0x212ba4: ;
 // [0x212bb8..0x212c84]
 - (void)URLSession:(id)URLSession dataTask:(id)dataTask didReceiveData:(id)didReceiveData {
     DYVal r1, r2, r3, r4, r5, r6, r7, r8, r9, r10;
-    r1 = [self tasks];
-    r2 = [dataTask taskIdentifier];
-    r3 = [NSNumber numberWithUnsignedInteger:r2];
-    r4 = [(id)r1 objectForKeyedSubscript:r3];
-    r5 = [(id)r4 data];
-    r6 = [(id)r5 length];
+    r1 = DYMsg(self, @selector(tasks));
+    r2 = DYMsg(dataTask, @selector(taskIdentifier));
+    r3 = DYMsg(objc_getClass("NSNumber"), @selector(numberWithUnsignedInteger:), r2);
+    r4 = DYMsg(r1, @selector(objectForKeyedSubscript:), r3);
+    r5 = DYMsg(r4, @selector(data));
+    r6 = DYMsg(r5, @selector(length));
     r7 = didReceiveData.length;
-    if ((r7 + r6) ls 0x400000) goto label_0x212c54;
-    r8 = [dataTask cancel];
+    if ((r7 + r6) <= 0x400000) goto label_0x212c54;
+    r8 = DYMsg(dataTask, @selector(cancel));
     goto label_0x212c70;
 
 label_0x212c54: ;
-    r9 = [(id)r4 data];
-    r10 = [(id)r9 appendData:didReceiveData];
+    r9 = DYMsg(r4, @selector(data));
+    r10 = DYMsg(r9, @selector(appendData:), didReceiveData);
     return;
 
 label_0x212c70: ;
@@ -341,19 +341,19 @@ label_0x212c70: ;
 - (void)URLSession:(id)URLSession task:(id)task didCompleteWithError:(id)didCompleteWithError {
     DYVal r1, r2, r3, r4, r5, r6, r7, r8, r9, r10, r11, r12;
     DYVal local_0x0;
-    r1 = [self tasks];
-    r2 = [task taskIdentifier];
-    r3 = [NSNumber numberWithUnsignedInteger:r2];
-    r4 = [(id)r1 objectForKeyedSubscript:r3];
-    r5 = [self tasks];
-    r6 = [task taskIdentifier];
-    r7 = [NSNumber numberWithUnsignedInteger:r6];
-    r8 = [(id)r5 removeObjectForKey:r7];
+    r1 = DYMsg(self, @selector(tasks));
+    r2 = DYMsg(task, @selector(taskIdentifier));
+    r3 = DYMsg(objc_getClass("NSNumber"), @selector(numberWithUnsignedInteger:), r2);
+    r4 = DYMsg(r1, @selector(objectForKeyedSubscript:), r3);
+    r5 = DYMsg(self, @selector(tasks));
+    r6 = DYMsg(task, @selector(taskIdentifier));
+    r7 = DYMsg(objc_getClass("NSNumber"), @selector(numberWithUnsignedInteger:), r6);
+    r8 = DYMsg(r5, @selector(removeObjectForKey:), r7);
     if (!r4) goto label_0x212dac;
-    r9 = [(id)r4 data];
-    r10 = [(id)r4 setData:0];
-    r11 = [self io];
-    r12 = DY_SDK_CALL(dispatch_async, r11, &local_0x0, 0, task);
+    r9 = DYMsg(r4, @selector(data));
+    r10 = DYMsg(r4, @selector(setData:), 0);
+    r11 = DYMsg(self, @selector(io));
+    r12 = DYCallSDK(dispatch_async, r11, &local_0x0, 0, task);
     return;
 
 label_0x212dac: ;
@@ -437,11 +437,6 @@ label_0x212dac: ;
     return;
 }
 
-// [0x212e9c..0x212ecc]
-- (void).cxx_destruct {
-    // Compiler-synthesized ARC ivar destructor (.cxx_destruct)
-    return;
-}
 
 // [0x213398..0x2133fc]
 + (id)shared {
@@ -453,7 +448,7 @@ label_0x2133d4: ;
     return g_data_0x88e1b0;
 
 label_0x2133ec: ;
-    r1 = DY_SDK_CALL(dispatch_once, 0x88e1b8, &local_0x8);
+    r1 = DYCallSDK(dispatch_once, 0x88e1b8, &local_0x8);
     goto label_0x2133d4;
     return (id)DYVal();
 }

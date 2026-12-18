@@ -35,27 +35,27 @@ DYVal hook_or_fn_0x2cc28c(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal local_0x0;
     DYVal cond, stack_chk_guard, v8;
     if (!arg0) goto label_0x2cc370;
-    r1 = DY_SDK_CALL(objc_opt_respondsToSelector, arg0, arg1, arg2, arg3);
+    r1 = DYCallSDK(objc_opt_respondsToSelector, arg0, arg1, arg2, arg3);
     if (!(r1 & 1)) goto label_0x2cc370;
-    r2 = DY_SDK_CALL(object_getClass, arg0, arg1, arg2, arg3);
-    r3 = DY_SDK_CALL(class_getInstanceMethod, r2, arg1, arg2, arg3);
+    r2 = DYCallSDK(object_getClass, arg0, arg1, arg2, arg3);
+    r3 = DYCallSDK(class_getInstanceMethod, r2, arg1, arg2, arg3);
     if (!r3) goto label_0x2cc374;
-    r4 = DY_SDK_CALL(method_getNumberOfArguments, r3, arg1, arg2, arg3);
-    r5 = [(id)arg3 count];
+    r4 = DYCallSDK(method_getNumberOfArguments, r3, arg1, arg2, arg3);
+    r5 = DYMsg(arg3, @selector(count));
     if (cond != 0) goto label_0x2cc370;
-    r6 = DY_SDK_CALL(method_getReturnType, r3, &local_0x0, 128, arg3);
-    r7 = DY_SDK_CALL(strcmp, &local_0x0, arg2, 128, arg3);
+    r6 = DYCallSDK(method_getReturnType, r3, &local_0x0, 128, arg3);
+    r7 = DYCallSDK(strcmp, &local_0x0, arg2, 128, arg3);
     if (r7) goto label_0x2cc370;
-    r8 = [(id)arg3 count];
+    r8 = DYMsg(arg3, @selector(count));
     if (0 >= r8) goto label_0x2cc3a4;
-    r9 = DY_SDK_CALL(method_getArgumentType, r3, (0 + 2), &local_0x0, 128);
-    r10 = [(id)arg3 objectAtIndexedSubscript:0];
-    r11 = [NSString stringWithUTF8String:&local_0x0];
-    r12 = [(id)r10 isEqualToString:r11];
+    r9 = DYCallSDK(method_getArgumentType, r3, (0 + 2), &local_0x0, 128);
+    r10 = DYMsg(arg3, @selector(objectAtIndexedSubscript:), 0);
+    r11 = DYMsg(objc_getClass("NSString"), @selector(stringWithUTF8String:), &local_0x0);
+    r12 = DYMsg(r10, @selector(isEqualToString:), r11);
     if ((r12 & 1)) goto label_0x2cc314;
 
 label_0x2cc370: ;
-    if ((*stack_chk_guard) != v8) goto label_0x2cc3ac;
+    if (stack_chk_guard != v8) goto label_0x2cc3ac;
     return 0;
 
 label_0x2cc3a4: ;
@@ -78,7 +78,7 @@ DYVal hook_or_fn_0x2cc3b0(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     *(arg0[0x38][0x8] + 0x18) = 1;
     return (arg0[0x28][0x10])(arg0[0x28], v30, arg2, arg3);
     if (!arg0[0x28]) goto label_0x2cc3fc;
-    r1 = objc_msgSend(arg0[0x28], v30, arg0[0x20]);
+    r1 = DYMsg(arg0[0x28], v30, arg0[0x20]);
     if (!(r1 & 1)) goto label_0x2cc428;
 
 label_0x2cc3f4: ;
@@ -97,16 +97,16 @@ label_0x2cc40c: ;
 label_0x2cc428: ;
     r3 = (arg0[0x28][0x10])(arg0[0x28]);
     if (!r3) goto label_0x2cc4dc;
-    r4 = DY_SDK_CALL(NSSelectorFromString, @"viewControllerForURLString:");
+    r4 = DYCallSDK(NSSelectorFromString, @"viewControllerForURLString:");
     r5 = hook_or_fn_0x2cc28c(arg0[0x40], r4, "@", @[@"@"]);
     if (!(r5 & 1)) goto label_0x2cc4d8;
     r6 = hook_or_fn_0x19161c(r5, r4, "@", @[@"@"]);
-    r7 = [(id)r6 navigationController];
-    r8 = [(id)r6 viewIfLoaded];
-    r9 = [(id)r8 window];
+    r7 = DYMsg(r6, @selector(navigationController));
+    r8 = DYMsg(r6, @selector(viewIfLoaded));
+    r9 = DYMsg(r8, @selector(window));
     if (!r9) goto label_0x2cc4c8;
     if (!r7) goto label_0x2cc4c8;
-    r10 = [(id)r7 transitionCoordinator];
+    r10 = DYMsg(r7, @selector(transitionCoordinator));
     if (!r10) goto label_0x2cc4f4;
 
 label_0x2cc4dc: ;
@@ -115,26 +115,26 @@ label_0x2cc4dc: ;
     goto label_0x2cc404;
 
 label_0x2cc4f4: ;
-    r11 = [(id)r7 presentedViewController];
+    r11 = DYMsg(r7, @selector(presentedViewController));
     if (r11) goto label_0x2cc4d0;
-    r12 = objc_msgSend(arg0[0x40], r4, arg0[0x20]);
-    r13 = [UIViewController class];
-    r14 = DY_SDK_CALL(objc_opt_isKindOfClass, r12, r13, arg0[0x20]);
+    r12 = DYMsg(arg0[0x40], r4, arg0[0x20]);
+    r13 = DYMsg(objc_getClass("UIViewController"), @selector(class));
+    r14 = DYCallSDK(objc_opt_isKindOfClass, r12, r13, arg0[0x20]);
     if (!(r14 & 1)) goto label_0x2cc4cc;
-    r15 = [UINavigationController class];
-    r16 = DY_SDK_CALL(objc_opt_isKindOfClass, r12, r15, arg0[0x20]);
+    r15 = DYMsg(objc_getClass("UINavigationController"), @selector(class));
+    r16 = DYCallSDK(objc_opt_isKindOfClass, r12, r15, arg0[0x20]);
     if (((r12 == r6) & 1)) goto label_0x2cc4cc;
-    r17 = [(id)r12 parentViewController];
+    r17 = DYMsg(r12, @selector(parentViewController));
     if (r17) goto label_0x2cc4c8;
-    r18 = [(id)r12 presentingViewController];
+    r18 = DYMsg(r12, @selector(presentingViewController));
     if (r18) goto label_0x2cc4cc;
-    r19 = [(id)r7 pushViewController:r12 animated:1];
-    r20 = [(id)r7 topViewController];
+    r19 = DYMsg(r7, @selector(pushViewController:animated:), r12, 1);
+    r20 = DYMsg(r7, @selector(topViewController));
     if (r20 == r12) goto label_0x2cc3f4;
     goto label_0x2cc4dc;
     if (r15 != 1) goto label_0x2cc5e4;
-    r21 = DY_SDK_CALL(objc_begin_catch, arg0[0x20], r15, r12, 1);
-    r22 = DY_SDK_CALL(objc_end_catch, r21, r15, r12, 1);
+    r21 = DYCallSDK(objc_begin_catch, arg0[0x20], r15, r12, 1);
+    r22 = DYCallSDK(objc_end_catch, r21, r15, r12, 1);
     goto label_0x2cc4dc;
 
 label_0x2cc5e4: ;
@@ -158,19 +158,19 @@ DYVal hook_or_fn_0x2cc5e8(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
 label_0x2cc5fc: ;
     *(v8 + 0x18) = 1;
     return (v0[0x20][0x10])(v0[0x20]);
-    r1 = hook_or_fn_0x192488(((v0[0x20] != 0) ? @"观众榜未能关闭，请关闭后重新打开榜单再试" : @"直播间或账号已变化，已取消打开主页"));
+    r1 = hook_or_fn_0x192488(((v0[0x20] != 0) ? DYVal(@"观众榜未能关闭，请关闭后重新打开榜单再试" ) : DYVal(@"直播间或账号已变化，已取消打开主页")));
     return (v0[0x28][0x10])(v0[0x28], 0, v0[0x28][0x10]);
 }
 
 // [0x2cc640..0x2cc674] // Refs: NSThread
 DYVal hook_or_fn_0x2cc640(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1;
-    r1 = [NSThread isMainThread];
+    r1 = DYMsg(objc_getClass("NSThread"), @selector(isMainThread));
     if (!r1) goto label_0x2cc664;
     return (arg0[0x20][0x10])(arg0[0x20], arg0[0x20][0x10], arg2, arg3);
 
 label_0x2cc664: ;
-    return DY_SDK_CALL(dispatch_async, dispatch_main_q, arg0[0x20]);
+    return DYCallSDK(dispatch_async, dispatch_main_q, arg0[0x20]);
 }
 
 // [0x2cc674..0x2cc698]
@@ -186,7 +186,7 @@ DYVal hook_or_fn_0x2cc698(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2;
     r1 = __Block_object_assign((arg0 + 0x28), arg1[0x28], 7, arg3);
     r2 = __Block_object_assign((arg0 + 0x30), arg1[0x30], 7, arg3);
-    return DY_SDK_CALL(objc_copyWeak, (arg0 + 0x38), (arg1 + 0x38), 7, arg3);
+    return DYCallSDK(objc_copyWeak, (arg0 + 0x38), (arg1 + 0x38), 7, arg3);
 }
 
 #pragma mark - @implementation DY778LiveEntryRecord
@@ -270,10 +270,5 @@ DYVal hook_or_fn_0x2cc698(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     return;
 }
 
-// [0x2cc71c..0x2cc744]
-- (void).cxx_destruct {
-    // Compiler-synthesized ARC ivar destructor (.cxx_destruct)
-    return;
-}
 
 @end

@@ -16,49 +16,49 @@
 // [0x113fd8..0x114004] // GlobalBlock struct @ 0x73dee8
 DYVal __global_block_invoke_0x113fd8(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2;
-    r1 = [(id)arg1 setPlaceholder:@"#0A84FF"];
-    r2 = [(id)arg1 setClearButtonMode:1];
+    r1 = DYMsg(arg1, @selector(setPlaceholder:), @"#0A84FF");
+    r2 = DYMsg(arg1, @selector(setClearButtonMode:), 1);
     return arg1;
 }
 
 // [0x114004..0x1140a4] // Keys: DYInsDYskinMsgBoardCardStyle | Refs: NSUserDefaults
 DYVal hook_or_fn_0x114004(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4, r5, r6, r7, r8, r9;
-    r1 = [arg0[0x20] setBoardCardStyle:arg0[0x30]];
-    r2 = NSUserDefaults.standardUserDefaults;
-    r3 = [(id)r2 setInteger:arg0[0x30] forKey:@"DYInsDYskinMsgBoardCardStyle"];
-    r4 = NSUserDefaults.standardUserDefaults;
-    r5 = [(id)r4 synchronize];
-    r6 = [(id)*(arg0 + 0x28) tableView];
-    r7 = [(id)r6 reloadData];
-    r8 = [(id)*(arg0 + 0x28) selectedIndex];
-    r9 = [(id)*(arg0 + 0x28) rebuildPreviewForIndex:r8];
+    r1 = DYMsg(arg0[0x20], @selector(setBoardCardStyle:), arg0[0x30]);
+    r2 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r3 = DYMsg(r2, @selector(setInteger:forKey:), arg0[0x30], @"DYInsDYskinMsgBoardCardStyle");
+    r4 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r5 = DYMsg(r4, @selector(synchronize));
+    r6 = DYMsg(*(arg0 + 0x28), @selector(tableView));
+    r7 = DYMsg(r6, @selector(reloadData));
+    r8 = DYMsg(*(arg0 + 0x28), @selector(selectedIndex));
+    r9 = DYMsg(*(arg0 + 0x28), @selector(rebuildPreviewForIndex:), r8);
     return *(arg0 + 0x28);
 }
 
 // [0x1140a4..0x114144] // Keys: DYInsDYskinProfileBgMode | Refs: NSUserDefaults
 DYVal hook_or_fn_0x1140a4(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4, r5, r6, r7, r8, r9;
-    r1 = [arg0[0x20] setProfileBackgroundMode:arg0[0x30]];
-    r2 = NSUserDefaults.standardUserDefaults;
-    r3 = [(id)r2 setInteger:arg0[0x30] forKey:@"DYInsDYskinProfileBgMode"];
-    r4 = NSUserDefaults.standardUserDefaults;
-    r5 = [(id)r4 synchronize];
-    r6 = [(id)*(arg0 + 0x28) tableView];
-    r7 = [(id)r6 reloadData];
-    r8 = [(id)*(arg0 + 0x28) selectedIndex];
-    r9 = [(id)*(arg0 + 0x28) rebuildPreviewForIndex:r8];
+    r1 = DYMsg(arg0[0x20], @selector(setProfileBackgroundMode:), arg0[0x30]);
+    r2 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r3 = DYMsg(r2, @selector(setInteger:forKey:), arg0[0x30], @"DYInsDYskinProfileBgMode");
+    r4 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r5 = DYMsg(r4, @selector(synchronize));
+    r6 = DYMsg(*(arg0 + 0x28), @selector(tableView));
+    r7 = DYMsg(r6, @selector(reloadData));
+    r8 = DYMsg(*(arg0 + 0x28), @selector(selectedIndex));
+    r9 = DYMsg(*(arg0 + 0x28), @selector(rebuildPreviewForIndex:), r8);
     return *(arg0 + 0x28);
 }
 
 // [0x114144..0x1141a0]
 DYVal hook_or_fn_0x114144(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4, r5;
-    r1 = [(id)arg0 setChatTimelineNicknameColorHex:arg2];
-    r2 = [(id)*(arg0 + 0x30) tableView];
-    r3 = [(id)r2 reloadData];
-    r4 = [(id)*(arg0 + 0x30) selectedIndex];
-    r5 = [(id)*(arg0 + 0x30) rebuildPreviewForIndex:r4];
+    r1 = DYMsg(arg0, @selector(setChatTimelineNicknameColorHex:), arg2);
+    r2 = DYMsg(*(arg0 + 0x30), @selector(tableView));
+    r3 = DYMsg(r2, @selector(reloadData));
+    r4 = DYMsg(*(arg0 + 0x30), @selector(selectedIndex));
+    r5 = DYMsg(*(arg0 + 0x30), @selector(rebuildPreviewForIndex:), r4);
     return *(arg0 + 0x30);
 }
 
@@ -66,13 +66,13 @@ DYVal hook_or_fn_0x114144(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
 DYVal hook_or_fn_0x1141a0(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4, r5, r6, r7, r8;
     DYVal local_0x0, local_0x38;
-    r1 = [UIAlertController alertControllerWithTitle:@"自定义时间轴昵称颜色" message:@"输入 6 位十六进制颜色，例如 #FF7EB6（留空恢复默认）" preferredStyle:1];
-    r2 = [(id)r1 addTextFieldWithConfigurationHandler:&local_0x38];
-    r3 = [UIAlertAction actionWithTitle:@"取消" style:1 handler:0];
-    r4 = [(id)r1 addAction:r3];
-    r5 = [UIAlertAction actionWithTitle:@"保存" style:0 handler:&local_0x0];
-    r6 = [(id)r1 addAction:r5];
-    r7 = [(id)*(arg0 + 0x30) presentViewController:r1 animated:1 completion:0];
+    r1 = DYMsg(objc_getClass("UIAlertController"), @selector(alertControllerWithTitle:message:preferredStyle:), @"自定义时间轴昵称颜色", @"输入 6 位十六进制颜色，例如 #FF7EB6（留空恢复默认）", 1);
+    r2 = DYMsg(r1, @selector(addTextFieldWithConfigurationHandler:), &local_0x38);
+    r3 = DYMsg(objc_getClass("UIAlertAction"), @selector(actionWithTitle:style:handler:), @"取消", 1, 0);
+    r4 = DYMsg(r1, @selector(addAction:), r3);
+    r5 = DYMsg(objc_getClass("UIAlertAction"), @selector(actionWithTitle:style:handler:), @"保存", 0, &local_0x0);
+    r6 = DYMsg(r1, @selector(addAction:), r5);
+    r7 = DYMsg(*(arg0 + 0x30), @selector(presentViewController:animated:completion:), r1, 1, 0);
     return r1;
     goto label_0x11428c;
     r8 = __Unwind_Resume(r1, (arg0 + 0x30), r1, 1);
@@ -84,30 +84,30 @@ label_0x11428c: ;
 // [0x114294..0x1142c8]
 DYVal hook_or_fn_0x114294(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3;
-    r1 = [(id)arg1 setPlaceholder:@"#4DA3FF"];
-    r2 = [(id)arg1 setText:arg0[0x20]];
-    r3 = [(id)arg1 setClearButtonMode:1];
+    r1 = DYMsg(arg1, @selector(setPlaceholder:), @"#4DA3FF");
+    r2 = DYMsg(arg1, @selector(setText:), arg0[0x20]);
+    r3 = DYMsg(arg1, @selector(setClearButtonMode:), 1);
     return arg1;
 }
 
 // [0x1142c8..0x1143d8] // Refs: NSCharacterSet
 DYVal hook_or_fn_0x1142c8(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4, r5, r6, r7, r8, r9, r10, r11, r12, r13;
-    r1 = [arg0[0x20] textFields];
-    r2 = [(id)r1 firstObject];
-    r3 = [(id)r2 text];
-    r4 = [NSCharacterSet whitespaceAndNewlineCharacterSet];
-    r5 = [(id)r3 stringByTrimmingCharactersInSet:r4];
-    r6 = [((r5 == 0) ? @"" : r5) length];
+    r1 = DYMsg(arg0[0x20], @selector(textFields));
+    r2 = DYMsg(r1, @selector(firstObject));
+    r3 = DYMsg(r2, @selector(text));
+    r4 = DYMsg(objc_getClass("NSCharacterSet"), @selector(whitespaceAndNewlineCharacterSet));
+    r5 = DYMsg(r3, @selector(stringByTrimmingCharactersInSet:), r4);
+    r6 = DYMsg(((r5 == 0) ? DYVal(@"" ) : DYVal(r5)), @selector(length));
     if (!r6) goto label_0x11438c;
-    r7 = [((r5 == 0) ? @"" : r5) hasPrefix:@"#"];
+    r7 = DYMsg(((r5 == 0) ? DYVal(@"" ) : DYVal(r5)), @selector(hasPrefix:), @"#");
     if ((r7 & 1)) goto label_0x11438c;
-    r8 = [@"#" stringByAppendingString:((r5 == 0) ? @"" : r5)];
-    r9 = [arg0[0x28] setChatTimelineNicknameColorHex:r8];
-    r10 = [(id)*(arg0 + 0x30) tableView];
-    r11 = [(id)r10 reloadData];
-    r12 = [(id)*(arg0 + 0x30) selectedIndex];
-    r13 = [(id)*(arg0 + 0x30) rebuildPreviewForIndex:r12];
+    r8 = DYMsg(@"#", @selector(stringByAppendingString:), ((r5 == 0) ? DYVal(@"" ) : DYVal(r5)));
+    r9 = DYMsg(arg0[0x28], @selector(setChatTimelineNicknameColorHex:), r8);
+    r10 = DYMsg(*(arg0 + 0x30), @selector(tableView));
+    r11 = DYMsg(r10, @selector(reloadData));
+    r12 = DYMsg(*(arg0 + 0x30), @selector(selectedIndex));
+    r13 = DYMsg(*(arg0 + 0x30), @selector(rebuildPreviewForIndex:), r12);
     return r8;
 
 label_0x11438c: ;
@@ -117,30 +117,30 @@ label_0x11438c: ;
 // [0x1143d8..0x114414]
 DYVal hook_or_fn_0x1143d8(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2;
-    r1 = [(id)*(arg0 + 0x20) applyMistRulerValue:arg1 forTag:arg0[0x28]];
-    r2 = [(id)*(arg0 + 0x20) syncStageMistOverlays];
+    r1 = DYMsg(*(arg0 + 0x20), @selector(applyMistRulerValue:forTag:), arg1, arg0[0x28]);
+    r2 = DYMsg(*(arg0 + 0x20), @selector(syncStageMistOverlays));
     return *(arg0 + 0x20);
 }
 
 // [0x114414..0x114470]
 DYVal hook_or_fn_0x114414(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4;
-    r1 = [(id)*(arg0 + 0x20) applyMistRulerValue:arg1 forTag:arg0[0x28]];
-    r2 = [(id)*(arg0 + 0x20) syncStageMistOverlays];
-    r3 = [(id)*(arg0 + 0x20) tableView];
-    r4 = [(id)r3 reloadData];
+    r1 = DYMsg(*(arg0 + 0x20), @selector(applyMistRulerValue:forTag:), arg1, arg0[0x28]);
+    r2 = DYMsg(*(arg0 + 0x20), @selector(syncStageMistOverlays));
+    r3 = DYMsg(*(arg0 + 0x20), @selector(tableView));
+    r4 = DYMsg(r3, @selector(reloadData));
     return *(arg0 + 0x20);
 }
 
 // [0x114470..0x114504] // Refs: NSUserDefaults
 DYVal hook_or_fn_0x114470(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4, r5, r6;
-    r1 = NSUserDefaults.standardUserDefaults;
-    r2 = [(id)r1 setBool:(((arg2 hi 2) ? 0 : arg2) != 0) forKey:arg0];
-    r3 = [(id)r1 setBool:(((arg2 hi 2) ? 0 : arg2) == 2) forKey:arg1];
-    r4 = [(id)arg0 stringByAppendingString:@".DISeg"];
-    r5 = [(id)r1 setInteger:((arg2 hi 2) ? 0 : arg2) forKey:r4];
-    r6 = [(id)r1 synchronize];
+    r1 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r2 = DYMsg(r1, @selector(setBool:forKey:), (((arg2 > 2) ? DYVal(0 ) : DYVal(arg2)) != 0), arg0);
+    r3 = DYMsg(r1, @selector(setBool:forKey:), (((arg2 > 2) ? DYVal(0 ) : DYVal(arg2)) == 2), arg1);
+    r4 = DYMsg(arg0, @selector(stringByAppendingString:), @".DISeg");
+    r5 = DYMsg(r1, @selector(setInteger:forKey:), ((arg2 > 2) ? DYVal(0 ) : DYVal(arg2)), r4);
+    r6 = DYMsg(r1, @selector(synchronize));
     return r1;
 }
 
@@ -149,21 +149,21 @@ DYVal hook_or_fn_0x114504(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4, r5, r6, r7, r8, r9, r10, r11, r12, r13, r14, r15;
     DYVal v30;
     double d2 = 0.0, d3 = 0.0, d8 = 0.0;
-    r1 = [[TKKSGlassCardView alloc] initWithCornerRadius:arg2 tintAlpha:v30];
-    r2 = [(id)r1 setCapsuleShape:1];
-    r3 = [(id)r1 setFrame:CGRectMake((d8 * 0.5), 0.16, d2, d3)];
-    r4 = [(id)r1 bounds];
-    r5 = DY_SDK_CALL(CGRectInset, r4, arg1, 1, v30);
-    r6 = [[UIImageView alloc] initWithFrame:CGRectMake((d8 * 0.5), 0.16, d2, d3)];
-    r7 = [(id)arg0 imageWithRenderingMode:((arg2 != 0) ? 1 : (1 + 1))];
-    r8 = [(id)r6 setImage:r7];
-    r9 = [(id)r6 setTintColor:arg1];
-    r10 = [(id)r6 setContentMode:1];
-    r11 = [(id)r6 layer];
-    r12 = [(id)r11 setCornerRadius:(d8 * 0.5)];
-    r13 = [(id)r6 setClipsToBounds:arg2];
-    r14 = [(id)r1 contentView];
-    r15 = [(id)r14 addSubview:r6];
+    r1 = DYMsg(DYMsg(objc_getClass("TKKSGlassCardView"), @selector(alloc)), @selector(initWithCornerRadius:tintAlpha:), arg2, v30);
+    r2 = DYMsg(r1, @selector(setCapsuleShape:), 1);
+    r3 = DYMsg(r1, @selector(setFrame:), CGRectMake((d8 * 0.5), 0.16, d2, d3));
+    r4 = DYMsg(r1, @selector(bounds));
+    r5 = DYCallSDK(CGRectInset, r4, arg1, 1, v30);
+    r6 = DYMsg(DYMsg(objc_getClass("UIImageView"), @selector(alloc)), @selector(initWithFrame:), CGRectMake((d8 * 0.5), 0.16, d2, d3));
+    r7 = DYMsg(arg0, @selector(imageWithRenderingMode:), ((arg2 != 0) ? 1 : (1 + 1)));
+    r8 = DYMsg(r6, @selector(setImage:), r7);
+    r9 = DYMsg(r6, @selector(setTintColor:), arg1);
+    r10 = DYMsg(r6, @selector(setContentMode:), 1);
+    r11 = DYMsg(r6, @selector(layer));
+    r12 = DYMsg(r11, @selector(setCornerRadius:), (d8 * 0.5));
+    r13 = DYMsg(r6, @selector(setClipsToBounds:), arg2);
+    r14 = DYMsg(r1, @selector(contentView));
+    r15 = DYMsg(r14, @selector(addSubview:), r6);
     return r1;
 }
 
@@ -173,32 +173,32 @@ DYVal hook_or_fn_0x114608(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal local_0x0, local_0x48;
     DYVal stack_chk_guard, v2, v8;
     if (!arg0) goto label_0x1146d0;
-    r1 = [(id)arg1 countByEnumeratingWithState:&local_0x0 objects:&local_0x48 count:16];
+    r1 = DYMsg(arg1, @selector(countByEnumeratingWithState:objects:count:), &local_0x0, &local_0x48, 16);
     if (!r1) goto label_0x1146d8;
 
 label_0x114648: ;
-    if ((*v8) == (*(*stack_chk_guard))) goto label_0x114658;
-    r2 = DY_SDK_CALL(objc_enumerationMutation, arg1);
-    r3 = DY_SDK_CALL(NSSelectorFromString, (*v8)[0]);
-    r4 = DY_SDK_CALL(objc_opt_respondsToSelector, arg0, r3);
+    if ((*DYVal(v8)) == (*stack_chk_guard)) goto label_0x114658;
+    r2 = DYCallSDK(objc_enumerationMutation, arg1);
+    r3 = DYCallSDK(NSSelectorFromString, (*DYVal(v8))[0]);
+    r4 = DYCallSDK(objc_opt_respondsToSelector, arg0, r3);
     if (!(r4 & 1)) goto label_0x11469c;
-    r5 = objc_msgSend(arg0, r3, v2);
-    r6 = [NSString class];
-    r7 = DY_SDK_CALL(objc_opt_isKindOfClass, r5, r6);
+    r5 = DYMsg(arg0, r3, v2);
+    r6 = DYMsg(objc_getClass("NSString"), @selector(class));
+    r7 = DYCallSDK(objc_opt_isKindOfClass, r5, r6);
     if (!(r7 & 1)) goto label_0x114698;
-    r8 = [(id)r5 length];
+    r8 = DYMsg(r5, @selector(length));
     if (r8) goto label_0x1146dc;
     if ((0 + 1) < r1) goto label_0x11464c;
     goto label_0x1146bc;
     if (r6 != 1) goto label_0x114700;
-    r9 = DY_SDK_CALL(objc_begin_catch, r5, r6);
-    r10 = DY_SDK_CALL(objc_end_catch, r9, r6);
+    r9 = DYCallSDK(objc_begin_catch, r5, r6);
+    r10 = DYCallSDK(objc_end_catch, r9, r6);
     goto label_0x11469c;
-    r11 = [(id)arg1 countByEnumeratingWithState:&local_0x0 objects:&local_0x48 count:16];
+    r11 = DYMsg(arg1, @selector(countByEnumeratingWithState:objects:count:), &local_0x0, &local_0x48, 16);
     if (r11) goto label_0x114648;
     goto label_0x1146dc;
     goto label_0x1146e0;
-    if ((*stack_chk_guard) != (*v8)) goto label_0x1146fc;
+    if (stack_chk_guard != (*DYVal(v8))) goto label_0x1146fc;
     return @"";
 
 label_0x1146fc: ;
@@ -224,13 +224,13 @@ DYVal hook_or_fn_0x114704(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r17, r18, r19, r20, r21, r22, r23, r24, r25;
     DYVal v22, v24, v25, v3, v30, v6, v8;
     double d0 = 0.0, d11 = 0.0, d2 = 0.0, d3 = 0.0, d8 = 0.0;
-    r1 = [arg0[0x20] telegramGroupHeaderEnabled];
+    r1 = DYMsg(arg0[0x20], @selector(telegramGroupHeaderEnabled));
     if (!r1) goto label_0x114774;
-    r2 = [arg0[0x20] telegramAvatarSize];
-    r3 = [arg0[0x20] telegramGroupSpacing];
-    r4 = [arg0[0x20] telegramAvatarAlign];
+    r2 = DYMsg(arg0[0x20], @selector(telegramAvatarSize));
+    r3 = DYMsg(arg0[0x20], @selector(telegramGroupSpacing));
+    r4 = DYMsg(arg0[0x20], @selector(telegramAvatarAlign));
     if (!r4) goto label_0x114758;
-    r5 = [arg0[0x20] telegramAvatarAlign];
+    r5 = DYMsg(arg0[0x20], @selector(telegramAvatarAlign));
     if (r5 != 1) goto label_0x114788;
 
 label_0x114758: ;
@@ -247,32 +247,32 @@ label_0x11479c: ;
     goto label_0x1147a8;
 
 label_0x1147a4: ;
-    r6 = [[UIImageView alloc] initWithImage:arg0[((arg0[0x78] != 0) ? 40 : 48)]];
-    r7 = [(id)r6 setFrame:CGRectMake(arg0[0x60][0x8][0x18], (d11 - d8), d2, d3)];
-    r8 = [arg0[0x20] telegramAvatarShapeMode];
+    r6 = DYMsg(DYMsg(objc_getClass("UIImageView"), @selector(alloc)), @selector(initWithImage:), arg0[((arg0[0x78] != 0) ? DYVal(40 ) : DYVal(48))]);
+    r7 = DYMsg(r6, @selector(setFrame:), CGRectMake(arg0[0x60][0x8][0x18], (d11 - d8), d2, d3));
+    r8 = DYMsg(arg0[0x20], @selector(telegramAvatarShapeMode));
     if (r8 != 1) goto label_0x1147fc;
     goto label_0x11481c;
 
 label_0x1147fc: ;
-    r9 = [arg0[0x20] telegramAvatarShape];
+    r9 = DYMsg(arg0[0x20], @selector(telegramAvatarShape));
 
 label_0x11481c: ;
-    r10 = [(id)r6 layer];
-    r11 = [(id)r10 setCornerRadius:d0];
-    r12 = [(id)r6 setClipsToBounds:1];
-    r13 = [arg0[0x38] addSubview:r6];
-    r14 = [arg0[0x20] telegramDateFormat];
-    r15 = [arg0[0x20] telegramHeaderFontSize];
-    r16 = [UIFont systemFontOfSize:r6 weight:v3];
-    r17 = [arg0[0x48] objectAtIndexedSubscript:((v8 < 2) ? v8 : 2)];
-    r18 = [arg0[0x20] telegramHeaderFontSize];
-    r19 = [arg0[0x20] telegramHeaderFontSize];
-    r20 = [(id)v25 previewLabel:r17 font:r16 color:arg0[0x50] frame:v22 align:v6];
-    r21 = [(id)v24 addSubview:r20];
-    r22 = [arg0[0x58] objectForKeyedSubscript:@"date2"];
-    r23 = [arg0[0x20] telegramHeaderFontSize];
-    r24 = [(id)v24 previewLabel:r22 font:r16 color:arg0[0x50] frame:v22 align:v6];
-    r25 = [(id)r17 addSubview:r24];
+    r10 = DYMsg(r6, @selector(layer));
+    r11 = DYMsg(r10, @selector(setCornerRadius:), d0);
+    r12 = DYMsg(r6, @selector(setClipsToBounds:), 1);
+    r13 = DYMsg(arg0[0x38], @selector(addSubview:), r6);
+    r14 = DYMsg(arg0[0x20], @selector(telegramDateFormat));
+    r15 = DYMsg(arg0[0x20], @selector(telegramHeaderFontSize));
+    r16 = DYMsg(objc_getClass("UIFont"), @selector(systemFontOfSize:weight:), r6, v3);
+    r17 = DYMsg(arg0[0x48], @selector(objectAtIndexedSubscript:), ((v8 < 2) ? DYVal(v8 ) : DYVal(2)));
+    r18 = DYMsg(arg0[0x20], @selector(telegramHeaderFontSize));
+    r19 = DYMsg(arg0[0x20], @selector(telegramHeaderFontSize));
+    r20 = DYMsg(v25, @selector(previewLabel:font:color:frame:align:), r17, r16, arg0[0x50], v22, v6);
+    r21 = DYMsg(v24, @selector(addSubview:), r20);
+    r22 = DYMsg(arg0[0x58], @selector(objectForKeyedSubscript:), @"date2");
+    r23 = DYMsg(arg0[0x20], @selector(telegramHeaderFontSize));
+    r24 = DYMsg(v24, @selector(previewLabel:font:color:frame:align:), r22, r16, arg0[0x50], v22, v6);
+    r25 = DYMsg(r17, @selector(addSubview:), r24);
     *(arg0[0x60][0x8] + 0x18) = ((d11 + 6) + arg0[0x60][0x8][0x18]);
     return r6;
 
@@ -296,7 +296,7 @@ DYVal hook_or_fn_0x1149e8(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
 DYVal hook_or_fn_0x114a28(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1;
     DYVal v4;
-    r1 = [(id)*(arg0 + 0x20) showPreviewLongPressMenuForItem:arg1 anchorView:arg2 point:v4];
+    r1 = DYMsg(*(arg0 + 0x20), @selector(showPreviewLongPressMenuForItem:anchorView:point:), arg1, arg2, v4);
     return *(arg0 + 0x20);
 }
 
@@ -308,11 +308,11 @@ DYVal hook_or_fn_0x114a6c(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     if (!*(arg0 + 0x20)) goto label_0x114b28;
     if (!*(arg0 + 0x28)) goto label_0x114b1c;
     if (!*(arg0 + 0x30)) goto label_0x114b28;
-    r1 = [(id)*(arg0 + 0x30) preferredHeight];
-    r2 = [(id)*(arg0 + 0x30) setFrame:CGRectMake(0.0, d1, d2, d3)];
-    r3 = [(id)*(arg0 + 0x28) setFrame:CGRectMake(0.0, 0.0, d2, d3)];
-    r4 = [(id)*(arg0 + 0x20) setActiveNaturalSize:arg2];
-    r5 = [(id)*(arg0 + 0x20) layoutActivePreviewInStage];
+    r1 = DYMsg(*(arg0 + 0x30), @selector(preferredHeight));
+    r2 = DYMsg(*(arg0 + 0x30), @selector(setFrame:), CGRectMake(0.0, d1, d2, d3));
+    r3 = DYMsg(*(arg0 + 0x28), @selector(setFrame:), CGRectMake(0.0, 0.0, d2, d3));
+    r4 = DYMsg(*(arg0 + 0x20), @selector(setActiveNaturalSize:), arg2);
+    r5 = DYMsg(*(arg0 + 0x20), @selector(layoutActivePreviewInStage));
 
 label_0x114b1c: ;
     return *(arg0 + 0x20);
@@ -325,7 +325,7 @@ label_0x114b28: ;
 DYVal hook_or_fn_0x114b30(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1;
     DYVal v4;
-    r1 = [(id)*(arg0 + 0x20) showPreviewLongPressMenuForItem:arg1 anchorView:arg2 point:v4];
+    r1 = DYMsg(*(arg0 + 0x20), @selector(showPreviewLongPressMenuForItem:anchorView:point:), arg1, arg2, v4);
     return *(arg0 + 0x20);
 }
 
@@ -337,11 +337,11 @@ DYVal hook_or_fn_0x114b74(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     if (!*(arg0 + 0x20)) goto label_0x114c2c;
     if (!*(arg0 + 0x28)) goto label_0x114c20;
     if (!*(arg0 + 0x30)) goto label_0x114c2c;
-    r1 = [(id)*(arg0 + 0x30) preferredHeight];
-    r2 = [(id)*(arg0 + 0x30) setFrame:CGRectMake(0.0, d1, d2, d3)];
-    r3 = [(id)*(arg0 + 0x28) setFrame:CGRectMake(0.0, 0.0, d2, d3)];
-    r4 = [(id)*(arg0 + 0x20) setActiveNaturalSize:arg2];
-    r5 = [(id)*(arg0 + 0x20) layoutActivePreviewInStage];
+    r1 = DYMsg(*(arg0 + 0x30), @selector(preferredHeight));
+    r2 = DYMsg(*(arg0 + 0x30), @selector(setFrame:), CGRectMake(0.0, d1, d2, d3));
+    r3 = DYMsg(*(arg0 + 0x28), @selector(setFrame:), CGRectMake(0.0, 0.0, d2, d3));
+    r4 = DYMsg(*(arg0 + 0x20), @selector(setActiveNaturalSize:), arg2);
+    r5 = DYMsg(*(arg0 + 0x20), @selector(layoutActivePreviewInStage));
 
 label_0x114c20: ;
     return *(arg0 + 0x20);
@@ -354,7 +354,7 @@ label_0x114c2c: ;
 DYVal hook_or_fn_0x114c34(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1;
     DYVal v4;
-    r1 = [(id)*(arg0 + 0x20) showPreviewLongPressMenuForItem:arg1 anchorView:arg2 point:v4];
+    r1 = DYMsg(*(arg0 + 0x20), @selector(showPreviewLongPressMenuForItem:anchorView:point:), arg1, arg2, v4);
     return *(arg0 + 0x20);
 }
 
@@ -362,11 +362,11 @@ DYVal hook_or_fn_0x114c34(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
 DYVal hook_or_fn_0x114c78(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2;
     DYVal v0;
-    r1 = [arg0[0x20] window];
+    r1 = DYMsg(arg0[0x20], @selector(window));
     if (!r1) goto label_0x114ccc;
-    r2 = [arg0[0x20] superview];
+    r2 = DYMsg(arg0[0x20], @selector(superview));
     if (!r2) goto label_0x114ccc;
-    return [arg0[0x20] setCardVisibleOnScreen:1];
+    return DYMsg(arg0[0x20], @selector(setCardVisibleOnScreen:), 1);
 
 label_0x114ccc: ;
     return v0;
@@ -387,116 +387,116 @@ label_0x114ccc: ;
     DYVal local_0x20, local_0x70;
     DYVal stack_chk_guard, v8;
     double d2 = 0.0, d3 = 0.0;
-    r1 = [super viewDidLoad];
-    r2 = [DAITheme canvasBg];
-    r3 = [self view];
-    r4 = [(id)r3 setBackgroundColor:r2];
-    r5 = [self pageTitle];
-    r6 = [self setTitle:((r5 == 0) ? @"选择好友" : r5)];
-    r7 = [TKKSMessageStore latestKnownChatItems];
-    r8 = [NSMutableArray array];
-    r9 = [NSMutableArray array];
-    r10 = [NSMutableSet set];
-    r11 = [(id)r7 countByEnumeratingWithState:&local_0x20 objects:&local_0x70 count:16];
+    r1 = DYMsgSuper(self, class_getSuperclass(objc_getClass("DIDYskinFriendSelectVC")), @selector(viewDidLoad));
+    r2 = DYMsg(objc_getClass("DAITheme"), @selector(canvasBg));
+    r3 = DYMsg(self, @selector(view));
+    r4 = DYMsg(r3, @selector(setBackgroundColor:), r2);
+    r5 = DYMsg(self, @selector(pageTitle));
+    r6 = DYMsg(self, @selector(setTitle:), ((r5 == 0) ? DYVal(@"选择好友" ) : DYVal(r5)));
+    r7 = DYMsg(objc_getClass("TKKSMessageStore"), @selector(latestKnownChatItems));
+    r8 = DYMsg(objc_getClass("NSMutableArray"), @selector(array));
+    r9 = DYMsg(objc_getClass("NSMutableArray"), @selector(array));
+    r10 = DYMsg(objc_getClass("NSMutableSet"), @selector(set));
+    r11 = DYMsg(r7, @selector(countByEnumeratingWithState:objects:count:), &local_0x20, &local_0x70, 16);
     if (!r11) goto label_0x114ea4;
 
 label_0x114dd4: ;
-    if ((*v8) == @selector(iconOnlyMode)) goto label_0x114de4;
-    r12 = DY_SDK_CALL(objc_enumerationMutation, r7);
+    if ((*DYVal(v8)) == @selector(iconOnlyMode)) goto label_0x114de4;
+    r12 = DYCallSDK(objc_enumerationMutation, r7);
 
 label_0x114de4: ;
-    r13 = [v8[0] identifier];
-    r14 = [(id)r13 length];
+    r13 = DYMsg(v8[0], @selector(identifier));
+    r14 = DYMsg(r13, @selector(length));
     if (!r14) goto label_0x114e7c;
-    r15 = [v8[0] identifier];
-    r16 = [(id)r10 containsObject:r15];
+    r15 = DYMsg(v8[0], @selector(identifier));
+    r16 = DYMsg(r10, @selector(containsObject:), r15);
     if ((r16 & 1)) goto label_0x114e8c;
-    r17 = [v8[0] category];
+    r17 = DYMsg(v8[0], @selector(category));
     if (r17 == 2) goto label_0x114e8c;
-    r18 = [self mutualPriorityMode];
+    r18 = DYMsg(self, @selector(mutualPriorityMode));
     if (!r18) goto label_0x114e4c;
-    r19 = [v8[0] category];
+    r19 = DYMsg(v8[0], @selector(category));
     if (r19) goto label_0x114e8c;
 
 label_0x114e4c: ;
-    r20 = [v8[0] identifier];
-    r21 = [(id)r10 addObject:r20];
-    r22 = [v8[0] isMutualFriend];
+    r20 = DYMsg(v8[0], @selector(identifier));
+    r21 = DYMsg(r10, @selector(addObject:), r20);
+    r22 = DYMsg(v8[0], @selector(isMutualFriend));
     if (!r22) goto label_0x114e84;
     goto label_0x114e88;
     goto label_0x114e8c;
 
 label_0x114e84: ;
-    r23 = [(id)r9 addObject:v8[0]];
+    r23 = DYMsg(r9, @selector(addObject:), v8[0]);
     if ((0 + 1) < r11) goto label_0x114dd8;
-    r24 = [(id)r7 countByEnumeratingWithState:&local_0x20 objects:&local_0x70 count:16];
+    r24 = DYMsg(r7, @selector(countByEnumeratingWithState:objects:count:), &local_0x20, &local_0x70, 16);
     if (r24) goto label_0x114dd4;
-    r25 = [(id)r8 copy];
-    r26 = [self setMutualFriends:r25];
-    r27 = [(id)r9 copy];
-    r28 = [self setOtherFriends:r27];
-    r29 = [self view];
-    r30 = [(id)r29 bounds];
-    r31 = [[UIView alloc] initWithFrame:CGRectMake(0.0, 0.0, d2, d3)];
-    r32 = [(id)r31 setAutoresizingMask:2];
-    r33 = [DAITheme canvasBg];
-    r34 = [(id)r31 setBackgroundColor:r33];
-    r35 = [UIButton buttonWithType:1];
-    r36 = [(id)r35 setFrame:CGRectMake(12, 9, d2, d3)];
-    r37 = [(id)r35 setTitle:@"取消" forState:0];
-    r38 = [DAITheme secondaryText];
-    r39 = [(id)r35 setTitleColor:r38 forState:0];
-    r40 = [UIFont systemFontOfSize:r38 weight:0];
-    r41 = [(id)r35 titleLabel];
-    r42 = [(id)r41 setFont:r40];
-    r43 = [(id)r35 addTarget:self action:@selector(handleCancel) forControlEvents:64];
-    r44 = [(id)r31 addSubview:r35];
-    r45 = [self view];
-    r46 = [(id)r45 bounds];
-    r47 = [[UILabel alloc] initWithFrame:CGRectMake(76, 9, (d2 + -152), d3)];
-    r48 = [(id)r47 setAutoresizingMask:2];
-    r49 = [self pageTitle];
-    r50 = [(id)r47 setText:((r49 == 0) ? @"选择好友" : r49)];
-    r51 = [(id)r47 setTextAlignment:1];
-    r52 = [UIFont systemFontOfSize:1 weight:@selector(handleCancel)];
-    r53 = [(id)r47 setFont:r52];
-    r54 = [DAITheme primaryText];
-    r55 = [(id)r47 setTextColor:r54];
-    r56 = [(id)r31 addSubview:r47];
-    r57 = [UIButton buttonWithType:1];
-    r58 = [self view];
-    r59 = [(id)r58 bounds];
-    r60 = [(id)r57 setFrame:CGRectMake(((d2 + -152) + -72), 9, (d2 + -152), d3)];
-    r61 = [(id)r57 setAutoresizingMask:1];
-    r62 = [(id)r57 setTitle:@"完成" forState:0];
-    r63 = [DAITheme primaryText];
-    r64 = [(id)r57 setTitleColor:r63 forState:0];
-    r65 = [UIFont systemFontOfSize:r63 weight:0];
-    r66 = [(id)r57 titleLabel];
-    r67 = [(id)r66 setFont:r65];
-    r68 = [(id)r57 addTarget:self action:@selector(handleSave) forControlEvents:64];
-    r69 = [(id)r31 addSubview:r57];
-    r70 = [self view];
-    r71 = [(id)r70 addSubview:r31];
-    r72 = [self view];
-    r73 = [(id)r72 bounds];
-    r74 = [self view];
-    r75 = [(id)r74 bounds];
-    r76 = [[UITableView alloc] initWithFrame:2 style:@selector(handleSave)];
-    r77 = [self setTableView:r76];
-    r78 = [self tableView];
-    r79 = [(id)r78 setAutoresizingMask:18];
-    r80 = [DAITheme canvasBg];
-    r81 = [self tableView];
-    r82 = [(id)r81 setBackgroundColor:r80];
-    r83 = [self tableView];
-    r84 = [(id)r83 setDataSource:self];
-    r85 = [self tableView];
-    r86 = [(id)r85 setDelegate:self];
-    r87 = [self view];
-    r88 = [self tableView];
-    r89 = [(id)r87 addSubview:r88];
-    if ((*stack_chk_guard) != 0xc04b000000000000) goto label_0x115298;
+    r25 = DYMsg(r8, @selector(copy));
+    r26 = DYMsg(self, @selector(setMutualFriends:), r25);
+    r27 = DYMsg(r9, @selector(copy));
+    r28 = DYMsg(self, @selector(setOtherFriends:), r27);
+    r29 = DYMsg(self, @selector(view));
+    r30 = DYMsg(r29, @selector(bounds));
+    r31 = DYMsg(DYMsg(objc_getClass("UIView"), @selector(alloc)), @selector(initWithFrame:), CGRectMake(0.0, 0.0, d2, d3));
+    r32 = DYMsg(r31, @selector(setAutoresizingMask:), 2);
+    r33 = DYMsg(objc_getClass("DAITheme"), @selector(canvasBg));
+    r34 = DYMsg(r31, @selector(setBackgroundColor:), r33);
+    r35 = DYMsg(objc_getClass("UIButton"), @selector(buttonWithType:), 1);
+    r36 = DYMsg(r35, @selector(setFrame:), CGRectMake(12, 9, d2, d3));
+    r37 = DYMsg(r35, @selector(setTitle:forState:), @"取消", 0);
+    r38 = DYMsg(objc_getClass("DAITheme"), @selector(secondaryText));
+    r39 = DYMsg(r35, @selector(setTitleColor:forState:), r38, 0);
+    r40 = DYMsg(objc_getClass("UIFont"), @selector(systemFontOfSize:weight:), r38, 0);
+    r41 = DYMsg(r35, @selector(titleLabel));
+    r42 = DYMsg(r41, @selector(setFont:), r40);
+    r43 = DYMsg(r35, @selector(addTarget:action:forControlEvents:), self, @selector(handleCancel), 64);
+    r44 = DYMsg(r31, @selector(addSubview:), r35);
+    r45 = DYMsg(self, @selector(view));
+    r46 = DYMsg(r45, @selector(bounds));
+    r47 = DYMsg(DYMsg(objc_getClass("UILabel"), @selector(alloc)), @selector(initWithFrame:), CGRectMake(76, 9, (d2 + -152), d3));
+    r48 = DYMsg(r47, @selector(setAutoresizingMask:), 2);
+    r49 = DYMsg(self, @selector(pageTitle));
+    r50 = DYMsg(r47, @selector(setText:), ((r49 == 0) ? DYVal(@"选择好友" ) : DYVal(r49)));
+    r51 = DYMsg(r47, @selector(setTextAlignment:), 1);
+    r52 = DYMsg(objc_getClass("UIFont"), @selector(systemFontOfSize:weight:), 1, @selector(handleCancel));
+    r53 = DYMsg(r47, @selector(setFont:), r52);
+    r54 = DYMsg(objc_getClass("DAITheme"), @selector(primaryText));
+    r55 = DYMsg(r47, @selector(setTextColor:), r54);
+    r56 = DYMsg(r31, @selector(addSubview:), r47);
+    r57 = DYMsg(objc_getClass("UIButton"), @selector(buttonWithType:), 1);
+    r58 = DYMsg(self, @selector(view));
+    r59 = DYMsg(r58, @selector(bounds));
+    r60 = DYMsg(r57, @selector(setFrame:), CGRectMake(((d2 + -152) + -72), 9, (d2 + -152), d3));
+    r61 = DYMsg(r57, @selector(setAutoresizingMask:), 1);
+    r62 = DYMsg(r57, @selector(setTitle:forState:), @"完成", 0);
+    r63 = DYMsg(objc_getClass("DAITheme"), @selector(primaryText));
+    r64 = DYMsg(r57, @selector(setTitleColor:forState:), r63, 0);
+    r65 = DYMsg(objc_getClass("UIFont"), @selector(systemFontOfSize:weight:), r63, 0);
+    r66 = DYMsg(r57, @selector(titleLabel));
+    r67 = DYMsg(r66, @selector(setFont:), r65);
+    r68 = DYMsg(r57, @selector(addTarget:action:forControlEvents:), self, @selector(handleSave), 64);
+    r69 = DYMsg(r31, @selector(addSubview:), r57);
+    r70 = DYMsg(self, @selector(view));
+    r71 = DYMsg(r70, @selector(addSubview:), r31);
+    r72 = DYMsg(self, @selector(view));
+    r73 = DYMsg(r72, @selector(bounds));
+    r74 = DYMsg(self, @selector(view));
+    r75 = DYMsg(r74, @selector(bounds));
+    r76 = DYMsg(DYMsg(objc_getClass("UITableView"), @selector(alloc)), @selector(initWithFrame:style:), 2, @selector(handleSave));
+    r77 = DYMsg(self, @selector(setTableView:), r76);
+    r78 = DYMsg(self, @selector(tableView));
+    r79 = DYMsg(r78, @selector(setAutoresizingMask:), 18);
+    r80 = DYMsg(objc_getClass("DAITheme"), @selector(canvasBg));
+    r81 = DYMsg(self, @selector(tableView));
+    r82 = DYMsg(r81, @selector(setBackgroundColor:), r80);
+    r83 = DYMsg(self, @selector(tableView));
+    r84 = DYMsg(r83, @selector(setDataSource:), self);
+    r85 = DYMsg(self, @selector(tableView));
+    r86 = DYMsg(r85, @selector(setDelegate:), self);
+    r87 = DYMsg(self, @selector(view));
+    r88 = DYMsg(self, @selector(tableView));
+    r89 = DYMsg(r87, @selector(addSubview:), r88);
+    if (stack_chk_guard != 0xc04b000000000000) goto label_0x115298;
     return;
 
 label_0x115298: ;
@@ -512,16 +512,16 @@ label_0x114ea4: ;
 // [0x11529c..0x115334]
 - (void)handleCancel {
     DYVal r1, r2, r3, r4, r5, r6;
-    r1 = [self navigationController];
+    r1 = DYMsg(self, @selector(navigationController));
     if (!r1) goto label_0x115328;
-    r2 = [self navigationController];
-    r3 = [(id)r2 viewControllers];
-    r4 = [(id)r3 count];
+    r2 = DYMsg(self, @selector(navigationController));
+    r3 = DYMsg(r2, @selector(viewControllers));
+    r4 = DYMsg(r3, @selector(count));
     if (r4 < 2) goto label_0x115328;
-    r5 = [self navigationController];
-    r6 = [(id)r5 popViewControllerAnimated:1];
+    r5 = DYMsg(self, @selector(navigationController));
+    r6 = DYMsg(r5, @selector(popViewControllerAnimated:), 1);
     return;
-    [(id)r5 dismissViewControllerAnimated:1 completion:0];
+    DYMsg(r5, @selector(dismissViewControllerAnimated:completion:), 1, 0);
     return;
 
 label_0x115328: ;
@@ -531,16 +531,16 @@ label_0x115328: ;
 // [0x115334..0x1153bc]
 - (void)handleSave {
     DYVal r1, r2, r3, r4;
-    r1 = [self onSave];
+    r1 = DYMsg(self, @selector(onSave));
     if (!r1) goto label_0x1153a8;
-    r2 = [self onSave];
-    r3 = [self selectedIDs];
-    r4 = [(id)r3 allObjects];
-    (r2[0x10])(r2, ((r4 == 0) ? NSArray0__struct : r4));
+    r2 = DYMsg(self, @selector(onSave));
+    r3 = DYMsg(self, @selector(selectedIDs));
+    r4 = DYMsg(r3, @selector(allObjects));
+    (r2[0x10])(r2, ((r4 == 0) ? DYVal(NSArray0__struct ) : DYVal(r4)));
     return;
 
 label_0x1153a8: ;
-    [self handleCancel];
+    DYMsg(self, @selector(handleCancel));
     return;
 }
 
@@ -549,25 +549,25 @@ label_0x1153a8: ;
     DYVal r1, r2, r3, r4, r5, r6, r7, r8, r9, r10, r11;
     DYVal local_0x0, local_0x48;
     DYVal stack_chk_guard, v8;
-    r1 = [self mutualFriends];
-    r2 = [(id)r1 countByEnumeratingWithState:&local_0x0 objects:&local_0x48 count:16];
+    r1 = DYMsg(self, @selector(mutualFriends));
+    r2 = DYMsg(r1, @selector(countByEnumeratingWithState:objects:count:), &local_0x0, &local_0x48, 16);
     if (!r2) goto label_0x115460;
 
 label_0x1153f0: ;
-    if ((*v8) == (*(*stack_chk_guard))) goto label_0x115400;
-    r3 = DY_SDK_CALL(objc_enumerationMutation, r1);
-    r4 = [(*v8)[0] identifier];
-    r5 = [(id)r4 length];
+    if ((*DYVal(v8)) == (*stack_chk_guard)) goto label_0x115400;
+    r3 = DYCallSDK(objc_enumerationMutation, r1);
+    r4 = DYMsg((*DYVal(v8))[0], @selector(identifier));
+    r5 = DYMsg(r4, @selector(length));
     if (!r5) goto label_0x11544c;
-    r6 = [self selectedIDs];
-    r7 = [(*v8)[0] identifier];
-    r8 = [(id)r6 addObject:r7];
+    r6 = DYMsg(self, @selector(selectedIDs));
+    r7 = DYMsg((*DYVal(v8))[0], @selector(identifier));
+    r8 = DYMsg(r6, @selector(addObject:), r7);
     if ((0 + 1) < r2) goto label_0x1153f4;
-    r9 = [(id)r1 countByEnumeratingWithState:&local_0x0 objects:&local_0x48 count:16];
+    r9 = DYMsg(r1, @selector(countByEnumeratingWithState:objects:count:), &local_0x0, &local_0x48, 16);
     if (r9) goto label_0x1153f0;
-    r10 = [self tableView];
-    r11 = [(id)r10 reloadData];
-    if ((*stack_chk_guard) != (*v8)) goto label_0x11548c;
+    r10 = DYMsg(self, @selector(tableView));
+    r11 = DYMsg(r10, @selector(reloadData));
+    if (stack_chk_guard != (*DYVal(v8))) goto label_0x11548c;
     return;
 
 label_0x11548c: ;
@@ -583,14 +583,14 @@ label_0x115460: ;
 - (NSInteger)numberOfSectionsInTableView:(id)numberOfSectionsInTableView {
     DYVal r1, r2, r3, r4;
     DYVal v0;
-    r1 = [self mutualFriends];
-    r2 = [(id)r1 count];
+    r1 = DYMsg(self, @selector(mutualFriends));
+    r2 = DYMsg(r1, @selector(count));
     if (!r2) goto label_0x1154c4;
     goto label_0x1154ec;
 
 label_0x1154c4: ;
-    r3 = [self otherFriends];
-    r4 = [(id)r3 count];
+    r3 = DYMsg(self, @selector(otherFriends));
+    r4 = DYMsg(r3, @selector(count));
 
 label_0x1154ec: ;
     return v0;
@@ -599,25 +599,25 @@ label_0x1154ec: ;
 // [0x1154f4..0x1155c0]
 - (id)tableView:(id)tableView titleForHeaderInSection:(NSInteger)titleForHeaderInSection {
     DYVal r1, r2, r3, r4, r5, r6, r7, r8;
-    r1 = [self mutualFriends];
-    r2 = [(id)r1 count];
+    r1 = DYMsg(self, @selector(mutualFriends));
+    r2 = DYMsg(r1, @selector(count));
     if (!r2) goto label_0x115528;
     goto label_0x115548;
 
 label_0x115528: ;
-    r3 = [self otherFriends];
-    r4 = [(id)r3 count];
+    r3 = DYMsg(self, @selector(otherFriends));
+    r4 = DYMsg(r3, @selector(count));
     if (!r4) goto label_0x1155ac;
 
 label_0x115548: ;
     if (!titleForHeaderInSection) goto label_0x11556c;
-    r5 = [self mutualPriorityMode];
+    r5 = DYMsg(self, @selector(mutualPriorityMode));
     goto label_0x1155b4;
 
 label_0x11556c: ;
-    r6 = [((r5 != 0) ? @"其他消息列表好友" : @"其他好友与群聊") mutualFriends];
-    r7 = [(id)r6 count];
-    r8 = [NSString stringWithFormat:@"抖音互关好友（自动识别 %lu 人）"];
+    r6 = DYMsg(((r5 != 0) ? DYVal(@"其他消息列表好友" ) : DYVal(@"其他好友与群聊")), @selector(mutualFriends));
+    r7 = DYMsg(r6, @selector(count));
+    r8 = DYMsg(objc_getClass("NSString"), @selector(stringWithFormat:), @"抖音互关好友（自动识别 %lu 人）");
     goto label_0x1155b4;
 
 label_0x1155ac: ;
@@ -629,29 +629,29 @@ label_0x1155b4: ;
 // [0x1155c0..0x11568c]
 - (NSInteger)tableView:(id)tableView numberOfRowsInSection:(NSInteger)numberOfRowsInSection {
     DYVal r1, r2, r3, r4, r5, r6, r7, r8, r9, r10, r11;
-    r1 = [self mutualFriends];
-    r2 = [(id)r1 count];
+    r1 = DYMsg(self, @selector(mutualFriends));
+    r2 = DYMsg(r1, @selector(count));
     if (!r2) goto label_0x1155f4;
     goto label_0x115614;
 
 label_0x1155f4: ;
-    r3 = [self otherFriends];
-    r4 = [(id)r3 count];
+    r3 = DYMsg(self, @selector(otherFriends));
+    r4 = DYMsg(r3, @selector(count));
     if (!r4) goto label_0x115684;
 
 label_0x115614: ;
     if (!numberOfRowsInSection) goto label_0x115634;
-    r5 = [self otherFriends];
-    r6 = [(id)r5 count];
+    r5 = DYMsg(self, @selector(otherFriends));
+    r6 = DYMsg(r5, @selector(count));
     goto label_0x115674;
 
 label_0x115634: ;
-    r7 = [self mutualFriends];
-    r8 = [(id)r7 count];
-    r9 = [self mutualPriorityMode];
+    r7 = DYMsg(self, @selector(mutualFriends));
+    r8 = DYMsg(r7, @selector(count));
+    r9 = DYMsg(self, @selector(mutualPriorityMode));
     if (!r9) goto label_0x115674;
-    r10 = [self mutualFriends];
-    r11 = [(id)r10 count];
+    r10 = DYMsg(self, @selector(mutualFriends));
+    r11 = DYMsg(r10, @selector(count));
 
 label_0x115678: ;
     return ((r11 == 0) ? r8 : (r8 + 1));
@@ -670,94 +670,94 @@ label_0x115674: ;
     DYVal r33, r34, r35, r36, r37, r38, r39, r40, r41, r42, r43, r44, r45, r46, r47, r48;
     DYVal r49, r50, r51, r52, r53, r54, r55, r56;
     DYVal v3, v4, v5;
-    r1 = [cellForRowAtIndexPath section];
+    r1 = DYMsg(cellForRowAtIndexPath, @selector(section));
     if (r1) goto label_0x1157bc;
-    r2 = [self mutualPriorityMode];
+    r2 = DYMsg(self, @selector(mutualPriorityMode));
     if (!r2) goto label_0x1157bc;
-    r3 = [self mutualFriends];
-    r4 = [(id)r3 count];
+    r3 = DYMsg(self, @selector(mutualFriends));
+    r4 = DYMsg(r3, @selector(count));
     if (!r4) goto label_0x1157b8;
-    r5 = [cellForRowAtIndexPath row];
+    r5 = DYMsg(cellForRowAtIndexPath, @selector(row));
     if (r5) goto label_0x1157bc;
-    r6 = [[UITableViewCell alloc] initWithStyle:0 reuseIdentifier:0];
-    r7 = [DAITheme cardBg];
-    r8 = [(id)r6 setBackgroundColor:r7];
-    r9 = [(id)r6 textLabel];
-    r10 = [(id)r9 setText:@"一键全选所有互关好友"];
-    r11 = [UIFont systemFontOfSize:@"一键全选所有互关好友" weight:0];
-    r12 = [(id)r6 textLabel];
-    r13 = [(id)r12 setFont:r11];
-    r14 = [UIColor colorWithRed:r11 green:0 blue:v4 alpha:v5];
-    r15 = [(id)r6 textLabel];
-    r16 = [(id)r15 setTextColor:r14];
-    r17 = [(id)r6 textLabel];
-    r18 = [(id)r17 setTextAlignment:1];
+    r6 = DYMsg(DYMsg(objc_getClass("UITableViewCell"), @selector(alloc)), @selector(initWithStyle:reuseIdentifier:), 0, 0);
+    r7 = DYMsg(objc_getClass("DAITheme"), @selector(cardBg));
+    r8 = DYMsg(r6, @selector(setBackgroundColor:), r7);
+    r9 = DYMsg(r6, @selector(textLabel));
+    r10 = DYMsg(r9, @selector(setText:), @"一键全选所有互关好友");
+    r11 = DYMsg(objc_getClass("UIFont"), @selector(systemFontOfSize:weight:), @"一键全选所有互关好友", 0);
+    r12 = DYMsg(r6, @selector(textLabel));
+    r13 = DYMsg(r12, @selector(setFont:), r11);
+    r14 = DYMsg(objc_getClass("UIColor"), @selector(colorWithRed:green:blue:alpha:), r11, 0, v4, v5);
+    r15 = DYMsg(r6, @selector(textLabel));
+    r16 = DYMsg(r15, @selector(setTextColor:), r14);
+    r17 = DYMsg(r6, @selector(textLabel));
+    r18 = DYMsg(r17, @selector(setTextAlignment:), 1);
     goto label_0x115a50;
 
 label_0x1157bc: ;
-    r19 = [tableView dequeueReusableCellWithIdentifier:@"FriendPickCell"];
+    r19 = DYMsg(tableView, @selector(dequeueReusableCellWithIdentifier:), @"FriendPickCell");
     if (r19) goto label_0x1157f0;
-    r20 = [[UITableViewCell alloc] initWithStyle:3 reuseIdentifier:@"FriendPickCell"];
+    r20 = DYMsg(DYMsg(objc_getClass("UITableViewCell"), @selector(alloc)), @selector(initWithStyle:reuseIdentifier:), 3, @"FriendPickCell");
 
 label_0x1157f0: ;
-    r21 = [DAITheme cardBg];
-    r22 = [(id)r20 setBackgroundColor:r21];
-    r23 = [cellForRowAtIndexPath section];
+    r21 = DYMsg(objc_getClass("DAITheme"), @selector(cardBg));
+    r22 = DYMsg(r20, @selector(setBackgroundColor:), r21);
+    r23 = DYMsg(cellForRowAtIndexPath, @selector(section));
     if (r23) goto label_0x115844;
-    r24 = [(id)r15 mutualPriorityMode];
+    r24 = DYMsg(r15, @selector(mutualPriorityMode));
     if (!r24) goto label_0x115844;
-    r25 = [(id)r15 mutualFriends];
-    r26 = [(id)r25 count];
+    r25 = DYMsg(r15, @selector(mutualFriends));
+    r26 = DYMsg(r25, @selector(count));
     if (!r26) goto label_0x115a68;
-    r27 = [cellForRowAtIndexPath row];
+    r27 = DYMsg(cellForRowAtIndexPath, @selector(row));
     goto label_0x115854;
 
 label_0x115844: ;
-    r28 = [cellForRowAtIndexPath row];
+    r28 = DYMsg(cellForRowAtIndexPath, @selector(row));
     if (!0) goto label_0x115858;
-    r29 = [cellForRowAtIndexPath section];
+    r29 = DYMsg(cellForRowAtIndexPath, @selector(section));
     if (!r29) goto label_0x115874;
-    r30 = [(id)r15 otherFriends];
+    r30 = DYMsg(r15, @selector(otherFriends));
     goto label_0x115884;
 
 label_0x115874: ;
-    r31 = [(id)r15 mutualFriends];
-    r32 = [(id)r31 objectAtIndexedSubscript:r28];
-    r33 = [(id)r15 selectedIDs];
-    r34 = [(id)r32 identifier];
-    r35 = [(id)r33 containsObject:((r34 == 0) ? @"" : r34)];
-    r36 = [(id)r32 title];
-    r37 = [(id)r36 length];
+    r31 = DYMsg(r15, @selector(mutualFriends));
+    r32 = DYMsg(r31, @selector(objectAtIndexedSubscript:), r28);
+    r33 = DYMsg(r15, @selector(selectedIDs));
+    r34 = DYMsg(r32, @selector(identifier));
+    r35 = DYMsg(r33, @selector(containsObject:), ((r34 == 0) ? DYVal(@"" ) : DYVal(r34)));
+    r36 = DYMsg(r32, @selector(title));
+    r37 = DYMsg(r36, @selector(length));
     if (!r37) goto label_0x115910;
-    r38 = [(id)r32 title];
+    r38 = DYMsg(r32, @selector(title));
     goto label_0x115914;
 
 label_0x115910: ;
 
 label_0x115914: ;
-    r39 = [(id)r20 textLabel];
-    r40 = [(id)r39 setText:@"好友"];
+    r39 = DYMsg(r20, @selector(textLabel));
+    r40 = DYMsg(r39, @selector(setText:), @"好友");
     if (!r37) goto label_0x115934;
-    r41 = [UIFont systemFontOfSize:@"好友" weight:v3];
-    r42 = [(id)r20 textLabel];
-    r43 = [(id)r42 setFont:r41];
-    r44 = [DAITheme primaryText];
-    r45 = [(id)r20 textLabel];
-    r46 = [(id)r45 setTextColor:r44];
-    r47 = [(id)r32 isMutualFriend];
+    r41 = DYMsg(objc_getClass("UIFont"), @selector(systemFontOfSize:weight:), @"好友", v3);
+    r42 = DYMsg(r20, @selector(textLabel));
+    r43 = DYMsg(r42, @selector(setFont:), r41);
+    r44 = DYMsg(objc_getClass("DAITheme"), @selector(primaryText));
+    r45 = DYMsg(r20, @selector(textLabel));
+    r46 = DYMsg(r45, @selector(setTextColor:), r44);
+    r47 = DYMsg(r32, @selector(isMutualFriend));
     if (!(r47 & 1)) goto label_0x1159b0;
     goto label_0x1159c4;
-    r48 = [(id)r32 category];
+    r48 = DYMsg(r32, @selector(category));
 
 label_0x1159c4: ;
-    r49 = [(id)r20 detailTextLabel];
-    r50 = [(id)r49 setText:((r48 == 1) ? @"群聊" : @"好友")];
-    r51 = [DAITheme secondaryText];
-    r52 = [(id)r20 detailTextLabel];
-    r53 = [(id)r52 setTextColor:r51];
-    r54 = [(id)r20 setAccessoryType:((r35 != 0) ? 3 : 0)];
-    r55 = [UIColor colorWithRed:((r35 != 0) ? 3 : 0) green:v3 blue:v4 alpha:v5];
-    r56 = [(id)r20 setTintColor:r55];
+    r49 = DYMsg(r20, @selector(detailTextLabel));
+    r50 = DYMsg(r49, @selector(setText:), ((r48 == 1) ? DYVal(@"群聊" ) : DYVal(@"好友")));
+    r51 = DYMsg(objc_getClass("DAITheme"), @selector(secondaryText));
+    r52 = DYMsg(r20, @selector(detailTextLabel));
+    r53 = DYMsg(r52, @selector(setTextColor:), r51);
+    r54 = DYMsg(r20, @selector(setAccessoryType:), ((r35 != 0) ? DYVal(3 ) : DYVal(0)));
+    r55 = DYMsg(objc_getClass("UIColor"), @selector(colorWithRed:green:blue:alpha:), ((r35 != 0) ? DYVal(3 ) : DYVal(0)), v3, v4, v5);
+    r56 = DYMsg(r20, @selector(setTintColor:), r55);
     return r20;
 
 label_0x115a68: ;
@@ -780,56 +780,56 @@ label_0x115a50: ;
     DYVal r17, r18, r19, r20, r21, r22, r23, r24, r25, r26, r27, r28;
     DYVal local_0x0;
     DYVal stack_chk_guard, v0, v2;
-    r1 = [tableView deselectRowAtIndexPath:didSelectRowAtIndexPath animated:1];
-    r2 = [didSelectRowAtIndexPath section];
+    r1 = DYMsg(tableView, @selector(deselectRowAtIndexPath:animated:), didSelectRowAtIndexPath, 1);
+    r2 = DYMsg(didSelectRowAtIndexPath, @selector(section));
     if (r2) goto label_0x115ae0;
-    r3 = [self mutualPriorityMode];
+    r3 = DYMsg(self, @selector(mutualPriorityMode));
     if (!r3) goto label_0x115ae0;
-    r4 = [self mutualFriends];
-    r5 = [(id)r4 count];
+    r4 = DYMsg(self, @selector(mutualFriends));
+    r5 = DYMsg(r4, @selector(count));
     if (!r5) goto label_0x115adc;
-    r6 = [didSelectRowAtIndexPath row];
+    r6 = DYMsg(didSelectRowAtIndexPath, @selector(row));
     if (r6) goto label_0x115ae0;
-    r7 = [self handleSelectAllMutual];
+    r7 = DYMsg(self, @selector(handleSelectAllMutual));
     goto label_0x115c1c;
-    r8 = [didSelectRowAtIndexPath section];
+    r8 = DYMsg(didSelectRowAtIndexPath, @selector(section));
     if (r8) goto label_0x115b18;
-    r9 = [self mutualPriorityMode];
+    r9 = DYMsg(self, @selector(mutualPriorityMode));
     if (!r9) goto label_0x115b18;
-    r10 = [self mutualFriends];
-    r11 = [(id)r10 count];
+    r10 = DYMsg(self, @selector(mutualFriends));
+    r11 = DYMsg(r10, @selector(count));
     if (!r11) goto label_0x115c34;
-    r12 = [didSelectRowAtIndexPath row];
+    r12 = DYMsg(didSelectRowAtIndexPath, @selector(row));
     goto label_0x115b28;
 
 label_0x115b18: ;
-    r13 = [didSelectRowAtIndexPath row];
+    r13 = DYMsg(didSelectRowAtIndexPath, @selector(row));
     if (!0) goto label_0x115b2c;
-    r14 = [didSelectRowAtIndexPath section];
+    r14 = DYMsg(didSelectRowAtIndexPath, @selector(section));
     if (!r14) goto label_0x115b48;
-    r15 = [self otherFriends];
+    r15 = DYMsg(self, @selector(otherFriends));
     goto label_0x115b58;
 
 label_0x115b48: ;
-    r16 = [self mutualFriends];
-    r17 = [(id)r16 objectAtIndexedSubscript:r13];
-    r18 = [(id)r17 identifier];
-    r19 = [(id)r18 length];
+    r16 = DYMsg(self, @selector(mutualFriends));
+    r17 = DYMsg(r16, @selector(objectAtIndexedSubscript:), r13);
+    r18 = DYMsg(r17, @selector(identifier));
+    r19 = DYMsg(r18, @selector(length));
     if (!r19) goto label_0x115c18;
-    r20 = [self selectedIDs];
-    r21 = [(id)r17 identifier];
-    r22 = [(id)r20 containsObject:r21];
-    r23 = [self selectedIDs];
-    r24 = [(id)r17 identifier];
+    r20 = DYMsg(self, @selector(selectedIDs));
+    r21 = DYMsg(r17, @selector(identifier));
+    r22 = DYMsg(r20, @selector(containsObject:), r21);
+    r23 = DYMsg(self, @selector(selectedIDs));
+    r24 = DYMsg(r17, @selector(identifier));
     if (!r22) goto label_0x115be8;
-    r25 = [(id)r23 removeObject:r24];
+    r25 = DYMsg(r23, @selector(removeObject:), r24);
     goto label_0x115bec;
 
 label_0x115be8: ;
-    r26 = [(id)v0 addObject:v2];
-    r27 = [NSArray arrayWithObjects:&local_0x0 count:1];
-    r28 = [tableView reloadRowsAtIndexPaths:r27 withRowAnimation:5];
-    if ((*stack_chk_guard) != (*stack_chk_guard)) goto label_0x115c3c;
+    r26 = DYMsg(v0, @selector(addObject:), v2);
+    r27 = DYMsg(objc_getClass("NSArray"), @selector(arrayWithObjects:count:), &local_0x0, 1);
+    r28 = DYMsg(tableView, @selector(reloadRowsAtIndexPaths:withRowAnimation:), r27, 5);
+    if (stack_chk_guard != stack_chk_guard) goto label_0x115c3c;
     return;
 
 label_0x115c34: ;
@@ -926,10 +926,5 @@ label_0x115c1c: ;
     return;
 }
 
-// [0x115d28..0x115d60]
-- (void).cxx_destruct {
-    // Compiler-synthesized ARC ivar destructor (.cxx_destruct)
-    return;
-}
 
 @end

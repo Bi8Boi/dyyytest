@@ -16,8 +16,8 @@
 DYVal hook_or_fn_0x433280(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3;
     if (*(arg0 + 0x28)) goto label_0x4332c8;
-    r1 = UIApplication.sharedApplication;
-    r2 = [(id)r1 keyWindow];
+    r1 = objc_getClass("UIApplication").sharedApplication;
+    r2 = DYMsg(r1, @selector(keyWindow));
     r3 = hook_or_fn_0x432468(arg0[0x20], r2, arg2, arg3);
     if (*(arg0 + 0x28)) goto label_0x4332dc;
 
@@ -164,10 +164,5 @@ label_0x4332c8: ;
     return;
 }
 
-// [0x4333a0..0x4333d4]
-- (void).cxx_destruct {
-    // Compiler-synthesized ARC ivar destructor (.cxx_destruct)
-    return;
-}
 
 @end

@@ -16,9 +16,9 @@
 // [0x2c3654..0x2c36a0]
 - (void)togglePressed {
     DYVal r1, r2;
-    r1 = [self toggle];
+    r1 = DYMsg(self, @selector(toggle));
     if (!r1) goto label_0x2c3698;
-    r2 = [self toggle];
+    r2 = DYMsg(self, @selector(toggle));
     (r2[0x10])(r2, _cmd);
     return;
     return;
@@ -30,9 +30,9 @@ label_0x2c3698: ;
 // [0x2c36a0..0x2c36ec]
 - (BOOL)accessibilityActivate {
     DYVal r1, r2;
-    r1 = [self toggle];
+    r1 = DYMsg(self, @selector(toggle));
     if (!r1) goto label_0x2c36dc;
-    r2 = [self toggle];
+    r2 = DYMsg(self, @selector(toggle));
     return (r2[0x10])(r2, _cmd);
 
 label_0x2c36dc: ;
@@ -72,10 +72,5 @@ label_0x2c36dc: ;
     return;
 }
 
-// [0x2c3774..0x2c37a0]
-- (void).cxx_destruct {
-    // Compiler-synthesized ARC ivar destructor (.cxx_destruct)
-    return;
-}
 
 @end

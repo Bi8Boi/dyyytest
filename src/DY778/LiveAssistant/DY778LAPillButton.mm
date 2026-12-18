@@ -20,43 +20,43 @@
     DYVal v0, v2;
     double d0 = 0.0, d1 = 0.0, d2 = 0.0, d3 = 0.0, d9 = 0.0;
     if (!self) goto label_0x2c04f4;
-    r1 = DY_SDK_CALL(objc_getAssociatedObject, self, 0x88bb50);
+    r1 = DYCallSDK(objc_getAssociatedObject, self, 0x88bb50);
     if (r1) goto label_0x2c04fc;
-    r2 = [self superview];
+    r2 = DYMsg(self, @selector(superview));
     if (r2) goto label_0x2c04c4;
 
 label_0x2c04f4: ;
     goto label_0x2c0510;
-    r3 = [(id)v0 doubleValue];
-    r4 = [self hitHeight];
-    r5 = [(id)r4 constant];
+    r3 = DYMsg(v0, @selector(doubleValue));
+    r4 = DYMsg(self, @selector(hitHeight));
+    r5 = DYMsg(r4, @selector(constant));
     if (d9 <= 0.01) goto label_0x2c0588;
-    r6 = [self hitHeight];
-    r7 = [(id)r6 setConstant:v2];
-    r8 = [self hitWidth];
-    r9 = [(id)r8 setConstant:v2];
+    r6 = DYMsg(self, @selector(hitHeight));
+    r7 = DYMsg(r6, @selector(setConstant:), v2);
+    r8 = DYMsg(self, @selector(hitWidth));
+    r9 = DYMsg(r8, @selector(setConstant:), v2);
 
 label_0x2c0588: ;
-    r10 = [super layoutSubviews];
-    r11 = [self bounds];
-    r12 = [self roundIcon];
+    r10 = DYMsgSuper(self, class_getSuperclass(objc_getClass("DY778LAPillButton")), @selector(layoutSubviews));
+    r11 = DYMsg(self, @selector(bounds));
+    r12 = DYMsg(self, @selector(roundIcon));
     if (!r12) goto label_0x2c05d8;
-    r13 = DY_SDK_CALL(CGRectGetMidX, r12, @selector(layoutSubviews));
-    r14 = DY_SDK_CALL(CGRectGetMidY, r13, @selector(layoutSubviews));
+    r13 = DYCallSDK(CGRectGetMidX, r12, @selector(layoutSubviews));
+    r14 = DYCallSDK(CGRectGetMidY, r13, @selector(layoutSubviews));
     goto label_0x2c05ec;
 
 label_0x2c05d8: ;
-    r15 = DY_SDK_CALL(CGRectInset);
+    r15 = DYCallSDK(CGRectInset);
 
 label_0x2c05ec: ;
-    r16 = [self fill];
-    r17 = [(id)r16 setFrame:CGRectMake(d0, d1, d2, d3)];
-    r18 = [self fill];
-    r19 = [(id)r18 bounds];
-    r20 = DY_SDK_CALL(CGRectGetHeight, r19);
-    r21 = [self fill];
-    r22 = [(id)r21 layer];
-    r23 = [(id)r22 setCornerRadius:d0];
+    r16 = DYMsg(self, @selector(fill));
+    r17 = DYMsg(r16, @selector(setFrame:), CGRectMake(d0, d1, d2, d3));
+    r18 = DYMsg(self, @selector(fill));
+    r19 = DYMsg(r18, @selector(bounds));
+    r20 = DYCallSDK(CGRectGetHeight, r19);
+    r21 = DYMsg(self, @selector(fill));
+    r22 = DYMsg(r21, @selector(layer));
+    r23 = DYMsg(r22, @selector(setCornerRadius:), d0);
     return;
 
 label_0x2c04c4: ;
@@ -68,9 +68,9 @@ label_0x2c0510: ;
 // [0x2c0654..0x2c06b8]
 - (void)setHighlighted:(BOOL)highlighted {
     DYVal r1, r2, r3;
-    r1 = [super setHighlighted:highlighted];
-    r2 = [self fill];
-    r3 = [(id)r2 setAlpha:0.55];
+    r1 = DYMsgSuper(self, class_getSuperclass(objc_getClass("DY778LAPillButton")), @selector(setHighlighted:), highlighted);
+    r2 = DYMsg(self, @selector(fill));
+    r3 = DYMsg(r2, @selector(setAlpha:), 0.55);
     return;
 }
 
@@ -118,10 +118,5 @@ label_0x2c0510: ;
     return;
 }
 
-// [0x2c0778..0x2c07a4]
-- (void).cxx_destruct {
-    // Compiler-synthesized ARC ivar destructor (.cxx_destruct)
-    return;
-}
 
 @end

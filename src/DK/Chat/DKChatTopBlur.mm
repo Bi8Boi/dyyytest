@@ -15,12 +15,12 @@
 // [0x02b800..0x02b87c] // Refs: NSCharacterSet, NSString
 DYVal hook_or_fn_0x02b800(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4, r5;
-    r1 = [NSString class];
-    r2 = DY_SDK_CALL(objc_opt_isKindOfClass, arg0, r1, arg2, arg3);
+    r1 = DYMsg(objc_getClass("NSString"), @selector(class));
+    r2 = DYCallSDK(objc_opt_isKindOfClass, arg0, r1, arg2, arg3);
     if (!(r2 & 1)) goto label_0x02b868;
-    r3 = [NSCharacterSet whitespaceAndNewlineCharacterSet];
-    r4 = [(id)arg0 stringByTrimmingCharactersInSet:r3];
-    r5 = [(id)r4 length];
+    r3 = DYMsg(objc_getClass("NSCharacterSet"), @selector(whitespaceAndNewlineCharacterSet));
+    r4 = DYMsg(arg0, @selector(stringByTrimmingCharactersInSet:), r3);
+    r5 = DYMsg(r4, @selector(length));
     goto label_0x02b86c;
 
 label_0x02b868: ;
@@ -36,30 +36,30 @@ DYVal hook_or_fn_0x02b87c(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal local_0x0, local_0x48;
     DYVal stack_chk_guard, v30, v8;
     r1 = hook_or_fn_0x02b800(arg0, v30, arg2, arg3);
-    r2 = [(id)r1 length];
+    r2 = DYMsg(r1, @selector(length));
     if (!r2) goto label_0x02b918;
-    r3 = [@[@"特别行政区", @"自治区", @"自治州", @"省", @"市"] countByEnumeratingWithState:&local_0x0 objects:&local_0x48 count:16];
+    r3 = DYMsg(@[@"特别行政区", @"自治区", @"自治州", @"省", @"市"], @selector(countByEnumeratingWithState:objects:count:), &local_0x0, &local_0x48, 16);
     if (!r3) goto label_0x02b90c;
 
 label_0x02b8c8: ;
-    if ((*v8) == (*(*stack_chk_guard))) goto label_0x02b8d8;
-    r4 = DY_SDK_CALL(objc_enumerationMutation, @[@"特别行政区", @"自治区", @"自治州", @"省", @"市"]);
-    r5 = [(id)r1 length];
-    r6 = [(*v8)[0] length];
-    if (r5 ls r6) goto label_0x02b8f8;
-    r7 = [(id)r1 hasSuffix:(*v8)[0]];
+    if ((*DYVal(v8)) == (*stack_chk_guard)) goto label_0x02b8d8;
+    r4 = DYCallSDK(objc_enumerationMutation, @[@"特别行政区", @"自治区", @"自治州", @"省", @"市"]);
+    r5 = DYMsg(r1, @selector(length));
+    r6 = DYMsg((*DYVal(v8))[0], @selector(length));
+    if (r5 <= r6) goto label_0x02b8f8;
+    r7 = DYMsg(r1, @selector(hasSuffix:), (*DYVal(v8))[0]);
     if ((r7 & 1)) goto label_0x02b924;
     if ((0 + 1) < r3) goto label_0x02b8cc;
-    r8 = [@[@"特别行政区", @"自治区", @"自治州", @"省", @"市"] countByEnumeratingWithState:&local_0x0 objects:&local_0x48 count:16];
+    r8 = DYMsg(@[@"特别行政区", @"自治区", @"自治州", @"省", @"市"], @selector(countByEnumeratingWithState:objects:count:), &local_0x0, &local_0x48, 16);
     if (r8) goto label_0x02b8c8;
     goto label_0x02b948;
 
 label_0x02b918: ;
     goto label_0x02b948;
-    r9 = [(id)r1 length];
-    r10 = [(*v8)[0] length];
-    r11 = [(id)r1 substringToIndex:(r9 - r10)];
-    if ((*stack_chk_guard) != v8) goto label_0x02b960;
+    r9 = DYMsg(r1, @selector(length));
+    r10 = DYMsg((*DYVal(v8))[0], @selector(length));
+    r11 = DYMsg(r1, @selector(substringToIndex:), (r9 - r10));
+    if (stack_chk_guard != v8) goto label_0x02b960;
     return r11;
 
 label_0x02b960: ;
@@ -76,8 +76,8 @@ label_0x02b948: ;
 // [0x02b964..0x02b9b8] // GlobalBlock struct @ 0x739d08 | Refs: NSCharacterSet
 DYVal __global_block_invoke_0x02b964(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2;
-    r1 = [NSCharacterSet characterSetWithCharactersInString:@"0123456789"];
-    r2 = [(id)r1 invertedSet];
+    r1 = DYMsg(objc_getClass("NSCharacterSet"), @selector(characterSetWithCharactersInString:), @"0123456789");
+    r2 = DYMsg(r1, @selector(invertedSet));
     g_data_0x88ce60 = r2;
     return r1;
 }
@@ -86,10 +86,10 @@ DYVal __global_block_invoke_0x02b964(DYVal arg0, DYVal arg1, DYVal arg2, DYVal a
 DYVal hook_or_fn_0x02b9b8(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4, r5, r6, r7, r8;
     r1 = hook_or_fn_0x02b800(arg0, arg1, arg2, arg3);
-    r2 = [(id)r1 uppercaseString];
-    r3 = [(id)r2 length];
+    r2 = DYMsg(r1, @selector(uppercaseString));
+    r3 = DYMsg(r2, @selector(length));
     if (r3 != 2) goto label_0x02ba20;
-    r4 = [@{@"CN": @"中国", @"HK": @"中国香港", @"MO": @"中国澳门", @"TW": @"中国台湾"} objectForKeyedSubscript:r2];
+    r4 = DYMsg(@{@"CN": @"中国", @"HK": @"中国香港", @"MO": @"中国澳门", @"TW": @"中国台湾"}, @selector(objectForKeyedSubscript:), r2);
     if (!r4) goto label_0x02ba28;
     goto label_0x02ba80;
 
@@ -97,11 +97,11 @@ label_0x02ba20: ;
     goto label_0x02ba84;
 
 label_0x02ba28: ;
-    r5 = [NSLocale localeWithLocaleIdentifier:@"zh_Hans_CN"];
-    r6 = [(id)r5 localizedStringForCountryCode:r2];
-    r7 = [(id)r6 length];
+    r5 = DYMsg(NSLocale, @selector(localeWithLocaleIdentifier:), @"zh_Hans_CN");
+    r6 = DYMsg(r5, @selector(localizedStringForCountryCode:), r2);
+    r7 = DYMsg(r6, @selector(length));
     if (!r7) goto label_0x02ba74;
-    r8 = [(id)r6 isEqualToString:r2];
+    r8 = DYMsg(r6, @selector(isEqualToString:), r2);
     goto label_0x02ba78;
 
 label_0x02ba74: ;
@@ -151,20 +151,20 @@ DYVal hook_or_fn_0x02bdc8(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4, r5, r6, r7;
     DYVal v30;
     if (!arg0) goto label_0x02be8c;
-    r1 = DY_SDK_CALL(objc_getAssociatedObject, arg0, 0x88b922, v30, arg3);
-    r2 = [(id)arg0 superview];
+    r1 = DYCallSDK(objc_getAssociatedObject, arg0, 0x88b922, v30, arg3);
+    r2 = DYMsg(arg0, @selector(superview));
 
 label_0x02be1c: ;
-    r3 = [(id)arg1 superview];
+    r3 = DYMsg(arg1, @selector(superview));
     if (!r3) goto label_0x02be6c;
-    r4 = [(id)arg1 superview];
+    r4 = DYMsg(arg1, @selector(superview));
     if (r4 == r2) goto label_0x02be6c;
-    r5 = [(id)arg1 superview];
+    r5 = DYMsg(arg1, @selector(superview));
     goto label_0x02be1c;
 
 label_0x02be6c: ;
-    r6 = [(id)r1 restore];
-    r7 = DY_SDK_CALL(objc_setAssociatedObject, arg0, 0x88b922, 0, 1);
+    r6 = DYMsg(r1, @selector(restore));
+    r7 = DYCallSDK(objc_setAssociatedObject, arg0, 0x88b922, 0, 1);
     return arg0;
 
 label_0x02be8c: ;
@@ -180,27 +180,27 @@ label_0x02be8c: ;
     DYVal r1, r2, r3, r4, r5, r6, r7, r8, r9, r10, r11, r12, r13, r14, r15, r16;
     DYVal local_0x18;
     DYVal stack_chk_guard;
-    r1 = [super init];
+    r1 = DYMsgSuper(self, class_getSuperclass(objc_getClass("DKChatTopBlur")), @selector(init));
     if (!r1) goto label_0x02bc84;
-    r2 = [UIBlurEffect effectWithStyle:4];
-    r3 = [[UIVisualEffectView alloc] initWithEffect:r2];
+    r2 = DYMsg(objc_getClass("UIBlurEffect"), @selector(effectWithStyle:), 4);
+    r3 = DYMsg(DYMsg(objc_getClass("UIVisualEffectView"), @selector(alloc)), @selector(initWithEffect:), r2);
     *(r1 + 0x10) = r3;
-    r4 = [r1[0x10] setUserInteractionEnabled:0];
-    r5 = [UIView new];
+    r4 = DYMsg(r1[0x10], @selector(setUserInteractionEnabled:), 0);
+    r5 = DYMsg(objc_getClass("UIView"), @selector(new));
     *(r1 + 0x18) = r5;
-    r6 = CAGradientLayer.layer;
+    r6 = objc_getClass("CAGradientLayer").layer;
     *(r1 + 0x20) = r6;
-    r7 = [UIColor blackColor];
-    r8 = [(id)r7 CGColor];
-    r9 = [UIColor clearColor];
-    r10 = [(id)r9 CGColor];
-    r11 = [NSArray arrayWithObjects:&local_0x18 count:2];
-    r12 = [r1[0x20] setColors:r11];
-    r13 = [r1[0x20] setStartPoint:r11];
-    r14 = [r1[0x20] setEndPoint:r11];
-    r15 = [r1[0x18] layer];
-    r16 = [(id)r15 addSublayer:r1[0x20]];
-    if ((*stack_chk_guard) != (*stack_chk_guard)) goto label_0x02bc98;
+    r7 = DYMsg(objc_getClass("UIColor"), @selector(blackColor));
+    r8 = DYMsg(r7, @selector(CGColor));
+    r9 = DYMsg(objc_getClass("UIColor"), @selector(clearColor));
+    r10 = DYMsg(r9, @selector(CGColor));
+    r11 = DYMsg(objc_getClass("NSArray"), @selector(arrayWithObjects:count:), &local_0x18, 2);
+    r12 = DYMsg(r1[0x20], @selector(setColors:), r11);
+    r13 = DYMsg(r1[0x20], @selector(setStartPoint:), r11);
+    r14 = DYMsg(r1[0x20], @selector(setEndPoint:), r11);
+    r15 = DYMsg(r1[0x18], @selector(layer));
+    r16 = DYMsg(r15, @selector(addSublayer:), r1[0x20]);
+    if (stack_chk_guard != stack_chk_guard) goto label_0x02bc98;
     return r1;
 
 label_0x02bc98: ;
@@ -212,15 +212,15 @@ label_0x02bc84: ;
 // [0x02bc9c..0x02bd24]
 - (void)restore {
     DYVal r1, r2, r3, r4, r5, r6, r7, r8;
-    r1 = [self table];
+    r1 = DYMsg(self, @selector(table));
     if (!r1) goto label_0x02bcfc;
-    r2 = [self nativeHidden];
-    r3 = [self table];
-    r4 = [(id)r3 topEdgeEffect];
-    r5 = [(id)r4 setHidden:r2];
-    r6 = [self setTable:0];
-    r7 = [self view];
-    r8 = [(id)r7 removeFromSuperview];
+    r2 = DYMsg(self, @selector(nativeHidden));
+    r3 = DYMsg(self, @selector(table));
+    r4 = DYMsg(r3, @selector(topEdgeEffect));
+    r5 = DYMsg(r4, @selector(setHidden:), r2);
+    r6 = DYMsg(self, @selector(setTable:), 0);
+    r7 = DYMsg(self, @selector(view));
+    r8 = DYMsg(r7, @selector(removeFromSuperview));
     return;
 
 label_0x02bcfc: ;
@@ -282,10 +282,5 @@ label_0x02bcfc: ;
     return;
 }
 
-// [0x02bda4..0x02bdc8]
-- (void).cxx_destruct {
-    // Compiler-synthesized ARC ivar destructor (.cxx_destruct)
-    return;
-}
 
 @end

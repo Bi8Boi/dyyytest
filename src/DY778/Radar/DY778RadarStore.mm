@@ -16,7 +16,7 @@
 // [0x3158ac..0x3158d0]
 DYVal hook_or_fn_0x3158ac(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1;
-    r1 = [arg0[0x20] new];
+    r1 = DYMsg(arg0[0x20], @selector(new));
     g_data_0x88eb78 = r1;
     return g_data_0x88eb78;
 }
@@ -29,28 +29,28 @@ DYVal hook_or_fn_0x3158ac(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
 - (id)accountID {
     DYVal r1;
     r1 = hook_or_fn_0x191df0(self);
-    return ((r1 == 0) ? @"" : r1);
+    return ((r1 == 0) ? DYVal(@"" ) : DYVal(r1));
 }
 
 // [0x315908..0x31596c] // Keys: DYInsPro_SFTargets_v1
 - (id)targets {
     DYVal r1, r2, r3, r4;
     DYVal cond;
-    r1 = NSUserDefaults.standardUserDefaults;
-    r2 = [(id)r1 arrayForKey:@"DYInsPro_SFTargets_v1"];
-    r3 = [NSArray class];
-    r4 = DY_SDK_CALL(objc_opt_isKindOfClass, r2, r3, @"DYInsPro_SFTargets_v1");
-    return ((cond != 0) ? r2 : NSArray0__struct);
+    r1 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r2 = DYMsg(r1, @selector(arrayForKey:), @"DYInsPro_SFTargets_v1");
+    r3 = DYMsg(objc_getClass("NSArray"), @selector(class));
+    r4 = DYCallSDK(objc_opt_isKindOfClass, r2, r3, @"DYInsPro_SFTargets_v1");
+    return ((cond != 0) ? DYVal(r2 ) : DYVal(NSArray0__struct));
 }
 
 // [0x31596c..0x315970]
 - (id)records {
-    return self->_records;
+    return ((DILiveMysteryRosterVC *)(id)DYVal(self))->_records;
 }
 
 // [0x315970..0x31597c]
 - (id)options {
-    return self->_options;
+    return ((DIDYskinPresetPreviewVC *)(id)DYVal(self))->_options;
 }
 
 // [0x31597c..0x315988]
@@ -70,22 +70,22 @@ DYVal hook_or_fn_0x3158ac(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal stack_chk_guard, v8;
     r1 = target.length;
     if (!r1) goto label_0x315a4c;
-    r2 = [self targets];
-    r3 = [(id)r2 countByEnumeratingWithState:&local_0x0 objects:&local_0x40 count:16];
+    r2 = DYMsg(self, @selector(targets));
+    r3 = DYMsg(r2, @selector(countByEnumeratingWithState:objects:count:), &local_0x0, &local_0x40, 16);
     if (!r3) goto label_0x315a44;
 
 label_0x3159d8: ;
-    if ((*v8) == (*(*stack_chk_guard))) goto label_0x3159e8;
-    r4 = DY_SDK_CALL(objc_enumerationMutation, r2);
-    r5 = [NSDictionary class];
-    r6 = DY_SDK_CALL(objc_opt_isKindOfClass, (*v8)[0], r5);
+    if ((*DYVal(v8)) == (*stack_chk_guard)) goto label_0x3159e8;
+    r4 = DYCallSDK(objc_enumerationMutation, r2);
+    r5 = DYMsg(objc_getClass("NSDictionary"), @selector(class));
+    r6 = DYCallSDK(objc_opt_isKindOfClass, (*DYVal(v8))[0], r5);
     if (!(r6 & 1)) goto label_0x315a30;
-    r7 = [(*v8)[0] objectForKeyedSubscript:@"uid"];
+    r7 = DYMsg((*DYVal(v8))[0], @selector(objectForKeyedSubscript:), @"uid");
     r8 = hook_or_fn_0x191d50(r7, r5, @"uid");
-    r9 = [(id)r8 isEqualToString:target];
+    r9 = DYMsg(r8, @selector(isEqualToString:), target);
     if ((r9 & 1)) goto label_0x315a54;
     if ((0 + 1) < r3) goto label_0x3159dc;
-    r10 = [(id)r2 countByEnumeratingWithState:&local_0x0 objects:&local_0x40 count:16];
+    r10 = DYMsg(r2, @selector(countByEnumeratingWithState:objects:count:), &local_0x0, &local_0x40, 16);
     if (r10) goto label_0x3159d8;
 
 label_0x315a44: ;
@@ -93,7 +93,7 @@ label_0x315a44: ;
 
 label_0x315a4c: ;
     goto label_0x315a60;
-    if ((*stack_chk_guard) != v8) goto label_0x315a78;
+    if (stack_chk_guard != v8) goto label_0x315a78;
     return 0;
 
 label_0x315a78: ;
@@ -116,7 +116,7 @@ label_0x315a98: ;
     return g_data_0x88eb88;
 
 label_0x315ab0: ;
-    r1 = DY_SDK_CALL(dispatch_once, 0x88eb90, __global_block_0x315ac8);
+    r1 = DYCallSDK(dispatch_once, 0x88eb90, __global_block_0x315ac8);
     goto label_0x315a98;
     return (id)DYVal();
 }

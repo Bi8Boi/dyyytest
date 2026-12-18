@@ -16,14 +16,14 @@
 // [0x3e6568..0x3e65d4]
 - (void)attachToItem:(id)attachToItem onFailed:(id /* block */)onFailed {
     DYVal r1, r2, r3, r4, r5, r6;
-    r1 = [self detach];
+    r1 = DYMsg(self, @selector(detach));
     if (!attachToItem) goto label_0x3e65b8;
-    r2 = [self setObservedItem:attachToItem];
-    r3 = [self setOnFailed:onFailed];
-    r4 = [attachToItem addObserver:self forKeyPath:@"status" options:1 context:g_data_0x88aba0];
+    r2 = DYMsg(self, @selector(setObservedItem:), attachToItem);
+    r3 = DYMsg(self, @selector(setOnFailed:), onFailed);
+    r4 = DYMsg(attachToItem, @selector(addObserver:forKeyPath:options:context:), self, @"status", 1, g_data_0x88aba0);
     return;
-    r5 = DY_SDK_CALL(objc_begin_catch, attachToItem, self, @"status");
-    r6 = DY_SDK_CALL(objc_end_catch, r5, self, @"status");
+    r5 = DYCallSDK(objc_begin_catch, attachToItem, self, @"status");
+    r6 = DYCallSDK(objc_end_catch, r5, self, @"status");
     goto label_0x3e65b8;
 
 label_0x3e65b8: ;
@@ -34,17 +34,17 @@ label_0x3e65b8: ;
 - (void)detach {
     DYVal r1, r2, r3, r4, r5, r6, r7;
     DYVal w1;
-    r1 = [self observedItem];
-    r2 = [self setObservedItem:0];
-    r3 = [self setOnFailed:0];
+    r1 = DYMsg(self, @selector(observedItem));
+    r2 = DYMsg(self, @selector(setObservedItem:), 0);
+    r3 = DYMsg(self, @selector(setOnFailed:), 0);
     if (!r1) goto label_0x3e6620;
-    r4 = [(id)r1 removeObserver:self forKeyPath:@"status" context:g_data_0x88aba0];
+    r4 = DYMsg(r1, @selector(removeObserver:forKeyPath:context:), self, @"status", g_data_0x88aba0);
 
 label_0x3e6620: ;
     return;
     if (w1 != 1) goto label_0x3e6640;
-    r5 = DY_SDK_CALL(objc_begin_catch, r1);
-    r6 = DY_SDK_CALL(objc_end_catch, r5);
+    r5 = DYCallSDK(objc_begin_catch, r1);
+    r6 = DYCallSDK(objc_end_catch, r5);
     goto label_0x3e6620;
 
 label_0x3e6640: ;
@@ -57,17 +57,17 @@ label_0x3e6640: ;
     DYVal r1, r2, r3, r4, r5, r6;
     DYVal local_0x0;
     if (context != g_data_0x88aba0) goto label_0x3e6714;
-    r1 = [self observedItem];
+    r1 = DYMsg(self, @selector(observedItem));
     if (ofObject == r1) goto label_0x3e6694;
     goto label_0x3e670c;
 
 label_0x3e6694: ;
-    r2 = [ofObject status];
+    r2 = DYMsg(ofObject, @selector(status));
     if (r2 != 2) goto label_0x3e6710;
-    r3 = [ofObject error];
-    r4 = [self onFailed];
-    r5 = [self detach];
-    r6 = DY_SDK_CALL(dispatch_async, dispatch_main_q, &local_0x0);
+    r3 = DYMsg(ofObject, @selector(error));
+    r4 = DYMsg(self, @selector(onFailed));
+    r5 = DYMsg(self, @selector(detach));
+    r6 = DYCallSDK(dispatch_async, dispatch_main_q, &local_0x0);
 
 label_0x3e670c: ;
     return;
@@ -80,8 +80,8 @@ label_0x3e6714: ;
 // [0x3e6720..0x3e674c]
 - (void)dealloc {
     DYVal r1, r2;
-    r1 = [self detach];
-    r2 = [super dealloc];
+    r1 = DYMsg(self, @selector(detach));
+    r2 = DYMsgSuper(self, class_getSuperclass(objc_getClass("DIHomePlayerItemObserver")), @selector(dealloc));
     return;
 }
 
@@ -107,10 +107,5 @@ label_0x3e6714: ;
     return;
 }
 
-// [0x3e676c..0x3e6788]
-- (void).cxx_destruct {
-    // Compiler-synthesized ARC ivar destructor (.cxx_destruct)
-    return;
-}
 
 @end

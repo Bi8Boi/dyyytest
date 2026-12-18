@@ -16,7 +16,7 @@
 DYVal hook_or_fn_0x4a4b78(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2;
     DYVal v0, v2;
-    r1 = [arg0[0x20] length];
+    r1 = DYMsg(arg0[0x20], @selector(length));
     if (r1 < 17) goto label_0x4a4ba8;
     r2 = hook_or_fn_0x4872b4(r1, arg1, arg2, arg3);
     if (!arg0[0x30]) goto label_0x4a4bc0;
@@ -37,17 +37,17 @@ DYVal hook_or_fn_0x4a4bc8(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4, r5, r6;
     DYVal local_0x8;
     DYVal v0;
-    r1 = [arg0[0x20] startAccessingSecurityScopedResource];
+    r1 = DYMsg(arg0[0x20], @selector(startAccessingSecurityScopedResource));
     r2 = hook_or_fn_0x4a4c78(arg0[0x20], arg1, arg2, arg3);
     if (!(r2 & 1)) goto label_0x4a4c08;
     r3 = hook_or_fn_0x4a4794(arg0[0x20], arg1, arg2, arg3);
     goto label_0x4a4c1c;
-    r4 = [NSData dataWithContentsOfURL:arg0[0x20]];
+    r4 = DYMsg(objc_getClass("NSData"), @selector(dataWithContentsOfURL:), arg0[0x20]);
 
 label_0x4a4c1c: ;
     if (!r1) goto label_0x4a4c2c;
-    r5 = [arg0[0x20] stopAccessingSecurityScopedResource];
-    r6 = DY_SDK_CALL(dispatch_async, dispatch_main_q, &local_0x8);
+    r5 = DYMsg(arg0[0x20], @selector(stopAccessingSecurityScopedResource));
+    r6 = DYCallSDK(dispatch_async, dispatch_main_q, &local_0x8);
     return v0;
 
 label_0x4a4c08: ;
@@ -58,24 +58,24 @@ label_0x4a4c2c: ;
 // [0x4a4c78..0x4a4d30]
 DYVal hook_or_fn_0x4a4c78(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4, r5, r6, r7, r8;
-    r1 = [(id)arg0 pathExtension];
-    r2 = [(id)r1 lowercaseString];
-    r3 = [((r2 == 0) ? @"" : r2) isEqualToString:@"mp4"];
+    r1 = DYMsg(arg0, @selector(pathExtension));
+    r2 = DYMsg(r1, @selector(lowercaseString));
+    r3 = DYMsg(((r2 == 0) ? DYVal(@"" ) : DYVal(r2)), @selector(isEqualToString:), @"mp4");
     if ((r3 & 1)) goto label_0x4a4d08;
-    r4 = [((r2 == 0) ? @"" : r2) isEqualToString:@"mov"];
+    r4 = DYMsg(((r2 == 0) ? DYVal(@"" ) : DYVal(r2)), @selector(isEqualToString:), @"mov");
     if ((r4 & 1)) goto label_0x4a4d08;
-    r5 = [((r2 == 0) ? @"" : r2) isEqualToString:@"m4v"];
+    r5 = DYMsg(((r2 == 0) ? DYVal(@"" ) : DYVal(r2)), @selector(isEqualToString:), @"m4v");
     if ((r5 & 1)) goto label_0x4a4d08;
-    r6 = [((r2 == 0) ? @"" : r2) isEqualToString:@"avi"];
+    r6 = DYMsg(((r2 == 0) ? DYVal(@"" ) : DYVal(r2)), @selector(isEqualToString:), @"avi");
     if ((r6 & 1)) goto label_0x4a4d08;
-    r7 = [((r2 == 0) ? @"" : r2) isEqualToString:@"mkv"];
+    r7 = DYMsg(((r2 == 0) ? DYVal(@"" ) : DYVal(r2)), @selector(isEqualToString:), @"mkv");
     if (!(r7 & 1)) goto label_0x4a4d1c;
 
 label_0x4a4d08: ;
     return 1;
 
 label_0x4a4d1c: ;
-    r8 = [((r2 == 0) ? @"" : r2) isEqualToString:@"webm"];
+    r8 = DYMsg(((r2 == 0) ? DYVal(@"" ) : DYVal(r2)), @selector(isEqualToString:), @"webm");
     goto label_0x4a4d0c;
 
 label_0x4a4d0c: ;
@@ -86,7 +86,7 @@ label_0x4a4d0c: ;
 DYVal hook_or_fn_0x4a4d30(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2;
     DYVal v0, v2;
-    r1 = [arg0[0x20] length];
+    r1 = DYMsg(arg0[0x20], @selector(length));
     if (r1 < 17) goto label_0x4a4d60;
     r2 = hook_or_fn_0x4872b4(r1, arg1, arg2, arg3);
     if (!arg0[0x30]) goto label_0x4a4d78;
@@ -115,31 +115,31 @@ DYVal hook_or_fn_0x4a4d80(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     if (!r1) goto label_0x4a4f2c;
 
 label_0x4a4db8: ;
-    r2 = [(id)arg1 pathExtension];
-    r3 = [(id)r2 length];
+    r2 = DYMsg(arg1, @selector(pathExtension));
+    r3 = DYMsg(r2, @selector(length));
     if (!r3) goto label_0x4a4e1c;
-    r4 = [(id)arg1 pathExtension];
+    r4 = DYMsg(arg1, @selector(pathExtension));
     goto label_0x4a4e24;
-    r5 = DY_SDK_CALL(dispatch_async, dispatch_main_q, &local_0x58);
+    r5 = DYCallSDK(dispatch_async, dispatch_main_q, &local_0x58);
     goto label_0x4a4f8c;
 
 label_0x4a4e1c: ;
 
 label_0x4a4e24: ;
-    r6 = DY_SDK_CALL(NSTemporaryDirectory, arg0[0x28]);
-    r7 = [NSUUID UUID];
-    r8 = [(id)r7 UUIDString];
-    r9 = [NSString stringWithFormat:@"dix_icon_%@.%@"];
-    r10 = [(id)r6 stringByAppendingPathComponent:r9];
-    r11 = [NSURL fileURLWithPath:r10];
-    r12 = [NSFileManager defaultManager];
-    r13 = [(id)r12 copyItemAtURL:arg1 toURL:r11 error:0];
+    r6 = DYCallSDK(NSTemporaryDirectory, arg0[0x28]);
+    r7 = DYMsg(objc_getClass("NSUUID"), @selector(UUID));
+    r8 = DYMsg(r7, @selector(UUIDString));
+    r9 = DYMsg(objc_getClass("NSString"), @selector(stringWithFormat:), @"dix_icon_%@.%@");
+    r10 = DYMsg(r6, @selector(stringByAppendingPathComponent:), r9);
+    r11 = DYMsg(objc_getClass("NSURL"), @selector(fileURLWithPath:), r10);
+    r12 = DYMsg(objc_getClass("NSFileManager"), @selector(defaultManager));
+    r13 = DYMsg(r12, @selector(copyItemAtURL:toURL:error:), arg1, r11, 0);
     r14 = hook_or_fn_0x4a4794(r11, arg1, r11);
-    r15 = [NSFileManager defaultManager];
-    r16 = [(id)r15 removeItemAtURL:r11 error:0];
+    r15 = DYMsg(objc_getClass("NSFileManager"), @selector(defaultManager));
+    r16 = DYMsg(r15, @selector(removeItemAtURL:error:), r11, 0);
     goto label_0x4a4f44;
-    r17 = [NSData dataWithContentsOfURL:arg1];
-    r18 = DY_SDK_CALL(dispatch_async, dispatch_main_q, &local_0x20, arg1, 0);
+    r17 = DYMsg(objc_getClass("NSData"), @selector(dataWithContentsOfURL:), arg1);
+    r18 = DYCallSDK(dispatch_async, dispatch_main_q, &local_0x20, arg1, 0);
     return arg1;
 
 label_0x4a4de8: ;
@@ -163,7 +163,7 @@ label_0x4a4fb4: ;
 DYVal hook_or_fn_0x4a4fb8(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2;
     DYVal v0, v2;
-    r1 = [arg0[0x20] length];
+    r1 = DYMsg(arg0[0x20], @selector(length));
     if (r1 < 17) goto label_0x4a4fe8;
     r2 = hook_or_fn_0x4872b4(r1, arg1, arg2, arg3);
     if (!arg0[0x30]) goto label_0x4a5000;
@@ -191,17 +191,17 @@ label_0x4a5000: ;
 // [0x4a500c..0x4a50a8]
 - (id)hitTest:(CGPoint)hitTest withEvent:(id)withEvent {
     DYVal r1, r2, r3, r4, r5, r6, r7;
-    r1 = [self interactiveCardView];
+    r1 = DYMsg(self, @selector(interactiveCardView));
     if (!r1) goto label_0x4a5090;
-    r2 = [(id)r1 isHidden];
+    r2 = DYMsg(r1, @selector(isHidden));
     if ((r2 & 1)) goto label_0x4a5090;
-    r3 = [(id)r1 alpha];
+    r3 = DYMsg(r1, @selector(alpha));
     if (hitTest > 0.01) goto label_0x4a5090;
-    r4 = [(id)r1 convertPoint:self fromView:withEvent];
-    r5 = [(id)r1 bounds];
-    r6 = DY_SDK_CALL(CGRectContainsPoint, r5, self, withEvent);
+    r4 = DYMsg(r1, @selector(convertPoint:fromView:), self, withEvent);
+    r5 = DYMsg(r1, @selector(bounds));
+    r6 = DYCallSDK(CGRectContainsPoint, r5, self, withEvent);
     if (!r6) goto label_0x4a5090;
-    r7 = [(id)r1 hitTest:hitTest withEvent:withEvent];
+    r7 = DYMsg(r1, @selector(hitTest:withEvent:), hitTest, withEvent);
     goto label_0x4a5094;
 
 label_0x4a5090: ;
@@ -222,10 +222,5 @@ label_0x4a5094: ;
     return;
 }
 
-// [0x4a50d4..0x4a50e0]
-- (void).cxx_destruct {
-    // Compiler-synthesized ARC ivar destructor (.cxx_destruct)
-    return;
-}
 
 @end

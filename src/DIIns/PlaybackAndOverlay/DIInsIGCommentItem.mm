@@ -18,18 +18,18 @@ DYVal hook_or_fn_0x399c80(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4, r5;
     DYVal local_0x0, local_0x48;
     DYVal stack_chk_guard, v8;
-    r1 = [(id)g_data_0x88f240 allObjects];
-    r2 = [(id)r1 countByEnumeratingWithState:&local_0x0 objects:&local_0x48 count:16];
+    r1 = DYMsg(g_data_0x88f240, @selector(allObjects));
+    r2 = DYMsg(r1, @selector(countByEnumeratingWithState:objects:count:), &local_0x0, &local_0x48, 16);
     if (!r2) goto label_0x399ce4;
 
 label_0x399cb8: ;
-    if ((*v8) == g_data_0x88f000) goto label_0x399cc8;
-    r3 = DY_SDK_CALL(objc_enumerationMutation, r1);
-    r4 = hook_or_fn_0x3992d4((*v8)[0]);
+    if ((*DYVal(v8)) == g_data_0x88f000) goto label_0x399cc8;
+    r3 = DYCallSDK(objc_enumerationMutation, r1);
+    r4 = hook_or_fn_0x3992d4((*DYVal(v8))[0]);
     if ((0 + 1) < r2) goto label_0x399cbc;
-    r5 = [(id)r1 countByEnumeratingWithState:&local_0x0 objects:&local_0x48 count:16];
+    r5 = DYMsg(r1, @selector(countByEnumeratingWithState:objects:count:), &local_0x0, &local_0x48, 16);
     if (r5) goto label_0x399cb8;
-    if ((*stack_chk_guard) != (*v8)) goto label_0x399cf8;
+    if (stack_chk_guard != (*DYVal(v8))) goto label_0x399cf8;
     return r1;
 
 label_0x399cf8: ;
@@ -45,11 +45,11 @@ DYVal __global_block_invoke_0x399dbc(DYVal arg0, DYVal arg1, DYVal arg2, DYVal a
     DYVal r1, r2, r3, r4;
     if ((g_data_0x88bc20 & 1)) goto label_0x399e24;
     g_data_0x88bc20 = 1;
-    r1 = NSUserDefaults.standardUserDefaults;
-    r2 = [(id)r1 boolForKey:@"DYInsCacheAutoCleanOnLaunch"];
+    r1 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r2 = DYMsg(r1, @selector(boolForKey:), @"DYInsCacheAutoCleanOnLaunch");
     if (!r2) goto label_0x399e24;
-    r3 = DY_SDK_CALL(dispatch_time, 0, 0xee6b2800, @"DYInsCacheAutoCleanOnLaunch", arg3);
-    r4 = DY_SDK_CALL(dispatch_after, r3, dispatch_main_q, __global_block_0x399e30, arg3);
+    r3 = DYCallSDK(dispatch_time, 0, 0xee6b2800, @"DYInsCacheAutoCleanOnLaunch", arg3);
+    r4 = DYCallSDK(dispatch_after, r3, dispatch_main_q, __global_block_0x399e30, arg3);
 
 label_0x399e24: ;
     return arg1;
@@ -71,15 +71,15 @@ label_0x399e4c: ;
 DYVal hook_or_fn_0x399e54(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4, r5;
     DYVal local_0x8;
-    r1 = DY_SDK_CALL(os_unfair_lock_lock, 0x88bfd4, arg1, arg2, arg3);
+    r1 = DYCallSDK(os_unfair_lock_lock, 0x88bfd4, arg1, arg2, arg3);
     if (g_data_0x88bec4 != 1) goto label_0x399e9c;
-    return DY_SDK_CALL(os_unfair_lock_unlock, 0x88bfd4, arg1, arg2, arg3);
+    return DYCallSDK(os_unfair_lock_unlock, 0x88bfd4, arg1, arg2, arg3);
     g_data_0x88bec4 = 1;
-    r2 = DY_SDK_CALL(os_unfair_lock_unlock, 0x88bfd4, arg1, arg2, arg3);
+    r2 = DYCallSDK(os_unfair_lock_unlock, 0x88bfd4, arg1, arg2, arg3);
     if (!arg0) goto label_0x399ec4;
     r3 = hook_or_fn_0x399efc(@"正在清理缓存…", @"保留登录态、私信与草稿", 0, arg3);
-    r4 = DY_SDK_CALL(dispatch_get_global_queue, 17, 0, 0, arg3);
-    r5 = DY_SDK_CALL(dispatch_async, r4, &local_0x8, 0, arg3);
+    r4 = DYCallSDK(dispatch_get_global_queue, 17, 0, 0, arg3);
+    r5 = DYCallSDK(dispatch_async, r4, &local_0x8, 0, arg3);
     return r4;
 
 label_0x399e9c: ;
@@ -92,10 +92,10 @@ DYVal hook_or_fn_0x399efc(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3;
     DYVal local_0x8;
     DYVal v30;
-    r1 = NSUserDefaults.standardUserDefaults;
-    r2 = [(id)r1 boolForKey:@"DYInsCacheHidePrompt"];
+    r1 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r2 = DYMsg(r1, @selector(boolForKey:), @"DYInsCacheHidePrompt");
     if ((r2 & 1)) goto label_0x399f78;
-    r3 = DY_SDK_CALL(dispatch_async, dispatch_main_q, &local_0x8, @"DYInsCacheHidePrompt", v30);
+    r3 = DYCallSDK(dispatch_async, dispatch_main_q, &local_0x8, @"DYInsCacheHidePrompt", v30);
     return arg0;
 
 label_0x399f78: ;
@@ -110,36 +110,36 @@ DYVal hook_or_fn_0x399f88(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r49;
     DYVal local_0x138, local_0x1b8, local_0x58, local_0x60, local_0xaf, local_0xb0, local_0xf0;
     DYVal stack_chk_guard, v10, v25, v29, v8, v9, w1;
-    r1 = [NSFileManager defaultManager];
+    r1 = DYMsg(objc_getClass("NSFileManager"), @selector(defaultManager));
     if ((v25 & 1)) goto label_0x399fec;
-    r2 = [NSURLCache sharedURLCache];
-    r3 = [(id)r2 removeAllCachedResponses];
+    r2 = DYMsg(NSURLCache, @selector(sharedURLCache));
+    r3 = DYMsg(r2, @selector(removeAllCachedResponses));
 
 label_0x399fec: ;
-    r4 = DY_SDK_CALL(NSTemporaryDirectory);
-    r5 = [(id)r4 length];
+    r4 = DYCallSDK(NSTemporaryDirectory);
+    r5 = DYMsg(r4, @selector(length));
     if (!r5) goto label_0x39a0ec;
-    r6 = [(id)r1 contentsOfDirectoryAtPath:r4 error:0];
-    r7 = [(id)r6 countByEnumeratingWithState:&local_0xf0 objects:(v29 - 0xe8) count:16];
+    r6 = DYMsg(r1, @selector(contentsOfDirectoryAtPath:error:), r4, 0);
+    r7 = DYMsg(r6, @selector(countByEnumeratingWithState:objects:count:), &local_0xf0, (v29 - 0xe8), 16);
     if (!r7) goto label_0x39a0f4;
 
 label_0x39a040: ;
 
 label_0x39a044: ;
-    if ((*v8) == (*v8)) goto label_0x39a054;
-    r8 = DY_SDK_CALL(objc_enumerationMutation, r6);
+    if ((*DYVal(v8)) == (*DYVal(v8))) goto label_0x39a054;
+    r8 = DYCallSDK(objc_enumerationMutation, r6);
 
 label_0x39a054: ;
     r9 = hook_or_fn_0x39a4c8(v8[0]);
     if ((r9 & 1)) goto label_0x39a0cc;
-    r10 = [(id)r4 stringByAppendingPathComponent:v8[0]];
+    r10 = DYMsg(r4, @selector(stringByAppendingPathComponent:), v8[0]);
     r11 = hook_or_fn_0x39a5a8(r1, r10, v8[0]);
     if ((r11 & 1)) goto label_0x39a0c8;
     r12 = hook_or_fn_0x39a628(r1, r10, &local_0x1b8);
-    r13 = [(id)r1 removeItemAtPath:r10 error:0];
+    r13 = DYMsg(r1, @selector(removeItemAtPath:error:), r10, 0);
     if (!r13) goto label_0x39a0c8;
     if ((0 + 1) < r7) goto label_0x39a044;
-    r14 = [(id)r6 countByEnumeratingWithState:&local_0xf0 objects:(v29 - 0xe8) count:16];
+    r14 = DYMsg(r6, @selector(countByEnumeratingWithState:objects:count:), &local_0xf0, (v29 - 0xe8), 16);
     if (r14) goto label_0x39a040;
     goto label_0x39a0f8;
 
@@ -147,70 +147,70 @@ label_0x39a0ec: ;
     goto label_0x39a0fc;
 
 label_0x39a0f4: ;
-    r15 = DY_SDK_CALL(NSSearchPathForDirectoriesInDomains, 13, 1, 1);
-    r16 = [(id)r15 firstObject];
-    r17 = [(id)r16 length];
+    r15 = DYCallSDK(NSSearchPathForDirectoriesInDomains, 13, 1, 1);
+    r16 = DYMsg(r15, @selector(firstObject));
+    r17 = DYMsg(r16, @selector(length));
     if (!r17) goto label_0x39a334;
-    r18 = [(id)r1 contentsOfDirectoryAtPath:r16 error:0];
-    r19 = [(id)r18 countByEnumeratingWithState:&local_0xb0 objects:&local_0x1b8 count:16];
+    r18 = DYMsg(r1, @selector(contentsOfDirectoryAtPath:error:), r16, 0);
+    r19 = DYMsg(r18, @selector(countByEnumeratingWithState:objects:count:), &local_0xb0, &local_0x1b8, 16);
     if (!r19) goto label_0x39a330;
 
 label_0x39a174: ;
 
 label_0x39a178: ;
-    if ((*v8) == (*r19)) goto label_0x39a190;
-    r20 = DY_SDK_CALL(objc_enumerationMutation, r18);
+    if ((*DYVal(v8)) == (*DYVal(r19))) goto label_0x39a190;
+    r20 = DYCallSDK(objc_enumerationMutation, r18);
 
 label_0x39a190: ;
     r21 = hook_or_fn_0x39a4c8(v8[v10]);
     if ((r21 & 1)) goto label_0x39a308;
-    r22 = [(id)r16 stringByAppendingPathComponent:v8[v10]];
-    r23 = [(id)r1 fileExistsAtPath:r22 isDirectory:&local_0xaf];
+    r22 = DYMsg(r16, @selector(stringByAppendingPathComponent:), v8[v10]);
+    r23 = DYMsg(r1, @selector(fileExistsAtPath:isDirectory:), r22, &local_0xaf);
     if (!r23) goto label_0x39a304;
     if (!(0 & 1)) goto label_0x39a2b8;
-    r24 = [(id)r1 contentsOfDirectoryAtPath:r22 error:0];
-    r25 = [(id)r24 countByEnumeratingWithState:&local_0x60 objects:&local_0x138 count:16];
+    r24 = DYMsg(r1, @selector(contentsOfDirectoryAtPath:error:), r22, 0);
+    r25 = DYMsg(r24, @selector(countByEnumeratingWithState:objects:count:), &local_0x60, &local_0x138, 16);
     if (!r25) goto label_0x39a2b0;
 
 label_0x39a210: ;
-    if ((*v8) == (*0)) goto label_0x39a220;
-    r26 = DY_SDK_CALL(objc_enumerationMutation, r24);
+    if ((*DYVal(v8)) == (*0)) goto label_0x39a220;
+    r26 = DYCallSDK(objc_enumerationMutation, r24);
 
 label_0x39a220: ;
     r27 = hook_or_fn_0x39a4c8(v8[0]);
     if ((r27 & 1)) goto label_0x39a294;
-    r28 = [(id)r22 stringByAppendingPathComponent:v8[0]];
+    r28 = DYMsg(r22, @selector(stringByAppendingPathComponent:), v8[0]);
     r29 = hook_or_fn_0x39a5a8(r1, r28, v8[0]);
     if ((r29 & 1)) goto label_0x39a290;
     r30 = hook_or_fn_0x39a628(r1, r28, &local_0x58);
-    r31 = [(id)r1 removeItemAtPath:r28 error:0];
+    r31 = DYMsg(r1, @selector(removeItemAtPath:error:), r28, 0);
     if (!r31) goto label_0x39a290;
     if ((0 + 1) < r25) goto label_0x39a214;
-    r32 = [(id)r24 countByEnumeratingWithState:&local_0x60 objects:&local_0x138 count:16];
+    r32 = DYMsg(r24, @selector(countByEnumeratingWithState:objects:count:), &local_0x60, &local_0x138, 16);
     if (r32) goto label_0x39a210;
     goto label_0x39a304;
 
 label_0x39a2b8: ;
     r33 = hook_or_fn_0x39a5a8(r1, r22);
     if ((r33 & 1)) goto label_0x39a304;
-    r34 = [(id)r1 attributesOfItemAtPath:r22 error:0];
-    r35 = [(id)r34 fileSize];
-    r36 = [(id)r1 removeItemAtPath:r22 error:0];
+    r34 = DYMsg(r1, @selector(attributesOfItemAtPath:error:), r22, 0);
+    r35 = DYMsg(r34, @selector(fileSize));
+    r36 = DYMsg(r1, @selector(removeItemAtPath:error:), r22, 0);
 
 label_0x39a308: ;
     if ((v10 + 1) < v8) goto label_0x39a178;
-    r37 = [(id)r18 countByEnumeratingWithState:&local_0xb0 objects:&local_0x1b8 count:16];
+    r37 = DYMsg(r18, @selector(countByEnumeratingWithState:objects:count:), &local_0xb0, &local_0x1b8, 16);
     if (r37) goto label_0x39a174;
-    r38 = DY_SDK_CALL(os_unfair_lock_lock, 0x88bfd4, &local_0xb0, &local_0x1b8);
+    r38 = DYCallSDK(os_unfair_lock_lock, 0x88bfd4, &local_0xb0, &local_0x1b8);
     g_data_0x88bec4 = 0;
-    r39 = DY_SDK_CALL(os_unfair_lock_unlock, 0x88bfd4, &local_0xb0, &local_0x1b8);
+    r39 = DYCallSDK(os_unfair_lock_unlock, 0x88bfd4, &local_0xb0, &local_0x1b8);
     if ((arg0[0x20] & 1)) goto label_0x39a374;
     if ((r30 + v8) < 0x500000) goto label_0x39a498;
 
 label_0x39a374: ;
     if (!v9) goto label_0x39a3ac;
     if (!v8) goto label_0x39a3b8;
-    r40 = [NSString stringWithFormat:@"%.2f GB"];
+    r40 = DYMsg(objc_getClass("NSString"), @selector(stringWithFormat:), @"%.2.0f GB");
     goto label_0x39a42c;
 
 label_0x39a3ac: ;
@@ -218,34 +218,34 @@ label_0x39a3ac: ;
 
 label_0x39a3b8: ;
     if (v9 < 0x100000) goto label_0x39a3e4;
-    r41 = [@"缓存已很干净" stringWithFormat:@"%.1f MB"];
+    r41 = DYMsg(@"缓存已很干净", @selector(stringWithFormat:), @"%.1.0f MB");
     goto label_0x39a42c;
 
 label_0x39a3e4: ;
     if (v9 < 0x400) goto label_0x39a410;
-    r42 = [@"缓存已很干净" stringWithFormat:@"%.0f KB"];
+    r42 = DYMsg(@"缓存已很干净", @selector(stringWithFormat:), @"%.0.0f KB");
     goto label_0x39a42c;
 
 label_0x39a410: ;
-    r43 = [@"缓存已很干净" stringWithFormat:@"%llu B"];
+    r43 = DYMsg(@"缓存已很干净", @selector(stringWithFormat:), @"%llu B");
 
 label_0x39a42c: ;
-    r44 = [@"缓存已很干净" stringWithFormat:@"已清理 %@"];
+    r44 = DYMsg(@"缓存已很干净", @selector(stringWithFormat:), @"已清理 %@");
 
 label_0x39a450: ;
-    if (!(((0 hi 1) ? 0 : (0 + 1)) + v9)) goto label_0x39a47c;
-    r45 = [NSString stringWithFormat:@"安全移除 %lu 个临时缓存文件"];
+    if (!(((0 > 1) ? 0 : (0 + 1)) + v9)) goto label_0x39a47c;
+    r45 = DYMsg(objc_getClass("NSString"), @selector(stringWithFormat:), @"安全移除 %lu 个临时缓存文件");
     goto label_0x39a484;
 
 label_0x39a47c: ;
     r46 = hook_or_fn_0x399efc(r44, @"未发现可安全清理的冗余缓存", 2);
-    if ((*stack_chk_guard) != v8) goto label_0x39a4ac;
+    if (stack_chk_guard != v8) goto label_0x39a4ac;
     return r44;
 
 label_0x39a4ac: ;
     if (w1 != 1) goto label_0x39a4c4;
-    r47 = DY_SDK_CALL(objc_begin_catch);
-    r48 = DY_SDK_CALL(objc_end_catch, r47);
+    r47 = DYCallSDK(objc_begin_catch);
+    r48 = DYCallSDK(objc_end_catch, r47);
     goto label_0x399fec;
 
 label_0x39a4c4: ;
@@ -272,20 +272,20 @@ DYVal hook_or_fn_0x39a4c8(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4, r5, r6, r7;
     DYVal local_0x0, local_0x48;
     DYVal stack_chk_guard, v8;
-    r1 = [(id)arg0 length];
+    r1 = DYMsg(arg0, @selector(length));
     if (!r1) goto label_0x39a570;
-    r2 = [(id)arg0 lowercaseString];
+    r2 = DYMsg(arg0, @selector(lowercaseString));
     if (g_data_0x88f298 != -1) goto label_0x39a58c;
-    r3 = [(id)g_data_0x88f290 countByEnumeratingWithState:&local_0x0 objects:&local_0x48 count:16];
+    r3 = DYMsg(g_data_0x88f290, @selector(countByEnumeratingWithState:objects:count:), &local_0x0, &local_0x48, 16);
     if (!r3) goto label_0x39a564;
 
 label_0x39a52c: ;
-    if ((*v8) == g_data_0x88f000) goto label_0x39a53c;
-    r4 = DY_SDK_CALL(objc_enumerationMutation, g_data_0x88f290);
-    r5 = [(id)r2 containsString:(*v8)[0]];
+    if ((*DYVal(v8)) == g_data_0x88f000) goto label_0x39a53c;
+    r4 = DYCallSDK(objc_enumerationMutation, g_data_0x88f290);
+    r5 = DYMsg(r2, @selector(containsString:), (*DYVal(v8))[0]);
     if ((r5 & 1)) goto label_0x39a560;
     if ((0 + 1) < r3) goto label_0x39a530;
-    r6 = [(id)g_data_0x88f290 countByEnumeratingWithState:&local_0x0 objects:&local_0x48 count:16];
+    r6 = DYMsg(g_data_0x88f290, @selector(countByEnumeratingWithState:objects:count:), &local_0x0, &local_0x48, 16);
     if (r6) goto label_0x39a52c;
     goto label_0x39a564;
 
@@ -293,11 +293,11 @@ label_0x39a560: ;
     goto label_0x39a574;
 
 label_0x39a570: ;
-    if ((*stack_chk_guard) != v8) goto label_0x39a5a4;
+    if (stack_chk_guard != v8) goto label_0x39a5a4;
     return 1;
 
 label_0x39a58c: ;
-    r7 = DY_SDK_CALL(dispatch_once, 0x88f298, __global_block_0x39a788);
+    r7 = DYCallSDK(dispatch_once, 0x88f298, __global_block_0x39a788);
     goto label_0x39a50c;
 
 label_0x39a5a4: ;
@@ -314,10 +314,10 @@ label_0x39a574: ;
 DYVal hook_or_fn_0x39a5a8(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3;
     if (!arg2) goto label_0x39a608;
-    r1 = [(id)arg0 attributesOfItemAtPath:arg1 error:0];
-    r2 = [(id)r1 objectForKeyedSubscript:(*NSFileModificationDate)];
+    r1 = DYMsg(arg0, @selector(attributesOfItemAtPath:error:), arg1, 0);
+    r2 = DYMsg(r1, @selector(objectForKeyedSubscript:), DYVal(NSFileModificationDate));
     if (!r2) goto label_0x39a610;
-    r3 = [(id)r2 timeIntervalSinceNow];
+    r3 = DYMsg(r2, @selector(timeIntervalSinceNow));
     goto label_0x39a614;
 
 label_0x39a608: ;
@@ -336,34 +336,34 @@ label_0x39a614: ;
 DYVal hook_or_fn_0x39a628(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4, r5, r6, r7, r8, r9, r10, r11, r12;
     DYVal local_0x1f;
-    r1 = [(id)arg0 fileExistsAtPath:arg1 isDirectory:&local_0x1f];
+    r1 = DYMsg(arg0, @selector(fileExistsAtPath:isDirectory:), arg1, &local_0x1f);
     if (!r1) goto label_0x39a73c;
     if (!(0 & 1)) goto label_0x39a744;
-    r2 = [(id)arg0 enumeratorAtPath:arg1];
+    r2 = DYMsg(arg0, @selector(enumeratorAtPath:), arg1);
 
 label_0x39a694: ;
-    r3 = [(id)r2 nextObject];
+    r3 = DYMsg(r2, @selector(nextObject));
     if (!r3) goto label_0x39a764;
     r4 = hook_or_fn_0x39a4c8(r3);
     if (!r4) goto label_0x39a6cc;
-    r5 = [(id)r2 skipDescendants];
+    r5 = DYMsg(r2, @selector(skipDescendants));
     goto label_0x39a730;
-    r6 = [(id)arg1 stringByAppendingPathComponent:r3];
-    r7 = [(id)arg0 attributesOfItemAtPath:r6 error:0];
-    r8 = [(id)r7 objectForKeyedSubscript:(*NSFileType)];
-    r9 = [(id)r8 isEqualToString:(*NSFileTypeRegular)];
+    r6 = DYMsg(arg1, @selector(stringByAppendingPathComponent:), r3);
+    r7 = DYMsg(arg0, @selector(attributesOfItemAtPath:error:), r6, 0);
+    r8 = DYMsg(r7, @selector(objectForKeyedSubscript:), DYVal(NSFileType));
+    r9 = DYMsg(r8, @selector(isEqualToString:), DYVal(NSFileTypeRegular));
     if (!r9) goto label_0x39a728;
-    r10 = [(id)r7 fileSize];
-    *arg2 = ((*arg2) + 1);
+    r10 = DYMsg(r7, @selector(fileSize));
+    *arg2 = ((*DYVal(arg2)) + 1);
 
 label_0x39a730: ;
     goto label_0x39a694;
 
 label_0x39a73c: ;
     goto label_0x39a768;
-    r11 = [(id)arg0 attributesOfItemAtPath:arg1 error:0];
-    *arg2 = ((*arg2) + 1);
-    r12 = [(id)r11 fileSize];
+    r11 = DYMsg(arg0, @selector(attributesOfItemAtPath:error:), arg1, 0);
+    *arg2 = ((*DYVal(arg2)) + 1);
+    r12 = DYMsg(r11, @selector(fileSize));
     return r12;
 
 label_0x39a6cc: ;
@@ -383,12 +383,12 @@ DYVal __global_block_invoke_0x39a788(DYVal arg0, DYVal arg1, DYVal arg2, DYVal a
 // [0x39a7a0..0x39a824] // Refs: DAIVideoExtractor, DKPromptContent
 DYVal hook_or_fn_0x39a7a0(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4, r5, r6, r7;
-    r1 = [DAIVideoExtractor activeKeyWindow];
-    r2 = [(id)r1 windowScene];
-    r3 = [DKPromptContent new];
-    r4 = [(id)r3 setTitle:arg0[0x20]];
-    r5 = [(id)r3 setSubtitle:arg0[0x28]];
-    r6 = [(id)r3 setTone:arg0[0x30]];
+    r1 = DYMsg(objc_getClass("DAIVideoExtractor"), @selector(activeKeyWindow));
+    r2 = DYMsg(r1, @selector(windowScene));
+    r3 = DYMsg(objc_getClass("DKPromptContent"), @selector(new));
+    r4 = DYMsg(r3, @selector(setTitle:), arg0[0x20]);
+    r5 = DYMsg(r3, @selector(setSubtitle:), arg0[0x28]);
+    r6 = DYMsg(r3, @selector(setTone:), arg0[0x30]);
     r7 = hook_or_fn_0x02e570(r3, r2, @"di_cache_clean", arg3);
     return r1;
 }
@@ -626,10 +626,5 @@ DYVal __global_block_invoke_0x39a880(DYVal arg0, DYVal arg1, DYVal arg2, DYVal a
     return;
 }
 
-// [0x39a950..0x39a990]
-- (void).cxx_destruct {
-    // Compiler-synthesized ARC ivar destructor (.cxx_destruct)
-    return;
-}
 
 @end

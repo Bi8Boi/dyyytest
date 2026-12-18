@@ -15,17 +15,17 @@
 // [0x160bbc..0x160c38] // Refs: NSString
 DYVal hook_or_fn_0x160bbc(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4, r5, r6;
-    r1 = [(id)arg1 object];
-    r2 = [NSString class];
-    r3 = DY_SDK_CALL(objc_opt_isKindOfClass, r1, r2, arg2, arg3);
+    r1 = DYMsg(arg1, @selector(object));
+    r2 = DYMsg(objc_getClass("NSString"), @selector(class));
+    r3 = DYCallSDK(objc_opt_isKindOfClass, r1, r2, arg2, arg3);
     if (!(r3 & 1)) goto label_0x160c08;
-    r4 = [(id)arg1 object];
+    r4 = DYMsg(arg1, @selector(object));
     goto label_0x160c0c;
 
 label_0x160c08: ;
-    r5 = [0 length];
+    r5 = DYMsg(0, @selector(length));
     if (!r5) goto label_0x160c28;
-    r6 = [(id)*(arg0 + 0x20) executeCommand:0];
+    r6 = DYMsg(*(arg0 + 0x20), @selector(executeCommand:), 0);
     return arg1;
 
 label_0x160c0c: ;
@@ -43,23 +43,23 @@ label_0x160c28: ;
     DYVal local_0x0, local_0x28;
     DYVal v3;
     double d1 = 0.0, d2 = 0.0, d3 = 0.0;
-    r1 = [super initWithFrame:CGRectMake(frame, d1, d2, d3)];
+    r1 = DYMsgSuper(self, class_getSuperclass(objc_getClass("TKKSMusicPlayerCardView")), @selector(initWithFrame:), CGRectMake(frame, d1, d2, d3));
     if (!r1) goto label_0x160324;
-    r1->_desiredHeight = 0x405c000000000000;
-    r2 = [UIColor clearColor];
-    r3 = [(id)r1 setBackgroundColor:r2];
-    r4 = [[TKKSGlassCardView alloc] initWithCornerRadius:r2 tintAlpha:v3];
-    r1->_glassCard = r4;
-    r5 = [r1->_glassCard setCardMaterialKey:@"card_music"];
-    r6 = [r1->_glassCard setInteractiveGlass:1];
-    r7 = [(id)r1 addSubview:r1->_glassCard];
-    r8 = [(id)r1 configureAudioSessionForBackgroundPlayback];
-    r9 = [(id)r1 setupWebView];
+    ((TKKSMusicPlayerCardView *)(id)DYVal(r1))->_desiredHeight = 0x405c000000000000;
+    r2 = DYMsg(objc_getClass("UIColor"), @selector(clearColor));
+    r3 = DYMsg(r1, @selector(setBackgroundColor:), r2);
+    r4 = DYMsg(DYMsg(objc_getClass("TKKSGlassCardView"), @selector(alloc)), @selector(initWithCornerRadius:tintAlpha:), r2, v3);
+    ((TKKSMusicPlayerCardView *)(id)DYVal(r1))->_glassCard = r4;
+    r5 = DYMsg(((TKKSMusicPlayerCardView *)(id)DYVal(r1))->_glassCard, @selector(setCardMaterialKey:), @"card_music");
+    r6 = DYMsg(((TKKSMusicPlayerCardView *)(id)DYVal(r1))->_glassCard, @selector(setInteractiveGlass:), 1);
+    r7 = DYMsg(r1, @selector(addSubview:), ((TKKSMusicPlayerCardView *)(id)DYVal(r1))->_glassCard);
+    r8 = DYMsg(r1, @selector(configureAudioSessionForBackgroundPlayback));
+    r9 = DYMsg(r1, @selector(setupWebView));
     *&local_0x28 = /* weak */ r1;
-    r10 = NSNotificationCenter.defaultCenter;
-    r11 = [NSOperationQueue mainQueue];
-    r12 = [(id)r10 addObserverForName:@"TKKSMusicPlayerCommandNotification" object:0 queue:r11 usingBlock:&local_0x0];
-    r1->_cmdObserver = r12;
+    r10 = objc_getClass("NSNotificationCenter").defaultCenter;
+    r11 = DYMsg(objc_getClass("NSOperationQueue"), @selector(mainQueue));
+    r12 = DYMsg(r10, @selector(addObserverForName:object:queue:usingBlock:), @"TKKSMusicPlayerCommandNotification", 0, r11, &local_0x0);
+    ((TKKSMusicPlayerCardView *)(id)DYVal(r1))->_cmdObserver = r12;
 
 label_0x160324: ;
     return r1;
@@ -74,26 +74,26 @@ label_0x16033c: ;
 - (void)dealloc {
     DYVal r1, r2, r3, r4, r5, r6;
     if (!self->_cmdObserver) goto label_0x160388;
-    r1 = NSNotificationCenter.defaultCenter;
-    r2 = [(id)r1 removeObserver:self->_cmdObserver];
+    r1 = objc_getClass("NSNotificationCenter").defaultCenter;
+    r2 = DYMsg(r1, @selector(removeObserver:), self->_cmdObserver);
 
 label_0x160388: ;
-    r3 = [self->_webView configuration];
-    r4 = [(id)r3 userContentController];
-    r5 = [(id)r4 removeScriptMessageHandlerForName:@"tkksMusic"];
-    r6 = [super dealloc];
+    r3 = DYMsg(self->_webView, @selector(configuration));
+    r4 = DYMsg(r3, @selector(userContentController));
+    r5 = DYMsg(r4, @selector(removeScriptMessageHandlerForName:), @"tkksMusic");
+    r6 = DYMsgSuper(self, class_getSuperclass(objc_getClass("TKKSMusicPlayerCardView")), @selector(dealloc));
     return;
 }
 
 // [0x1603e8..0x16043c]
 - (void)configureAudioSessionForBackgroundPlayback {
     DYVal r1, r2, r3, r4;
-    r1 = [AVAudioSession sharedInstance];
-    r2 = [(id)r1 setCategory:(*AVAudioSessionCategoryPlayback) withOptions:1 error:0];
+    r1 = DYMsg(objc_getClass("AVAudioSession"), @selector(sharedInstance));
+    r2 = DYMsg(r1, @selector(setCategory:withOptions:error:), DYVal(AVAudioSessionCategoryPlayback), 1, 0);
     return;
     if (_cmd != 1) goto label_0x160438;
-    r3 = DY_SDK_CALL(objc_begin_catch, r1, (*AVAudioSessionCategoryPlayback), 1);
-    DY_SDK_CALL(objc_end_catch, r3, (*AVAudioSessionCategoryPlayback), 1);
+    r3 = DYCallSDK(objc_begin_catch, r1, DYVal(AVAudioSessionCategoryPlayback), 1);
+    DYCallSDK(objc_end_catch, r3, DYVal(AVAudioSessionCategoryPlayback), 1);
     return;
 
 label_0x160438: ;
@@ -105,39 +105,39 @@ label_0x160438: ;
 - (void)setupWebView {
     DYVal r1, r2, r3, r4, r5, r6, r7, r8, r9, r10, r11, r12, r13, r14, r15, r16;
     DYVal r17, r18, r19, r20, r21, r22, r23, r24, r25, r26, r27, r28, r29, r30, r31, r32;
-    r1 = [[WKWebViewConfiguration alloc] init];
-    r2 = [(id)r1 setAllowsInlineMediaPlayback:1];
-    r3 = [(id)r1 setMediaTypesRequiringUserActionForPlayback:0];
-    r4 = [[TKKSMusicScriptProxy alloc] init];
-    r5 = [(id)r4 setTarget:self];
-    r6 = [(id)r1 userContentController];
-    r7 = [(id)r6 addScriptMessageHandler:r4 name:@"tkksMusic"];
-    r8 = [[WKWebView alloc] initWithFrame:r1 configuration:@"tkksMusic"];
+    r1 = DYMsg(DYMsg(objc_getClass("WKWebViewConfiguration"), @selector(alloc)), @selector(init));
+    r2 = DYMsg(r1, @selector(setAllowsInlineMediaPlayback:), 1);
+    r3 = DYMsg(r1, @selector(setMediaTypesRequiringUserActionForPlayback:), 0);
+    r4 = DYMsg(DYMsg(objc_getClass("TKKSMusicScriptProxy"), @selector(alloc)), @selector(init));
+    r5 = DYMsg(r4, @selector(setTarget:), self);
+    r6 = DYMsg(r1, @selector(userContentController));
+    r7 = DYMsg(r6, @selector(addScriptMessageHandler:name:), r4, @"tkksMusic");
+    r8 = DYMsg(DYMsg(objc_getClass("WKWebView"), @selector(alloc)), @selector(initWithFrame:configuration:), r1, @"tkksMusic");
     self->_webView = r8;
-    r9 = [self->_webView setOpaque:0];
-    r10 = [UIColor clearColor];
-    r11 = [self->_webView setBackgroundColor:r10];
-    r12 = [UIColor clearColor];
-    r13 = [self->_webView scrollView];
-    r14 = [(id)r13 setBackgroundColor:r12];
-    r15 = [self->_webView scrollView];
-    r16 = [(id)r15 setScrollEnabled:0];
-    r17 = [self->_webView scrollView];
-    r18 = [(id)r17 setBounces:0];
-    r19 = [self->_webView setNavigationDelegate:self];
-    r20 = [self->_glassCard contentView];
-    r21 = [(id)r20 addSubview:self->_webView];
-    r22 = DY_SDK_CALL(NSSearchPathForDirectoriesInDomains, 9, 1, 1, @"tkksMusic");
-    r23 = [(id)r22 firstObject];
-    r24 = [(id)r23 stringByAppendingPathComponent:@"TukiKingskinAssets/MusicPlayer"];
-    r25 = [NSFileManager defaultManager];
-    r26 = [(id)r25 createDirectoryAtPath:r24 withIntermediateDirectories:1 attributes:0 error:0];
-    r27 = [(id)r24 stringByAppendingPathComponent:@"player.html"];
-    r28 = [NSData dataWithBytes:/* Embedded Asset: Resources/template_svg_00_0x625aab.svg */ &kAsset_0x625aab length:0x8469];
-    r29 = [(id)r28 writeToFile:r27 atomically:1];
-    r30 = [NSURL fileURLWithPath:r27];
-    r31 = [NSURL fileURLWithPath:r24];
-    r32 = [self->_webView loadFileURL:r30 allowingReadAccessToURL:r31];
+    r9 = DYMsg(self->_webView, @selector(setOpaque:), 0);
+    r10 = DYMsg(objc_getClass("UIColor"), @selector(clearColor));
+    r11 = DYMsg(self->_webView, @selector(setBackgroundColor:), r10);
+    r12 = DYMsg(objc_getClass("UIColor"), @selector(clearColor));
+    r13 = DYMsg(self->_webView, @selector(scrollView));
+    r14 = DYMsg(r13, @selector(setBackgroundColor:), r12);
+    r15 = DYMsg(self->_webView, @selector(scrollView));
+    r16 = DYMsg(r15, @selector(setScrollEnabled:), 0);
+    r17 = DYMsg(self->_webView, @selector(scrollView));
+    r18 = DYMsg(r17, @selector(setBounces:), 0);
+    r19 = DYMsg(self->_webView, @selector(setNavigationDelegate:), self);
+    r20 = DYMsg(self->_glassCard, @selector(contentView));
+    r21 = DYMsg(r20, @selector(addSubview:), self->_webView);
+    r22 = DYCallSDK(NSSearchPathForDirectoriesInDomains, 9, 1, 1, @"tkksMusic");
+    r23 = DYMsg(r22, @selector(firstObject));
+    r24 = DYMsg(r23, @selector(stringByAppendingPathComponent:), @"TukiKingskinAssets/MusicPlayer");
+    r25 = DYMsg(objc_getClass("NSFileManager"), @selector(defaultManager));
+    r26 = DYMsg(r25, @selector(createDirectoryAtPath:withIntermediateDirectories:attributes:error:), r24, 1, 0, 0);
+    r27 = DYMsg(r24, @selector(stringByAppendingPathComponent:), @"player.html");
+    r28 = DYMsg(objc_getClass("NSData"), @selector(dataWithBytes:Asset:length:), /* Embedded, Resources/template_svg_00_0x625aab.svg */ &kAsset_0x625aab, 0x8469);
+    r29 = DYMsg(r28, @selector(writeToFile:atomically:), r27, 1);
+    r30 = DYMsg(objc_getClass("NSURL"), @selector(fileURLWithPath:), r27);
+    r31 = DYMsg(objc_getClass("NSURL"), @selector(fileURLWithPath:), r24);
+    r32 = DYMsg(self->_webView, @selector(loadFileURL:allowingReadAccessToURL:), r30, r31);
     return;
 }
 
@@ -145,12 +145,12 @@ label_0x160438: ;
 - (void)layoutSubviews {
     DYVal r1, r2, r3, r4, r5, r6;
     double d0 = 0.0, d1 = 0.0, d2 = 0.0, d3 = 0.0;
-    r1 = [super layoutSubviews];
-    r2 = [self bounds];
-    r3 = [self->_glassCard setFrame:CGRectMake(d0, d1, d2, d3)];
-    r4 = [self->_glassCard contentView];
-    r5 = [(id)r4 bounds];
-    r6 = [self->_webView setFrame:CGRectMake(d0, d1, d2, d3)];
+    r1 = DYMsgSuper(self, class_getSuperclass(objc_getClass("TKKSMusicPlayerCardView")), @selector(layoutSubviews));
+    r2 = DYMsg(self, @selector(bounds));
+    r3 = DYMsg(self->_glassCard, @selector(setFrame:), CGRectMake(d0, d1, d2, d3));
+    r4 = DYMsg(self->_glassCard, @selector(contentView));
+    r5 = DYMsg(r4, @selector(bounds));
+    r6 = DYMsg(self->_webView, @selector(setFrame:), CGRectMake(d0, d1, d2, d3));
     return;
 }
 
@@ -163,16 +163,16 @@ label_0x160438: ;
 - (void)applyThemeFromConfig {
     DYVal r1, r2, r3, r4, r5, r6, r7, r8, r9, r10;
     DYVal local_0x38, local_0x40, local_0x48;
-    r1 = [TKKSConfig shared];
-    r2 = [self traitCollection];
-    r3 = [(id)r1 isDarkActiveForTraitCollection:r2];
-    r4 = [self->_glassCard refreshGlassAppearance];
-    r5 = [TKKSConfig shared];
-    r6 = [(id)r5 textColorForZone:0];
-    r7 = [(id)r6 getRed:&local_0x48 green:&local_0x40 blue:&local_0x38 alpha:0];
+    r1 = DYMsg(objc_getClass("TKKSConfig"), @selector(shared));
+    r2 = DYMsg(self, @selector(traitCollection));
+    r3 = DYMsg(r1, @selector(isDarkActiveForTraitCollection:), r2);
+    r4 = DYMsg(self->_glassCard, @selector(refreshGlassAppearance));
+    r5 = DYMsg(objc_getClass("TKKSConfig"), @selector(shared));
+    r6 = DYMsg(r5, @selector(textColorForZone:), 0);
+    r7 = DYMsg(r6, @selector(getRed:green:blue:alpha:), &local_0x48, &local_0x40, &local_0x38, 0);
     r8 = hook_or_fn_0x13f7c0(r6, 0, &local_0x48, &local_0x40);
-    r9 = [NSString stringWithFormat:@"window.__tkksSetDark&&window.__tkksSetDark(%d);document.documentElement.classList.toggle('themed',!!%d);document.documentElement.style.setProperty('--tkks-accent','rgb(%ld,%ld,%ld)');document.documentElement.style.setProperty('--tkks-on-accent','%@');"];
-    r10 = [self->_webView evaluateJavaScript:r9 completionHandler:0];
+    r9 = DYMsg(objc_getClass("NSString"), @selector(stringWithFormat:), @"window.__tkksSetDark&&window.__tkksSetDark(%d);document.documentElement.classList.toggle('themed',!!%d);document.documentElement.style.setProperty('--tkks-accent','rgb(%ld,%ld,%ld)');document.documentElement.style.setProperty('--tkks-on-accent','%@');");
+    r10 = DYMsg(self->_webView, @selector(evaluateJavaScript:completionHandler:), r9, 0);
     return;
 }
 
@@ -180,7 +180,7 @@ label_0x160438: ;
 - (void)setCardVisibleOnScreen:(BOOL)cardVisibleOnScreen {
     DYVal tmp1;
     tmp1 = ((cardVisibleOnScreen != 0) ? @"window.__tkksSetVisible&&window.__tkksSetVisible(true);" : @"window.__tkksSetVisible&&window.__tkksSetVisible(false);");
-    [self->_webView evaluateJavaScript:tmp1 completionHandler:0];
+    DYMsg(self->_webView, @selector(evaluateJavaScript:completionHandler:), tmp1, 0);
     return;
 }
 
@@ -189,8 +189,8 @@ label_0x160438: ;
     DYVal r1, r2, r3;
     r1 = executeCommand.length;
     if (!r1) goto label_0x160904;
-    r2 = [NSString stringWithFormat:@"window.__tkksCommand&&window.__tkksCommand('%@');"];
-    r3 = [self->_webView evaluateJavaScript:r2 completionHandler:0];
+    r2 = DYMsg(objc_getClass("NSString"), @selector(stringWithFormat:), @"window.__tkksCommand&&window.__tkksCommand('%@');");
+    r3 = DYMsg(self->_webView, @selector(evaluateJavaScript:completionHandler:), r2, 0);
 
 label_0x160904: ;
     return;
@@ -198,7 +198,7 @@ label_0x160904: ;
 
 // [0x160910..0x160914]
 - (void)webView:(id)webView didFinishNavigation:(id)didFinishNavigation {
-    [self applyThemeFromConfig];
+    DYMsg(self, @selector(applyThemeFromConfig));
     return;
 }
 
@@ -207,38 +207,38 @@ label_0x160904: ;
     DYVal r1, r2, r3, r4, r5, r6, r7, r8, r9, r10, r11, r12, r13, r14, r15, r16;
     DYVal r17, r18;
     double d8 = 0.0;
-    r1 = [didReceiveScriptMessage name];
-    r2 = [(id)r1 isEqualToString:@"tkksMusic"];
+    r1 = DYMsg(didReceiveScriptMessage, @selector(name));
+    r2 = DYMsg(r1, @selector(isEqualToString:), @"tkksMusic");
     if (!r2) goto label_0x160aa8;
-    r3 = [didReceiveScriptMessage body];
-    r4 = [NSDictionary class];
-    r5 = DY_SDK_CALL(objc_opt_isKindOfClass, r3, r4, @"tkksMusic", didReceiveScriptMessage);
+    r3 = DYMsg(didReceiveScriptMessage, @selector(body));
+    r4 = DYMsg(objc_getClass("NSDictionary"), @selector(class));
+    r5 = DYCallSDK(objc_opt_isKindOfClass, r3, r4, @"tkksMusic", didReceiveScriptMessage);
     if (!(r5 & 1)) goto label_0x160aa8;
-    r6 = [didReceiveScriptMessage body];
-    r7 = [(id)r6 objectForKeyedSubscript:@"type"];
-    r8 = [NSString class];
-    r9 = DY_SDK_CALL(objc_opt_isKindOfClass, r7, r8, @"type", didReceiveScriptMessage);
+    r6 = DYMsg(didReceiveScriptMessage, @selector(body));
+    r7 = DYMsg(r6, @selector(objectForKeyedSubscript:), @"type");
+    r8 = DYMsg(objc_getClass("NSString"), @selector(class));
+    r9 = DYCallSDK(objc_opt_isKindOfClass, r7, r8, @"type", didReceiveScriptMessage);
     if (!(r9 & 1)) goto label_0x1609d0;
-    r10 = [(id)r6 objectForKeyedSubscript:@"type"];
+    r10 = DYMsg(r6, @selector(objectForKeyedSubscript:), @"type");
     goto label_0x1609d8;
 
 label_0x1609d0: ;
-    r11 = [@"" isEqualToString:@"state"];
+    r11 = DYMsg(@"", @selector(isEqualToString:), @"state");
     if (!r11) goto label_0x160a10;
-    r12 = [TKKSMusicPlayerBridge shared];
-    r13 = [(id)r12 updateStateFromDictionary:r6];
+    r12 = DYMsg(objc_getClass("TKKSMusicPlayerBridge"), @selector(shared));
+    r13 = DYMsg(r12, @selector(updateStateFromDictionary:), r6);
     goto label_0x160aa0;
 
 label_0x160a10: ;
-    r14 = [@"" isEqualToString:@"height"];
+    r14 = DYMsg(@"", @selector(isEqualToString:), @"height");
     if (!r14) goto label_0x160aa0;
-    r15 = [(id)r6 objectForKeyedSubscript:@"height"];
-    r16 = [(id)r15 doubleValue];
-    if (r12->_desiredHeight <= 1) goto label_0x160aa0;
-    r12->_desiredHeight = d8;
-    r17 = [(id)r12 onPreferredHeightChanged];
+    r15 = DYMsg(r6, @selector(objectForKeyedSubscript:), @"height");
+    r16 = DYMsg(r15, @selector(doubleValue));
+    if (((TKKSMusicPlayerCardView *)(id)DYVal(r12))->_desiredHeight <= 1) goto label_0x160aa0;
+    ((TKKSMusicPlayerCardView *)(id)DYVal(r12))->_desiredHeight = d8;
+    r17 = DYMsg(r12, @selector(onPreferredHeightChanged));
     if (!r17) goto label_0x160aa0;
-    r18 = [(id)r12 onPreferredHeightChanged];
+    r18 = DYMsg(r12, @selector(onPreferredHeightChanged));
     (r18[0x10])(r18, @"height");
     return;
     goto label_0x160a08;
@@ -307,10 +307,5 @@ label_0x160aa0: ;
     return;
 }
 
-// [0x160b8c..0x160bbc]
-- (void).cxx_destruct {
-    // Compiler-synthesized ARC ivar destructor (.cxx_destruct)
-    return;
-}
 
 @end
