@@ -732,7 +732,7 @@ label_0x15fdf0: ;
 label_0x15fe3c: ;
     r26 = DYMsg(self, @selector(playing));
     r27 = DYMsg(self, @selector(setLevel:), v2);
-    r28 = objc_getClass("NSNotificationCenter").defaultCenter;
+    r28 = DYMsg(objc_getClass("NSNotificationCenter"), @selector(defaultCenter));
     r29 = DYMsg(r28, @selector(postNotificationName:object:), @"TKKSMusicPlayerStateDidChangeNotification", self);
 
 label_0x15fe84: ;
@@ -769,9 +769,9 @@ label_0x160074: ;
 // [0x160078..0x1600c0]
 - (void)dispatchCommand:(id)dispatchCommand {
     DYVal r1, r2, r3;
-    r1 = dispatchCommand.length;
+    r1 = DYMsg(dispatchCommand, @selector(length));
     if (!r1) goto label_0x1600b4;
-    r2 = objc_getClass("NSNotificationCenter").defaultCenter;
+    r2 = DYMsg(objc_getClass("NSNotificationCenter"), @selector(defaultCenter));
     r3 = DYMsg(r2, @selector(postNotificationName:object:), @"TKKSMusicPlayerCommandNotification", dispatchCommand);
 
 label_0x1600b4: ;

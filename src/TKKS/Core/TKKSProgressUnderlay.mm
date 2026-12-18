@@ -71,7 +71,7 @@ label_0x08fea0: ;
 label_0x08fec4: ;
     r15 = DYMsg(self, @selector(mask));
     if (r15) goto label_0x08fefc;
-    r16 = objc_getClass("CALayer").layer;
+    r16 = DYMsg(objc_getClass("CALayer"), @selector(layer));
     r17 = DYMsg(self, @selector(setMask:), r16);
 
 label_0x08fefc: ;

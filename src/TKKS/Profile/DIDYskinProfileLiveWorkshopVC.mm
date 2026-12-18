@@ -349,7 +349,7 @@ label_0x1192fc: ;
 - (void)handleSelectMode:(id)handleSelectMode {
     DYVal r1, r2, r3, r4, r5, r6, r7;
     r1 = DYMsg(handleSelectMode, @selector(tag));
-    r2 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r2 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r3 = DYMsg(r2, @selector(setInteger:forKey:), r1, @"DYInsDYskinProfileMode");
     r4 = DYMsg(r2, @selector(synchronize));
     r5 = DYMsg(objc_getClass("TKKSConfig"), @selector(shared));
@@ -362,7 +362,7 @@ label_0x1192fc: ;
 - (void)handleBgChanged:(id)handleBgChanged {
     DYVal r1, r2, r3, r4, r5, r6, r7;
     r1 = DYMsg(handleBgChanged, @selector(selectedSegmentIndex));
-    r2 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r2 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r3 = DYMsg(r2, @selector(setInteger:forKey:), r1, @"DYInsDYskinProfileBgMode");
     r4 = DYMsg(r2, @selector(synchronize));
     r5 = DYMsg(objc_getClass("TKKSConfig"), @selector(shared));
@@ -376,7 +376,7 @@ label_0x1192fc: ;
     DYVal r1, r2, r3, r4, r5, r6, r7, r8, r9, r10, r11, r12, r13, r14, r15, r16;
     DYVal r17, r18;
     r1 = DYMsg(objc_getClass("TKKSConfig"), @selector(shared));
-    r2 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r2 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r3 = DYMsg(handleToggleChip, @selector(tag));
     if ((r3 - 0x1f4) > 3) goto label_0x1194fc;
     ((0x119464 + (DYVal(0x5c2232)[(r3 - 0x1f4)] << 2)))(handleToggleChip, _cmd, handleToggleChip);

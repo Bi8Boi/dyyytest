@@ -44,7 +44,7 @@ label_0x08076c: ;
     r4 = DYMsg(self, @selector(setNativeInteraction:), r3);
     r5 = DYMsg(r1, @selector(accessibilityElementsHidden));
     r6 = DYMsg(self, @selector(setNativeAccessibilityHidden:), r5);
-    r7 = objc_getClass("CALayer").layer;
+    r7 = DYMsg(objc_getClass("CALayer"), @selector(layer));
     r8 = DYMsg(self, @selector(setCover:), r7);
 
 label_0x080014: ;

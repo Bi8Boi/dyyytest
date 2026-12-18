@@ -251,7 +251,7 @@ label_0x0836cc: ;
     *(r1 + 0x50) = r8;
     *(r1 + 0x108) = 9223372036854775807;
     *(r1 + 0xd8) = 9223372036854775807;
-    r9 = objc_getClass("NSNotificationCenter").defaultCenter;
+    r9 = DYMsg(objc_getClass("NSNotificationCenter"), @selector(defaultCenter));
     r10 = DYMsg(r9, @selector(addObserver:selector:name:object:), r1, @selector(syncTop), @"TKKSConfigDidChangeNotification", 0);
     return r1;
 
@@ -262,7 +262,7 @@ label_0x0808c8: ;
 // [0x0808d8..0x080918]
 - (void)dealloc {
     DYVal r1, r2, r3;
-    r1 = objc_getClass("NSNotificationCenter").defaultCenter;
+    r1 = DYMsg(objc_getClass("NSNotificationCenter"), @selector(defaultCenter));
     r2 = DYMsg(r1, @selector(removeObserver:), self);
     r3 = DYMsgSuper(self, class_getSuperclass(objc_getClass("TKKSHomeTopState")), @selector(dealloc));
     return;

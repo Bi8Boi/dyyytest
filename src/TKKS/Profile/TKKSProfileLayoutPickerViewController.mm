@@ -229,7 +229,7 @@ DYVal __global_block_invoke_0x171b3c(DYVal arg0, DYVal arg1, DYVal arg2, DYVal a
     if (!r1) goto label_0x171c7c;
     r2 = DYMsg(r1, @selector(setTitle:), ((title == 0) ? DYVal(@"选择主页排版（18 套精雕）" ) : DYVal(title)));
     ((TKKSProfileLayoutPickerViewController *)(id)DYVal(r1))->_selectedMode = selectedMode;
-    r3 = onSelect.copy;
+    r3 = DYMsg(onSelect, @selector(copy));
     ((TKKSProfileLayoutPickerViewController *)(id)DYVal(r1))->_onSelect = r3;
     r4 = DYMsg(objc_getClass("TKKSProfileLayoutCatalog"), @selector(allSpecs));
     r5 = DYMsg(r4, @selector(count));

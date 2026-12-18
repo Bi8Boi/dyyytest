@@ -216,7 +216,7 @@ label_0x1616c0: ;
 
 label_0x161738: ;
     r18 = DYMsg(DYMsg(objc_getClass("NSDateFormatter"), @selector(alloc)), @selector(init));
-    r19 = DYMsg(NSLocale, @selector(localeWithLocaleIdentifier:), @"en_US_POSIX");
+    r19 = DYMsg(objc_getClass("NSLocale"), @selector(localeWithLocaleIdentifier:), @"en_US_POSIX");
     r20 = DYMsg(r18, @selector(setLocale:), r19);
     r21 = DYMsg(r18, @selector(setDateFormat:), @"MMM d, yyyy");
     r22 = DYMsg(objc_getClass("NSDate"), @selector(date));
@@ -400,7 +400,7 @@ label_0x161d60: ;
     double d8 = 0.0;
     r1 = DYMsg(self, @selector(bounds));
     if (sizeForItemAtIndexPath > 0.0) goto label_0x161dc4;
-    r2 = objc_getClass("UIScreen").mainScreen;
+    r2 = DYMsg(objc_getClass("UIScreen"), @selector(mainScreen));
     r3 = DYMsg(r2, @selector(bounds));
     goto label_0x161dcc;
     r4 = DYMsg(r2, @selector(bounds));

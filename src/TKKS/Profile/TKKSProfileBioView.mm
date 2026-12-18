@@ -23,7 +23,7 @@ DYVal hook_or_fn_0x1646fc(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     if (!r2) goto label_0x1647c4;
     r3 = DYMsg(arg0[0x30], @selector(string));
     r4 = DYMsg(r3, @selector(substringWithRange:), arg2);
-    r5 = DYMsg(DYMsg(UIAccessibilityCustomAction, @selector(alloc)), @selector(initWithName:actionHandler:), r4, &local_0x0);
+    r5 = DYMsg(DYMsg(objc_getClass("UIAccessibilityCustomAction"), @selector(alloc)), @selector(initWithName:actionHandler:), r4, &local_0x0);
     r6 = DYMsg(arg0[0x38], @selector(addObject:), r5);
     return arg1;
     goto label_0x1647d4;

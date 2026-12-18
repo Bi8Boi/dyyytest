@@ -30,7 +30,7 @@
     ((TKKSDailyAvatarCell *)(id)DYVal(r1))->_ringHost = r2;
     r3 = DYMsg(r1, @selector(contentView));
     r4 = DYMsg(r3, @selector(addSubview:), ((TKKSDailyAvatarCell *)(id)DYVal(r1))->_ringHost);
-    r5 = objc_getClass("CAGradientLayer").layer;
+    r5 = DYMsg(objc_getClass("CAGradientLayer"), @selector(layer));
     ((TKKSDailyAvatarCell *)(id)DYVal(r1))->_ringGradient = r5;
     r6 = DYMsg(((TKKSDailyAvatarCell *)(id)DYVal(r1))->_ringHost, @selector(bounds));
     r7 = DYMsg(((TKKSDailyAvatarCell *)(id)DYVal(r1))->_ringGradient, @selector(setFrame:), CGRectMake(6, 2, 54, d3));
@@ -44,7 +44,7 @@
     r15 = DYMsg(((TKKSDailyAvatarCell *)(id)DYVal(r1))->_ringGradient, @selector(setColors:), r14);
     r16 = DYMsg(((TKKSDailyAvatarCell *)(id)DYVal(r1))->_ringGradient, @selector(setStartPoint:), r14);
     r17 = DYMsg(((TKKSDailyAvatarCell *)(id)DYVal(r1))->_ringGradient, @selector(setEndPoint:), r14);
-    r18 = objc_getClass("CAShapeLayer").layer;
+    r18 = DYMsg(objc_getClass("CAShapeLayer"), @selector(layer));
     ((TKKSDailyAvatarCell *)(id)DYVal(r1))->_ringMask = r18;
     r19 = DYMsg(objc_getClass("UIColor"), @selector(clearColor));
     r20 = DYMsg(r19, @selector(CGColor));

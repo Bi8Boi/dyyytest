@@ -68,7 +68,7 @@ DYVal hook_or_fn_0x17379c(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     r1 = DYMsgSuper(self, class_getSuperclass(objc_getClass("TKKSProfileShortcutsView")), @selector(initWithFrame:), CGRectMake(frame, d1, d2, d3));
     if (!r1) goto label_0x172320;
     r2 = DYMsg(r1, @selector(setAutoresizingMask:), 18);
-    r3 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r3 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r4 = DYMsg(r3, @selector(dictionaryForKey:), @"tkks.profile.shortcuts.position.v1");
     r5 = DYMsg(r4, @selector(objectForKeyedSubscript:), @"left");
     r6 = DYMsg(objc_getClass("NSNumber"), @selector(class));
@@ -150,7 +150,7 @@ label_0x172320: ;
 - (id)shortcutSymbol:(id)shortcutSymbol {
     DYVal r1, r2;
     DYVal v3;
-    r1 = DYMsg(UIImageSymbolConfiguration, @selector(configurationWithPointSize:weight:), 5, v3);
+    r1 = DYMsg(objc_getClass("UIImageSymbolConfiguration"), @selector(configurationWithPointSize:weight:), 5, v3);
     r2 = DYMsg(objc_getClass("UIImage"), @selector(systemImageNamed:withConfiguration:), shortcutSymbol, r1);
     return r2;
 }
@@ -291,7 +291,7 @@ label_0x172940: ;
     goto label_0x172968;
 
 label_0x172948: ;
-    r3 = shouldReceiveTouch.view;
+    r3 = DYMsg(shouldReceiveTouch, @selector(view));
     r4 = DYMsg(r3, @selector(isDescendantOfView:), 0);
     return 0;
 
@@ -536,7 +536,7 @@ label_0x17320c: ;
     r32 = DYMsg(self, @selector(setHeightFraction:), (d12 > d0));
 
 label_0x1732c8: ;
-    r33 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r33 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r34 = DYMsg(self, @selector(onLeftEdge));
     r35 = DYMsg(objc_getClass("NSNumber"), @selector(numberWithBool:), r34);
     r36 = DYMsg(self, @selector(heightFraction));

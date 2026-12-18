@@ -249,7 +249,7 @@ label_0x1629e8: ;
     self->_starButton = 0;
     r116 = hook_or_fn_0x190cc4(@"fans.enabled", v30, @selector(onTapStar), &local_0x88);
     r117 = DYMsg(self->_starCard, @selector(setHidden:), @selector(onTapStar));
-    r118 = DYMsg(UIImageSymbolConfiguration, @selector(configurationWithPointSize:weight:), 6, &local_0x88);
+    r118 = DYMsg(objc_getClass("UIImageSymbolConfiguration"), @selector(configurationWithPointSize:weight:), 6, &local_0x88);
     r119 = DYMsg(objc_getClass("UIImage"), @selector(systemImageNamed:withConfiguration:), @"star.circle", r118);
     r120 = DYMsg(self->_starButton, @selector(setImage:forState:), r119, 0);
     r121 = DYMsg(self, @selector(makeGlassCircleWithAction:outButton:), @selector(onTapSearch), &local_0x88);
