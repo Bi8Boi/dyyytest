@@ -698,10 +698,10 @@ DYVal hook_or_fn_0x468874(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     if ((g_data_0x88bf11 & 1)) goto label_0x468d48;
     if (g_data_0x8905c8 > 0) goto label_0x468d48;
     if (g_data_0x88bec7 != 1) goto label_0x468920;
-    r2 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r2 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r3 = DYMsg(r2, @selector(objectForKey:), @"DYInsCleanHideBottomTabBar");
     if (!r3) goto label_0x468b30;
-    r4 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r4 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r5 = DYMsg(r4, @selector(boolForKey:), @"DYInsCleanHideBottomTabBar");
     if ((r5 & 1)) goto label_0x468b48;
 
@@ -709,7 +709,7 @@ label_0x468920: ;
     r6 = hook_or_fn_0x4691d8();
     if ((r6 & 1)) goto label_0x468b48;
     if (!DYCallSDK(NSClassFromString, @"AFDFastSpeedView")) goto label_0x468b08;
-    r7 = objc_getClass("UIApplication").sharedApplication;
+    r7 = DYMsg(objc_getClass("UIApplication"), @selector(sharedApplication));
     r8 = DYMsg(r7, @selector(connectedScenes));
     r9 = DYMsg(r8, @selector(countByEnumeratingWithState:objects:count:), &local_0xb0, (v29 - 0xf0), 16);
     if (!r9) goto label_0x468b04;

@@ -43,7 +43,7 @@ DYVal __global_block_invoke_0x48e4a4(DYVal arg0, DYVal arg1, DYVal arg2, DYVal a
     if (!r2) goto label_0x48e514;
     r3 = DYMsg(DYMsg(objc_getClass("DIToolboxNoKeyWindow"), @selector(alloc)), @selector(initWithWindowScene:), r2);
     goto label_0x48e530;
-    r4 = objc_getClass("UIScreen").mainScreen;
+    r4 = DYMsg(objc_getClass("UIScreen"), @selector(mainScreen));
     r5 = DYMsg(r4, @selector(bounds));
     r6 = DYMsg(r3, @selector(initWithFrame:), CGRectMake(d0, d1, d2, d3));
     r7 = DYMsg(objc_getClass("UIColor"), @selector(clearColor));
@@ -134,7 +134,7 @@ DYVal hook_or_fn_0x491cd8(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
 // [0x491cfc..0x491d74] // Keys: DYInsToolboxFooterIDs | Refs: NSArray, NSUserDefaults
 DYVal hook_or_fn_0x491cfc(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4, r5;
-    r1 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r1 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r2 = DYMsg(r1, @selector(arrayForKey:), @"DYInsToolboxFooterIDs");
     r3 = DYMsg(objc_getClass("NSArray"), @selector(class));
     r4 = DYCallSDK(objc_opt_isKindOfClass, r2, r3, @"DYInsToolboxFooterIDs", arg3);
@@ -153,7 +153,7 @@ label_0x491d64: ;
 // [0x491d74..0x491de8] // Keys: DYInsToolboxSelectedIDs | Refs: NSArray, NSUserDefaults
 DYVal hook_or_fn_0x491d74(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4, r5;
-    r1 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r1 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r2 = DYMsg(r1, @selector(arrayForKey:), @"DYInsToolboxSelectedIDs");
     r3 = DYMsg(objc_getClass("NSArray"), @selector(class));
     r4 = DYCallSDK(objc_opt_isKindOfClass, r2, r3, @"DYInsToolboxSelectedIDs", arg3);
@@ -182,7 +182,7 @@ DYVal hook_or_fn_0x491de8(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     r1 = DYMsg(arg1, @selector(bounds));
     r2 = DYCallSDK(CGRectIsEmpty, r1, arg1, v30, arg3);
     if ((r2 & 1)) goto label_0x49203c;
-    r3 = objc_getClass("CAGradientLayer").layer;
+    r3 = DYMsg(objc_getClass("CAGradientLayer"), @selector(layer));
     r4 = DYMsg(arg1, @selector(bounds));
     r5 = DYMsg(r3, @selector(setFrame:), CGRectMake(d0, d1, d2, d3));
     r6 = DYMsg(objc_getClass("UIColor"), @selector(colorWithRed:green:blue:alpha:), v30, arg3, v4, v5);
@@ -197,7 +197,7 @@ DYVal hook_or_fn_0x491de8(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     r15 = DYMsg(r3, @selector(setColors:), r14);
     r16 = DYMsg(r3, @selector(setStartPoint:), r14);
     r17 = DYMsg(r3, @selector(setEndPoint:), r14);
-    r18 = objc_getClass("CAShapeLayer").layer;
+    r18 = DYMsg(objc_getClass("CAShapeLayer"), @selector(layer));
     r19 = DYMsg(r18, @selector(setLineWidth:), r14);
     r20 = DYMsg(objc_getClass("UIColor"), @selector(clearColor));
     r21 = DYMsg(r20, @selector(CGColor));
@@ -282,7 +282,7 @@ label_0x4921f0: ;
 // [0x48e5a0..0x48e5dc] // Keys: DYInsToolboxMaterialMode
 - (NSInteger)materialMode {
     DYVal r1, r2;
-    r1 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r1 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r2 = DYMsg(r1, @selector(integerForKey:), @"DYInsToolboxMaterialMode");
     return ((r2 < 3) ? DYVal(r2 ) : DYVal(0));
 }
@@ -290,7 +290,7 @@ label_0x4921f0: ;
 // [0x48e5dc..0x48e618] // Keys: DYInsToolboxAppearanceMode
 - (NSInteger)appearanceMode {
     DYVal r1, r2;
-    r1 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r1 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r2 = DYMsg(r1, @selector(integerForKey:), @"DYInsToolboxAppearanceMode");
     return ((r2 < 3) ? DYVal(r2 ) : DYVal(0));
 }
@@ -298,7 +298,7 @@ label_0x4921f0: ;
 // [0x48e618..0x48e660] // Keys: DYInsToolboxLayoutCols
 - (NSInteger)layoutCols {
     DYVal r1, r2;
-    r1 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r1 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r2 = DYMsg(r1, @selector(integerForKey:), @"DYInsToolboxLayoutCols");
     return (((r2 - 1) < 3) ? r2 : 2);
 }
@@ -465,7 +465,7 @@ label_0x48eb70: ;
     r33 = DYMsg(objc_getClass("UIColor"), @selector(colorWithRed:green:blue:alpha:), v2, v3, v4, v5);
     r34 = DYMsg(objc_getClass("UIColor"), @selector(whiteColor));
     r35 = DYMsg(objc_getClass("UIColor"), @selector(colorWithRed:green:blue:alpha:), v2, v3, v4, v5);
-    r36 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r36 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r37 = DYMsg(r36, @selector(objectForKey:), @"DYInsToolboxIconHalo");
     if (!r37) goto label_0x48ecec;
     r38 = DYMsg(r36, @selector(boolForKey:), @"DYInsToolboxIconHalo");
@@ -637,7 +637,7 @@ label_0x48f49c: ;
     r126 = DYMsg(r125, @selector(layer));
     r127 = DYMsg(r126, @selector(setCornerRadius:), 1.75);
     r128 = DYMsg(r125, @selector(setClipsToBounds:), 1);
-    r129 = objc_getClass("CAGradientLayer").layer;
+    r129 = DYMsg(objc_getClass("CAGradientLayer"), @selector(layer));
     r130 = DYMsg(r125, @selector(bounds));
     r131 = DYMsg(r129, @selector(setFrame:), CGRectMake(1.75, 25, 3.5, 20));
     r132 = DYMsg(r35, @selector(CGColor));
@@ -693,15 +693,15 @@ label_0x48f49c: ;
     r176 = DYMsg(r175, @selector(setBorderColor:), r174);
     r177 = DYMsg(r167, @selector(setContentHorizontalAlignment:), 1);
     r178 = DYMsg(r167, @selector(setContentEdgeInsets:), 1);
-    r179 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r179 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r180 = DYMsg(r179, @selector(stringForKey:), @"DYInsWorkDataAPIKey");
     r181 = DYMsg(r180, @selector(length));
     if (r181) goto label_0x48fa14;
-    r182 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r182 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r183 = DYMsg(r182, @selector(stringForKey:), @"DYInsWorkDataAPIURL");
     r184 = DYMsg(r183, @selector(length));
     tmp185 = ((r184 == 0) ? DYVal(@"  配置作品数据 API Key（user.tikhub.io）" ) : DYVal(@"  作品数据 TikHub / 第三方 Key（已配置）"));
-    r186 = DYMsg(UIImageSymbolConfiguration, @selector(configurationWithPointSize:weight:), 6, r166);
+    r186 = DYMsg(objc_getClass("UIImageSymbolConfiguration"), @selector(configurationWithPointSize:weight:), 6, r166);
     r187 = DYMsg(objc_getClass("UIImage"), @selector(systemImageNamed:withConfiguration:), @"key.fill", r186);
     r188 = DYMsg(r187, @selector(imageWithRenderingMode:), 2);
     r189 = DYMsg(r167, @selector(setImage:forState:), r188, 0);
@@ -826,7 +826,7 @@ label_0x490230: ;
     r288 = DYMsg(r287, @selector(layer));
     r289 = DYMsg(r288, @selector(setCornerRadius:), 1.75);
     r290 = DYMsg(r287, @selector(setClipsToBounds:), 1);
-    r291 = objc_getClass("CAGradientLayer").layer;
+    r291 = DYMsg(objc_getClass("CAGradientLayer"), @selector(layer));
     r292 = DYMsg(r287, @selector(bounds));
     r293 = DYMsg(r291, @selector(setFrame:), CGRectMake(1.75, 25, 3.5, 20));
     r294 = DYMsg(r35, @selector(CGColor));
@@ -852,7 +852,7 @@ label_0x490230: ;
     r314 = DYMsg(r312, @selector(layer));
     r315 = DYMsg(r314, @selector(setCornerRadius:), 16);
     r316 = DYMsg(r312, @selector(setBackgroundColor:), r29);
-    r317 = DYMsg(UIImageSymbolConfiguration, @selector(configurationWithPointSize:weight:), 6, 3);
+    r317 = DYMsg(objc_getClass("UIImageSymbolConfiguration"), @selector(configurationWithPointSize:weight:), 6, 3);
     r318 = DYMsg(objc_getClass("UIImage"), @selector(systemImageNamed:withConfiguration:), @"slider.horizontal.3", r317);
     r319 = DYMsg(r312, @selector(setImage:forState:), r318, 0);
     r320 = DYMsg(r312, @selector(setTintColor:), r27);
@@ -864,7 +864,7 @@ label_0x490230: ;
     r326 = DYMsg(r324, @selector(layer));
     r327 = DYMsg(r326, @selector(setCornerRadius:), 16);
     r328 = DYMsg(r324, @selector(setBackgroundColor:), r29);
-    r329 = DYMsg(UIImageSymbolConfiguration, @selector(configurationWithPointSize:weight:), 7, @selector(toggleConfigMode));
+    r329 = DYMsg(objc_getClass("UIImageSymbolConfiguration"), @selector(configurationWithPointSize:weight:), 7, @selector(toggleConfigMode));
     r330 = DYMsg(objc_getClass("UIImage"), @selector(systemImageNamed:withConfiguration:), @"xmark", r329);
     r331 = DYMsg(r324, @selector(setImage:forState:), r330, 0);
     r332 = DYMsg(r324, @selector(setTintColor:), r27);
@@ -917,7 +917,7 @@ label_0x490968: ;
     r367 = DYMsg(DYMsg(objc_getClass("UIImageView"), @selector(alloc)), @selector(initWithFrame:), CGRectMake(9, 9, 20, 20));
     r368 = DYMsg(r367, @selector(setContentMode:), 1);
     r369 = DYMsg(r343, @selector(objectForKeyedSubscript:), @"i");
-    r370 = DYMsg(UIImageSymbolConfiguration, @selector(configurationWithPointSize:weight:), 6, v3);
+    r370 = DYMsg(objc_getClass("UIImageSymbolConfiguration"), @selector(configurationWithPointSize:weight:), 6, v3);
     r371 = DYMsg(objc_getClass("UIImage"), @selector(systemImageNamed:withConfiguration:), r369, r370);
     r372 = DYMsg(r371, @selector(imageWithRenderingMode:), 2);
     r373 = DYMsg(r367, @selector(setImage:), r372);
@@ -947,7 +947,7 @@ label_0x490b18: ;
     r394 = DYMsg(DYMsg(objc_getClass("UIImageView"), @selector(alloc)), @selector(initWithFrame:), CGRectMake(9, 9, d2, d3));
     r395 = DYMsg(r394, @selector(setContentMode:), 1);
     r396 = DYMsg(r343, @selector(objectForKeyedSubscript:), @"i");
-    r397 = DYMsg(UIImageSymbolConfiguration, @selector(configurationWithPointSize:weight:), 6, v3);
+    r397 = DYMsg(objc_getClass("UIImageSymbolConfiguration"), @selector(configurationWithPointSize:weight:), 6, v3);
     r398 = DYMsg(objc_getClass("UIImage"), @selector(systemImageNamed:withConfiguration:), r396, r397);
     r399 = DYMsg(r398, @selector(imageWithRenderingMode:), 2);
     r400 = DYMsg(r394, @selector(setImage:), r399);
@@ -965,7 +965,7 @@ label_0x490b18: ;
     if (!(r167 == 1)) goto label_0x490d4c;
     r412 = DYMsg(DYMsg(objc_getClass("UIImageView"), @selector(alloc)), @selector(initWithFrame:), CGRectMake(9, 20, 12, 14));
     r413 = DYMsg(r412, @selector(setContentMode:), 1);
-    r414 = DYMsg(UIImageSymbolConfiguration, @selector(configurationWithPointSize:weight:), 6, r397);
+    r414 = DYMsg(objc_getClass("UIImageSymbolConfiguration"), @selector(configurationWithPointSize:weight:), 6, r397);
     r415 = DYMsg(objc_getClass("UIImage"), @selector(systemImageNamed:withConfiguration:), @"chevron.right", r414);
     r416 = DYMsg(r412, @selector(setImage:), r415);
     r417 = DYMsg(r412, @selector(setTintColor:), r28);
@@ -992,7 +992,7 @@ label_0x490e48: ;
 label_0x490e60: ;
     r432 = DYMsg(r429, @selector(setBackgroundColor:), v0);
     r433 = DYMsg(r150, @selector(addSubview:), r429);
-    r434 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r434 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r435 = DYMsg(r434, @selector(boolForKey:), @"DYInsAutoPlayNext");
     r436 = DYMsg(r144, @selector(count));
     if (0 >= ((r436 < 3) ? DYVal(r436 ) : DYVal(3))) goto label_0x491248;
@@ -1027,7 +1027,7 @@ label_0x4910a8: ;
     r455 = DYMsg(r441, @selector(bounds));
     r456 = DYMsg(r454, @selector(setFrame:), CGRectMake(d0, d1, d2, d3));
     r457 = DYMsg(r437, @selector(objectForKeyedSubscript:), @"i");
-    r458 = DYMsg(UIImageSymbolConfiguration, @selector(configurationWithPointSize:weight:), 6, v3);
+    r458 = DYMsg(objc_getClass("UIImageSymbolConfiguration"), @selector(configurationWithPointSize:weight:), 6, v3);
     r459 = DYMsg(objc_getClass("UIImage"), @selector(systemImageNamed:withConfiguration:), r457, r458);
     r460 = DYMsg(r459, @selector(imageWithRenderingMode:), 2);
     r461 = DYMsg(r454, @selector(setImage:forState:), r460, 0);
@@ -1115,7 +1115,7 @@ label_0x491328: ;
 // [0x49136c..0x4913b8] // Keys: DYInsToolboxLayoutCols
 - (void)handlePickCols:(id)handlePickCols {
     DYVal r1, r2, r3;
-    r1 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r1 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r2 = DYMsg(handlePickCols, @selector(tag));
     r3 = DYMsg(r1, @selector(setInteger:forKey:), (r2 + 1), @"DYInsToolboxLayoutCols");
     DYMsg(self, @selector(rebuildAllVisuals));
@@ -1125,7 +1125,7 @@ label_0x491328: ;
 // [0x4913b8..0x491404] // Keys: DYInsToolboxMaterialMode
 - (void)handlePickMat:(id)handlePickMat {
     DYVal r1, r2, r3;
-    r1 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r1 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r2 = DYMsg(handlePickMat, @selector(tag));
     r3 = DYMsg(r1, @selector(setInteger:forKey:), r2, @"DYInsToolboxMaterialMode");
     DYMsg(self, @selector(rebuildAllVisuals));
@@ -1135,7 +1135,7 @@ label_0x491328: ;
 // [0x491404..0x491450] // Keys: DYInsToolboxAppearanceMode
 - (void)handlePickApp:(id)handlePickApp {
     DYVal r1, r2, r3;
-    r1 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r1 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r2 = DYMsg(handlePickApp, @selector(tag));
     r3 = DYMsg(r1, @selector(setInteger:forKey:), r2, @"DYInsToolboxAppearanceMode");
     DYMsg(self, @selector(rebuildAllVisuals));
@@ -1145,7 +1145,7 @@ label_0x491328: ;
 // [0x491450..0x4914a0] // Keys: DYInsToolboxIconHalo
 - (void)handlePickIconHalo:(id)handlePickIconHalo {
     DYVal r1, r2, r3;
-    r1 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r1 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r2 = DYMsg(handlePickIconHalo, @selector(tag));
     r3 = DYMsg(r1, @selector(setBool:forKey:), (r2 == 0), @"DYInsToolboxIconHalo");
     DYMsg(self, @selector(rebuildAllVisuals));
@@ -1167,7 +1167,7 @@ label_0x491328: ;
     r7 = DYMsg(r4, @selector(removeObject:), r1);
     goto label_0x49150c;
     r8 = DYMsg(r4, @selector(addObject:), r1);
-    r9 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r9 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r10 = DYMsg(r9, @selector(setObject:forKey:), r4, @"DYInsToolboxSelectedIDs");
     r11 = DYMsg(self, @selector(rebuildAllVisuals));
 
@@ -1193,7 +1193,7 @@ label_0x49150c: ;
     if (r6 < 3) goto label_0x4915a8;
     r7 = DYMsg(r4, @selector(removeObjectAtIndex:), 0);
     r8 = DYMsg(r4, @selector(addObject:), r1);
-    r9 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r9 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r10 = DYMsg(r9, @selector(setObject:forKey:), r4, @"DYInsToolboxFooterIDs");
     r11 = DYMsg(self, @selector(rebuildAllVisuals));
 
@@ -1208,9 +1208,9 @@ label_0x4915d8: ;
 // [0x4915e8..0x491654] // Keys: DYInsToolboxFooterIDs, DYInsToolboxSelectedIDs
 - (void)handleResetSelectedItems {
     DYVal r1, r2, r3, r4;
-    r1 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r1 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r2 = DYMsg(r1, @selector(removeObjectForKey:), @"DYInsToolboxSelectedIDs");
-    r3 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r3 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r4 = DYMsg(r3, @selector(removeObjectForKey:), @"DYInsToolboxFooterIDs");
     DYMsg(self, @selector(rebuildAllVisuals));
     return;

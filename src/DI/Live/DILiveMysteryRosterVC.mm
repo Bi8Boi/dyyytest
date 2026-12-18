@@ -240,7 +240,7 @@ label_0x1fede8: ;
     r26 = DYMsg(r6, @selector(firstObject));
     r27 = DYMsg(objc_getClass("NSURL"), @selector(URLWithString:), r26);
     if (!r27) goto label_0x1fee48;
-    r28 = objc_getClass("UIApplication").sharedApplication;
+    r28 = DYMsg(objc_getClass("UIApplication"), @selector(sharedApplication));
     r29 = DYMsg(r28, @selector(openURL:options:completionHandler:), r27, NSDictionary0__struct, 0);
     goto label_0x1fee48;
 
@@ -318,7 +318,7 @@ DYVal hook_or_fn_0x1ff004(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     if (r2) goto label_0x1ff044;
     r3 = hook_or_fn_0x200494(arg0[0x28], arg1, arg0[0x20], arg3);
     r4 = DYCallSDK(os_unfair_lock_unlock, 0x88bfb0, arg1, arg0[0x20], arg3);
-    r5 = objc_getClass("NSNotificationCenter").defaultCenter;
+    r5 = DYMsg(objc_getClass("NSNotificationCenter"), @selector(defaultCenter));
     r6 = DYMsg(r5, @selector(postNotificationName:object:), @"DYInsLiveMysteryDataChangedNotification", 0);
     r7 = hook_or_fn_0x19161c(r5, arg1, @"DYInsLiveMysteryDataChangedNotification", 0);
     r8 = hook_or_fn_0x1fe4d4(r7, arg0[0x28], @"DYInsLiveMysteryDataChangedNotification", 0);
@@ -551,7 +551,7 @@ label_0x1ff778: ;
     r1 = DYMsg(self, @selector(setTitle:), @"本场神秘人");
     r2 = DYMsgSuper(self, class_getSuperclass(objc_getClass("DILiveMysteryRosterVC")), @selector(viewDidLoad));
     r3 = DYMsg(self, @selector(reloadSnapshot));
-    r4 = objc_getClass("NSNotificationCenter").defaultCenter;
+    r4 = DYMsg(objc_getClass("NSNotificationCenter"), @selector(defaultCenter));
     r5 = DYMsg(r4, @selector(addObserver:selector:name:object:), self, @selector(reloadSnapshot), @"DYInsLiveMysteryDataChangedNotification", 0);
     return;
 }
@@ -559,7 +559,7 @@ label_0x1ff778: ;
 // [0x1fe02c..0x1fe078]
 - (void)dealloc {
     DYVal r1, r2, r3;
-    r1 = objc_getClass("NSNotificationCenter").defaultCenter;
+    r1 = DYMsg(objc_getClass("NSNotificationCenter"), @selector(defaultCenter));
     r2 = DYMsg(r1, @selector(removeObserver:), self);
     r3 = DYMsgSuper(self, class_getSuperclass(objc_getClass("DILiveMysteryRosterVC")), @selector(dealloc));
     return;

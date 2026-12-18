@@ -16,7 +16,7 @@
 // [0x3c762c..0x3c7694] // Keys: DYInsEnhancedMore_DownloadedPets_v1 | Refs: NSUserDefaults
 DYVal hook_or_fn_0x3c762c(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3;
-    r1 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r1 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r2 = DYMsg(r1, @selector(setObject:forKey:), ((arg0 == 0) ? DYVal(NSArray0__struct ) : DYVal(arg0)), @"DYInsEnhancedMore_DownloadedPets_v1");
     r3 = hook_or_fn_0x3c7694(((arg0 == 0) ? DYVal(NSArray0__struct ) : DYVal(arg0)), arg1, ((arg0 == 0) ? DYVal(NSArray0__struct ) : DYVal(arg0)), @"DYInsEnhancedMore_DownloadedPets_v1");
     return arg0;
@@ -47,7 +47,7 @@ DYVal hook_or_fn_0x3c76f4(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
 // [0x3c7734..0x3c77a0] // Keys: DYInsEnhancedMore_PetName | Refs: NSUserDefaults
 DYVal hook_or_fn_0x3c7734(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4;
-    r1 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r1 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r2 = DYMsg(r1, @selector(stringForKey:), @"DYInsEnhancedMore_PetName");
     r3 = DYMsg(r2, @selector(length));
     if (!r3) goto label_0x3c7780;
@@ -81,9 +81,9 @@ DYVal hook_or_fn_0x3c7830(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     r2 = hook_or_fn_0x3c6b10(r1, v30, arg0[0x38], arg3);
     r3 = hook_or_fn_0x3bcc10(r2, v30, arg0[0x38], arg3);
     r4 = DYMsg(arg0[0x38], @selector(writeToFile:atomically:), r3, 1);
-    r5 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r5 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r6 = DYMsg(r5, @selector(setObject:forKey:), arg0[0x28], @"DYInsEnhancedMore_PetSlug");
-    r7 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r7 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r8 = DYMsg(r7, @selector(setObject:forKey:), arg0[0x30], @"DYInsEnhancedMore_PetName");
     g_data_0x88f348 = arg0[0x20];
     g_data_0x88bec9 = 1;
@@ -392,7 +392,7 @@ DYVal hook_or_fn_0x3c8288(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
 - (void)picker:(id)picker didFinishPicking:(id)didFinishPicking {
     DYVal r1, r2, r3, r4, r5, r6, r7;
     r1 = DYMsg(picker, @selector(dismissViewControllerAnimated:completion:), 1, 0);
-    r2 = didFinishPicking.firstObject;
+    r2 = DYMsg(didFinishPicking, @selector(firstObject));
     if (!r2) goto label_0x3c822c;
     r3 = DYMsg(r2, @selector(itemProvider));
     r4 = DYMsg(DYVal(UTTypeGIF), @selector(identifier));

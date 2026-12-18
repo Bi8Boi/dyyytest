@@ -16,7 +16,7 @@
 // [0x46e82c..0x46e868] // Keys: DYInsTopDropMenuAnimStyle | Refs: NSUserDefaults
 DYVal hook_or_fn_0x46e82c(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2;
-    r1 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r1 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r2 = DYMsg(r1, @selector(integerForKey:), @"DYInsTopDropMenuAnimStyle");
     return ((r2 < 6) ? DYVal(r2 ) : DYVal(0));
 }
@@ -169,7 +169,7 @@ DYVal hook_or_fn_0x46ec98(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     r5 = DYMsg(r2, @selector(setMaterialOverride:), 0);
     r6 = DYMsg(arg1, @selector(length));
     if (!r6) goto label_0x46ed58;
-    r7 = DYMsg(UIImageSymbolConfiguration, @selector(configurationWithPointSize:weight:), 6, arg3);
+    r7 = DYMsg(objc_getClass("UIImageSymbolConfiguration"), @selector(configurationWithPointSize:weight:), 6, arg3);
     r8 = DYMsg(objc_getClass("UIImage"), @selector(systemImageNamed:withConfiguration:), arg1, r7);
     r9 = DYMsg(r8, @selector(imageWithRenderingMode:), 2);
     r10 = DYMsg(r2, @selector(setIcon:), r9);
@@ -363,7 +363,7 @@ label_0x46f2f8: ;
 // [0x46f2fc..0x46f358] // Keys: DYInsTopDropMenuShowAuthor | Refs: NSUserDefaults
 DYVal hook_or_fn_0x46f2fc(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3;
-    r1 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r1 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r2 = DYMsg(r1, @selector(objectForKey:), @"DYInsTopDropMenuShowAuthor");
     if (!r2) goto label_0x46f344;
     r3 = DYMsg(r1, @selector(boolForKey:), @"DYInsTopDropMenuShowAuthor");
@@ -382,7 +382,7 @@ DYVal hook_or_fn_0x46f358(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r17, r18, r19, r20, r21, r22;
     DYVal local_0x0, local_0x40, local_0x80;
     DYVal stack_chk_guard, v29, v8;
-    r1 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r1 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r2 = DYMsg(r1, @selector(arrayForKey:), @"DYInsTopDropMenuOrder");
     r3 = DYMsg(objc_getClass("NSMutableArray"), @selector(array));
     r4 = DYMsg(objc_getClass("NSMutableSet"), @selector(set));
@@ -444,7 +444,7 @@ DYVal hook_or_fn_0x46f4fc(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4, r5, r6, r7, r8, r9, r10, r11, r12, r13, r14, r15, r16;
     DYVal local_0x0, local_0x40;
     DYVal stack_chk_guard, v8;
-    r1 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r1 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r2 = DYMsg(r1, @selector(dictionaryForKey:), @"DYInsTopDropMenuEnabledMap");
     r3 = DYMsg(objc_getClass("NSMutableDictionary"), @selector(dictionary));
     r4 = DYMsg(objc_getClass("NSSet"), @selector(setWithArray:), @[@"search", @"media_download_main", @"custom_parse", @"save_audio", @"copy_desc", @"like_video", @"open_comment", @"collect_video", @"inspect_data"]);
@@ -534,7 +534,7 @@ label_0x46f7a4: ;
 // [0x46f7ac..0x46f7e8] // GlobalBlock struct @ 0x74e2c0 | Refs: UIScreen
 DYVal __global_block_invoke_0x46f7ac(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2;
-    r1 = objc_getClass("UIScreen").mainScreen;
+    r1 = DYMsg(objc_getClass("UIScreen"), @selector(mainScreen));
     r2 = DYMsg(r1, @selector(setBrightness:), arg2);
     return r1;
 }
@@ -646,7 +646,7 @@ DYVal hook_or_fn_0x46fa28(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     r6 = DYMsg(self, @selector(setRowViews:), r5);
     r7 = hook_or_fn_0x3cc308(r5, @selector(viewDidLoad), r5);
     r8 = DYMsg(self, @selector(setBoundAweme:), r7);
-    r9 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r9 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r10 = DYMsg(r9, @selector(integerForKey:), @"DYInsTopDropMenuDimBackground");
     r11 = DYMsg(self, @selector(view));
     r12 = DYMsg(r11, @selector(bounds));
@@ -1201,7 +1201,7 @@ label_0x46c2a0: ;
     r39 = DYCallSDK(dispatch_async, dispatch_main_q, &local_0x68, r26, (v29 - 0xa0));
     r40 = DYMsg(DYMsg(objc_getClass("UIImageView"), @selector(alloc)), @selector(initWithFrame:), CGRectMake(10, 10, 16, 16));
     r41 = DYMsg(r40, @selector(setContentMode:), 1);
-    r42 = DYMsg(UIImageSymbolConfiguration, @selector(configurationWithPointSize:weight:), 6, (v29 - 0xa0));
+    r42 = DYMsg(objc_getClass("UIImageSymbolConfiguration"), @selector(configurationWithPointSize:weight:), 6, (v29 - 0xa0));
     r43 = DYMsg(objc_getClass("UIImage"), @selector(systemImageNamed:withConfiguration:), ((symbolName == 0) ? DYVal(@"sparkles" ) : DYVal(symbolName)), r42);
     r44 = DYMsg(r43, @selector(imageWithRenderingMode:), 2);
     r45 = DYMsg(r40, @selector(setImage:), r44);
@@ -1231,7 +1231,7 @@ label_0x46c68c: ;
     r65 = DYMsg(r44, @selector(alignRight));
     r66 = DYMsg(DYMsg(objc_getClass("UIImageView"), @selector(alloc)), @selector(initWithFrame:), CGRectMake(((d8 + -11) + -15), 9, 15, 15));
     r67 = DYMsg(r66, @selector(setContentMode:), 1);
-    r68 = DYMsg(UIImageSymbolConfiguration, @selector(configurationWithPointSize:weight:), 6, v3);
+    r68 = DYMsg(objc_getClass("UIImageSymbolConfiguration"), @selector(configurationWithPointSize:weight:), 6, v3);
     r69 = DYMsg(objc_getClass("UIImage"), @selector(systemImageNamed:withConfiguration:), ((@selector(iconOnlyMode) == 0) ? @"sparkles" : @selector(iconOnlyMode)), r68);
     r70 = DYMsg(r69, @selector(imageWithRenderingMode:), 2);
     r71 = DYMsg(r66, @selector(setImage:), r70);
@@ -1372,7 +1372,7 @@ label_0x46cd4c: ;
     r23 = DYCallSDK(dispatch_async, dispatch_main_q, &local_0x8, r10, title);
     r24 = DYMsg(DYMsg(objc_getClass("UIImageView"), @selector(alloc)), @selector(initWithFrame:), CGRectMake(10, 10, 16, 16));
     r25 = DYMsg(r24, @selector(setContentMode:), 1);
-    r26 = DYMsg(UIImageSymbolConfiguration, @selector(configurationWithPointSize:weight:), 6, title);
+    r26 = DYMsg(objc_getClass("UIImageSymbolConfiguration"), @selector(configurationWithPointSize:weight:), 6, title);
     r27 = DYMsg(objc_getClass("UIImage"), @selector(systemImageNamed:withConfiguration:), ((title == 0) ? DYVal(@"slider.horizontal.3" ) : DYVal(title)), r26);
     r28 = DYMsg(r27, @selector(imageWithRenderingMode:), 2);
     r29 = DYMsg(r24, @selector(setImage:), r28);
@@ -1417,11 +1417,11 @@ label_0x46d170: ;
     DYVal local_0x10e, local_0x10f, local_0x110, local_0x190, local_0x50, local_0x90, local_0xb8, local_0xc0;
     DYVal stack_chk_guard, v4, v7, v8, v9;
     double d0 = 0.0, d1 = 0.0, d11 = 0.0, d12 = 0.0, d2 = 0.0, d3 = 0.0, d9 = 0.0;
-    r1 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r1 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r2 = DYMsg(r1, @selector(integerForKey:), @"DYInsTopDropMenuGlassMode");
-    r3 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r3 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r4 = DYMsg(r3, @selector(integerForKey:), @"DYInsTopDropMenuLayoutStyle");
-    r5 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r5 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r6 = DYMsg(r5, @selector(objectForKey:), @"DYInsTopDropMenuRowSpacing");
     if (!r6) goto label_0x46d258;
     r7 = DYMsg(r5, @selector(doubleForKey:), @"DYInsTopDropMenuRowSpacing");
@@ -1438,7 +1438,7 @@ label_0x46d258: ;
 
 label_0x46d2e8: ;
     r14 = hook_or_fn_0x4ad11c(&local_0x10f, &local_0x10e);
-    r15 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r15 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r16 = DYMsg(r15, @selector(boolForKey:), @"DYInsAutoPlayNext");
     r17 = hook_or_fn_0x46f358(r15, &local_0x10e, @"DYInsAutoPlayNext");
     r18 = hook_or_fn_0x46f4fc(r17, &local_0x10e, @"DYInsAutoPlayNext");
@@ -1498,7 +1498,7 @@ label_0x46d5e0: ;
     r37 = DYMsg(r36, @selector(bounds));
     r38 = DYCallSDK(CGRectGetWidth, r37, &local_0xc0, &local_0x190);
     *&local_0xb8 = /* weak */ self;
-    r39 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r39 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r40 = DYMsg(r39, @selector(boolForKey:), @"DYInsTopDropMenuShowVolume");
     if (!r40) goto label_0x46d720;
     r41 = DYMsg(objc_getClass("AVAudioSession"), @selector(sharedInstance));
@@ -1508,10 +1508,10 @@ label_0x46d5e0: ;
     r45 = DYMsg(r44, @selector(addSubview:), r43);
     r46 = DYMsg(self, @selector(rowViews));
     r47 = DYMsg(r46, @selector(addObject:), r43);
-    r48 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r48 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r49 = DYMsg(r48, @selector(boolForKey:), @"DYInsTopDropMenuShowBrightness");
     if (!r49) goto label_0x46d7f4;
-    r50 = objc_getClass("UIScreen").mainScreen;
+    r50 = DYMsg(objc_getClass("UIScreen"), @selector(mainScreen));
     r51 = DYMsg(r50, @selector(brightness));
     r52 = DYMsg(self, @selector(makeSliderRowAtY:title:symbol:clearGlass:splitStyle:initialValue:onValueChanged:), @"亮度", @"sun.max.fill", (@selector(iconOnlyMode) == 0), (0x74e270 == 1), __global_block_0x46f7ac, v7, @selector(iconOnlyMode));
     r53 = DYMsg(self, @selector(scrollView));
@@ -1616,7 +1616,7 @@ label_0x46d988: ;
     r16 = DYCallSDK(CGRectGetWidth, r15, v30, (v29 - 0xe0));
     r17 = DYMsg(self, @selector(scrollView));
     if (!r17) goto label_0x46de64;
-    r18 = objc_getClass("CAEmitterLayer").layer;
+    r18 = DYMsg(objc_getClass("CAEmitterLayer"), @selector(layer));
     r19 = DYMsg(r17, @selector(bounds));
     r20 = DYMsg(r18, @selector(setFrame:), CGRectMake(((d13 - d14) * 0.65), 180, d2, d3));
     r21 = DYMsg(r18, @selector(setEmitterPosition:), (v29 - 0xe0));

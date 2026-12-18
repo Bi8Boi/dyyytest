@@ -417,7 +417,7 @@ label_0x3b4448: ;
     r103 = DYMsg(r102, @selector(longLongValue));
     r104 = DYMsg(r67, @selector(setShareCount:), r103);
     r105 = DYMsg(r67, @selector(setDownloadCount:), 0);
-    r106 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r106 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r107 = DYMsg(r106, @selector(stringForKey:), @"DYInsWorkDataAPIURL");
     r108 = DYMsg(objc_getClass("NSCharacterSet"), @selector(whitespaceAndNewlineCharacterSet));
     r109 = DYMsg(r107, @selector(stringByTrimmingCharactersInSet:), r108);

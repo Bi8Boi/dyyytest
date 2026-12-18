@@ -39,7 +39,7 @@ DYVal hook_or_fn_0x46fb2c(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     r10 = DYMsg(r4, @selector(layer));
     r11 = DYMsg(r10, @selector(setCornerCurve:), DYVal(kCACornerCurveContinuous));
     r12 = DYMsg(arg0, @selector(addSubview:), r4);
-    r13 = objc_getClass("CAGradientLayer").layer;
+    r13 = DYMsg(objc_getClass("CAGradientLayer"), @selector(layer));
     r14 = DYCallSDK(CGRectGetWidth, r13, v30, r4, arg3);
     r15 = DYCallSDK(CGRectGetWidth, r14, v30, r4, arg3);
     r16 = DYCallSDK(CGRectGetHeight, r15, v30, r4, arg3);
@@ -76,7 +76,7 @@ DYVal hook_or_fn_0x46fb2c(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     r47 = DYMsg(r37, @selector(setTimingFunction:), r46);
     r48 = DYMsg(r37, @selector(setRemovedOnCompletion:), 0);
     r49 = DYMsg(r13, @selector(addAnimation:forKey:), r37, @"di_starlight_sweep");
-    r50 = objc_getClass("CAEmitterLayer").layer;
+    r50 = DYMsg(objc_getClass("CAEmitterLayer"), @selector(layer));
     r51 = DYMsg(r50, @selector(setFrame:), CGRectMake(3.4, -0.9, d2, d3));
     r52 = DYCallSDK(CGRectGetMidX, r51, v30, r37, @"di_starlight_sweep");
     r53 = DYCallSDK(CGRectGetMidY, r52, v30, r37, @"di_starlight_sweep");
@@ -151,7 +151,7 @@ DYVal hook_or_fn_0x470174(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     r1 = DYMsg(arg0, @selector(bounds));
     r2 = DYCallSDK(CGRectIsEmpty, r1, v30, arg2, arg3);
     if ((r2 & 1)) goto label_0x4703cc;
-    r3 = objc_getClass("CAGradientLayer").layer;
+    r3 = DYMsg(objc_getClass("CAGradientLayer"), @selector(layer));
     r4 = DYMsg(arg0, @selector(bounds));
     r5 = DYMsg(r3, @selector(setFrame:), CGRectMake(d0, d1, d2, d3));
     r6 = DYMsg(objc_getClass("UIColor"), @selector(colorWithRed:green:blue:alpha:), arg2, arg3, v4, v5);
@@ -166,7 +166,7 @@ DYVal hook_or_fn_0x470174(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     r15 = DYMsg(r3, @selector(setColors:), r14);
     r16 = DYMsg(r3, @selector(setStartPoint:), r14);
     r17 = DYMsg(r3, @selector(setEndPoint:), r14);
-    r18 = objc_getClass("CAShapeLayer").layer;
+    r18 = DYMsg(objc_getClass("CAShapeLayer"), @selector(layer));
     r19 = DYMsg(r18, @selector(setLineWidth:), r14);
     r20 = DYMsg(objc_getClass("UIColor"), @selector(clearColor));
     r21 = DYMsg(r20, @selector(CGColor));
@@ -487,7 +487,7 @@ DYVal hook_or_fn_0x4727b0(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal v0;
     r1 = hook_or_fn_0x3812a4(arg0, arg1, arg2, arg3);
     if (!r1) goto label_0x4727ec;
-    r2 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r2 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r3 = DYMsg(r2, @selector(boolForKey:), @"DYInsTopDropMenuEnabled");
 
 label_0x4727ec: ;
@@ -1073,15 +1073,15 @@ label_0x471b6c: ;
 - (void)resetDefaults {
     DYVal r1, r2, r3, r4, r5, r6, r7, r8, r9, r10, r11, r12, r13, r14, r15, r16;
     DYVal r17, r18, r19, r20, r21;
-    r1 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r1 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r2 = DYMsg(r1, @selector(removeObjectForKey:), @"DYInsTopDropMenuOrder");
-    r3 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r3 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r4 = DYMsg(r3, @selector(removeObjectForKey:), @"DYInsTopDropMenuEnabledMap");
-    r5 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r5 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r6 = DYMsg(r5, @selector(removeObjectForKey:), @"DYInsTopDropMenuShowAuthor");
-    r7 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r7 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r8 = DYMsg(r7, @selector(removeObjectForKey:), @"DYInsTopDropMenuShowVolume");
-    r9 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r9 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r10 = DYMsg(r9, @selector(removeObjectForKey:), @"DYInsTopDropMenuShowBrightness");
     r11 = hook_or_fn_0x46f358(r9, @"DYInsTopDropMenuShowBrightness");
     r12 = DYMsg(self, @selector(setOrder:), r11);
@@ -1202,7 +1202,7 @@ label_0x4720ec: ;
     if (!r39) goto label_0x47221c;
     r40 = hook_or_fn_0x46f2fc(r39, @"DYInsTopDropMenuShowAuthor", r35);
     goto label_0x472238;
-    r41 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r41 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r42 = DYMsg(r41, @selector(boolForKey:), r27);
 
 label_0x472238: ;
@@ -1222,10 +1222,10 @@ label_0x472268: ;
     r1 = DYCallSDK(objc_getAssociatedObject, toggleExtraSwitch, "dropExtraPrefKey", toggleExtraSwitch);
     r2 = DYMsg(r1, @selector(length));
     if (!r2) goto label_0x472304;
-    r3 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r3 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r4 = DYMsg(toggleExtraSwitch, @selector(isOn));
     r5 = DYMsg(r3, @selector(setBool:forKey:), r4, r1);
-    r6 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r6 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r7 = DYMsg(r6, @selector(synchronize));
     return;
 
@@ -1244,7 +1244,7 @@ label_0x472304: ;
     r5 = DYMsg(self, @selector(enabledMap));
     r6 = DYMsg(r5, @selector(setObject:forKeyedSubscript:), r4, r1);
     r7 = DYMsg(self, @selector(enabledMap));
-    r8 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r8 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r9 = DYMsg(r8, @selector(setObject:forKey:), r7, @"DYInsTopDropMenuEnabledMap");
     return;
 
@@ -1318,7 +1318,7 @@ label_0x47245c: ;
     r16 = DYMsg(r15, @selector(copy));
     r17 = DYMsg(self, @selector(setFilteredOrder:), r16);
     r18 = DYMsg(self, @selector(order));
-    r19 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r19 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r20 = DYMsg(r19, @selector(setObject:forKey:), r18, @"DYInsTopDropMenuOrder");
     r21 = DYMsg(tableView, @selector(reloadData));
     return;

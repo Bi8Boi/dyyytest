@@ -518,7 +518,7 @@ DYVal hook_or_fn_0x1d58f0(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     r1 = DYMsg(g_data_0x88d7a0, @selector(invalidate));
     g_data_0x88d7a0 = 0;
     if (arg0[0x20] <= 0) goto label_0x1d59a4;
-    r2 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r2 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r3 = DYMsg(r2, @selector(setInteger:forKey:), arg0[0x20], @"DYInsLiveSleepTimerMinutes");
     r4 = DYCallSDK(CACurrentMediaTime, r2, arg1, arg0[0x20], @"DYInsLiveSleepTimerMinutes");
     g_data_0x88d7c8 = (d0 + d1);
@@ -528,7 +528,7 @@ DYVal hook_or_fn_0x1d58f0(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
 
 label_0x1d59a4: ;
     g_data_0x88d7c8 = 0;
-    r6 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r6 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r7 = DYMsg(r6, @selector(setInteger:forKey:), 0, @"DYInsLiveSleepTimerMinutes");
     if (g_data_0x88d7c0 != 2) goto label_0x1d59f0;
     return hook_or_fn_0x1d57ec(0, 0, @"DYInsLiveSleepTimerMinutes");
@@ -549,7 +549,7 @@ label_0x1d5a28: ;
     r2 = DYMsg(g_data_0x88d7a0, @selector(invalidate));
     g_data_0x88d7a0 = 0;
     g_data_0x88d7c8 = 0;
-    r3 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r3 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r4 = DYMsg(r3, @selector(setInteger:forKey:), 0, @"DYInsLiveSleepTimerMinutes");
     return hook_or_fn_0x1d5ac4(r3, 0, @"DYInsLiveSleepTimerMinutes");
 
@@ -598,7 +598,7 @@ DYVal hook_or_fn_0x1d5b1c(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     if (!g_data_0x88d798) goto label_0x1d5b58;
     if (g_data_0x88d7c0 == arg0[0x20]) goto label_0x1d6100;
     r1 = hook_or_fn_0x1d57ec(0, v30, arg2, arg3);
-    r2 = objc_getClass("UIApplication").sharedApplication;
+    r2 = DYMsg(objc_getClass("UIApplication"), @selector(sharedApplication));
     r3 = DYMsg(r2, @selector(setIdleTimerDisabled:), 0);
     g_data_0x88d7f8 = ((arg0[0x28] > 3) ? DYVal(arg0[0x28] ) : DYVal(3));
     g_data_0x88d7c0 = arg0[0x20];
@@ -733,9 +733,9 @@ label_0x1d61f8: ;
 DYVal __global_block_invoke_0x1d61fc(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4, r5;
     DYVal v30;
-    r1 = objc_getClass("UIApplication").sharedApplication;
+    r1 = DYMsg(objc_getClass("UIApplication"), @selector(sharedApplication));
     r2 = DYMsg(r1, @selector(setIdleTimerDisabled:), 0);
-    r3 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r3 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r4 = DYMsg(r3, @selector(synchronize));
     r5 = DYCallSDK(exit, 0, v30, 0, arg3);
     return (DYVal)DYVal();
@@ -894,7 +894,7 @@ DYVal hook_or_fn_0x1d6790(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
 DYVal hook_or_fn_0x1d67cc(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4;
     DYVal local_0x8;
-    r1 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r1 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r2 = DYMsg(r1, @selector(integerForKey:), @"DYInsLiveSleepTimerMinutes");
     r3 = hook_or_fn_0x4c3af8(arg0[0x20], @"自定义直播定时", 1, 240);
     return (&local_0x8 + 0x20);
@@ -938,7 +938,7 @@ DYVal hook_or_fn_0x1d695c(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal v0;
     r1 = hook_or_fn_0x3812a4(arg0, arg1, arg2, arg3);
     if (!r1) goto label_0x1d6998;
-    r2 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r2 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r3 = DYMsg(r2, @selector(boolForKey:), @"DYInsLiveAutoExitOnEnd");
 
 label_0x1d6998: ;
@@ -1147,7 +1147,7 @@ DYVal hook_or_fn_0x1d6fec(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
 label_0x1d7108: ;
     if ((*DYVal(v8)) == @selector(iconOnlyMode)) goto label_0x1d7118;
     r3 = DYCallSDK(objc_enumerationMutation, r1);
-    r4 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r4 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r5 = DYMsg(r4, @selector(boolForKey:), (*DYVal(v8))[0]);
     if ((r5 & 1)) goto label_0x1d7158;
     if ((0 + 1) < r2) goto label_0x1d710c;
@@ -2362,7 +2362,7 @@ DYVal hook_or_fn_0x1d91a4(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3;
     r1 = hook_or_fn_0x3812a4(arg0, arg1, arg2, arg3);
     if (!r1) goto label_0x1d91e4;
-    r2 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r2 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r3 = DYMsg(r2, @selector(boolForKey:), arg0);
     goto label_0x1d91e8;
 
@@ -2396,9 +2396,9 @@ DYVal hook_or_fn_0x1d926c(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal v0;
     r1 = hook_or_fn_0x3812a4(arg0, arg1, arg2, arg3);
     if (!r1) goto label_0x1d92e4;
-    r2 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r2 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r3 = DYMsg(r2, @selector(boolForKey:), @"DYInsDisableProfileVisitRec");
-    r4 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r4 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r5 = DYMsg(r4, @selector(boolForKey:), @"DYInsDisableAwemeViewRecord");
     goto label_0x1d92e8;
 
@@ -2705,7 +2705,7 @@ DYVal __global_block_invoke_0x1d9a24(DYVal arg0, DYVal arg1, DYVal arg2, DYVal a
     DYVal r1, r2, r3;
     r1 = DYMsg(DYMsg(objc_getClass("NSDateFormatter"), @selector(alloc)), @selector(init));
     g_data_0x88db18 = r1;
-    r2 = DYMsg(NSLocale, @selector(localeWithLocaleIdentifier:), @"zh_CN");
+    r2 = DYMsg(objc_getClass("NSLocale"), @selector(localeWithLocaleIdentifier:), @"zh_CN");
     r3 = DYMsg(g_data_0x88db18, @selector(setLocale:), r2);
     return DYMsg(g_data_0x88db18, @selector(setDateFormat:), @"yyyy-MM-dd HH:mm");
 }

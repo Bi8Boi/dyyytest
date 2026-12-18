@@ -19,7 +19,7 @@ DYVal hook_or_fn_0x202d94(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal v0;
     r1 = hook_or_fn_0x200964(arg0, arg1, arg2, arg3);
     if (!r1) goto label_0x202dd0;
-    r2 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r2 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r3 = DYMsg(r2, @selector(boolForKey:), @"DYInsLiveMysteryProbeEnabled");
 
 label_0x202dd0: ;
@@ -429,7 +429,7 @@ label_0x203924: ;
 // [0x203934..0x203990] // Refs: NSUserDefaults
 DYVal hook_or_fn_0x203934(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3;
-    r1 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r1 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r2 = DYMsg(r1, @selector(objectForKey:), arg0);
     if (!r2) goto label_0x20397c;
     r3 = DYMsg(r1, @selector(boolForKey:), arg0);
@@ -868,7 +868,7 @@ label_0x2045e0: ;
     r6 = DYMsg(arg2, @selector(code));
     r7 = DYMsg(r2, @selector(setState:), ((r6 == -0x194) ? 3 : (3 + 1)));
     r8 = DYCallSDK(os_unfair_lock_unlock, 0x88bfb0, ((r6 == -0x194) ? 3 : (3 + 1)));
-    r9 = objc_getClass("NSNotificationCenter").defaultCenter;
+    r9 = DYMsg(objc_getClass("NSNotificationCenter"), @selector(defaultCenter));
     r10 = DYMsg(r9, @selector(postNotificationName:object:), @"DYInsLiveMysteryDataChangedNotification", 0);
     return arg1;
 
@@ -880,7 +880,7 @@ label_0x204634: ;
 // [0x204644..0x204674] // GlobalBlock struct @ 0x742ae0 | Keys: DYInsLiveMysteryDataChangedNotification | Refs: NSNotificationCenter
 DYVal __global_block_invoke_0x204644(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2;
-    r1 = objc_getClass("NSNotificationCenter").defaultCenter;
+    r1 = DYMsg(objc_getClass("NSNotificationCenter"), @selector(defaultCenter));
     r2 = DYMsg(r1, @selector(postNotificationName:object:), @"DYInsLiveMysteryDataChangedNotification", 0);
     return r1;
 }
@@ -888,7 +888,7 @@ DYVal __global_block_invoke_0x204644(DYVal arg0, DYVal arg1, DYVal arg2, DYVal a
 // [0x204674..0x2046a4] // GlobalBlock struct @ 0x742b30 | Keys: DYInsLiveMysteryDataChangedNotification | Refs: NSNotificationCenter
 DYVal __global_block_invoke_0x204674(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2;
-    r1 = objc_getClass("NSNotificationCenter").defaultCenter;
+    r1 = DYMsg(objc_getClass("NSNotificationCenter"), @selector(defaultCenter));
     r2 = DYMsg(r1, @selector(postNotificationName:object:), @"DYInsLiveMysteryDataChangedNotification", 0);
     return r1;
 }
@@ -930,7 +930,7 @@ DYVal hook_or_fn_0x2046dc(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     r5 = DYMsg(r1, @selector(contentView));
     r6 = DYMsg(r5, @selector(setBackgroundColor:), r4);
     r7 = DYMsg(r1, @selector(setSelectionStyle:), 0);
-    r8 = DYMsg(UIBackgroundConfiguration, @selector(clearConfiguration));
+    r8 = DYMsg(objc_getClass("UIBackgroundConfiguration"), @selector(clearConfiguration));
     r9 = DYMsg(r1, @selector(setBackgroundConfiguration:), r8);
     r10 = DYMsg(objc_getClass("UIView"), @selector(new));
     ((DILiveMysteryOverlayCell *)(id)DYVal(r1))->_cardView = r10;

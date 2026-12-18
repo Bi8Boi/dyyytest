@@ -20,7 +20,7 @@ DYVal hook_or_fn_0x43dc00(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     if (!r1) goto label_0x43dc74;
     r2 = hook_or_fn_0x02b0e4(r1, 26, 0, 0);
     if (!r2) goto label_0x43dc74;
-    r3 = DYMsg(UIGlassEffect, @selector(effectWithStyle:), arg0);
+    r3 = DYMsg(objc_getClass("UIGlassEffect"), @selector(effectWithStyle:), arg0);
     r4 = DYMsg(r3, @selector(setInteractive:), 1);
     if (!arg0) goto label_0x43dc90;
     r5 = DYMsg(objc_getClass("UIColor"), @selector(colorWithWhite:alpha:), 1, 0);
@@ -54,7 +54,7 @@ DYVal hook_or_fn_0x43dc9c(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
 
 label_0x43dd18: ;
     r5 = DYCallSDK(objc_getAssociatedObject, arg0, 0x88bf02);
-    r6 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r6 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r7 = DYMsg(r6, @selector(boolForKey:), @"DYInsProgressPlayedOnly");
     if (!r3) goto label_0x43def0;
     if (r7) goto label_0x43def0;

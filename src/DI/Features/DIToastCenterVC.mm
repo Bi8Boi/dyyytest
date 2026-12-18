@@ -19,7 +19,7 @@ DYVal hook_or_fn_0x1f5e68(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal v0;
     r1 = hook_or_fn_0x3812a4(arg0, arg1, arg2, arg3);
     if (!r1) goto label_0x1f5ea4;
-    r2 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r2 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r3 = DYMsg(r2, @selector(boolForKey:), @"DYInsPro_SpecialFollowEnabled");
 
 label_0x1f5ea4: ;
@@ -32,7 +32,7 @@ DYVal __global_block_invoke_0x1f5eac(DYVal arg0, DYVal arg1, DYVal arg2, DYVal a
     DYVal v0;
     r1 = hook_or_fn_0x1f5e68(arg0, arg1, arg2, arg3);
     if (!r1) goto label_0x1f5ee0;
-    r2 = objc_getClass("UIApplication").sharedApplication;
+    r2 = DYMsg(objc_getClass("UIApplication"), @selector(sharedApplication));
     r3 = DYMsg(r2, @selector(applicationState));
     if (!r3) goto label_0x1f5ee8;
 
@@ -394,7 +394,7 @@ DYVal hook_or_fn_0x1f6c68(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3;
     r1 = hook_or_fn_0x3812a4(arg0, arg1, arg2, arg3);
     if (!r1) goto label_0x1f6cac;
-    r2 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r2 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r3 = DYMsg(r2, @selector(boolForKey:), @"DYInsPro_AutoOriginalPhoto");
     if (!(r3 & 1)) goto label_0x1f6cac;
 
@@ -407,7 +407,7 @@ DYVal hook_or_fn_0x1f6cc0(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3;
     r1 = hook_or_fn_0x3812a4(arg0, arg1, arg2, arg3);
     if (!r1) goto label_0x1f6d08;
-    r2 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r2 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r3 = DYMsg(r2, @selector(boolForKey:), @"DYInsPro_AutoOriginalPhoto");
     if (!(r3 & 1)) goto label_0x1f6d08;
     return 1;
@@ -699,7 +699,7 @@ DYVal hook_or_fn_0x1f7600(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal local_0x0, local_0x100, local_0x180, local_0x200, local_0x40, local_0x80, local_0xc0;
     DYVal stack_chk_guard, v29, v8;
     double d2 = 0.0;
-    r1 = objc_getClass("UIApplication").sharedApplication;
+    r1 = DYMsg(objc_getClass("UIApplication"), @selector(sharedApplication));
     r2 = DYMsg(r1, @selector(connectedScenes));
     r3 = DYMsg(r2, @selector(countByEnumeratingWithState:objects:count:), &local_0xc0, (v29 - 0xe0), 16);
     if (!r3) goto label_0x1f7718;
@@ -735,7 +735,7 @@ label_0x1f76c4: ;
     if ((0 + 1) < r3) goto label_0x1f7664;
     r13 = DYMsg(r2, @selector(countByEnumeratingWithState:objects:count:), &local_0xc0, (v29 - 0xe0), 16);
     if (r13) goto label_0x1f7660;
-    r14 = objc_getClass("UIApplication").sharedApplication;
+    r14 = DYMsg(objc_getClass("UIApplication"), @selector(sharedApplication));
     r15 = DYMsg(r14, @selector(connectedScenes));
     r16 = DYMsg(r15, @selector(countByEnumeratingWithState:objects:count:), &local_0x40, &local_0x180, 16);
     if (!r16) goto label_0x1f7800;
@@ -820,7 +820,7 @@ DYVal hook_or_fn_0x1f7930(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal v0;
     r1 = hook_or_fn_0x3812a4(arg0, arg1, arg2, arg3);
     if (!r1) goto label_0x1f796c;
-    r2 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r2 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r3 = DYMsg(r2, @selector(boolForKey:), @"DYInsPro_DisableHotUpdate");
 
 label_0x1f796c: ;
@@ -833,7 +833,7 @@ DYVal hook_or_fn_0x1f7974(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal v0;
     r1 = hook_or_fn_0x3812a4(arg0, arg1, arg2, arg3);
     if (!r1) goto label_0x1f79a4;
-    r2 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r2 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r3 = DYMsg(r2, @selector(boolForKey:), @"DYInsPro_DisableGlobalHDR");
 
 label_0x1f79a4: ;
@@ -1029,7 +1029,7 @@ DYVal hook_or_fn_0x1f7f38(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal v0;
     r1 = hook_or_fn_0x3812a4(arg0, arg1, arg2, arg3);
     if (!r1) goto label_0x1f7f78;
-    r2 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r2 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r3 = DYMsg(r2, @selector(boolForKey:), @"DYInsPro_PreventWatchOnce");
 
 label_0x1f7f78: ;
@@ -1066,7 +1066,7 @@ label_0x1f91c8: ;
 // [0x1f91dc..0x1f9238] // Keys: DYInsToastCenterEnabled | Refs: NSUserDefaults
 DYVal hook_or_fn_0x1f91dc(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3;
-    r1 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r1 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r2 = DYMsg(r1, @selector(objectForKey:), @"DYInsToastCenterEnabled");
     if (!r2) goto label_0x1f9224;
     r3 = DYMsg(r1, @selector(boolForKey:), @"DYInsToastCenterEnabled");
@@ -1098,7 +1098,7 @@ DYVal hook_or_fn_0x1f9284(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4, r5;
     r1 = DYMsg(arg0, @selector(length));
     if (!r1) goto label_0x1f92f4;
-    r2 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r2 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r3 = DYMsg(@"DYInsToastCat_", @selector(stringByAppendingString:), arg0);
     r4 = DYMsg(r2, @selector(objectForKey:), r3);
     if (!r4) goto label_0x1f92fc;
@@ -1129,7 +1129,7 @@ DYVal hook_or_fn_0x1f9330(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     r2 = DYMsg(objc_getClass("DAITheme"), @selector(monoSoftBg));
     r3 = DYMsg(r2, @selector(setFill));
     r4 = DYMsg(r1, @selector(fill));
-    r5 = DYMsg(UIImageSymbolConfiguration, @selector(configurationWithPointSize:weight:), 5, arg3);
+    r5 = DYMsg(objc_getClass("UIImageSymbolConfiguration"), @selector(configurationWithPointSize:weight:), 5, arg3);
     r6 = DYMsg(objc_getClass("UIImage"), @selector(systemImageNamed:withConfiguration:), arg0[0x20], r5);
     if (!r6) goto label_0x1f944c;
     if (arg0[0x28]) goto label_0x1f93f0;
@@ -1298,11 +1298,11 @@ label_0x1f85ec: ;
 // [0x1f8718..0x1f87a4] // Keys: DYInsToastCenterDidChangeNotification, DYInsToastCenterEnabled
 - (void)handleMasterSwitch:(id)handleMasterSwitch {
     DYVal r1, r2, r3, r4, r5, r6, r7, r8;
-    r1 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r1 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r2 = DYMsg(handleMasterSwitch, @selector(isOn));
     r3 = DYMsg(r1, @selector(setBool:forKey:), r2, @"DYInsToastCenterEnabled");
     r4 = DYMsg(r1, @selector(synchronize));
-    r5 = objc_getClass("NSNotificationCenter").defaultCenter;
+    r5 = DYMsg(objc_getClass("NSNotificationCenter"), @selector(defaultCenter));
     r6 = DYMsg(r5, @selector(postNotificationName:object:), @"DYInsToastCenterDidChangeNotification", 0);
     r7 = DYMsg(self, @selector(tableView));
     r8 = DYMsg(r7, @selector(reloadData));
@@ -1324,11 +1324,11 @@ label_0x1f85ec: ;
     r8 = DYMsg(handleCatSwitch, @selector(isOn));
     r9 = DYMsg(r7, @selector(length));
     if (!r9) goto label_0x1f888c;
-    r10 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r10 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r11 = DYMsg(@"DYInsToastCat_", @selector(stringByAppendingString:), r7);
     r12 = DYMsg(r10, @selector(setBool:forKey:), r8, r11);
     r13 = DYMsg(r10, @selector(synchronize));
-    r14 = objc_getClass("NSNotificationCenter").defaultCenter;
+    r14 = DYMsg(objc_getClass("NSNotificationCenter"), @selector(defaultCenter));
     r15 = DYMsg(r14, @selector(postNotificationName:object:), @"DYInsToastCenterDidChangeNotification", 0);
     return;
 
@@ -1343,7 +1343,7 @@ label_0x1f8898: ;
     DYVal r17, r18, r19, r20, r21;
     DYVal local_0x0, local_0x40;
     DYVal stack_chk_guard, v30, v8;
-    r1 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r1 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r2 = DYMsg(r1, @selector(setBool:forKey:), 1, @"DYInsToastCenterEnabled");
     r3 = hook_or_fn_0x1f9238(r2, v30, 1, @"DYInsToastCenterEnabled");
     r4 = DYMsg(r3, @selector(countByEnumeratingWithState:objects:count:), &local_0x0, &local_0x40, 16);
@@ -1359,7 +1359,7 @@ label_0x1f890c: ;
     r9 = DYMsg(r3, @selector(countByEnumeratingWithState:objects:count:), &local_0x0, &local_0x40, 16);
     if (r9) goto label_0x1f890c;
     r10 = DYMsg(r1, @selector(synchronize));
-    r11 = objc_getClass("NSNotificationCenter").defaultCenter;
+    r11 = DYMsg(objc_getClass("NSNotificationCenter"), @selector(defaultCenter));
     r12 = DYMsg(r11, @selector(postNotificationName:object:), @"DYInsToastCenterDidChangeNotification", 0);
     r13 = DYMsg(self, @selector(tableView));
     r14 = DYMsg(r13, @selector(reloadData));

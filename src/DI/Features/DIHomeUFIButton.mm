@@ -1453,7 +1453,7 @@ DYVal __global_block_invoke_0x3e2678(DYVal arg0, DYVal arg1, DYVal arg2, DYVal a
 // [0x3e26ac..0x3e2718] // GlobalBlock struct @ 0x74a748 | Refs: NSNotificationCenter, NSOperationQueue
 DYVal __global_block_invoke_0x3e26ac(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3;
-    r1 = objc_getClass("NSNotificationCenter").defaultCenter;
+    r1 = DYMsg(objc_getClass("NSNotificationCenter"), @selector(defaultCenter));
     r2 = DYMsg(objc_getClass("NSOperationQueue"), @selector(mainQueue));
     r3 = DYMsg(r1, @selector(addObserverForName:object:queue:usingBlock:), @"DIInsRightStackLiveDidChangeNotification", 0, r2, __global_block_0x3e2718);
     return r1;
@@ -1466,7 +1466,7 @@ DYVal __global_block_invoke_0x3e2718(DYVal arg0, DYVal arg1, DYVal arg2, DYVal a
     DYVal stack_chk_guard, v30, v8;
     r1 = hook_or_fn_0x4509b4(v30, arg1, arg2, arg3);
     if ((r1 & 1)) goto label_0x3e275c;
-    r2 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r2 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r3 = DYMsg(r2, @selector(boolForKey:), @"DYInsDYskinHomeRailEnabled");
     if ((r3 & 1)) goto label_0x3e280c;
     r4 = DYMsg(g_data_0x88f678, @selector(allObjects));
@@ -3062,7 +3062,7 @@ DYVal hook_or_fn_0x3e55fc(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal stack_chk_guard, v0, v29, v8;
     double d0 = 0.0, d8 = 0.0;
     g_data_0x890268 = 0;
-    r1 = objc_getClass("UIApplication").sharedApplication;
+    r1 = DYMsg(objc_getClass("UIApplication"), @selector(sharedApplication));
     r2 = DYMsg(r1, @selector(connectedScenes));
     r3 = DYMsg(r2, @selector(countByEnumeratingWithState:objects:count:), &local_0x90, (v29 - 0xf0), 16);
     if (!r3) goto label_0x3e5754;

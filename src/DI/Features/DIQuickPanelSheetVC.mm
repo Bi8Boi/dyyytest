@@ -293,7 +293,7 @@ DYVal hook_or_fn_0x4428f4(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     if ((g_data_0x88bf05 & 1)) goto label_0x442964;
     r1 = DYCallSDK(CACurrentMediaTime, v30, arg1, arg2, arg3);
     if (d0 > d1) goto label_0x442964;
-    r2 = objc_getClass("UIApplication").sharedApplication;
+    r2 = DYMsg(objc_getClass("UIApplication"), @selector(sharedApplication));
     r3 = DYMsg(r2, @selector(applicationState));
     if (r3) goto label_0x442964;
     r4 = hook_or_fn_0x442c1c(r2, arg1, arg2, arg3);
@@ -309,7 +309,7 @@ label_0x44297c: ;
     if (!g_data_0x890258) goto label_0x4429a4;
     r6 = DYMsg(g_data_0x890258, @selector(isHidden));
     if (!r6) goto label_0x442b10;
-    r7 = objc_getClass("UIApplication").sharedApplication;
+    r7 = DYMsg(objc_getClass("UIApplication"), @selector(sharedApplication));
     r8 = DYMsg(r7, @selector(connectedScenes));
     r9 = DYMsg(r8, @selector(countByEnumeratingWithState:objects:count:), &local_0x50, (v29 - 0xf0), 16);
     if (!r9) goto label_0x442b24;
@@ -417,7 +417,7 @@ DYVal hook_or_fn_0x442c1c(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal local_0x20, local_0x60, local_0xa0;
     DYVal stack_chk_guard, v29, v8;
     double d0 = 0.0, d8 = 0.0, d9 = 0.0;
-    r1 = objc_getClass("UIApplication").sharedApplication;
+    r1 = DYMsg(objc_getClass("UIApplication"), @selector(sharedApplication));
     r2 = DYMsg(r1, @selector(connectedScenes));
     r3 = DYMsg(r2, @selector(countByEnumeratingWithState:objects:count:), &local_0x60, (v29 - 0xf0), 16);
     if (!r3) goto label_0x442e78;
@@ -562,7 +562,7 @@ DYVal hook_or_fn_0x442f90(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     g_data_0x890268 = 0;
     if (!0x890000) goto label_0x443220;
     r1 = DYMsg(objc_getClass("NSMutableArray"), @selector(array));
-    r2 = objc_getClass("UIApplication").sharedApplication;
+    r2 = DYMsg(objc_getClass("UIApplication"), @selector(sharedApplication));
     r3 = DYMsg(r2, @selector(connectedScenes));
     r4 = DYMsg(r3, @selector(countByEnumeratingWithState:objects:count:), &local_0xa0, (v29 - 0xf0), 16);
     if (!r4) goto label_0x44312c;

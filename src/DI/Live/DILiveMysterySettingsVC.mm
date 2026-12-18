@@ -562,7 +562,7 @@ DYVal __global_block_invoke_0x200924(DYVal arg0, DYVal arg1, DYVal arg2, DYVal a
 // [0x200964..0x2009a0] // Keys: DYInsLiveMysteryRevealEnabled | Refs: NSUserDefaults
 DYVal hook_or_fn_0x200964(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2;
-    r1 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r1 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r2 = DYMsg(r1, @selector(boolForKey:), @"DYInsLiveMysteryRevealEnabled");
     return r2;
 }
@@ -1344,7 +1344,7 @@ label_0x202a9c: ;
     r95 = DYMsg(r94, @selector(setShadowRadius:), r89);
     r96 = DYMsg(r68, @selector(layer));
     r97 = DYMsg(r96, @selector(setShadowOffset:), r89);
-    r98 = DYMsg(UIAction, @selector(actionWithHandler:), &local_0x48);
+    r98 = DYMsg(objc_getClass("UIAction"), @selector(actionWithHandler:), &local_0x48);
     r99 = DYMsg(r68, @selector(addAction:forControlEvents:), r98, 64);
     r100 = DYMsg(arg1, @selector(addSubview:), r68);
     r101 = DYMsg(r68, @selector(topAnchor));
@@ -1399,7 +1399,7 @@ label_0x202d68: ;
     DYVal r1, r2, r3, r4;
     r1 = DYMsg(self, @selector(setTitle:), @"神秘人真实信息");
     r2 = DYMsgSuper(self, class_getSuperclass(objc_getClass("DILiveMysterySettingsVC")), @selector(viewDidLoad));
-    r3 = objc_getClass("NSNotificationCenter").defaultCenter;
+    r3 = DYMsg(objc_getClass("NSNotificationCenter"), @selector(defaultCenter));
     r4 = DYMsg(r3, @selector(addObserver:selector:name:object:), self, @selector(refresh), @"DYInsLiveMysteryDataChangedNotification", 0);
     return;
 }
@@ -1407,7 +1407,7 @@ label_0x202d68: ;
 // [0x200a74..0x200ac0]
 - (void)dealloc {
     DYVal r1, r2, r3;
-    r1 = objc_getClass("NSNotificationCenter").defaultCenter;
+    r1 = DYMsg(objc_getClass("NSNotificationCenter"), @selector(defaultCenter));
     r2 = DYMsg(r1, @selector(removeObserver:), self);
     r3 = DYMsgSuper(self, class_getSuperclass(objc_getClass("DILiveMysterySettingsVC")), @selector(dealloc));
     return;
@@ -1532,7 +1532,7 @@ label_0x201008: ;
     r1 = DYMsg(onSwitch, @selector(accessibilityIdentifier));
     r2 = DYMsg(r1, @selector(length));
     if (!r2) goto label_0x2010b4;
-    r3 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r3 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r4 = DYMsg(onSwitch, @selector(isOn));
     r5 = DYMsg(r3, @selector(setBool:forKey:), r4, r1);
     r6 = DYMsg(r1, @selector(isEqualToString:), @"DYInsLiveMysteryRevealEnabled");

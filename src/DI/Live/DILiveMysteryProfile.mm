@@ -68,7 +68,7 @@ label_0x1fbd24: ;
     if ((0 + 1) < r12) goto label_0x1fbd28;
     r17 = DYMsg(r11, @selector(countByEnumeratingWithState:objects:count:), &local_0x80, &local_0x188, 16);
     if (r17) goto label_0x1fbd24;
-    r18 = DYMsg(NSMutableIndexSet, @selector(indexSet));
+    r18 = DYMsg(objc_getClass("NSMutableIndexSet"), @selector(indexSet));
     r19 = DYMsg(r8, @selector(indexPathsForVisibleRows));
     r20 = DYMsg(r19, @selector(countByEnumeratingWithState:objects:count:), &local_0x40, &local_0x108, 16);
     if (!r20) goto label_0x1fbe00;
@@ -1198,7 +1198,7 @@ DYVal hook_or_fn_0x1fdd54(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
 // [0x1fdda4..0x1fde0c] // GlobalBlock struct @ 0x742960 | Keys: DYInsSparkPreferencesChangedNotification | Refs: NSNotificationCenter, NSOperationQueue
 DYVal __global_block_invoke_0x1fdda4(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3;
-    r1 = objc_getClass("NSNotificationCenter").defaultCenter;
+    r1 = DYMsg(objc_getClass("NSNotificationCenter"), @selector(defaultCenter));
     r2 = DYMsg(objc_getClass("NSOperationQueue"), @selector(mainQueue));
     r3 = DYMsg(r1, @selector(addObserverForName:object:queue:usingBlock:), @"DYInsSparkPreferencesChangedNotification", 0, r2, __global_block_0x1fde0c);
     return r1;

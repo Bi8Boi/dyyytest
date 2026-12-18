@@ -56,7 +56,7 @@ label_0x205a40: ;
     r12 = DYMsg(objc_getClass("DY778LAStateCell"), @selector(class));
     r13 = DYMsg(r11, @selector(registerClass:forCellReuseIdentifier:), r12, @"mystery_empty");
     r14 = DYMsg(self, @selector(reloadSnapshot));
-    r15 = objc_getClass("NSNotificationCenter").defaultCenter;
+    r15 = DYMsg(objc_getClass("NSNotificationCenter"), @selector(defaultCenter));
     r16 = DYMsg(r15, @selector(addObserver:selector:name:object:), self, @selector(reloadSnapshot), @"DYInsLiveMysteryDataChangedNotification", 0);
     return;
 }
@@ -64,7 +64,7 @@ label_0x205a40: ;
 // [0x205560..0x2055ac]
 - (void)dealloc {
     DYVal r1, r2, r3;
-    r1 = objc_getClass("NSNotificationCenter").defaultCenter;
+    r1 = DYMsg(objc_getClass("NSNotificationCenter"), @selector(defaultCenter));
     r2 = DYMsg(r1, @selector(removeObserver:), self);
     r3 = DYMsgSuper(self, class_getSuperclass(objc_getClass("DILiveMysteryOverlayPage")), @selector(dealloc));
     return;

@@ -143,7 +143,7 @@ label_0x36b9c8: ;
     r60 = DYMsg(r55, @selector(sizeThatFits:), r58);
     r61 = DYMsg(objc_getClass("UIGraphicsImageRendererFormat"), @selector(defaultFormat));
     r62 = DYMsg(r61, @selector(setOpaque:), 0);
-    r63 = objc_getClass("UIScreen").mainScreen;
+    r63 = DYMsg(objc_getClass("UIScreen"), @selector(mainScreen));
     r64 = DYMsg(r63, @selector(scale));
     r65 = DYMsg(r61, @selector(setScale:), 0);
     r66 = DYMsg(DYMsg(objc_getClass("UIGraphicsImageRenderer"), @selector(alloc)), @selector(initWithSize:format:), r61, 3);
@@ -941,7 +941,7 @@ label_0x36861c: ;
 // [0x368638..0x368714] // Keys: DYInsInternal_LastMetaJSON
 - (void)primeInstantBgmFromCache {
     DYVal r1, r2, r3, r4, r5, r6, r7, r8, r9, r10, r11, r12, r13, r14;
-    r1 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r1 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r2 = DYMsg(r1, @selector(stringForKey:), @"DYInsInternal_LastMetaJSON");
     r3 = DYMsg(r2, @selector(length));
     if (!r3) goto label_0x368708;
@@ -1379,7 +1379,7 @@ label_0x369458: ;
 // [0x369514..0x3695cc] // Keys: DYInsInternal_LastMetaJSON
 - (void)renderFromCachedMeta {
     DYVal r1, r2, r3, r4, r5, r6, r7, r8;
-    r1 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r1 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r2 = DYMsg(r1, @selector(stringForKey:), @"DYInsInternal_LastMetaJSON");
     r3 = DYMsg(r2, @selector(length));
     if (!r3) goto label_0x3695a4;
@@ -1443,7 +1443,7 @@ label_0x369634: ;
     r3 = DYMsg(self, @selector(pendingDownloadURL));
     r4 = DYMsg(objc_getClass("NSURL"), @selector(URLWithString:), r3);
     if (!r4) goto label_0x36975c;
-    r5 = objc_getClass("UIApplication").sharedApplication;
+    r5 = DYMsg(objc_getClass("UIApplication"), @selector(sharedApplication));
     r6 = DYMsg(r5, @selector(openURL:options:completionHandler:), r4, NSDictionary0__struct, 0);
 
 label_0x36975c: ;
@@ -1467,7 +1467,7 @@ label_0x369768: ;
     r5 = DYMsg(self, @selector(toggleBgm));
 
 label_0x3697d4: ;
-    r6 = DYMsg(AVPlayerViewController, @selector(new));
+    r6 = DYMsg(objc_getClass("AVPlayerViewController"), @selector(new));
     r7 = DYMsg(objc_getClass("AVPlayer"), @selector(playerWithURL:), r3);
     r8 = DYMsg(r6, @selector(setPlayer:), r7);
     r9 = DYMsg(self, @selector(presentViewController:animated:completion:), r6, 1, &local_0x8);

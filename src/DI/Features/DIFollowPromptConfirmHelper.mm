@@ -1463,7 +1463,7 @@ label_0x3daecc: ;
     goto label_0x3db234;
 
 label_0x3daf54: ;
-    r16 = objc_getClass("UIScreen").mainScreen;
+    r16 = DYMsg(objc_getClass("UIScreen"), @selector(mainScreen));
     r17 = DYMsg(r16, @selector(bounds));
 
 label_0x3daf74: ;
@@ -1486,7 +1486,7 @@ label_0x3daf98: ;
 
 label_0x3dafd4: ;
     goto label_0x3db4d8;
-    r26 = DYMsg(UIEvent, @selector(class));
+    r26 = DYMsg(objc_getClass("UIEvent"), @selector(class));
     r27 = DYCallSDK(objc_opt_isKindOfClass, arg1, r26);
     if (!r21) goto label_0x3db02c;
     if (!(r27 & 1)) goto label_0x3db02c;
@@ -1497,7 +1497,7 @@ label_0x3dafd4: ;
     goto label_0x3db1d4;
 
 label_0x3db02c: ;
-    r31 = DYMsg(UITouch, @selector(class));
+    r31 = DYMsg(objc_getClass("UITouch"), @selector(class));
     r32 = DYCallSDK(objc_opt_isKindOfClass, arg1, r31);
     if (!r21) goto label_0x3db040;
     if ((r32 & 1)) goto label_0x3daf88;
@@ -1521,7 +1521,7 @@ label_0x3db09c: ;
     goto label_0x3db118;
 
 label_0x3db0c8: ;
-    r39 = DYMsg(UIEvent, @selector(class));
+    r39 = DYMsg(objc_getClass("UIEvent"), @selector(class));
     r40 = DYCallSDK(objc_opt_isKindOfClass, arg1, r39);
     if (!(r40 & 1)) goto label_0x3db25c;
     r41 = DYMsg(arg1, @selector(allTouches));
@@ -1534,7 +1534,7 @@ label_0x3db118: ;
     goto label_0x3db158;
 
 label_0x3db150: ;
-    r44 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r44 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r45 = DYMsg(r44, @selector(objectForKey:), @"DYInsStyleDoubleTapLeft");
     if (!r45) goto label_0x3db1a8;
     r46 = DYMsg(r44, @selector(integerForKey:), @"DYInsStyleDoubleTapLeft");
@@ -1571,7 +1571,7 @@ label_0x3db234: ;
     return 1;
 
 label_0x3db25c: ;
-    r55 = DYMsg(UITouch, @selector(class));
+    r55 = DYMsg(objc_getClass("UITouch"), @selector(class));
     r56 = DYCallSDK(objc_opt_isKindOfClass, arg1, r55);
     if ((r56 & 1)) goto label_0x3db0b8;
     r57 = DYMsg(r21, @selector(window));
@@ -1856,7 +1856,7 @@ label_0x3db84c: ;
     if (r6) goto label_0x3db838;
     r7 = DYMsg(g_data_0x88f678, @selector(allObjects));
     r8 = DYMsg(objc_getClass("NSMutableSet"), @selector(setWithArray:), ((r7 == 0) ? DYVal(NSArray0__struct ) : DYVal(r7)));
-    r9 = objc_getClass("UIApplication").sharedApplication;
+    r9 = DYMsg(objc_getClass("UIApplication"), @selector(sharedApplication));
     r10 = DYMsg(r9, @selector(connectedScenes));
     r11 = DYMsg(r10, @selector(countByEnumeratingWithState:objects:count:), &local_0x1a0, &local_0x4a0, 16);
     if (!r11) goto label_0x3dbb0c;
@@ -3646,7 +3646,7 @@ label_0x3df0e8: ;
     r17 = DYMsg((0 + 1), @selector(setSpacing:), v2);
 
 label_0x3df100: ;
-    r18 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r18 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r19 = DYMsg(r18, @selector(boolForKey:), @"DYInsDYskinHomeRailEnabled");
     if ((r19 & 1)) goto label_0x3df2b4;
     r20 = hook_or_fn_0x44d008(r18, @"DYInsDYskinHomeRailEnabled");
@@ -3906,10 +3906,10 @@ label_0x3df938: ;
     r136 = DYCallSDK(CGRectGetHeight, r135);
     r137 = hook_or_fn_0x44d008(r136);
     r138 = hook_or_fn_0x44d038(r137);
-    r139 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r139 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r140 = DYMsg(r139, @selector(boolForKey:), @"DYInsDYskinHomeRailEnabled");
     if (!r140) goto label_0x3dfa0c;
-    r141 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r141 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r142 = DYMsg(r141, @selector(integerForKey:), @"DYInsDYskinHomeRailVerticalOffset");
 
 label_0x3dfa0c: ;
@@ -3977,7 +3977,7 @@ label_0x3d8520: ;
 - (void)handleGuardTap:(id)handleGuardTap {
     DYVal r1, r2, r3;
     DYVal local_0x0, local_0x28;
-    r1 = handleGuardTap.superview;
+    r1 = DYMsg(handleGuardTap, @selector(superview));
     if (!r1) goto label_0x3d85bc;
     *&local_0x28 = /* weak */ r1;
     r2 = hook_or_fn_0x45e8d4(@"DYInsConfirmFollow", @"确认关注该作者？", &local_0x0);

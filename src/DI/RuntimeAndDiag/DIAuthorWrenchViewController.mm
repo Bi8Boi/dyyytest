@@ -156,9 +156,9 @@ label_0x376f38: ;
     r60 = DYMsg(r59, @selector(objectForKeyedSubscript:), @"CFBundleShortVersionString");
     r61 = DYMsg(r54, @selector(infoDictionary));
     r62 = DYMsg(r61, @selector(objectForKeyedSubscript:), DYVal(kCFBundleVersionKey));
-    r63 = objc_getClass("UIDevice").currentDevice;
+    r63 = DYMsg(objc_getClass("UIDevice"), @selector(currentDevice));
     r64 = DYMsg(r63, @selector(systemVersion));
-    r65 = objc_getClass("UIScreen").mainScreen;
+    r65 = DYMsg(objc_getClass("UIScreen"), @selector(mainScreen));
     r66 = DYMsg(r65, @selector(bounds));
     r67 = hook_or_fn_0x379eb0(r66, DYVal(kCFBundleVersionKey));
     r68 = DYMsg(objc_getClass("NSDictionary"), @selector(dictionaryWithObjects:forKeys:count:), &local_0x1a8, &local_0x168, 8);
@@ -1201,7 +1201,7 @@ DYVal __global_block_invoke_0x379c74(DYVal arg0, DYVal arg1, DYVal arg2, DYVal a
     DYVal r1, r2, r3, r4;
     r1 = DYMsg(objc_getClass("NSObject"), @selector(class));
     g_data_0x88ef58 = r1;
-    r2 = DYMsg(NSProxy, @selector(class));
+    r2 = DYMsg(objc_getClass("NSProxy"), @selector(class));
     g_data_0x88ef60 = r2;
     r3 = DYCallSDK(malloc, 152, arg1, arg2, arg3);
 
@@ -1233,7 +1233,7 @@ DYVal hook_or_fn_0x379d1c(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal stack_chk_guard, v29, v8;
     double d0 = 0.0, d8 = 0.0;
     r1 = DYMsg(objc_getClass("NSMutableArray"), @selector(array));
-    r2 = objc_getClass("UIApplication").sharedApplication;
+    r2 = DYMsg(objc_getClass("UIApplication"), @selector(sharedApplication));
     r3 = DYMsg(r2, @selector(connectedScenes));
     r4 = DYMsg(r3, @selector(countByEnumeratingWithState:objects:count:), &local_0x40, (v29 - 0xf0), 16);
     if (!r4) goto label_0x379e60;
@@ -2089,7 +2089,7 @@ label_0x375804: ;
     goto label_0x375864;
 
 label_0x375848: ;
-    r3 = objc_getClass("UIScreen").mainScreen;
+    r3 = DYMsg(objc_getClass("UIScreen"), @selector(mainScreen));
     r4 = DYMsg(r3, @selector(bounds));
 
 label_0x375864: ;
@@ -2179,7 +2179,7 @@ label_0x375864: ;
     r62 = DYMsg(self->_wrenchBtn, @selector(setAccessibilityLabel:), @"DYins Author Wrench");
     r63 = DYMsg(objc_getClass("UIImage"), @selector(systemImageNamed:), @"wrench.fill");
     if (!r63) goto label_0x375cf8;
-    r64 = DYMsg(UIImageSymbolConfiguration, @selector(configurationWithPointSize:weight:), 6, @selector(handlePickTap:));
+    r64 = DYMsg(objc_getClass("UIImageSymbolConfiguration"), @selector(configurationWithPointSize:weight:), 6, @selector(handlePickTap:));
     r65 = DYMsg(r63, @selector(imageByApplyingSymbolConfiguration:), r64);
     r66 = DYMsg(self->_wrenchBtn, @selector(setImage:forState:), r65, 0);
     goto label_0x375d08;
