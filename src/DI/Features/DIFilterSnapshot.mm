@@ -1414,7 +1414,7 @@ DYVal hook_or_fn_0x310b80(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     r2 = DYCallSDK(os_unfair_lock_lock, 0x88bfc4, arg1, arg2, arg3);
     if (g_data_0x88be8b != 1) goto label_0x310c98;
     r3 = DYCallSDK(os_unfair_lock_unlock, 0x88bfc4, arg1, arg2, arg3);
-    r4 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r4 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r5 = DYMsg(objc_getClass("DIFilterSnapshot"), @selector(new));
     r6 = DYMsg(r4, @selector(boolForKey:), @"DYInsFilterAd");
     r7 = DYMsg(r5, @selector(setFilterAd:), r6);

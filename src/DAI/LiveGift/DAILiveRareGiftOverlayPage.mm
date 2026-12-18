@@ -58,7 +58,7 @@ label_0x1bcab0: ;
     r1 = DYCallSDK(os_unfair_lock_lock, 0x88bfa4);
     r2 = DYMsg(g_data_0x88d668, @selector(removeAllObjects));
     r3 = DYMsg(g_data_0x88d670, @selector(removeAllObjects));
-    r4 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r4 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r5 = DYMsg(r4, @selector(removeObjectForKey:), @"dai_v103_live_rare_gifts");
     r6 = DYCallSDK(os_unfair_lock_unlock, 0x88bfa4, @"dai_v103_live_rare_gifts");
     r7 = DYMsg(self, @selector(reloadSnapshot));

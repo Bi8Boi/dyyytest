@@ -184,7 +184,7 @@ label_0x1d27f4: ;
     r30 = DYMsg(r29, @selector(setActive:), 1);
     r31 = DYMsg(arg1, @selector(handler));
     r32 = DYMsg(r31, @selector(copy));
-    r33 = DYMsg(UIAction, @selector(actionWithHandler:), &local_0x8);
+    r33 = DYMsg(objc_getClass("UIAction"), @selector(actionWithHandler:), &local_0x8);
     r34 = DYMsg(r1, @selector(addAction:forControlEvents:), r33, 64);
     return r1;
     r35 = __Unwind_Resume(r1, (arg0 + 0x38), r33, 64);

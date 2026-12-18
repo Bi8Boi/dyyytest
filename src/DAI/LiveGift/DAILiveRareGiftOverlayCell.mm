@@ -21,7 +21,7 @@ DYVal hook_or_fn_0x1bd000(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
 DYVal hook_or_fn_0x1bd5f0(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4, r5, r6;
     DYVal v22;
-    r1 = DYMsg(DYMsg(NSNumberFormatter, @selector(alloc)), @selector(init));
+    r1 = DYMsg(DYMsg(objc_getClass("NSNumberFormatter"), @selector(alloc)), @selector(init));
     r2 = DYMsg(r1, @selector(setNumberStyle:), 1);
     r3 = DYMsg(r1, @selector(setGroupingSeparator:), @",");
     r4 = DYMsg(objc_getClass("NSNumber"), @selector(numberWithLongLong:), v22);

@@ -661,7 +661,7 @@ DYVal __global_block_invoke_0x1d4770(DYVal arg0, DYVal arg1, DYVal arg2, DYVal a
     DYVal local_0x10, local_0x150, local_0x50, local_0x90, local_0xd0;
     DYVal stack_chk_guard, v29, v8;
     double d0 = 0.0, d8 = 0.0;
-    r1 = objc_getClass("UIApplication").sharedApplication;
+    r1 = DYMsg(objc_getClass("UIApplication"), @selector(sharedApplication));
     r2 = DYMsg(r1, @selector(connectedScenes));
     r3 = DYMsg(r2, @selector(countByEnumeratingWithState:objects:count:), &local_0x90, (v29 - 0xf0), 16);
     if (!r3) goto label_0x1d365c;
@@ -717,7 +717,7 @@ label_0x1d361c: ;
     if ((0 + 1) < r3) goto label_0x1d3514;
     r20 = DYMsg(r2, @selector(countByEnumeratingWithState:objects:count:), &local_0x90, (v29 - 0xf0), 16);
     if (r20) goto label_0x1d3510;
-    r21 = objc_getClass("UIApplication").sharedApplication;
+    r21 = DYMsg(objc_getClass("UIApplication"), @selector(sharedApplication));
     r22 = DYMsg(r21, @selector(keyWindow));
     if (!r22) goto label_0x1d36bc;
     goto label_0x1d36a0;
@@ -725,7 +725,7 @@ label_0x1d361c: ;
     return r22;
 
 label_0x1d36bc: ;
-    r23 = objc_getClass("UIApplication").sharedApplication;
+    r23 = DYMsg(objc_getClass("UIApplication"), @selector(sharedApplication));
     r24 = DYMsg(r23, @selector(windows));
     r25 = DYMsg(r24, @selector(firstObject));
     goto label_0x1d36a0;

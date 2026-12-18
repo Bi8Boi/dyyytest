@@ -60,7 +60,7 @@ DYVal hook_or_fn_0x367990(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
 // [0x3679d0..0x367a24] // Refs: NSUserDefaults
 DYVal hook_or_fn_0x3679d0(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4, r5, r6;
-    r1 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r1 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r2 = DYMsg(r1, @selector(synchronize));
     r3 = DYCallSDK(CFPreferencesAppSynchronize, DYVal(kCFPreferencesCurrentApplication), arg1, arg2, arg3);
     r4 = DYMsg(arg0[0x20], @selector(length));
@@ -85,7 +85,7 @@ DYVal hook_or_fn_0x367a24(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
 DYVal __global_block_invoke_0x367a64(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4;
     DYVal v30;
-    r1 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r1 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r2 = DYMsg(r1, @selector(synchronize));
     r3 = DYCallSDK(CFPreferencesAppSynchronize, DYVal(kCFPreferencesCurrentApplication), v30, arg2, arg3);
     r4 = DYCallSDK(exit, 0, v30, arg2, arg3);
@@ -133,7 +133,7 @@ label_0x367b1c: ;
     if (!4) goto label_0x367c24;
 
 label_0x367bd4: ;
-    r5 = objc_getClass("CALayer").layer;
+    r5 = DYMsg(objc_getClass("CALayer"), @selector(layer));
     r6 = DYMsg(r5, @selector(setCornerRadius:), d0);
     r7 = DYMsg(r5, @selector(setAnchorPoint:), v2);
     r8 = DYMsg(r1, @selector(layer));

@@ -97,7 +97,7 @@ label_0x14c3e8: ;
 
 label_0x14c40c: ;
     r12 = DYMsg(v0, @selector(colorWithWhite:alpha:), v2, v3);
-    r13 = DYMsg(UIImageSymbolConfiguration, @selector(configurationWithPointSize:weight:), 6, v3);
+    r13 = DYMsg(objc_getClass("UIImageSymbolConfiguration"), @selector(configurationWithPointSize:weight:), 6, v3);
     r14 = DYMsg(objc_getClass("UIImage"), @selector(systemImageNamed:withConfiguration:), @"line.3.horizontal.decrease", r13);
     r15 = DYMsg(r14, @selector(imageWithRenderingMode:), 2);
     r16 = DYMsg(self, @selector(setImage:forState:), r15, 0);

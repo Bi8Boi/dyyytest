@@ -408,9 +408,9 @@ DYVal __global_block_invoke_0x3cb8f4(DYVal arg0, DYVal arg1, DYVal arg2, DYVal a
 // [0x3cb918..0x3cb9a4] // GlobalBlock struct @ 0x74a478 | Keys: DYInsEnhancedMore_FloatPosX, DYInsEnhancedMore_FloatPosY | Refs: NSUserDefaults
 DYVal __global_block_invoke_0x3cb918(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4, r5, r6, r7;
-    r1 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r1 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r2 = DYMsg(r1, @selector(removeObjectForKey:), @"DYInsEnhancedMore_FloatPosX");
-    r3 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r3 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r4 = DYMsg(r3, @selector(removeObjectForKey:), @"DYInsEnhancedMore_FloatPosY");
     r5 = hook_or_fn_0x3c1f6c(r3, arg1, @"DYInsEnhancedMore_FloatPosY", arg3);
     r6 = DYMsg(g_data_0x88f3a8, @selector(removeFromSuperview));
@@ -536,7 +536,7 @@ DYVal hook_or_fn_0x3cbd40(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     if (!*(arg0 + 0x20)) goto label_0x3cbdec;
     r1 = DYMsg(DYMsg(objc_getClass("PHPickerConfiguration"), @selector(alloc)), @selector(init));
     r2 = DYMsg(r1, @selector(setSelectionLimit:), 1);
-    r3 = DYMsg(PHPickerFilter, @selector(imagesFilter));
+    r3 = DYMsg(objc_getClass("PHPickerFilter"), @selector(imagesFilter));
     r4 = DYMsg(r1, @selector(setFilter:), r3);
     r5 = DYMsg(r1, @selector(setPreferredAssetRepresentationMode:), 1);
     r6 = DYMsg(DYMsg(objc_getClass("PHPickerViewController"), @selector(alloc)), @selector(initWithConfiguration:), r1);
@@ -571,7 +571,7 @@ DYVal __global_block_invoke_0x3cbe20(DYVal arg0, DYVal arg1, DYVal arg2, DYVal a
 // [0x3cbe70..0x3cbee0] // Refs: NSUserDefaults
 DYVal hook_or_fn_0x3cbe70(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4;
-    r1 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r1 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r2 = DYMsg(r1, @selector(objectForKey:), arg0);
     if (r2) goto label_0x3cbeb8;
     r3 = DYMsg(r1, @selector(setBool:forKey:), 1, arg0);
@@ -779,7 +779,7 @@ DYVal hook_or_fn_0x3cc3a4(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal local_0x0, local_0x40, local_0x80;
     DYVal stack_chk_guard, v29, v8;
     double d0 = 0.0, d8 = 0.0;
-    r1 = objc_getClass("UIApplication").sharedApplication;
+    r1 = DYMsg(objc_getClass("UIApplication"), @selector(sharedApplication));
     r2 = DYMsg(r1, @selector(connectedScenes));
     r3 = DYMsg(r2, @selector(countByEnumeratingWithState:objects:count:), &local_0x40, (v29 - 0xf0), 16);
     if (!r3) goto label_0x3cc4c8;

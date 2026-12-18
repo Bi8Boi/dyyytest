@@ -507,7 +507,7 @@ label_0x384ed4: ;
     if ((0 + 1) < r15) goto label_0x384ec8;
     r18 = DYMsg(r14, @selector(countByEnumeratingWithState:objects:count:), &local_0x90, &local_0x250, 16);
     if (r18) goto label_0x384ec4;
-    r19 = objc_getClass("UIApplication").sharedApplication;
+    r19 = DYMsg(objc_getClass("UIApplication"), @selector(sharedApplication));
     r20 = DYMsg(r19, @selector(connectedScenes));
     r21 = DYMsg(r20, @selector(countByEnumeratingWithState:objects:count:), &local_0x50, &local_0x1d0, 16);
     if (!r21) goto label_0x385034;

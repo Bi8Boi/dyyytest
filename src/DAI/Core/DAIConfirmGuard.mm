@@ -307,7 +307,7 @@ label_0x1ac34c: ;
     DYVal r33, r34, r35, r36;
     r1 = DYMsg(objc_getClass("DAIConfig"), @selector(shared));
     r2 = DYMsg(r1, @selector(liveRealtimeViewerCountEnabled));
-    r3 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r3 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r4 = DYMsg(r3, @selector(boolForKey:), @"DYInsLivePrestreamViewerCount");
     if ((r2 & 1)) goto label_0x1ac400;
     if (!r4) goto label_0x1ac6a4;
@@ -392,7 +392,7 @@ label_0x1ac610: ;
     r34 = DYMsg(r32, @selector(setObject:forKeyedSubscript:), 0, @"roomID");
 
 label_0x1ac660: ;
-    r35 = objc_getClass("NSNotificationCenter").defaultCenter;
+    r35 = DYMsg(objc_getClass("NSNotificationCenter"), @selector(defaultCenter));
     r36 = DYMsg(r35, @selector(postNotificationName:object:userInfo:), @"DYInsLiveExactCountDidUpdateNotification", 0, r32);
     return;
 

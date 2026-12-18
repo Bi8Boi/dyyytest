@@ -225,7 +225,7 @@ DYVal hook_or_fn_0x198918(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     if (!((arg2[0x8] >> 30) & 1)) goto label_0x1989a8;
     if (!arg2[0x18]) goto label_0x1989a8;
     if (!arg2[0x18][((cond == 0) ? DYVal(16 ) : DYVal(32))]) goto label_0x1989a8;
-    r4 = DYMsg(NSMethodSignature, @selector(signatureWithObjCTypes:), arg2[0x18][((cond == 0) ? DYVal(16 ) : DYVal(32))]);
+    r4 = DYMsg(objc_getClass("NSMethodSignature"), @selector(signatureWithObjCTypes:), arg2[0x18][((cond == 0) ? DYVal(16 ) : DYVal(32))]);
     goto label_0x1989ac;
 
 label_0x1989a8: ;
@@ -398,10 +398,10 @@ label_0x198f9c: ;
 // [0x198fb4..0x199068] // GlobalBlock struct @ 0x73f5f0 | Keys: DYInsSparkPreferencesChangedNotification | Refs: NSNotificationCenter, NSOperationQueue
 DYVal __global_block_invoke_0x198fb4(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4, r5, r6;
-    r1 = objc_getClass("NSNotificationCenter").defaultCenter;
+    r1 = DYMsg(objc_getClass("NSNotificationCenter"), @selector(defaultCenter));
     r2 = DYMsg(objc_getClass("NSOperationQueue"), @selector(mainQueue));
     r3 = DYMsg(r1, @selector(addObserverForName:object:queue:usingBlock:), @"DYInsSparkPreferencesChangedNotification", 0, r2, __global_block_0x19906c);
-    r4 = objc_getClass("NSNotificationCenter").defaultCenter;
+    r4 = DYMsg(objc_getClass("NSNotificationCenter"), @selector(defaultCenter));
     r5 = DYMsg(objc_getClass("NSOperationQueue"), @selector(mainQueue));
     r6 = DYMsg(r4, @selector(addObserverForName:object:queue:usingBlock:), DYVal(UIApplicationDidBecomeActiveNotification), 0, r5, __global_block_0x199068);
     return r4;
@@ -752,7 +752,7 @@ DYVal hook_or_fn_0x199ba0(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal cond;
     if (!arg0) goto label_0x199c28;
     r1 = DYCallSDK(method_getTypeEncoding, arg0, arg1, arg2, arg3);
-    r2 = DYMsg(NSMethodSignature, @selector(signatureWithObjCTypes:), r1);
+    r2 = DYMsg(objc_getClass("NSMethodSignature"), @selector(signatureWithObjCTypes:), r1);
     r3 = DYMsg(r2, @selector(methodReturnType));
     if (cond != 0) goto label_0x199c1c;
     r4 = DYMsg(r2, @selector(numberOfArguments));
@@ -848,7 +848,7 @@ label_0x199de8: ;
     r28 = DYCallSDK(class_getClassMethod, r26, r27, &local_0x60, &local_0xa0);
     if (!r28) goto label_0x199fa8;
     r29 = DYCallSDK(method_getTypeEncoding, r28, r27, &local_0x60, &local_0xa0);
-    r30 = DYMsg(NSMethodSignature, @selector(signatureWithObjCTypes:), r29);
+    r30 = DYMsg(objc_getClass("NSMethodSignature"), @selector(signatureWithObjCTypes:), r29);
     r31 = DYMsg(r30, @selector(methodReturnType));
     if ((*DYVal(r31)) != 64) goto label_0x199fa4;
     r32 = DYMsg(r30, @selector(numberOfArguments));
@@ -872,7 +872,7 @@ label_0x199de8: ;
     goto label_0x199ff4;
 
 label_0x199fa8: ;
-    r42 = DYMsg(UIImageSymbolConfiguration, @selector(configurationWithPointSize:weight:), 4, v3);
+    r42 = DYMsg(objc_getClass("UIImageSymbolConfiguration"), @selector(configurationWithPointSize:weight:), 4, v3);
     r43 = DYMsg(objc_getClass("UIImage"), @selector(systemImageNamed:withConfiguration:), @"arrow.counterclockwise", r42);
     r44 = DYMsg(r43, @selector(imageWithRenderingMode:), 2);
     if (!r44) goto label_0x19a0f4;

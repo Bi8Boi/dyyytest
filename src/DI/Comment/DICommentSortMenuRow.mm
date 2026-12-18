@@ -46,7 +46,7 @@ label_0x14d8a0: ;
     goto label_0x14d948;
     r6 = hook_or_fn_0x02c590(@"DYInsCommentSortFrostTone");
     r7 = DYMsg(objc_getClass("UIBlurEffect"), @selector(effectWithStyle:), ((((r6 != 2) ? ((r6 == 1) ? DYVal(0 ) : DYVal(arg1)) : (0 + 1)) != 0) ? 17 : 13));
-    r8 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r8 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r9 = DYMsg(r8, @selector(objectForKey:), @"DYInsCommentSortFrostBlur");
     if (!r9) goto label_0x14d970;
     r10 = DYMsg(r9, @selector(integerValue));

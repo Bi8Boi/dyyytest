@@ -301,7 +301,7 @@ label_0x36d7cc: ;
     r30 = DYMsg(objc_getClass("NSJSONSerialization"), @selector(dataWithJSONObject:options:error:), r1, 0, 0);
     r31 = DYMsg(r30, @selector(length));
     if (!r31) goto label_0x36d868;
-    r32 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r32 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r33 = DYMsg(DYMsg(objc_getClass("NSString"), @selector(alloc)), @selector(initWithData:encoding:), r30, 4);
     r34 = DYMsg(r32, @selector(setObject:forKey:), r33, @"DYInsInternal_LastMetaJSON");
 
@@ -614,7 +614,7 @@ DYVal hook_or_fn_0x36e3a8(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     r2 = DYMsg(objc_getClass("AVPlayer"), @selector(playerWithPlayerItem:), r1);
     r3 = DYMsg(r2, @selector(setVolume:), r1);
     *(v29 - 0x58) = /* weak */ r2;
-    r4 = objc_getClass("NSNotificationCenter").defaultCenter;
+    r4 = DYMsg(objc_getClass("NSNotificationCenter"), @selector(defaultCenter));
     r5 = DYMsg(objc_getClass("NSOperationQueue"), @selector(mainQueue));
     r6 = DYMsg(r4, @selector(addObserverForName:object:queue:usingBlock:), DYVal(AVPlayerItemDidPlayToEndTimeNotification), r1, r5, &local_0x40);
     r7 = DYCallSDK(dispatch_async, dispatch_main_q, &local_0x8, DYVal(AVPlayerItemDidPlayToEndTimeNotification), r1);
@@ -746,10 +746,10 @@ DYVal hook_or_fn_0x36fc28(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal local_0x8;
     DYVal v0, v8, w0;
     double d0 = 0.0, d8 = 0.0, d9 = 0.0;
-    r1 = objc_getClass("UIApplication").sharedApplication;
+    r1 = DYMsg(objc_getClass("UIApplication"), @selector(sharedApplication));
     r2 = DYMsg(r1, @selector(applicationState));
     if (r2) goto label_0x36fd7c;
-    r3 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r3 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r4 = DYMsg(objc_getClass("NSDate"), @selector(date));
     r5 = DYMsg(r4, @selector(timeIntervalSince1970));
     r6 = DYMsg(r3, @selector(doubleForKey:), @"DYInsInternal_PublicMetaAttempt_v1");
@@ -790,7 +790,7 @@ DYVal hook_or_fn_0x36fd84(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal v9;
     if (!arg1) goto label_0x37005c;
     r1 = DYMsg(arg0[0x20], @selector(setObject:forKey:), @"1.1.8", @"DYInsInternal_LastReportedVer");
-    r2 = objc_getClass("UIApplication").sharedApplication;
+    r2 = DYMsg(objc_getClass("UIApplication"), @selector(sharedApplication));
     r3 = DYMsg(r2, @selector(applicationState));
     if (r3) goto label_0x37005c;
     r4 = hook_or_fn_0x4b5278(r2, arg1, @"1.1.8", @"DYInsInternal_LastReportedVer");
@@ -839,11 +839,11 @@ label_0x36ff58: ;
     r29 = DYMsg(r28, @selector(integerValue));
     r30 = DYMsg(r6, @selector(objectForKeyedSubscript:), @"every_launch");
     r31 = DYMsg(r30, @selector(boolValue));
-    r32 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r32 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r33 = DYMsg(r32, @selector(integerForKey:), @"DYInsInternal_LastAnnVer");
     if ((r31 & 1)) goto label_0x36ffc8;
     if (r29 <= r33) goto label_0x370044;
-    r34 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r34 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r35 = DYMsg(r34, @selector(setInteger:forKey:), r29, @"DYInsInternal_LastAnnVer");
     r36 = hook_or_fn_0x37028c(r34, r29, @"DYInsInternal_LastAnnVer");
     if (!r36) goto label_0x370040;
@@ -874,7 +874,7 @@ DYVal hook_or_fn_0x37006c(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     r1 = hook_or_fn_0x36496c(arg0, arg1, v30, arg3);
     if (!(r1 & 1)) goto label_0x370094;
     goto label_0x370270;
-    r2 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r2 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r3 = DYMsg(r2, @selector(stringForKey:), @"DYInsInternal_LastMetaJSON");
     r4 = DYMsg(r3, @selector(length));
     if (!r4) goto label_0x370148;
@@ -988,7 +988,7 @@ label_0x370360: ;
     goto label_0x3703b8;
 
 label_0x370378: ;
-    r13 = DYMsg(UISplitViewController, @selector(class));
+    r13 = DYMsg(objc_getClass("UISplitViewController"), @selector(class));
     r14 = DYCallSDK(objc_opt_isKindOfClass, r2, r13);
     if (!(r14 & 1)) goto label_0x3703cc;
     r15 = DYMsg(r2, @selector(viewControllers));
@@ -1048,7 +1048,7 @@ label_0x370518: ;
     if ((arg2 & 1)) goto label_0x370584;
     r20 = hook_or_fn_0x36496c(r19);
     if ((r20 & 1)) goto label_0x3705e4;
-    r21 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r21 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r22 = DYMsg(r21, @selector(stringForKey:), @"DYInsInternal_DismissedUpdateVer");
     r23 = DYMsg(objc_getClass("NSString"), @selector(class));
     r24 = DYCallSDK(objc_opt_isKindOfClass, r22, r23, @"DYInsInternal_DismissedUpdateVer");
@@ -1201,7 +1201,7 @@ DYVal hook_or_fn_0x370a48(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3;
     r1 = DYMsg(objc_getClass("NSURL"), @selector(URLWithString:), arg0[0x20]);
     if (!r1) goto label_0x370a90;
-    r2 = objc_getClass("UIApplication").sharedApplication;
+    r2 = DYMsg(objc_getClass("UIApplication"), @selector(sharedApplication));
     r3 = DYMsg(r2, @selector(openURL:options:completionHandler:), r1, NSDictionary0__struct, 0);
 
 label_0x370a90: ;
@@ -1239,9 +1239,9 @@ label_0x370c00: ;
 // [0x370c1c..0x370ca8] // Keys: DYInsInternal_DismissedUpdateVer | Refs: NSString, NSUserDefaults
 DYVal hook_or_fn_0x370c1c(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4, r5, r6;
-    r1 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r1 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r2 = DYMsg(r1, @selector(setObject:forKey:), arg0[0x20], @"DYInsInternal_DismissedUpdateVer");
-    r3 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r3 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r4 = DYMsg(r3, @selector(synchronize));
     r5 = DYMsg(objc_getClass("NSString"), @selector(stringWithFormat:), @"已忽略 v%@ 更新提示");
     r6 = hook_or_fn_0x364ce0(r5, arg1, @"已忽略 v%@ 更新提示", @"DYInsInternal_DismissedUpdateVer");
@@ -1297,7 +1297,7 @@ DYVal __global_block_invoke_0x370d88(DYVal arg0, DYVal arg1, DYVal arg2, DYVal a
     DYVal r1, r2, r3;
     r1 = DYMsg(objc_getClass("NSURL"), @selector(URLWithString:), @"https://qm.qq.com/q/Ekh9AREtgs");
     if (!r1) goto label_0x370dcc;
-    r2 = objc_getClass("UIApplication").sharedApplication;
+    r2 = DYMsg(objc_getClass("UIApplication"), @selector(sharedApplication));
     r3 = DYMsg(r2, @selector(openURL:options:completionHandler:), r1, NSDictionary0__struct, 0);
 
 label_0x370dcc: ;
@@ -1314,7 +1314,7 @@ DYVal __global_block_invoke_0x370dfc(DYVal arg0, DYVal arg1, DYVal arg2, DYVal a
     DYVal r1, r2, r3;
     r1 = DYMsg(objc_getClass("NSURL"), @selector(URLWithString:), @"https://t.me/beans1011");
     if (!r1) goto label_0x370e40;
-    r2 = objc_getClass("UIApplication").sharedApplication;
+    r2 = DYMsg(objc_getClass("UIApplication"), @selector(sharedApplication));
     r3 = DYMsg(r2, @selector(openURL:options:completionHandler:), r1, NSDictionary0__struct, 0);
 
 label_0x370e40: ;
@@ -1331,7 +1331,7 @@ DYVal __global_block_invoke_0x370e70(DYVal arg0, DYVal arg1, DYVal arg2, DYVal a
     DYVal r1, r2, r3;
     r1 = DYMsg(objc_getClass("NSURL"), @selector(URLWithString:), @"https://t.me/beans0416");
     if (!r1) goto label_0x370eb4;
-    r2 = objc_getClass("UIApplication").sharedApplication;
+    r2 = DYMsg(objc_getClass("UIApplication"), @selector(sharedApplication));
     r3 = DYMsg(r2, @selector(openURL:options:completionHandler:), r1, NSDictionary0__struct, 0);
 
 label_0x370eb4: ;
@@ -1687,7 +1687,7 @@ label_0x36ed90: ;
     r5 = DYMsg(r4, @selector(bounds));
     r6 = DYCallSDK(CGRectGetWidth, r5, v30);
     if (d10 <= 200) goto label_0x36ef24;
-    r7 = objc_getClass("UIScreen").mainScreen;
+    r7 = DYMsg(objc_getClass("UIScreen"), @selector(mainScreen));
     r8 = DYMsg(r7, @selector(bounds));
     r9 = DYCallSDK(CGRectGetWidth, r8, v30);
     r10 = DYMsg(self, @selector(makeCard:dark:), 0, v3);

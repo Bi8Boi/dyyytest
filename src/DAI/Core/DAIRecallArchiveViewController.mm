@@ -690,9 +690,9 @@ label_0x1c6170: ;
 // [0x1c6184..0x1c61fc] // GlobalBlock struct @ 0x7405f8 | Keys: dai_v45_recall_archive_list, dai_v45_recall_content_cache | Refs: NSUserDefaults
 DYVal __global_block_invoke_0x1c6184(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4, r5, r6;
-    r1 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r1 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r2 = DYMsg(r1, @selector(removeObjectForKey:), @"dai_v45_recall_archive_list");
-    r3 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r3 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r4 = DYMsg(r3, @selector(removeObjectForKey:), @"dai_v45_recall_content_cache");
     r5 = DYMsg(g_data_0x88d700, @selector(removeAllObjects));
     r6 = DYMsg(g_data_0x88d708, @selector(removeAllObjects));
@@ -740,11 +740,11 @@ label_0x1c62e8: ;
     if (r16) goto label_0x1c62d8;
 
 label_0x1c6338: ;
-    r17 = objc_getClass("NSNotificationCenter").defaultCenter;
+    r17 = DYMsg(objc_getClass("NSNotificationCenter"), @selector(defaultCenter));
     r18 = DYMsg(r17, @selector(addObserverForName:object:queue:usingBlock:), DYVal(UIApplicationWillResignActiveNotification), 0, 0, __global_block_0x1c6b34);
-    r19 = objc_getClass("NSNotificationCenter").defaultCenter;
+    r19 = DYMsg(objc_getClass("NSNotificationCenter"), @selector(defaultCenter));
     r20 = DYMsg(r19, @selector(addObserverForName:object:queue:usingBlock:), DYVal(UIApplicationDidEnterBackgroundNotification), 0, 0, __global_block_0x1c6884);
-    r21 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r21 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r22 = DYMsg(r21, @selector(dictionaryForKey:), @"dai_v45_recall_content_cache");
     r23 = DYMsg(objc_getClass("NSDictionary"), @selector(class));
     r24 = DYCallSDK(objc_opt_isKindOfClass, r22, r23, @"dai_v45_recall_content_cache", 0);
@@ -769,7 +769,7 @@ label_0x1c641c: ;
     if (r33) goto label_0x1c640c;
 
 label_0x1c6488: ;
-    r34 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r34 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r35 = DYMsg(r34, @selector(arrayForKey:), @"dai_v45_recall_archive_list");
     r36 = DYMsg(objc_getClass("NSArray"), @selector(class));
     r37 = DYCallSDK(objc_opt_isKindOfClass, r35, r36, @"dai_v45_recall_archive_list");
@@ -948,7 +948,7 @@ label_0x1c59a8: ;
 // [0x1c59f8..0x1c5a88] // Keys: dai_v45_recall_archive_list
 - (void)reloadRecords {
     DYVal r1, r2, r3, r4, r5, r6, r7, r8, r9;
-    r1 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r1 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r2 = DYMsg(r1, @selector(arrayForKey:), @"dai_v45_recall_archive_list");
     r3 = DYMsg(objc_getClass("NSArray"), @selector(class));
     r4 = DYCallSDK(objc_opt_isKindOfClass, r2, r3, @"dai_v45_recall_archive_list");
@@ -1109,7 +1109,7 @@ label_0x1c5f90: ;
     r4 = DYMsg(self, @selector(items));
     r5 = DYMsg(forRowAtIndexPath, @selector(row));
     r6 = DYMsg(r4, @selector(removeObjectAtIndex:), r5);
-    r7 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r7 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r8 = DYMsg(self, @selector(items));
     r9 = DYMsg(r7, @selector(setObject:forKey:), r8, @"dai_v45_recall_archive_list");
     r10 = DYMsg(self, @selector(tableView));

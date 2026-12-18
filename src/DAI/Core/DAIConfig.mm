@@ -200,7 +200,7 @@ DYVal __global_block_invoke_0x1abf0c(DYVal arg0, DYVal arg1, DYVal arg2, DYVal a
 
 // [0x1aaed8..0x1aaee4]
 - (id)defaults {
-    return objc_getClass("NSUserDefaults").standardUserDefaults;
+    return DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
 }
 
 // [0x1aaee4..0x1aaf28] // Keys: DYInsExtra_JokerEnabled
@@ -785,7 +785,7 @@ label_0x1abe74: ;
 // [0x1abe8c..0x1abf00] // Keys: DYInsSettingsCustomName
 + (id)pluginDisplayName {
     DYVal r1, r2, r3, r4;
-    r1 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r1 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r2 = DYMsg(r1, @selector(stringForKey:), @"DYInsSettingsCustomName");
     r3 = hook_or_fn_0x1abdd4(r2, @"DYInsSettingsCustomName");
     r4 = DYMsg(r3, @selector(length));

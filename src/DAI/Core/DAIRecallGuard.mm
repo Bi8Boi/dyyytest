@@ -1243,7 +1243,7 @@ DYVal hook_or_fn_0x1c9030(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     r17 = DYMsg(objc_getClass("NSSet"), @selector(class));
     r18 = DYCallSDK(objc_opt_isKindOfClass, arg0, r17, arg2, arg3);
     if ((r18 & 1)) goto label_0x1c912c;
-    r19 = DYMsg(UIResponder, @selector(class));
+    r19 = DYMsg(objc_getClass("UIResponder"), @selector(class));
     r20 = DYCallSDK(objc_opt_isKindOfClass, arg0, r19, arg2, arg3);
     if ((r20 & 1)) goto label_0x1c912c;
     r21 = DYMsg(objc_getClass("CALayer"), @selector(class));
@@ -1640,7 +1640,7 @@ label_0x1c7140: ;
 // [0x1c7158..0x1c71b8] // Keys: dai_v45_recall_archive_list
 + (NSUInteger)archivedRecallCount {
     DYVal r1, r2, r3, r4, r5;
-    r1 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r1 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r2 = DYMsg(r1, @selector(arrayForKey:), @"dai_v45_recall_archive_list");
     r3 = DYMsg(objc_getClass("NSArray"), @selector(class));
     r4 = DYCallSDK(objc_opt_isKindOfClass, r2, r3, @"dai_v45_recall_archive_list");
@@ -1660,9 +1660,9 @@ label_0x1c71a8: ;
     DYVal r1, r2, r3, r4, r5, r6;
     if (!presentRecallArchiveFromViewController) goto label_0x1c722c;
     r1 = DYMsg(DYMsg(objc_getClass("DAIRecallArchiveViewController"), @selector(alloc)), @selector(init));
-    r2 = presentRecallArchiveFromViewController.navigationController;
+    r2 = DYMsg(presentRecallArchiveFromViewController, @selector(navigationController));
     if (!r2) goto label_0x1c720c;
-    r3 = presentRecallArchiveFromViewController.navigationController;
+    r3 = DYMsg(presentRecallArchiveFromViewController, @selector(navigationController));
     r4 = DYMsg(r3, @selector(pushViewController:animated:), r1, 1);
     goto label_0x1c7224;
 

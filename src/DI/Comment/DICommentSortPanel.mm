@@ -38,7 +38,7 @@ label_0x14e960: ;
     r6 = DYMsg(r1, @selector(setBackgroundColor:), r5);
     r7 = DYMsg(r1, @selector(setOnTap:), v5);
     r8 = DYMsg(r1, @selector(addTarget:action:forControlEvents:), *(arg0 + 0x58), @selector(handleRowTap:), 64);
-    r9 = DYMsg(UIImageSymbolConfiguration, @selector(configurationWithPointSize:weight:), 5, @selector(handleRowTap:));
+    r9 = DYMsg(objc_getClass("UIImageSymbolConfiguration"), @selector(configurationWithPointSize:weight:), 5, @selector(handleRowTap:));
     r10 = DYMsg(DYMsg(objc_getClass("UIImageView"), @selector(alloc)), @selector(initWithFrame:), CGRectMake(14, ((arg0[0x68] + -20) * 0.5), 20, 20));
     r11 = DYMsg(r10, @selector(setContentMode:), 4);
     r12 = DYMsg(objc_getClass("UIImage"), @selector(systemImageNamed:withConfiguration:), arg2, r9);
@@ -65,7 +65,7 @@ label_0x14eb60: ;
 
 label_0x14eb90: ;
     if (!arg3) goto label_0x14ece4;
-    r27 = DYMsg(UIImageSymbolConfiguration, @selector(configurationWithPointSize:weight:), 7, v3);
+    r27 = DYMsg(objc_getClass("UIImageSymbolConfiguration"), @selector(configurationWithPointSize:weight:), 7, v3);
     r28 = DYMsg(DYMsg(DYVal(0)[0xca0], @selector(alloc)), @selector(initWithFrame:), CGRectMake((d10 + -16), ((arg0[0x68] + -16) * 0.5), 16, 16));
     r29 = DYMsg(r28, @selector(setContentMode:), 4);
     r30 = DYMsg(DYVal(1)[0xce8], @selector(systemImageNamed:withConfiguration:), @"checkmark", r27);
@@ -972,7 +972,7 @@ label_0x150d8c: ;
 label_0x150db4: ;
     r9 = DYMsg(r2, @selector(viewModel));
     r10 = hook_or_fn_0x150614(r9, @"sectionViewModelsArray");
-    r11 = DYMsg(NSCountedSet, @selector(set));
+    r11 = DYMsg(objc_getClass("NSCountedSet"), @selector(set));
     r12 = DYMsg(((r10 == 0) ? DYVal(NSArray0__struct ) : DYVal(r10)), @selector(countByEnumeratingWithState:objects:count:), &local_0xf0, (v29 - 0xf8), 16);
     if (!r12) goto label_0x150f20;
 
@@ -1789,7 +1789,7 @@ label_0x152808: ;
     DYVal v29;
     r1 = DYMsg(DYMsg(objc_getClass("UIImpactFeedbackGenerator"), @selector(alloc)), @selector(initWithStyle:), 0);
     r2 = DYMsg(r1, @selector(impactOccurred));
-    r3 = handleSortButtonTap.superview;
+    r3 = DYMsg(handleSortButtonTap, @selector(superview));
     if (!r3) goto label_0x14ef88;
     goto label_0x14efac;
 

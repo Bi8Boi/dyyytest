@@ -208,13 +208,28 @@ static inline bool operator>=(const DYVal &a, const T &b) { return a >= DYVal(b)
 template <typename T, typename std::enable_if<!std::is_same<typename std::decay<T>::type, DYVal>::value, int>::type = 0>
 static inline bool operator>=(const T &a, const DYVal &b) { return DYVal(a) >= b; }
 
+// Safe value conversion: anything not constructible as DYVal becomes zero
+// (decompiled call sites pass structs/queues/blocks the layer cannot model).
+template <typename T>
+static inline DYVal dy_to_val(T &&v) {
+    if constexpr (std::is_constructible_v<DYVal, T &&>) {
+        return DYVal(static_cast<T &&>(v));
+    } else {
+        (void)v;
+        return DYVal();
+    }
+}
+static inline DYVal dy_to_val(DYVal v) { return v; }
+
 // Objective-C ARM64 Variadic Message Dispatcher (handles void, id, scalar, private & host app selectors cleanly!)
-template <typename... Args>
-static inline DYVal DYMsg(DYVal recv, DYVal sel, Args... args) {
-    if (!recv.raw || !sel.raw) return DYVal();
+template <typename Recv, typename Sel, typename... Args>
+static inline DYVal DYMsg(Recv recv, Sel sel, Args... args) {
+    DYVal r = dy_to_val(recv);
+    DYVal s = dy_to_val(sel);
+    if (!r.raw || !s.raw) return DYVal();
     using FnType = uintptr_t (*)(void *, SEL, uintptr_t...);
     auto fn = reinterpret_cast<FnType>(reinterpret_cast<void *>(&objc_msgSend));
-    return DYVal(fn((void *)recv.raw, (SEL)(void *)sel.raw, DYVal(args).raw...));
+    return DYVal(fn((void *)r.raw, (SEL)(void *)s.raw, dy_to_val(args).raw...));
 }
 
 template <typename... Args>
@@ -223,7 +238,7 @@ static inline DYVal DYMsgSuper(id selfObj, Class superCls, DYVal sel, Args... ar
     struct objc_super sup = { selfObj, superCls };
     using FnType = uintptr_t (*)(struct objc_super *, SEL, uintptr_t...);
     auto fn = reinterpret_cast<FnType>(reinterpret_cast<void *>(&objc_msgSendSuper));
-    return DYVal(fn(&sup, (SEL)(void *)sel.raw, DYVal(args).raw...));
+    return DYVal(fn(&sup, (SEL)(void *)sel.raw, dy_to_val(args).raw...));
 }
 
 // Nestable C++17 Compile-Time Arity & Type Adapter for Apple iOS SDK C Functions (no preprocessor recursion limits!)
@@ -239,8 +254,13 @@ namespace dyins_detail {
     }
 }
 
-template <typename Fn>
-static inline DYVal DYCallSDK(Fn fn, DYVal a0=0, DYVal a1=0, DYVal a2=0, DYVal a3=0, DYVal a4=0, DYVal a5=0, DYVal a6=0, DYVal a7=0) {
+template <typename Fn, typename... Args>
+static inline DYVal DYCallSDK(Fn fn, Args... args) {
+    DYVal a[12] = {};
+    int i = 0;
+    ((a[i < 12 ? i++ : 11] = dy_to_val(args)), ...);
+    DYVal a0 = a[0], a1 = a[1], a2 = a[2], a3 = a[3], a4 = a[4], a5 = a[5], a6 = a[6], a7 = a[7];
+    (void)a0; (void)a1; (void)a2; (void)a3; (void)a4; (void)a5; (void)a6; (void)a7;
     if constexpr (std::is_invocable_v<Fn>) {
         return dyins_detail::invoke_exact(fn);
     } else if constexpr (std::is_invocable_v<Fn, DYVal>) {
@@ -288,7 +308,7 @@ static inline DYVal __dyld_image_count(DYVal a0=0, DYVal a1=0, DYVal a2=0, DYVal
 static inline DYVal __dyld_get_image_name(DYVal a0=0, DYVal a1=0, DYVal a2=0, DYVal a3=0) { return DYVal(_dyld_get_image_name((uint32_t)a0)); }
 static inline DYVal __dyld_get_image_header(DYVal a0=0, DYVal a1=0, DYVal a2=0, DYVal a3=0) { return DYVal(_dyld_get_image_header((uint32_t)a0)); }
 
-#define dispatch_main_q (*dispatch_get_main_queue())
+#define dispatch_main_q (dispatch_get_main_queue())
 #define NSArray0__struct (@[])
 #define NSDictionary0__struct (@{})
 #define NSConcreteStackBlock (_NSConcreteStackBlock)

@@ -43,7 +43,7 @@ label_0x14be74: ;
 // [0x14be80..0x14bf3c]
 - (NSUInteger)orderForKey:(id)orderForKey {
     DYVal r1, r2, r3, r4, r5, r6, r7, r8, r9;
-    r1 = orderForKey.length;
+    r1 = DYMsg(orderForKey, @selector(length));
     if (!r1) goto label_0x14bed4;
     r2 = DYMsg(self, @selector(indexByKey));
     r3 = DYMsg(r2, @selector(objectForKeyedSubscript:), orderForKey);

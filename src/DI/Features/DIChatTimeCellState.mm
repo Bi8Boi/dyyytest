@@ -89,7 +89,7 @@ DYVal hook_or_fn_0x1f9730(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
 // [0x1f974c..0x1f97dc] // GlobalBlock struct @ 0x742840 | Keys: DYInsToastCenterEnabled | Refs: NSUserDefaults
 DYVal __global_block_invoke_0x1f974c(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4, r5;
-    r1 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r1 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r2 = DYMsg(r1, @selector(objectForKey:), @"DYInsToastCenterEnabled");
     if (r2) goto label_0x1f978c;
     r3 = DYMsg(r1, @selector(setBool:forKey:), 1, @"DYInsToastCenterEnabled");
@@ -103,7 +103,7 @@ label_0x1f978c: ;
 // [0x1f97dc..0x1f980c] // GlobalBlock struct @ 0x742860 | Keys: DYInsToastCenterDidChangeNotification | Refs: NSNotificationCenter
 DYVal __global_block_invoke_0x1f97dc(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2;
-    r1 = objc_getClass("NSNotificationCenter").defaultCenter;
+    r1 = DYMsg(objc_getClass("NSNotificationCenter"), @selector(defaultCenter));
     r2 = DYMsg(r1, @selector(postNotificationName:object:), @"DYInsToastCenterDidChangeNotification", 0);
     return hook_or_fn_0x4b5278(r1, arg1, @"DYInsToastCenterDidChangeNotification", 0);
 }
@@ -227,7 +227,7 @@ label_0x1f9ba4: ;
     r11 = DYMsg(r8, @selector(setObject:forKeyedSubscript:), r10, @"DYins.ChatTimeFormatter");
 
 label_0x1f9c38: ;
-    r12 = DYMsg(NSLocale, @selector(autoupdatingCurrentLocale));
+    r12 = DYMsg(objc_getClass("NSLocale"), @selector(autoupdatingCurrentLocale));
     r13 = DYMsg(r10, @selector(setLocale:), r12);
     r14 = DYMsg(objc_getClass("NSCalendar"), @selector(autoupdatingCurrentCalendar));
     r15 = DYMsg(r10, @selector(setCalendar:), r14);

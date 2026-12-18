@@ -218,7 +218,7 @@ label_0x4a5234: ;
 // [0x4a59b4..0x4a5aa0] // Keys: DYInsDuoDockOffsetX, DYInsDuoDockOffsetY, DYInsDuoDockScale, DYInsDuoDockSide
 - (void)handleChanged {
     DYVal r1, r2, r3, r4, r5, r6, r7, r8, r9, r10, r11, r12, r13, r14, r15;
-    r1 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r1 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r2 = DYMsg(self, @selector(sideSeg));
     r3 = DYMsg(r2, @selector(selectedSegmentIndex));
     r4 = DYMsg(r1, @selector(setInteger:forKey:), r3, @"DYInsDuoDockSide");
