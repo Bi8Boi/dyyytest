@@ -801,9 +801,9 @@ label_0x08f1d8: ;
     if (!r1) goto label_0x08cee4;
     r2 = DYMsg(objc_getClass("NSMapTable"), @selector(weakToStrongObjectsMapTable));
     *(r1 + 0x18) = r2;
-    r3 = objc_getClass("NSNotificationCenter").defaultCenter;
+    r3 = DYMsg(objc_getClass("NSNotificationCenter"), @selector(defaultCenter));
     r4 = DYMsg(r3, @selector(addObserver:selector:name:object:), r1, @selector(apply), @"TKKSConfigDidChangeNotification", 0);
-    r5 = objc_getClass("NSNotificationCenter").defaultCenter;
+    r5 = DYMsg(objc_getClass("NSNotificationCenter"), @selector(defaultCenter));
     r6 = DYMsg(r5, @selector(addObserver:selector:name:object:), r1, @selector(applyLiveRightStack), @"DIInsRightStackLiveDidChangeNotification", 0);
     return r1;
 
@@ -814,7 +814,7 @@ label_0x08cee4: ;
 // [0x08cef4..0x08cf34]
 - (void)dealloc {
     DYVal r1, r2, r3;
-    r1 = objc_getClass("NSNotificationCenter").defaultCenter;
+    r1 = DYMsg(objc_getClass("NSNotificationCenter"), @selector(defaultCenter));
     r2 = DYMsg(r1, @selector(removeObserver:), self);
     r3 = DYMsgSuper(self, class_getSuperclass(objc_getClass("TKKSFeedOffsets")), @selector(dealloc));
     return;
@@ -886,7 +886,7 @@ label_0x08d0e8: ;
     DYVal local_0x0, local_0x30;
     DYVal v30;
     double d0 = 0.0;
-    r1 = nativeBottom.bounds;
+    r1 = DYMsg(nativeBottom, @selector(bounds));
     r2 = DYMsg(nativeBottom, @selector(convertRect:toView:), inRoot, inRoot);
     r3 = DYCallSDK(CGRectGetMaxY, r2, v30, inRoot, inRoot);
     if (!nativeBottom) goto label_0x08d1e4;
@@ -911,7 +911,7 @@ label_0x08d130: ;
 label_0x08d1bc: ;
 
 label_0x08d1c0: ;
-    r12 = nativeBottom.superview;
+    r12 = DYMsg(nativeBottom, @selector(superview));
     if (r12) goto label_0x08d130;
     return d0;
 

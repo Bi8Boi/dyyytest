@@ -44,7 +44,7 @@ label_0x07f96c: ;
 // [0x07f974..0x07f9dc] // GlobalBlock struct @ 0x73c348 | Refs: NSNotificationCenter, NSOperationQueue
 DYVal __global_block_invoke_0x07f974(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3;
-    r1 = objc_getClass("NSNotificationCenter").defaultCenter;
+    r1 = DYMsg(objc_getClass("NSNotificationCenter"), @selector(defaultCenter));
     r2 = DYMsg(objc_getClass("NSOperationQueue"), @selector(mainQueue));
     r3 = DYMsg(r1, @selector(addObserverForName:object:queue:usingBlock:), @"TKKSConfigDidChangeNotification", 0, r2, __global_block_0x07f9dc);
     return r1;
@@ -72,7 +72,7 @@ label_0x07fa18: ;
     DYVal r1, r2, r3;
     r1 = DYMsgSuper(self, class_getSuperclass(objc_getClass("TKKSFeedHeight")), @selector(init));
     if (!r1) goto label_0x07fa68;
-    r2 = objc_getClass("NSNotificationCenter").defaultCenter;
+    r2 = DYMsg(objc_getClass("NSNotificationCenter"), @selector(defaultCenter));
     r3 = DYMsg(r2, @selector(addObserver:selector:name:object:), r1, @selector(changed:), @"TKKSConfigDidChangeNotification", 0);
 
 label_0x07fa68: ;

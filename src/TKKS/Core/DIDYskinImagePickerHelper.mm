@@ -88,7 +88,7 @@ label_0x04e6c4: ;
     DYVal r1, r2, r3, r4, r5, r6, r7, r8, r9, r10;
     DYVal local_0x0, local_0x28;
     r1 = DYMsg(self, @selector(handler));
-    r2 = didFinishPicking.firstObject;
+    r2 = DYMsg(didFinishPicking, @selector(firstObject));
     r3 = DYMsg(picker, @selector(dismissViewControllerAnimated:completion:), 1, __global_block_0x04e81c);
     if (!r2) goto label_0x04e40c;
     if (!r1) goto label_0x04e40c;

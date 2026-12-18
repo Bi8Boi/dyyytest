@@ -35,7 +35,7 @@ DYVal hook_or_fn_0x0db78c(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3;
     DYVal v0;
     if (DYCallSDK(NSClassFromString, @"UIGlassEffect")) goto label_0x0db7fc;
-    r1 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r1 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r2 = DYMsg(r1, @selector(objectForKey:), @"DYInsDYskinDockBlurPercent");
     if (!r2) goto label_0x0db7e0;
     r3 = DYMsg(r2, @selector(integerValue));
@@ -242,7 +242,7 @@ label_0x0dbcf8: ;
 // [0x0dbd14..0x0dbdc4] // Refs: NSCharacterSet, NSString, NSUserDefaults
 DYVal hook_or_fn_0x0dbd14(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4, r5, r6, r7;
-    r1 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r1 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r2 = DYMsg(r1, @selector(stringForKey:), arg0);
     r3 = DYMsg(objc_getClass("NSString"), @selector(class));
     r4 = DYCallSDK(objc_opt_isKindOfClass, r2, r3, arg0, arg3);
@@ -364,7 +364,7 @@ DYVal hook_or_fn_0x0dc01c(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
 label_0x0dc07c: ;
     r3 = DYMsg(arg0, @selector(objectForKeyedSubscript:), @"symbol");
     r4 = DYMsg(r3, @selector(isEqualToString:), @"chevron.left");
-    r5 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r5 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r6 = DYMsg(r5, @selector(boolForKey:), @"DYInsDockCustomIconsEnabled");
     r7 = DYMsg(arg0, @selector(objectForKeyedSubscript:), @"id");
     if (!r6) goto label_0x0dc138;
@@ -377,7 +377,7 @@ label_0x0dc07c: ;
 
 label_0x0dc134: ;
     r11 = DYMsg(arg0, @selector(objectForKeyedSubscript:), @"symbol");
-    r12 = DYMsg(UIImageSymbolConfiguration, @selector(configurationWithPointSize:weight:), 5, v3);
+    r12 = DYMsg(objc_getClass("UIImageSymbolConfiguration"), @selector(configurationWithPointSize:weight:), 5, v3);
     if (!0) goto label_0x0dc288;
 
 label_0x0dc18c: ;
@@ -592,7 +592,7 @@ DYVal hook_or_fn_0x0dc7c8(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     r5 = DYMsg(arg1, @selector(CGContext));
     r6 = DYCallSDK(CGContextTranslateCTM, r5, arg1, v30, arg3);
     if (arg0[0x50] != 1) goto label_0x0dc98c;
-    r7 = DYMsg(UIImageSymbolConfiguration, @selector(configurationWithPointSize:weight:), 6, arg3);
+    r7 = DYMsg(objc_getClass("UIImageSymbolConfiguration"), @selector(configurationWithPointSize:weight:), 6, arg3);
     r8 = DYMsg(objc_getClass("UIImage"), @selector(systemImageNamed:withConfiguration:), @"chevron.left", r7);
     r9 = DYMsg(objc_getClass("UIFont"), @selector(systemFontOfSize:weight:), @"chevron.left", r7);
     r10 = DYMsg(objc_getClass("UIColor"), @selector(whiteColor));
@@ -738,7 +738,7 @@ DYVal hook_or_fn_0x0dce5c(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
 DYVal hook_or_fn_0x0dce88(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4, r5, r6, r7;
     DYVal v0;
-    r1 = DYMsg(UIGlassEffect, @selector(class));
+    r1 = DYMsg(objc_getClass("UIGlassEffect"), @selector(class));
     r2 = DYCallSDK(objc_opt_isKindOfClass, arg0, r1, arg2, arg3);
     if (!(r2 & 1)) goto label_0x0dcef4;
     if (arg2 != 1) goto label_0x0dcefc;
@@ -793,7 +793,7 @@ label_0x0dcfa8: ;
     r6 = DYMsg(arg0, @selector(convertRect:toView:), arg1, v3);
     r7 = DYMsg(arg1, @selector(bounds));
     r8 = DYMsg(arg0, @selector(effect));
-    r9 = DYMsg(UIGlassEffect, @selector(class));
+    r9 = DYMsg(objc_getClass("UIGlassEffect"), @selector(class));
     r10 = DYCallSDK(objc_opt_isKindOfClass, r8, r9, arg1);
     if (!(r10 & 1)) goto label_0x0dd078;
     r11 = DYCallSDK(CGRectGetMinX, r10, r9, arg1);
@@ -1250,7 +1250,7 @@ label_0x0ddbb8: ;
     if (!r1) goto label_0x0ddc38;
     r2 = DYMsg(objc_getClass("NSHashTable"), @selector(weakObjectsHashTable));
     *(r1 + 0x20) = r2;
-    r3 = objc_getClass("NSNotificationCenter").defaultCenter;
+    r3 = DYMsg(objc_getClass("NSNotificationCenter"), @selector(defaultCenter));
     r4 = DYMsg(r3, @selector(addObserver:selector:name:object:), r1, @selector(changed:), @"TKKSConfigDidChangeNotification", 0);
 
 label_0x0ddc38: ;

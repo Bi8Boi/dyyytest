@@ -186,7 +186,7 @@ label_0x155658: ;
     r32 = DYMsg(objc_getClass("UIColor"), @selector(systemGrayColor));
     r33 = DYMsg(r19, @selector(setBackgroundColor:), r32);
     if (r31) goto label_0x15575c;
-    r34 = DYMsg(UIAction, @selector(actionWithHandler:), &local_0x20);
+    r34 = DYMsg(objc_getClass("UIAction"), @selector(actionWithHandler:), &local_0x20);
     r35 = DYMsg(r19, @selector(addAction:forControlEvents:), r34, 64);
     r36 = DYMsg(r12, @selector(addArrangedSubview:), r19);
     if ((0 + 1) < r17) goto label_0x15564c;

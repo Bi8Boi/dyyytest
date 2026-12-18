@@ -479,7 +479,7 @@ label_0x073334: ;
     goto label_0x07341c;
 
 label_0x0733e0: ;
-    r13 = objc_getClass("CALayer").layer;
+    r13 = DYMsg(objc_getClass("CALayer"), @selector(layer));
     r14 = DYMsg(r13, @selector(setFrame:), CGRectMake(d0, d1, d2, d3));
     r15 = DYMsg(arg0, @selector(layer));
     r16 = DYMsg(r15, @selector(setMask:), r13);

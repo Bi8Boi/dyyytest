@@ -222,7 +222,7 @@ label_0x13e7e8: ;
     goto label_0x13e830;
 
 label_0x13e830: ;
-    r9 = DYMsg(UIImageSymbolConfiguration, @selector(configurationWithPointSize:weight:), 5, v3);
+    r9 = DYMsg(objc_getClass("UIImageSymbolConfiguration"), @selector(configurationWithPointSize:weight:), 5, v3);
     r10 = DYMsg(objc_getClass("UIImage"), @selector(systemImageNamed:withConfiguration:), @"person.badge.plus", r9);
     if (!r10) goto label_0x13e884;
     r11 = DYMsg(r10, @selector(imageWithRenderingMode:), 2);
@@ -721,7 +721,7 @@ label_0x13dc14: ;
     ((TKKSFeatherMistView *)(id)DYVal(r1))->_variableBlurFilter = r13;
 
 label_0x13dcdc: ;
-    r22 = objc_getClass("CAGradientLayer").layer;
+    r22 = DYMsg(objc_getClass("CAGradientLayer"), @selector(layer));
     ((TKKSFeatherMistView *)(id)DYVal(r1))->_mistFadeLayer = r22;
     r23 = DYMsg(((TKKSFeatherMistView *)(id)DYVal(r1))->_mistFadeLayer, @selector(setLocations:), @[@(0.0), @(0.44), @(0.76), @(1.0)]);
     r24 = DYMsg(((TKKSFeatherMistView *)(id)DYVal(r1))->_mistFadeLayer, @selector(setStartPoint:), @[@(0.0), @(0.44), @(0.76), @(1.0)]);

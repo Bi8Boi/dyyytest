@@ -216,7 +216,7 @@ label_0x04b324: ;
     if (self[0x18] == customGroupSidFilter) goto label_0x04b380;
     r1 = DYMsg(self[0x18], @selector(isEqualToSet:), customGroupSidFilter);
     if ((r1 & 1)) goto label_0x04b380;
-    r2 = customGroupSidFilter.copy;
+    r2 = DYMsg(customGroupSidFilter, @selector(copy));
     *(self + 0x18) = r2;
     r3 = DYMsg(self, @selector(rebuildSections));
 
@@ -267,7 +267,7 @@ label_0x04b3f0: ;
 // [0x04b4a8..0x04b504]
 - (void)toggleSectionById:(id)toggleSectionById {
     DYVal r1, r2, r3, r4, r5;
-    r1 = toggleSectionById.length;
+    r1 = DYMsg(toggleSectionById, @selector(length));
     if (!r1) goto label_0x04b4f8;
     r2 = DYMsg(objc_getClass("TKKSConfig"), @selector(shared));
     r3 = DYMsg(r2, @selector(isSectionExpandedForId:), toggleSectionById);
@@ -875,9 +875,9 @@ label_0x04c844: ;
     r2 = DYMsg(r1, @selector(length));
     if (!r2) goto label_0x04cd50;
     r3 = hook_or_fn_0x04d0a4(r2, saveSnapshotCacheFromItems);
-    r4 = saveSnapshotCacheFromItems.count;
+    r4 = DYMsg(saveSnapshotCacheFromItems, @selector(count));
     if (!r4) goto label_0x04cd00;
-    r5 = saveSnapshotCacheFromItems.count;
+    r5 = DYMsg(saveSnapshotCacheFromItems, @selector(count));
     r6 = DYMsg(objc_getClass("NSMutableArray"), @selector(arrayWithCapacity:), ((r5 < 0x5dc) ? DYVal(r5 ) : DYVal(0x5dc)));
     r7 = DYMsg(objc_getClass("NSMutableSet"), @selector(setWithCapacity:), ((r5 < 0x5dc) ? DYVal(r5 ) : DYVal(0x5dc)));
 

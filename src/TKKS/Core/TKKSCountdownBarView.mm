@@ -102,7 +102,7 @@ DYVal hook_or_fn_0x133cc0(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     r7 = DYMsg(DYMsg(objc_getClass("UITapGestureRecognizer"), @selector(alloc)), @selector(initWithTarget:action:), r1, @selector(handleCountdownTap));
     r8 = DYMsg(((TKKSCountdownBarView *)(id)DYVal(r1))->_countdownBar, @selector(addGestureRecognizer:), r7);
     r9 = DYMsg(r1, @selector(addSubview:), ((TKKSCountdownBarView *)(id)DYVal(r1))->_countdownBar);
-    r10 = DYMsg(UIImageSymbolConfiguration, @selector(configurationWithPointSize:weight:), 5, @selector(handleCountdownTap));
+    r10 = DYMsg(objc_getClass("UIImageSymbolConfiguration"), @selector(configurationWithPointSize:weight:), 5, @selector(handleCountdownTap));
     r11 = DYMsg(objc_getClass("UIImage"), @selector(systemImageNamed:withConfiguration:), @"calendar", r10);
     r12 = DYMsg(DYMsg(objc_getClass("UIImageView"), @selector(alloc)), @selector(initWithImage:), r11);
     ((TKKSCountdownBarView *)(id)DYVal(r1))->_calIcon = r12;

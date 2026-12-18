@@ -25,9 +25,9 @@ DYVal __global_block_invoke_0x113fd8(DYVal arg0, DYVal arg1, DYVal arg2, DYVal a
 DYVal hook_or_fn_0x114004(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4, r5, r6, r7, r8, r9;
     r1 = DYMsg(arg0[0x20], @selector(setBoardCardStyle:), arg0[0x30]);
-    r2 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r2 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r3 = DYMsg(r2, @selector(setInteger:forKey:), arg0[0x30], @"DYInsDYskinMsgBoardCardStyle");
-    r4 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r4 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r5 = DYMsg(r4, @selector(synchronize));
     r6 = DYMsg(*(arg0 + 0x28), @selector(tableView));
     r7 = DYMsg(r6, @selector(reloadData));
@@ -40,9 +40,9 @@ DYVal hook_or_fn_0x114004(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
 DYVal hook_or_fn_0x1140a4(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4, r5, r6, r7, r8, r9;
     r1 = DYMsg(arg0[0x20], @selector(setProfileBackgroundMode:), arg0[0x30]);
-    r2 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r2 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r3 = DYMsg(r2, @selector(setInteger:forKey:), arg0[0x30], @"DYInsDYskinProfileBgMode");
-    r4 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r4 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r5 = DYMsg(r4, @selector(synchronize));
     r6 = DYMsg(*(arg0 + 0x28), @selector(tableView));
     r7 = DYMsg(r6, @selector(reloadData));
@@ -135,7 +135,7 @@ DYVal hook_or_fn_0x114414(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
 // [0x114470..0x114504] // Refs: NSUserDefaults
 DYVal hook_or_fn_0x114470(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4, r5, r6;
-    r1 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r1 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r2 = DYMsg(r1, @selector(setBool:forKey:), (((arg2 > 2) ? DYVal(0 ) : DYVal(arg2)) != 0), arg0);
     r3 = DYMsg(r1, @selector(setBool:forKey:), (((arg2 > 2) ? DYVal(0 ) : DYVal(arg2)) == 2), arg1);
     r4 = DYMsg(arg0, @selector(stringByAppendingString:), @".DISeg");

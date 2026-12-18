@@ -195,13 +195,13 @@ label_0x12d108: ;
     r29 = DYMsg(r28, @selector(layer));
     r30 = DYMsg(r29, @selector(setCornerRadius:), d0);
     if (timestamp) goto label_0x12d1c8;
-    r31 = avatarImage.length;
+    r31 = DYMsg(avatarImage, @selector(length));
     if (!r31) goto label_0x12d1e0;
 
 label_0x12d1c8: ;
     r32 = DYMsg(self, @selector(avatarImageView));
     r33 = DYMsg(r32, @selector(setImage:), 0);
-    r34 = avatarImage.length;
+    r34 = DYMsg(avatarImage, @selector(length));
     if (!r34) goto label_0x12d234;
     r35 = DYMsg(objc_getClass("TKKSImageLoader"), @selector(shared));
     r36 = DYMsg(self, @selector(avatarImageView));

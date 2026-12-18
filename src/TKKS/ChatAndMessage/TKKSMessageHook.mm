@@ -534,7 +534,7 @@ label_0x0a7a58: ;
     r2 = DYMsg(r1, @selector(messageLongPressGlassMode));
     if (!applyLongPressGlassToPopoverSheet) goto label_0x0a8108;
     if (r2 < 1) goto label_0x0a8108;
-    r3 = applyLongPressGlassToPopoverSheet.subviews;
+    r3 = DYMsg(applyLongPressGlassToPopoverSheet, @selector(subviews));
     r4 = DYMsg(r3, @selector(countByEnumeratingWithState:objects:count:), &local_0xf0, (v29 - 0x100), 16);
     if (!r4) goto label_0x0a7db8;
 
@@ -577,9 +577,9 @@ label_0x0a7be4: ;
     if (!r3) goto label_0x0a8108;
     r17 = DYMsg(r3, @selector(layer));
     r18 = hook_or_fn_0x0ab1ac(r17, r13, &local_0xf0, (v29 - 0x100));
-    r19 = applyLongPressGlassToPopoverSheet.layer;
+    r19 = DYMsg(applyLongPressGlassToPopoverSheet, @selector(layer));
     r20 = hook_or_fn_0x0ab1ac(r19, r13, &local_0xf0, (v29 - 0x100));
-    r21 = applyLongPressGlassToPopoverSheet.subviews;
+    r21 = DYMsg(applyLongPressGlassToPopoverSheet, @selector(subviews));
     r22 = DYMsg(r21, @selector(countByEnumeratingWithState:objects:count:), &local_0x70, &local_0x1b0, 16);
     if (!r22) goto label_0x0a7d1c;
 
