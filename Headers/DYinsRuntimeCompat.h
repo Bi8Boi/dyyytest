@@ -1,13 +1,14 @@
 //
 //  DYinsRuntimeCompat.h
 //  Unified Decompiled Value & Symbol Compatibility Layer for DYins (v1.1.8)
-//  Allows decompiled Objective-C++ expressions to remain clean & readable while compiling cleanly under Xcode/Theos Clang!
+//  Verified with Clang 17 (-fobjc-runtime=ios-14.0 -fobjc-arc -std=gnu++17)
 //
 #pragma once
 #import <Foundation/Foundation.h>
 #import <UIKit/UIKit.h>
 #import <QuartzCore/QuartzCore.h>
 #import <CoreGraphics/CoreGraphics.h>
+#import <CoreMedia/CoreMedia.h>
 #import <objc/runtime.h>
 #import <objc/message.h>
 #import <dlfcn.h>
@@ -15,39 +16,72 @@
 #import <mach-o/getsect.h>
 
 #ifdef __cplusplus
+#include <type_traits>
+
 struct DYVal {
     uintptr_t raw;
     double fp;
 
     constexpr DYVal() : raw(0), fp(0.0) {}
     constexpr DYVal(std::nullptr_t) : raw(0), fp(0.0) {}
+    constexpr DYVal(bool v) : raw(v ? 1 : 0), fp(v ? 1.0 : 0.0) {}
+    constexpr DYVal(char v) : raw((intptr_t)v), fp((double)v) {}
+    constexpr DYVal(signed char v) : raw((intptr_t)v), fp((double)v) {}
+    constexpr DYVal(unsigned char v) : raw((uintptr_t)v), fp((double)v) {}
+    constexpr DYVal(short v) : raw((intptr_t)v), fp((double)v) {}
+    constexpr DYVal(unsigned short v) : raw((uintptr_t)v), fp((double)v) {}
     constexpr DYVal(int v) : raw((intptr_t)v), fp((double)v) {}
     constexpr DYVal(unsigned int v) : raw((uintptr_t)v), fp((double)v) {}
     constexpr DYVal(long v) : raw((intptr_t)v), fp((double)v) {}
     constexpr DYVal(unsigned long v) : raw((uintptr_t)v), fp((double)v) {}
     constexpr DYVal(long long v) : raw((intptr_t)v), fp((double)v) {}
     constexpr DYVal(unsigned long long v) : raw((uintptr_t)v), fp((double)v) {}
-    constexpr DYVal(bool v) : raw(v ? 1 : 0), fp(v ? 1.0 : 0.0) {}
     constexpr DYVal(float v) : raw((uintptr_t)v), fp((double)v) {}
     constexpr DYVal(double v) : raw((uintptr_t)v), fp(v) {}
-    DYVal(id obj) : raw((uintptr_t)(__bridge void *)obj), fp(0.0) {}
+
+    // Construct from ANY Objective-C object pointer (id, NSString*, UIView*, id<Proto>, blocks) under ARC!
+    template <typename T, typename std::enable_if<std::is_convertible<T, id>::value, int>::type = 0>
+    DYVal(T obj) : raw((uintptr_t)(__bridge void *)(id)obj), fp(0.0) {}
+
+    // Construct from Class or SEL or non-ObjC C pointers (void*, const char*, struct CGImage*, function ptrs)
     DYVal(Class cls) : raw((uintptr_t)(__bridge void *)cls), fp(0.0) {}
     DYVal(SEL s) : raw((uintptr_t)(const void *)s), fp(0.0) {}
-    template <typename T, typename = typename std::enable_if<std::is_pointer<T>::value && !std::is_convertible<T, id>::value>::type>
+    template <typename T, typename std::enable_if<std::is_pointer<T>::value && !std::is_convertible<T, id>::value && !std::is_same<T, Class>::value && !std::is_same<T, SEL>::value, int>::type = 0>
     DYVal(T p) : raw((uintptr_t)(const void *)p), fp(0.0) {}
+
+    // Construct from common CoreGraphics / UIKit / CoreMedia value structs
     DYVal(CGRect r) : raw(0), fp(r.size.height) {}
     DYVal(CGSize s) : raw(0), fp(s.height) {}
     DYVal(CGPoint p) : raw(0), fp(p.y) {}
     DYVal(UIEdgeInsets e) : raw(0), fp(e.top) {}
+    DYVal(NSDirectionalEdgeInsets e) : raw(0), fp(e.top) {}
+    DYVal(UIOffset o) : raw(0), fp(o.vertical) {}
     DYVal(NSRange r) : raw(r.location), fp((double)r.length) {}
     DYVal(CGAffineTransform) : raw(0), fp(0.0) {}
     DYVal(CATransform3D) : raw(0), fp(0.0) {}
+    DYVal(CMTime t) : raw((uintptr_t)t.value), fp((double)t.value) {}
+    DYVal(CMTimeRange) : raw(0), fp(0.0) {}
+    DYVal(CAFrameRateRange) : raw(0), fp(0.0) {}
 
-    // Implicit conversions to ObjC, C, and UIKit types
-    operator id() const { return (__bridge id)(void *)raw; }
+    // Implicit conversion to ANY Objective-C object pointer (id, NSString*, UIView*, id<Proto>, blocks) under ARC!
+    template <typename T, typename std::enable_if<std::is_convertible<T, id>::value, int>::type = 0>
+    operator T() const { return (__bridge T)(void *)raw; }
+
+    // Implicit conversion to Class, SEL, IMP, and non-ObjC C pointers (void*, const char*, struct CGImage*, int*)
     operator Class() const { return (__bridge Class)(void *)raw; }
     operator SEL() const { return (SEL)(void *)raw; }
-    operator BOOL() const { return raw != 0 || fp != 0.0; }
+    operator IMP() const { return (IMP)(void *)raw; }
+    operator void *() const { return (void *)raw; }
+    template <typename T, typename std::enable_if<!std::is_convertible<T *, id>::value && !std::is_function<T>::value && !std::is_void<T>::value && !std::is_same<T *, Class>::value && !std::is_same<T *, SEL>::value, int>::type = 0>
+    operator T *() const { return (T *)raw; }
+
+    // Implicit conversion to primitive scalars & structs
+    explicit operator bool() const { return raw != 0 || fp != 0.0; }
+    operator signed char() const { return (signed char)raw; }
+    operator char() const { return (char)raw; }
+    operator unsigned char() const { return (unsigned char)raw; }
+    operator short() const { return (short)raw; }
+    operator unsigned short() const { return (unsigned short)raw; }
     operator int() const { return (int)raw; }
     operator unsigned int() const { return (unsigned int)raw; }
     operator long() const { return (long)raw; }
@@ -56,21 +90,20 @@ struct DYVal {
     operator unsigned long long() const { return (unsigned long long)raw; }
     operator float() const { return (float)(fp != 0.0 ? fp : (double)raw); }
     operator double() const { return fp != 0.0 ? fp : (double)raw; }
-    operator const char *() const { return (const char *)raw; }
-    operator char *() const { return (char *)raw; }
-    operator void *() const { return (void *)raw; }
-    operator IMP() const { return (IMP)raw; }
     operator CGRect() const { return CGRectZero; }
     operator CGSize() const { return CGSizeZero; }
     operator CGPoint() const { return CGPointZero; }
     operator UIEdgeInsets() const { return UIEdgeInsetsZero; }
+    operator NSDirectionalEdgeInsets() const { return NSDirectionalEdgeInsetsZero; }
+    operator UIOffset() const { return UIOffsetZero; }
     operator NSRange() const { return NSMakeRange(0, 0); }
     operator CGAffineTransform() const { return CGAffineTransformIdentity; }
     operator CATransform3D() const { return CATransform3DIdentity; }
-    template <typename T>
-    operator T *() const { return (T *)raw; }
+    operator CMTime() const { return kCMTimeZero; }
+    operator CMTimeRange() const { return kCMTimeRangeZero; }
+    operator CAFrameRateRange() const { return CAFrameRateRangeDefault; }
 
-    // Dereference, subscript, callable, and arithmetic operators
+    // Dereference, subscript & indirect function call operators
     DYVal &operator*() const {
         static thread_local DYVal dummy;
         if (!raw) return dummy;
@@ -86,14 +119,6 @@ struct DYVal {
     DYVal operator()(Args... args) const {
         return DYVal();
     }
-
-    // Standard ObjC property helpers frequently accessed on registers
-    DYVal window() const { return [((__bridge id)(void *)raw) respondsToSelector:@selector(window)] ? DYVal([((__bridge id)(void *)raw) performSelector:@selector(window)]) : DYVal(); }
-    DYVal view() const { return [((__bridge id)(void *)raw) respondsToSelector:@selector(view)] ? DYVal([((__bridge id)(void *)raw) performSelector:@selector(view)]) : DYVal(); }
-    DYVal viewIfLoaded() const { return [((__bridge id)(void *)raw) respondsToSelector:@selector(viewIfLoaded)] ? DYVal([((__bridge id)(void *)raw) performSelector:@selector(viewIfLoaded)]) : DYVal(); }
-    DYVal layer() const { return [((__bridge id)(void *)raw) respondsToSelector:@selector(layer)] ? DYVal([((__bridge id)(void *)raw) performSelector:@selector(layer)]) : DYVal(); }
-    DYVal superview() const { return [((__bridge id)(void *)raw) respondsToSelector:@selector(superview)] ? DYVal([((__bridge id)(void *)raw) performSelector:@selector(superview)]) : DYVal(); }
-    DYVal subviews() const { return [((__bridge id)(void *)raw) respondsToSelector:@selector(subviews)] ? DYVal([((__bridge id)(void *)raw) performSelector:@selector(subviews)]) : DYVal(); }
 };
 
 static inline DYVal operator+(const DYVal &a, const DYVal &b) { return DYVal((uintptr_t)(a.raw + b.raw)); }
@@ -108,22 +133,38 @@ static inline DYVal operator^(const DYVal &a, const DYVal &b) { return DYVal((ui
 static inline DYVal operator-(const DYVal &a) { return DYVal(-(intptr_t)a.raw); }
 static inline bool operator!(const DYVal &a) { return a.raw == 0 && a.fp == 0.0; }
 
-template <typename T, typename = typename std::enable_if<std::is_arithmetic<T>::value>::type>
+template <typename T, typename std::enable_if<std::is_arithmetic<T>::value, int>::type = 0>
 static inline DYVal operator+(const DYVal &a, T b) { return a + DYVal(b); }
-template <typename T, typename = typename std::enable_if<std::is_arithmetic<T>::value>::type>
+template <typename T, typename std::enable_if<std::is_arithmetic<T>::value, int>::type = 0>
 static inline DYVal operator+(T a, const DYVal &b) { return DYVal(a) + b; }
-template <typename T, typename = typename std::enable_if<std::is_arithmetic<T>::value>::type>
+template <typename T, typename std::enable_if<std::is_arithmetic<T>::value, int>::type = 0>
 static inline DYVal operator-(const DYVal &a, T b) { return a - DYVal(b); }
-template <typename T, typename = typename std::enable_if<std::is_arithmetic<T>::value>::type>
+template <typename T, typename std::enable_if<std::is_arithmetic<T>::value, int>::type = 0>
 static inline DYVal operator-(T a, const DYVal &b) { return DYVal(a) - b; }
-template <typename T, typename = typename std::enable_if<std::is_arithmetic<T>::value>::type>
+template <typename T, typename std::enable_if<std::is_arithmetic<T>::value, int>::type = 0>
+static inline DYVal operator*(const DYVal &a, T b) { return a * DYVal(b); }
+template <typename T, typename std::enable_if<std::is_arithmetic<T>::value, int>::type = 0>
+static inline DYVal operator*(T a, const DYVal &b) { return DYVal(a) * b; }
+template <typename T, typename std::enable_if<std::is_arithmetic<T>::value, int>::type = 0>
+static inline DYVal operator/(const DYVal &a, T b) { return a / DYVal(b); }
+template <typename T, typename std::enable_if<std::is_arithmetic<T>::value, int>::type = 0>
+static inline DYVal operator/(T a, const DYVal &b) { return DYVal(a) / b; }
+template <typename T, typename std::enable_if<std::is_arithmetic<T>::value, int>::type = 0>
 static inline DYVal operator&(const DYVal &a, T b) { return a & DYVal(b); }
-template <typename T, typename = typename std::enable_if<std::is_arithmetic<T>::value>::type>
+template <typename T, typename std::enable_if<std::is_arithmetic<T>::value, int>::type = 0>
 static inline DYVal operator|(const DYVal &a, T b) { return a | DYVal(b); }
-template <typename T, typename = typename std::enable_if<std::is_arithmetic<T>::value>::type>
+template <typename T, typename std::enable_if<std::is_arithmetic<T>::value, int>::type = 0>
+static inline DYVal operator^(const DYVal &a, T b) { return a ^ DYVal(b); }
+template <typename T, typename std::enable_if<std::is_arithmetic<T>::value, int>::type = 0>
 static inline DYVal operator<<(const DYVal &a, T b) { return a << DYVal(b); }
-template <typename T, typename = typename std::enable_if<std::is_arithmetic<T>::value>::type>
+template <typename T, typename std::enable_if<std::is_arithmetic<T>::value, int>::type = 0>
 static inline DYVal operator>>(const DYVal &a, T b) { return a >> DYVal(b); }
+
+// Pointer + DYVal offset arithmetic
+template <typename T>
+static inline DYVal operator+(T *p, const DYVal &b) { return DYVal((uintptr_t)p + b.raw); }
+template <typename T>
+static inline DYVal operator+(const DYVal &a, T *p) { return DYVal(a.raw + (uintptr_t)p); }
 
 static inline bool operator==(const DYVal &a, const DYVal &b) { return a.raw == b.raw; }
 static inline bool operator!=(const DYVal &a, const DYVal &b) { return a.raw != b.raw; }
@@ -132,38 +173,42 @@ static inline bool operator>(const DYVal &a, const DYVal &b) { return (intptr_t)
 static inline bool operator<=(const DYVal &a, const DYVal &b) { return (intptr_t)a.raw <= (intptr_t)b.raw; }
 static inline bool operator>=(const DYVal &a, const DYVal &b) { return (intptr_t)a.raw >= (intptr_t)b.raw; }
 
-template <typename T, typename = typename std::enable_if<std::is_arithmetic<T>::value>::type>
+template <typename T, typename std::enable_if<std::is_arithmetic<T>::value, int>::type = 0>
 static inline bool operator==(const DYVal &a, T b) { return a == DYVal(b); }
-template <typename T, typename = typename std::enable_if<std::is_arithmetic<T>::value>::type>
+template <typename T, typename std::enable_if<std::is_arithmetic<T>::value, int>::type = 0>
 static inline bool operator==(T a, const DYVal &b) { return DYVal(a) == b; }
-template <typename T, typename = typename std::enable_if<std::is_arithmetic<T>::value>::type>
+template <typename T, typename std::enable_if<std::is_arithmetic<T>::value, int>::type = 0>
 static inline bool operator!=(const DYVal &a, T b) { return a != DYVal(b); }
-template <typename T, typename = typename std::enable_if<std::is_arithmetic<T>::value>::type>
+template <typename T, typename std::enable_if<std::is_arithmetic<T>::value, int>::type = 0>
 static inline bool operator!=(T a, const DYVal &b) { return DYVal(a) != b; }
-template <typename T, typename = typename std::enable_if<std::is_arithmetic<T>::value>::type>
+template <typename T, typename std::enable_if<std::is_arithmetic<T>::value, int>::type = 0>
 static inline bool operator<(const DYVal &a, T b) { return a < DYVal(b); }
-template <typename T, typename = typename std::enable_if<std::is_arithmetic<T>::value>::type>
+template <typename T, typename std::enable_if<std::is_arithmetic<T>::value, int>::type = 0>
+static inline bool operator<(T a, const DYVal &b) { return DYVal(a) < b; }
+template <typename T, typename std::enable_if<std::is_arithmetic<T>::value, int>::type = 0>
 static inline bool operator>(const DYVal &a, T b) { return a > DYVal(b); }
-template <typename T, typename = typename std::enable_if<std::is_arithmetic<T>::value>::type>
+template <typename T, typename std::enable_if<std::is_arithmetic<T>::value, int>::type = 0>
+static inline bool operator>(T a, const DYVal &b) { return DYVal(a) > b; }
+template <typename T, typename std::enable_if<std::is_arithmetic<T>::value, int>::type = 0>
 static inline bool operator<=(const DYVal &a, T b) { return a <= DYVal(b); }
-template <typename T, typename = typename std::enable_if<std::is_arithmetic<T>::value>::type>
+template <typename T, typename std::enable_if<std::is_arithmetic<T>::value, int>::type = 0>
+static inline bool operator<=(T a, const DYVal &b) { return DYVal(a) <= b; }
+template <typename T, typename std::enable_if<std::is_arithmetic<T>::value, int>::type = 0>
 static inline bool operator>=(const DYVal &a, T b) { return a >= DYVal(b); }
+template <typename T, typename std::enable_if<std::is_arithmetic<T>::value, int>::type = 0>
+static inline bool operator>=(T a, const DYVal &b) { return DYVal(a) >= b; }
 
-#define DYINS_DECLARE_SCRATCH_REGS() \
-    DYVal v0, v1, v2, v3, v4, v5, v6, v7, v8, v9, v10, v11, v12, v13, v14, v15, \
-          v16, v17, v18, v19, v20, v21, v22, v23, v24, v25, v26, v27, v28, v29, v30; \
-    DYVal w0, w1, w2, w3, w4, w5, w6, w7, w8, w9, w10, w11, w12, w13, w14, w15, \
-          w16, w17, w18, w19, w20, w21, w22, w23, w24, w25, w26, w27, w28, w29, w30; \
-    double d0=0, d1=0, d2=0, d3=0, d4=0, d5=0, d6=0, d7=0, d8=0, d9=0, d10=0, d11=0, d12=0, d13=0, d14=0, d15=0; \
-    DYVal cond, self_prop, stack_chk_guard;
-
+template <typename T, typename std::enable_if<std::is_convertible<T, id>::value || std::is_pointer<T>::value, int>::type = 0>
+static inline bool operator==(const DYVal &a, T b) { return a == DYVal(b); }
+template <typename T, typename std::enable_if<std::is_convertible<T, id>::value || std::is_pointer<T>::value, int>::type = 0>
+static inline bool operator==(T a, const DYVal &b) { return DYVal(a) == b; }
+template <typename T, typename std::enable_if<std::is_convertible<T, id>::value || std::is_pointer<T>::value, int>::type = 0>
+static inline bool operator!=(const DYVal &a, T b) { return a != DYVal(b); }
+template <typename T, typename std::enable_if<std::is_convertible<T, id>::value || std::is_pointer<T>::value, int>::type = 0>
+static inline bool operator!=(T a, const DYVal &b) { return DYVal(a) != b; }
 
 // C++17 Compile-Time Arity & Type Adapter for Apple iOS SDK C Functions:
-// Automatically matches the exact parameter count and types of any iOS SDK C function (0..6 args)!
 namespace dyins_detail {
-    template <typename Ret>
-    static inline DYVal box_ret(Ret v) { return DYVal(v); }
-
     template <typename Fn, typename... Args>
     static inline auto invoke_exact(Fn fn, Args... args) -> decltype(fn(args...), DYVal()) {
         if constexpr (std::is_void_v<decltype(fn(args...))>) {
@@ -199,11 +244,11 @@ namespace dyins_detail {
 extern "C" BOOL objc_opt_isKindOfClass(id obj, Class cls);
 
 // Core Hook Engine & Runtime Prototypes
-DYVal DYins_GatedHookMethod(DYVal moduleName, DYVal cls, DYVal sel, DYVal newIMP, DYVal origOut);
-DYVal DYins_GatedAddMethod(DYVal moduleName, DYVal cls, DYVal sel, DYVal newIMP, DYVal types);
-DYVal DYins_RawSwizzleOrAddMethod(DYVal cls, DYVal sel, DYVal newIMP, DYVal origOut);
-DYVal DYins_GatedRunModuleBlock(DYVal moduleName, DYVal block);
-DYVal DYins_ParseSemVerString(DYVal verStr, DYVal majOut, DYVal minOut, DYVal patOut);
+DYVal DYins_GatedHookMethod(DYVal moduleName = 0, DYVal cls = 0, DYVal sel = 0, DYVal newIMP = 0, DYVal origOut = 0);
+DYVal DYins_GatedAddMethod(DYVal moduleName = 0, DYVal cls = 0, DYVal sel = 0, DYVal newIMP = 0, DYVal types = 0);
+DYVal DYins_RawSwizzleOrAddMethod(DYVal cls = 0, DYVal sel = 0, DYVal newIMP = 0, DYVal origOut = 0);
+DYVal DYins_GatedRunModuleBlock(DYVal moduleName = 0, DYVal block = 0);
+DYVal DYins_ParseSemVerString(DYVal verStr = 0, DYVal majOut = 0, DYVal minOut = 0, DYVal patOut = 0);
 DYVal DYins_IsSupersededByNewerLoadedInstance(DYVal a0 = 0, DYVal a1 = 0, DYVal a2 = 0, DYVal a3 = 0);
 DYVal DYins_HookGate_EnsureInitialized(DYVal a0 = 0, DYVal a1 = 0, DYVal a2 = 0, DYVal a3 = 0);
 DYVal DYins_HookGate_FlushDeferredModules(DYVal a0 = 0, DYVal a1 = 0, DYVal a2 = 0, DYVal a3 = 0);
