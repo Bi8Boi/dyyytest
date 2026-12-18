@@ -801,7 +801,7 @@ label_0x2d7574: ;
     r3 = DYCallSDK(objc_enumerationMutation, arg1);
 
 label_0x2d7588: ;
-    r4 = DYMsg(NSHTTPCookie, @selector(class));
+    r4 = DYMsg(objc_getClass("NSHTTPCookie"), @selector(class));
     r5 = DYCallSDK(objc_opt_isKindOfClass, v8[0], r4);
     if (!(r5 & 1)) goto label_0x2d7798;
     r6 = DYMsg(v8[0], @selector(domain));

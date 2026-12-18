@@ -23,7 +23,7 @@ DYVal hook_or_fn_0x23156c(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     r1 = DYCallSDK(class_getInstanceMethod, arg0, @selector(hitTest:withEvent:), v30, arg3);
     if (!r1) goto label_0x23165c;
     r2 = DYCallSDK(method_getTypeEncoding, r1, @selector(hitTest:withEvent:), v30, arg3);
-    r3 = DYMsg(NSMethodSignature, @selector(signatureWithObjCTypes:), r2);
+    r3 = DYMsg(objc_getClass("NSMethodSignature"), @selector(signatureWithObjCTypes:), r2);
     r4 = DYMsg(r3, @selector(numberOfArguments));
     if (r4 != 4) goto label_0x231658;
     r5 = DYMsg(r3, @selector(methodReturnType));
@@ -84,7 +84,7 @@ DYVal hook_or_fn_0x231750(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4, r5, r6;
     if (!arg0) goto label_0x2317d0;
     r1 = DYCallSDK(method_getTypeEncoding, arg0, arg1, arg2, arg3);
-    r2 = DYMsg(NSMethodSignature, @selector(signatureWithObjCTypes:), r1);
+    r2 = DYMsg(objc_getClass("NSMethodSignature"), @selector(signatureWithObjCTypes:), r1);
     r3 = DYMsg(r2, @selector(methodReturnType));
     if ((*DYVal(r3)) != 0x76) goto label_0x2317c4;
     r4 = DYMsg(r2, @selector(numberOfArguments));
@@ -355,12 +355,12 @@ DYVal __global_block_invoke_0x231f38(DYVal arg0, DYVal arg1, DYVal arg2, DYVal a
     r1 = DYCallSDK(dispatch_source_create, dispatch_source_type_data_or, 0, 0, dispatch_main_q);
     r2 = DYCallSDK(dispatch_source_set_event_handler, r1, __global_block_0x2321c8, 0, dispatch_main_q);
     r3 = DYCallSDK(dispatch_resume, r1, __global_block_0x2321c8, 0, dispatch_main_q);
-    r4 = objc_getClass("NSNotificationCenter").defaultCenter;
+    r4 = DYMsg(objc_getClass("NSNotificationCenter"), @selector(defaultCenter));
     r5 = DYMsg(r4, @selector(addObserverForName:object:queue:usingBlock:), DYVal(NSBundleDidLoadNotification), 0, 0, &local_0x8);
-    r6 = objc_getClass("NSNotificationCenter").defaultCenter;
+    r6 = DYMsg(objc_getClass("NSNotificationCenter"), @selector(defaultCenter));
     r7 = DYMsg(objc_getClass("NSOperationQueue"), @selector(mainQueue));
     r8 = DYMsg(r6, @selector(addObserverForName:object:queue:usingBlock:), DYVal(UIApplicationDidBecomeActiveNotification), 0, r7, __global_block_0x2321c4);
-    r9 = objc_getClass("NSNotificationCenter").defaultCenter;
+    r9 = DYMsg(objc_getClass("NSNotificationCenter"), @selector(defaultCenter));
     r10 = DYMsg(objc_getClass("NSOperationQueue"), @selector(mainQueue));
     r11 = DYMsg(r9, @selector(addObserverForName:object:queue:usingBlock:), @"DYInsSparkPreferencesChangedNotification", 0, r10, __global_block_0x232148);
     return r1;

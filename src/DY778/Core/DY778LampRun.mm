@@ -911,7 +911,7 @@ label_0x25c498: ;
     r13 = DYMsg(0, @selector(room));
     r14 = hook_or_fn_0x2db9dc(r13);
     if (!r14) goto label_0x25c4d4;
-    r15 = objc_getClass("UIApplication").sharedApplication;
+    r15 = DYMsg(objc_getClass("UIApplication"), @selector(sharedApplication));
     r16 = DYMsg(r15, @selector(applicationState));
     if (!r16) goto label_0x25c4dc;
     goto label_0x25c600;

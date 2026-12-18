@@ -1836,7 +1836,7 @@ label_0x241df0: ;
     r46 = DYMsg(v8[0], @selector(frame));
     r47 = DYCallSDK(CGRectGetHeight, r46);
     if (d0 > 0.0) goto label_0x241e90;
-    r48 = objc_getClass("UIScreen").mainScreen;
+    r48 = DYMsg(objc_getClass("UIScreen"), @selector(mainScreen));
     r49 = DYMsg(r48, @selector(scale));
     r50 = DYMsg(v8[0], @selector(frame));
     r51 = DYCallSDK(CGRectGetMinX, r50);
@@ -1972,7 +1972,7 @@ label_0x2420a8: ;
     r2 = hook_or_fn_0x23ea8c(target, r1, fromUser, target);
     if (!(r2 & 1)) goto label_0x23d67c;
     r3 = DYMsg(self, @selector(new));
-    r4 = target.mutableCopy;
+    r4 = DYMsg(target, @selector(mutableCopy));
     r5 = DYMsg(r1, @selector(countByEnumeratingWithState:objects:count:), &local_0xf0, &local_0x1c0, 16);
     if (!r5) goto label_0x23d3c8;
 

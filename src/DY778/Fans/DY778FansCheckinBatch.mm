@@ -104,7 +104,7 @@ label_0x2236b8: ;
     r6 = hook_or_fn_0x229c48(r5, r2);
     r7 = DYMsg(r4, @selector(isEqual:), r6);
     if (!r7) goto label_0x223764;
-    r8 = objc_getClass("UIApplication").sharedApplication;
+    r8 = DYMsg(objc_getClass("UIApplication"), @selector(sharedApplication));
     r9 = DYMsg(r8, @selector(applicationState));
     goto label_0x223768;
 

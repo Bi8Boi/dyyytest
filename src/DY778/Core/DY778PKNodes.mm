@@ -207,7 +207,7 @@ label_0x2e3790: ;
     r22 = DYCallSDK(objc_setAssociatedObject, arg0, 0x88be7d, 0, 1);
     r23 = DYMsg(r15, @selector(root));
     if (!r23) goto label_0x2e38a8;
-    r24 = objc_getClass("NSNotificationCenter").defaultCenter;
+    r24 = DYMsg(objc_getClass("NSNotificationCenter"), @selector(defaultCenter));
     r25 = DYMsg(r15, @selector(root));
     r26 = DYMsg(r24, @selector(postNotificationName:object:), @"DY778LiveOverlaysVisibilityDidChange", r25);
     if (stack_chk_guard != @selector(iconOnlyMode)) goto label_0x2e38c8;

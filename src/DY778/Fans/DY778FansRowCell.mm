@@ -31,7 +31,7 @@ DYVal hook_or_fn_0x245550(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4, r5, r6, r7, r8;
     if (!arg0) goto label_0x245610;
     r1 = DYMsg(objc_getClass("NSDateFormatter"), @selector(new));
-    r2 = DYMsg(NSLocale, @selector(localeWithLocaleIdentifier:), @"en_US_POSIX");
+    r2 = DYMsg(objc_getClass("NSLocale"), @selector(localeWithLocaleIdentifier:), @"en_US_POSIX");
     r3 = DYMsg(r1, @selector(setLocale:), r2);
     r4 = DYMsg(objc_getClass("NSTimeZone"), @selector(timeZoneForSecondsFromGMT:), 0x7080);
     r5 = DYMsg(r1, @selector(setTimeZone:), r4);
@@ -187,7 +187,7 @@ DYVal hook_or_fn_0x24683c(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     r4 = DYMsg(r3, @selector(numberOfArguments));
     r5 = DYMsg(arg2, @selector(count));
     if (r4 != (r5 + 2)) goto label_0x246b64;
-    r6 = DYMsg(NSInvocation, @selector(invocationWithMethodSignature:), r3);
+    r6 = DYMsg(objc_getClass("NSInvocation"), @selector(invocationWithMethodSignature:), r3);
     r7 = DYMsg(r6, @selector(setTarget:), arg0);
     r8 = DYMsg(r6, @selector(setSelector:), r1);
     r9 = DYMsg(arg2, @selector(count));
@@ -483,7 +483,7 @@ label_0x245e20: ;
     r18 = DYMsg(r17, @selector(setHidden:), (r16 == 0));
     r19 = DYMsg(self, @selector(detailLabel));
     r20 = DYMsg(r19, @selector(setText:), detail);
-    r21 = detail.length;
+    r21 = DYMsg(detail, @selector(length));
     r22 = DYMsg(self, @selector(detailLabel));
     r23 = DYMsg(r22, @selector(setHidden:), (r21 == 0));
     r24 = DYMsg(objc_getClass("DAITheme"), @selector(secondaryText));

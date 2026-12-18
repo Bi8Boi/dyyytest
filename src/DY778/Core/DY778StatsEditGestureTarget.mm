@@ -140,7 +140,7 @@ label_0x217710: ;
 DYVal hook_or_fn_0x217724(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4, r5, r6, r7, r8;
     DYVal cond;
-    r1 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r1 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r2 = DYMsg(r1, @selector(objectForKey:), @"displayStats.accounts");
     r3 = DYMsg(arg0, @selector(length));
     if (!r3) goto label_0x217794;

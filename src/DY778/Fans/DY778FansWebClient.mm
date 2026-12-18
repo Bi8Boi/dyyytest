@@ -376,7 +376,7 @@ label_0x2550e0: ;
     r8 = DYMsg(self, @selector(setSession:), r7);
     r9 = DYMsg(objc_getClass("NSURL"), @selector(URLWithString:), requestURL);
     r10 = DYMsg(objc_getClass("NSMutableURLRequest"), @selector(requestWithURL:), r9);
-    r11 = cookie.length;
+    r11 = DYMsg(cookie, @selector(length));
     if (!r11) goto label_0x255204;
     r12 = DYMsg(r10, @selector(setValue:forHTTPHeaderField:), cookie, @"Cookie");
 
@@ -577,7 +577,7 @@ label_0x255a00: ;
     if (URLSession != r1) goto label_0x255ac0;
     r2 = DYMsg(self, @selector(data));
     r3 = DYMsg(r2, @selector(length));
-    r4 = didReceiveData.length;
+    r4 = DYMsg(didReceiveData, @selector(length));
     if ((r4 + r3) < 0x1e8481) goto label_0x255aa4;
     r5 = hook_or_fn_0x246dd8(413, @"资料过多，请缩小查询范围。", URLSession, dataTask);
     r6 = DYMsg(self, @selector(finish:error:), 0, r5);

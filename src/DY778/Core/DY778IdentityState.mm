@@ -549,7 +549,7 @@ label_0x2daba8: ;
 label_0x2dac2c: ;
     if (w12) goto label_0x2dac2c;
     if (!(v8 & 1)) goto label_0x2dac78;
-    r17 = objc_getClass("NSNotificationCenter").defaultCenter;
+    r17 = DYMsg(objc_getClass("NSNotificationCenter"), @selector(defaultCenter));
     r18 = DYMsg(r17, @selector(postNotificationName:object:userInfo:), @"DYInsSparkPreferencesChangedNotification", 0, @{@"key": @"liveTools.identityState"});
     if (stack_chk_guard != @selector(iconOnlyMode)) goto label_0x2dac8c;
     return r1;
@@ -696,7 +696,7 @@ label_0x2daf20: ;
     DYVal r1, r2, r3;
     r1 = DYMsgSuper(self, class_getSuperclass(objc_getClass("DY778IdentityState")), @selector(init));
     if (!r1) goto label_0x2d89e0;
-    r2 = objc_getClass("NSNotificationCenter").defaultCenter;
+    r2 = DYMsg(objc_getClass("NSNotificationCenter"), @selector(defaultCenter));
     r3 = DYMsg(r2, @selector(addObserver:selector:name:object:), r1, @selector(overlaysChanged:), @"DY778LiveOverlaysVisibilityDidChange", 0);
 
 label_0x2d89e0: ;
@@ -706,7 +706,7 @@ label_0x2d89e0: ;
 // [0x2d89ec..0x2d8a9c]
 - (void)dealloc {
     DYVal r1, r2, r3, r4, r5, r6, r7, r8, r9, r10;
-    r1 = objc_getClass("NSNotificationCenter").defaultCenter;
+    r1 = DYMsg(objc_getClass("NSNotificationCenter"), @selector(defaultCenter));
     r2 = DYMsg(r1, @selector(removeObserver:), self);
     r3 = hook_or_fn_0x2da848(r1, self);
     r4 = DYMsg(self, @selector(identityToken));
@@ -779,7 +779,7 @@ label_0x2d8c64: ;
     return;
 
 label_0x2d8c88: ;
-    r17 = objc_getClass("UIApplication").sharedApplication;
+    r17 = DYMsg(objc_getClass("UIApplication"), @selector(sharedApplication));
     r18 = DYMsg(r17, @selector(applicationState));
     if (r18) goto label_0x2d8c64;
     r19 = DYMsg(r15, @selector(button));

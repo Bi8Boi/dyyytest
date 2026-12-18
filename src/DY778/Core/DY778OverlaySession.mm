@@ -72,7 +72,7 @@ label_0x2e2aa4: ;
 label_0x2e2ac4: ;
     goto label_0x2e2ad4;
     r21 = DYMsg(arg0, @selector(isMovingFromParentViewController));
-    r22 = objc_getClass("UIApplication").sharedApplication;
+    r22 = DYMsg(objc_getClass("UIApplication"), @selector(sharedApplication));
     r23 = DYMsg(r22, @selector(applicationState));
     if (!arg0) goto label_0x2e2b5c;
 
@@ -356,7 +356,7 @@ label_0x2e32d8: ;
     if (!r6) goto label_0x2e2754;
     r7 = DYMsg(self, @selector(hidden));
     r8 = DYMsg(self, @selector(setHidden:), toggle);
-    r9 = objc_getClass("NSNotificationCenter").defaultCenter;
+    r9 = DYMsg(objc_getClass("NSNotificationCenter"), @selector(defaultCenter));
     r10 = DYMsg(self, @selector(root));
     r11 = DYMsg(r9, @selector(postNotificationName:object:), @"DY778LiveOverlaysVisibilityDidChange", r10);
     return;

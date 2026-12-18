@@ -114,7 +114,7 @@ label_0x2369b0: ;
 // [0x2369bc..0x236a18] // Refs: NSUserDefaults
 DYVal hook_or_fn_0x2369bc(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3;
-    r1 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r1 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r2 = DYMsg(r1, @selector(objectForKey:), @"fans.levelAppearance");
     r3 = hook_or_fn_0x2365b8(r2, arg1, @"fans.levelAppearance", arg3);
     return r3;

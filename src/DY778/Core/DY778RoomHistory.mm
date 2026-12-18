@@ -212,9 +212,9 @@ label_0x2fc568: ;
     *&local_0x58 = /* weak */ r1;
     r5 = DYMsg(r1, @selector(setRetryAction:), &local_0x30);
     r6 = DYMsg(r1, @selector(setBackAction:), &local_0x8);
-    r7 = objc_getClass("NSNotificationCenter").defaultCenter;
+    r7 = DYMsg(objc_getClass("NSNotificationCenter"), @selector(defaultCenter));
     r8 = DYMsg(r7, @selector(addObserver:selector:name:object:), r1, @selector(interrupt), DYVal(UIApplicationWillResignActiveNotification), 0);
-    r9 = objc_getClass("NSNotificationCenter").defaultCenter;
+    r9 = DYMsg(objc_getClass("NSNotificationCenter"), @selector(defaultCenter));
     r10 = DYMsg(r9, @selector(addObserver:selector:name:object:), r1, @selector(invalidate), @"DY778LAWillInvalidateCredentialsNotification", 0);
 
 label_0x2fb29c: ;
@@ -231,7 +231,7 @@ label_0x2fb2cc: ;
 // [0x2fb2d8..0x2fb328]
 - (void)dealloc {
     DYVal r1, r2, r3;
-    r1 = objc_getClass("NSNotificationCenter").defaultCenter;
+    r1 = DYMsg(objc_getClass("NSNotificationCenter"), @selector(defaultCenter));
     r2 = DYMsg(r1, @selector(removeObserver:), self);
     r3 = DYMsgSuper(self, class_getSuperclass(objc_getClass("DY778RoomHistory")), @selector(dealloc));
     return;
@@ -417,7 +417,7 @@ label_0x2fb8d8: ;
     r8 = DYMsg(self, @selector(pending));
     r9 = DYMsg(r8, @selector(setUserClosed:), 1);
     r10 = DYMsg(r8, @selector(cancel));
-    r11 = closeOwner.viewIfLoaded;
+    r11 = DYMsg(closeOwner, @selector(viewIfLoaded));
     r12 = DYMsg(self, @selector(captureTransitionFromView:), r11);
     r13 = hook_or_fn_0x2fbf74(closeOwner, r3, r11);
     r14 = DYMsg(self, @selector(setRetired:), r13);

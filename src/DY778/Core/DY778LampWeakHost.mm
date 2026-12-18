@@ -108,7 +108,7 @@ DYVal hook_or_fn_0x25fa1c(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
 
 label_0x25fa80: ;
     r3 = DYMsg(objc_getClass("NSDateFormatter"), @selector(new));
-    r4 = DYMsg(DYMsg(NSLocale, @selector(alloc)), @selector(initWithLocaleIdentifier:), @"en_US_POSIX");
+    r4 = DYMsg(DYMsg(objc_getClass("NSLocale"), @selector(alloc)), @selector(initWithLocaleIdentifier:), @"en_US_POSIX");
     r5 = DYMsg(r3, @selector(setLocale:), r4);
     r6 = DYMsg(objc_getClass("NSTimeZone"), @selector(timeZoneWithName:), @"Asia/Shanghai");
     r7 = DYMsg(r3, @selector(setTimeZone:), r6);
@@ -416,7 +416,7 @@ DYVal hook_or_fn_0x2605c4(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal local_0x0, local_0x48;
     DYVal stack_chk_guard, v8;
     double d0 = 0.0, d8 = 0.0;
-    r1 = objc_getClass("UIDevice").currentDevice;
+    r1 = DYMsg(objc_getClass("UIDevice"), @selector(currentDevice));
     r2 = DYMsg(r1, @selector(userInterfaceIdiom));
     if (!arg0) goto label_0x2607dc;
     if (r2 != 1) goto label_0x2607dc;

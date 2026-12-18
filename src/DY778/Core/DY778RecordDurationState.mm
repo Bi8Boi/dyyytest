@@ -39,7 +39,7 @@ DYVal hook_or_fn_0x316ab8(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     r19 = DYMsg(r4, @selector(setFrame:), CGRectMake(0.0, 2.5, d2, 21));
     r20 = DYMsg(r2, @selector(addSubview:), r4);
     if (!arg3) goto label_0x316c9c;
-    r21 = DYMsg(UIImageSymbolConfiguration, @selector(configurationWithPointSize:weight:), 6, 0);
+    r21 = DYMsg(objc_getClass("UIImageSymbolConfiguration"), @selector(configurationWithPointSize:weight:), 6, 0);
     r22 = DYMsg(objc_getClass("UIImage"), @selector(systemImageNamed:withConfiguration:), @"chevron.right", r21);
     r23 = DYMsg(r22, @selector(imageWithRenderingMode:), 2);
     r24 = DYMsg(DYMsg(objc_getClass("UIImageView"), @selector(alloc)), @selector(initWithImage:), r23);
@@ -76,7 +76,7 @@ DYVal hook_or_fn_0x316cd0(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     r4 = DYMsg(objc_getClass("UIButton"), @selector(buttonWithType:), 1);
     r5 = DYMsg(r3, @selector(bounds));
     r6 = DYMsg(r4, @selector(setFrame:), CGRectMake(0.0, ((d3 + -28) * 0.5), 28, 28));
-    r7 = DYMsg(UIImageSymbolConfiguration, @selector(configurationWithPointSize:weight:), 5, arg3);
+    r7 = DYMsg(objc_getClass("UIImageSymbolConfiguration"), @selector(configurationWithPointSize:weight:), 5, arg3);
     r8 = DYMsg(objc_getClass("UIImage"), @selector(systemImageNamed:withConfiguration:), @"exclamationmark.circle", r7);
     r9 = DYMsg(r4, @selector(setImage:forState:), r8, 0);
     r10 = DYMsg(objc_getClass("DAITheme"), @selector(secondaryText));
@@ -84,7 +84,7 @@ DYVal hook_or_fn_0x316cd0(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     *&local_0x38 = /* weak */ arg1;
     r12 = DYMsg(arg2, @selector(copy));
     r13 = DYMsg(arg3, @selector(copy));
-    r14 = DYMsg(UIAction, @selector(actionWithHandler:), &local_0x0);
+    r14 = DYMsg(objc_getClass("UIAction"), @selector(actionWithHandler:), &local_0x0);
     r15 = DYMsg(r4, @selector(addAction:forControlEvents:), r14, 64);
     r16 = DYMsg(r3, @selector(addSubview:), r4);
     r17 = DYMsg(r3, @selector(bounds));
@@ -370,7 +370,7 @@ DYVal hook_or_fn_0x317838(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     r2 = DYCallSDK(class_getInstanceMethod, arg0, r1, arg2, arg3);
     if (!r2) goto label_0x317940;
     r3 = DYCallSDK(method_getTypeEncoding, r2, r1, arg2, arg3);
-    r4 = DYMsg(NSMethodSignature, @selector(signatureWithObjCTypes:), r3);
+    r4 = DYMsg(objc_getClass("NSMethodSignature"), @selector(signatureWithObjCTypes:), r3);
     r5 = DYMsg(r4, @selector(methodReturnType));
     r6 = DYMsg(arg2, @selector(UTF8String));
     if ((*DYVal(r5)) != (*DYVal(r6))) goto label_0x317934;

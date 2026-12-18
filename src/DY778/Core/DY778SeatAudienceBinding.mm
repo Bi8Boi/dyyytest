@@ -73,7 +73,7 @@ label_0x342648: ;
     r19 = hook_or_fn_0x341e24(r18, ((r16 == 0) ? DYVal(@"" ) : DYVal(r16)));
     if (!r19) goto label_0x342724;
     r20 = DYMsg(arg0, @selector(setClaimAttempted:), 1);
-    r21 = DYMsg(WKContentWorld, @selector(worldWithName:), @"DY778RedEnvelopeWeb");
+    r21 = DYMsg(objc_getClass("WKContentWorld"), @selector(worldWithName:), @"DY778RedEnvelopeWeb");
     r22 = DYMsg(arg0, @selector(evaluateJavaScript:inFrame:inContentWorld:completionHandler:), r19, 0, r21, &local_0x8);
     goto label_0x34272c;
     return (arg1[0x10])(arg1, 0, r19, 0);
@@ -160,7 +160,7 @@ DYVal hook_or_fn_0x342848(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     r11 = DYMsg(r10, @selector(setObject:forKeyedSubscript:), @"cancel", @"mode");
     r12 = hook_or_fn_0x341e24(r10, v30, @"cancel", @"mode");
     if (!r12) goto label_0x342938;
-    r13 = DYMsg(WKContentWorld, @selector(worldWithName:), @"DY778RedEnvelopeWeb");
+    r13 = DYMsg(objc_getClass("WKContentWorld"), @selector(worldWithName:), @"DY778RedEnvelopeWeb");
     r14 = DYMsg(r7, @selector(evaluateJavaScript:inFrame:inContentWorld:completionHandler:), r12, 0, r13, 0);
 
 label_0x342940: ;

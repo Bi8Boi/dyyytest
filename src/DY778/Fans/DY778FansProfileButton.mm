@@ -455,7 +455,7 @@ DYVal hook_or_fn_0x22f82c(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     r3 = DYCallSDK(class_getInstanceMethod, arg0, r2, arg1, arg3);
     if (!r3) goto label_0x22f918;
     r4 = DYCallSDK(method_getTypeEncoding, r3, r2, arg1, arg3);
-    r5 = DYMsg(NSMethodSignature, @selector(signatureWithObjCTypes:), r4);
+    r5 = DYMsg(objc_getClass("NSMethodSignature"), @selector(signatureWithObjCTypes:), r4);
     r6 = DYMsg(r5, @selector(methodReturnType));
     if ((*DYVal(r6)) != 64) goto label_0x22f914;
     r7 = DYMsg(r5, @selector(numberOfArguments));
@@ -550,7 +550,7 @@ DYVal hook_or_fn_0x22fbdc(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     if (!((arg0[0x8] >> 30) & 1)) goto label_0x22fcb8;
     if (!arg0[0x18]) goto label_0x22fcb8;
     if (!arg0[0x18][((cond == 0) ? DYVal(16 ) : DYVal(32))]) goto label_0x22fcb8;
-    r2 = DYMsg(NSMethodSignature, @selector(signatureWithObjCTypes:), arg0[0x18][((cond == 0) ? DYVal(16 ) : DYVal(32))]);
+    r2 = DYMsg(objc_getClass("NSMethodSignature"), @selector(signatureWithObjCTypes:), arg0[0x18][((cond == 0) ? DYVal(16 ) : DYVal(32))]);
     r3 = DYMsg(r2, @selector(numberOfArguments));
     if (r3 != (arg1 + 1)) goto label_0x22fc90;
     r4 = DYMsg(r2, @selector(methodReturnType));

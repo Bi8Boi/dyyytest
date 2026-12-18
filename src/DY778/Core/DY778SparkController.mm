@@ -194,7 +194,7 @@ label_0x1948cc: ;
 DYVal hook_or_fn_0x1948e0(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4;
     DYVal cond;
-    r1 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r1 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r2 = DYMsg(r1, @selector(objectForKey:), @"spark.settings");
     r3 = DYMsg(objc_getClass("NSDictionary"), @selector(class));
     r4 = DYCallSDK(objc_opt_isKindOfClass, r2, r3, @"spark.settings", arg3);
@@ -433,7 +433,7 @@ DYVal hook_or_fn_0x194f90(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal cond;
     if (!arg0) goto label_0x195018;
     r1 = DYCallSDK(method_getTypeEncoding, arg0, arg1, arg2, arg3);
-    r2 = DYMsg(NSMethodSignature, @selector(signatureWithObjCTypes:), r1);
+    r2 = DYMsg(objc_getClass("NSMethodSignature"), @selector(signatureWithObjCTypes:), r1);
     r3 = DYMsg(r2, @selector(methodReturnType));
     if (cond != 0) goto label_0x19500c;
     r4 = DYMsg(r2, @selector(numberOfArguments));
@@ -1815,7 +1815,7 @@ DYVal hook_or_fn_0x197714(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     r1 = DYMsg(DYMsg(objc_getClass("UITableViewCell"), @selector(alloc)), @selector(initWithStyle:reuseIdentifier:), 3, 0);
     r2 = DYMsg(objc_getClass("DAITheme"), @selector(cardBg));
     r3 = DYMsg(r1, @selector(setBackgroundColor:), r2);
-    r4 = DYMsg(UIListContentConfiguration, @selector(subtitleCellConfiguration));
+    r4 = DYMsg(objc_getClass("UIListContentConfiguration"), @selector(subtitleCellConfiguration));
     r5 = DYMsg(r4, @selector(setText:), arg0);
     r6 = DYMsg(r4, @selector(setSecondaryText:), arg1);
     r7 = DYMsg(objc_getClass("UIFont"), @selector(systemFontOfSize:weight:), arg1, 0);
@@ -1875,7 +1875,7 @@ DYVal hook_or_fn_0x1979a0(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal stack_chk_guard, v29, v30, v8;
     r1 = DYMsg(objc_getClass("NSThread"), @selector(isMainThread));
     if (!(r1 & 1)) goto label_0x1981e8;
-    r2 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r2 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r3 = DYMsg(objc_getClass("NSDictionary"), @selector(dictionaryWithObjects:forKeys:count:), (v29 - 0x80), (v29 - 0x90), 2);
     r4 = DYMsg(r2, @selector(registerDefaults:), r3);
     r5 = DYMsg(@[@"imStreakFlameInfoModelForConversation:", @"imStreakInfoChatDataModelForConversation:"], @selector(count));
@@ -2167,7 +2167,7 @@ label_0x19822c: ;
 label_0x1935f0: ;
     r58 = DYMsg(self, @selector(tableView));
     r59 = DYMsg(r58, @selector(setTableHeaderView:), r17);
-    r60 = objc_getClass("NSNotificationCenter").defaultCenter;
+    r60 = DYMsg(objc_getClass("NSNotificationCenter"), @selector(defaultCenter));
     r61 = DYMsg(r60, @selector(addObserver:selector:name:object:), self, @selector(refresh), @"DYInsSparkPreferencesChangedNotification", 0);
     r62 = DYMsg(self, @selector(refresh));
     if (stack_chk_guard != stack_chk_guard) goto label_0x19365c;
@@ -2188,7 +2188,7 @@ label_0x19365c: ;
 // [0x193694..0x1936e0]
 - (void)dealloc {
     DYVal r1, r2, r3;
-    r1 = objc_getClass("NSNotificationCenter").defaultCenter;
+    r1 = DYMsg(objc_getClass("NSNotificationCenter"), @selector(defaultCenter));
     r2 = DYMsg(r1, @selector(removeObserver:), self);
     r3 = DYMsgSuper(self, class_getSuperclass(objc_getClass("DY778SparkController")), @selector(dealloc));
     return;

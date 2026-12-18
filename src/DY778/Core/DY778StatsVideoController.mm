@@ -347,7 +347,7 @@ DYVal hook_or_fn_0x218b44(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     r3 = DYMsg(r2, @selector(UTF8String));
     r4 = hook_or_fn_0x218c3c(1, r1, r3, arg3);
     if (!r4) goto label_0x218c28;
-    r5 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r5 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r6 = DYMsg(r5, @selector(objectForKey:), @"displayStats.accounts");
     r7 = DYMsg(objc_getClass("NSDictionary"), @selector(class));
     r8 = DYCallSDK(objc_opt_isKindOfClass, r6, r7, @"displayStats.accounts", arg3);
@@ -659,7 +659,7 @@ DYVal hook_or_fn_0x219408(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     r1 = DYCallSDK(class_getInstanceMethod, arg0, arg1, arg2, arg3);
     if (!r1) goto label_0x2194cc;
     r2 = DYCallSDK(method_getTypeEncoding, r1, arg1, arg2, arg3);
-    r3 = DYMsg(NSMethodSignature, @selector(signatureWithObjCTypes:), r2);
+    r3 = DYMsg(objc_getClass("NSMethodSignature"), @selector(signatureWithObjCTypes:), r2);
     r4 = DYCallSDK(strlen, arg3, arg1, r2, arg3);
     r5 = DYMsg(r3, @selector(numberOfArguments));
     if (r5 != (r4 + 2)) goto label_0x2194d4;

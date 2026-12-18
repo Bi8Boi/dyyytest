@@ -20,7 +20,7 @@ DYVal hook_or_fn_0x2377a8(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal v1, v30;
     r1 = hook_or_fn_0x237a40(arg1, arg1, v30, arg3);
     r2 = DYCallSDK(objc_sync_enter, r1, arg1, v30, arg3);
-    r3 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r3 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r4 = DYMsg(r3, @selector(dictionaryForKey:), @"DY778.fans.library.profiles.v1");
     r5 = DYMsg(objc_getClass("NSDictionary"), @selector(class));
     r6 = DYCallSDK(objc_opt_isKindOfClass, r4, r5, @"DY778.fans.library.profiles.v1", arg3);
@@ -177,7 +177,7 @@ DYVal hook_or_fn_0x237c00(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal stack_chk_guard, v1, v30, v8;
     r1 = hook_or_fn_0x237a40(arg0, v30, arg2, arg3);
     r2 = DYCallSDK(objc_sync_enter, r1, v30, arg2, arg3);
-    r3 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r3 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r4 = DYMsg(r3, @selector(dictionaryForKey:), @"DY778.fans.library.v1");
     r5 = DYMsg(objc_getClass("NSDictionary"), @selector(class));
     r6 = DYCallSDK(objc_opt_isKindOfClass, r4, r5, @"DY778.fans.library.v1", arg3);
@@ -370,7 +370,7 @@ label_0x23827c: ;
 label_0x238290: ;
     r10 = hook_or_fn_0x237a40();
     r11 = DYCallSDK(objc_sync_enter, r10);
-    r12 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r12 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r13 = DYMsg(r12, @selector(dictionaryForKey:), @"DY778.fans.library.profiles.v1");
     r14 = DYMsg(objc_getClass("NSDictionary"), @selector(class));
     r15 = DYCallSDK(objc_opt_isKindOfClass, r13, r14, @"DY778.fans.library.profiles.v1");
@@ -453,7 +453,7 @@ label_0x2385d0: ;
     if ((0 + 1) < r55) goto label_0x2385d4;
     r60 = DYMsg(r54, @selector(countByEnumeratingWithState:objects:count:), &local_0x40, &local_0xb0, 16);
     if (r60) goto label_0x2385d0;
-    r61 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r61 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r62 = DYMsg(r61, @selector(setObject:forKey:), v0, @"DY778.fans.library.profiles.v1");
     r63 = DYCallSDK(objc_sync_exit, r10, v0, @"DY778.fans.library.profiles.v1");
     if (stack_chk_guard != @selector(iconOnlyMode)) goto label_0x238690;
@@ -674,7 +674,7 @@ DYVal hook_or_fn_0x2386d0(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     r141 = DYMsg(r137, @selector(constraintEqualToAnchor:constant:), r140, @"批量添加主播");
     r142 = DYMsg(objc_getClass("NSArray"), @selector(arrayWithObjects:count:), (v29 - 0xf0), 15);
     r143 = DYMsg(objc_getClass("NSLayoutConstraint"), @selector(activateConstraints:), r142);
-    r144 = objc_getClass("NSNotificationCenter").defaultCenter;
+    r144 = DYMsg(objc_getClass("NSNotificationCenter"), @selector(defaultCenter));
     r145 = DYMsg(r144, @selector(addObserver:selector:name:object:), self, @selector(keyboard:), DYVal(UIKeyboardWillChangeFrameNotification), 0);
     if (stack_chk_guard != UIKeyboardWillChangeFrameNotification) goto label_0x239390;
     return;
@@ -695,7 +695,7 @@ label_0x239390: ;
 // [0x2393e0..0x239430]
 - (void)dealloc {
     DYVal r1, r2, r3;
-    r1 = objc_getClass("NSNotificationCenter").defaultCenter;
+    r1 = DYMsg(objc_getClass("NSNotificationCenter"), @selector(defaultCenter));
     r2 = DYMsg(r1, @selector(removeObserver:), self);
     r3 = DYMsgSuper(self, class_getSuperclass(objc_getClass("DY778FansBatchEditor")), @selector(dealloc));
     return;

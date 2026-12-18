@@ -292,7 +292,7 @@ label_0x2eb828: ;
 DYVal hook_or_fn_0x2eb888(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4, r5, r6, r7, r8, r9;
     r1 = DYMsg(objc_getClass("NSDateFormatter"), @selector(new));
-    r2 = DYMsg(DYMsg(NSLocale, @selector(alloc)), @selector(initWithLocaleIdentifier:), @"en_US_POSIX");
+    r2 = DYMsg(DYMsg(objc_getClass("NSLocale"), @selector(alloc)), @selector(initWithLocaleIdentifier:), @"en_US_POSIX");
     r3 = DYMsg(r1, @selector(setLocale:), r2);
     r4 = DYMsg(DYMsg(objc_getClass("NSCalendar"), @selector(alloc)), @selector(initWithCalendarIdentifier:), DYVal(NSCalendarIdentifierGregorian));
     r5 = DYMsg(r1, @selector(setCalendar:), r4);
