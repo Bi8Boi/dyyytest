@@ -16,7 +16,7 @@
 // [0x4a1798..0x4a17d4] // Keys: DYInsXStyleActionIconPreset | Refs: NSUserDefaults
 DYVal hook_or_fn_0x4a1798(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2;
-    r1 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r1 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r2 = DYMsg(r1, @selector(integerForKey:), @"DYInsXStyleActionIconPreset");
     return ((r2 < 3) ? DYVal(r2 ) : DYVal(0));
 }
@@ -71,7 +71,7 @@ label_0x4a191c: ;
 // [0x4a1940..0x4a19e0] // Keys: DYInsXCtrl_%@_%@ | Refs: NSString, NSUserDefaults
 DYVal hook_or_fn_0x4a1940(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4, r5;
-    r1 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r1 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r2 = DYMsg(objc_getClass("NSString"), @selector(stringWithFormat:), @"DYInsXCtrl_%@_%@");
     r3 = DYMsg(r1, @selector(objectForKey:), r2);
     if (!r3) goto label_0x4a19b0;
@@ -88,7 +88,7 @@ label_0x4a19c4: ;
 // [0x4a19e0..0x4a1a98] // Keys: DYInsXCtrl_%@_%@ | Refs: NSString, NSUserDefaults
 DYVal hook_or_fn_0x4a19e0(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4, r5, r6;
-    r1 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r1 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r2 = DYMsg(objc_getClass("NSString"), @selector(stringWithFormat:), @"DYInsXCtrl_%@_%@");
     r3 = DYMsg(r1, @selector(objectForKey:), r2);
     if (!r3) goto label_0x4a1a4c;
@@ -149,7 +149,7 @@ DYVal __global_block_invoke_0x4a1b8c(DYVal arg0, DYVal arg1, DYVal arg2, DYVal a
 DYVal hook_or_fn_0x4a1c1c(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4, r5;
     double d0 = 0.0;
-    r1 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r1 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r2 = DYMsg(objc_getClass("NSString"), @selector(stringWithFormat:), @"DYInsXCtrl_%@_%@");
     r3 = DYMsg(r1, @selector(objectForKey:), r2);
     if (!r3) goto label_0x4a1cb8;
@@ -171,7 +171,7 @@ label_0x4a1cc8: ;
 DYVal hook_or_fn_0x4a1cdc(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4, r5, r6, r7, r8, r9;
     double d0 = 0.0;
-    r1 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r1 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r2 = DYMsg(objc_getClass("NSString"), @selector(stringWithFormat:), @"DYInsXCtrl_%@_%@");
     r3 = DYMsg(r1, @selector(objectForKey:), r2);
     if (!r3) goto label_0x4a1da8;
@@ -200,7 +200,7 @@ label_0x4a1dc8: ;
 // [0x4a1df0..0x4a1e54] // Keys: DYInsXCtrl_actionsGlass_gap | Refs: NSUserDefaults
 DYVal hook_or_fn_0x4a1df0(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3;
-    r1 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r1 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r2 = DYMsg(r1, @selector(objectForKey:), @"DYInsXCtrl_actionsGlass_gap");
     if (!r2) goto label_0x4a1e3c;
     r3 = DYMsg(r1, @selector(doubleForKey:), @"DYInsXCtrl_actionsGlass_gap");
@@ -216,7 +216,7 @@ label_0x4a1e40: ;
 // [0x4a1e54..0x4a1eb8] // Keys: DYInsXCtrl_actions_gap | Refs: NSUserDefaults
 DYVal hook_or_fn_0x4a1e54(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3;
-    r1 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r1 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r2 = DYMsg(r1, @selector(objectForKey:), @"DYInsXCtrl_actions_gap");
     if (!r2) goto label_0x4a1ea0;
     r3 = DYMsg(r1, @selector(doubleForKey:), @"DYInsXCtrl_actions_gap");
@@ -467,7 +467,7 @@ DYVal hook_or_fn_0x4a2440(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal local_0x10, local_0x110, local_0x190, local_0x210, local_0x290, local_0x50, local_0x90, local_0xd0;
     DYVal stack_chk_guard, v3, v8;
     double d0 = 0.0, d12 = 0.0, d14 = 0.0, d8 = 0.0;
-    r1 = objc_getClass("UIApplication").sharedApplication;
+    r1 = DYMsg(objc_getClass("UIApplication"), @selector(sharedApplication));
     r2 = DYMsg(r1, @selector(connectedScenes));
     r3 = DYMsg(r2, @selector(countByEnumeratingWithState:objects:count:), &local_0xd0, &local_0x290, 16);
     if (!r3) goto label_0x4a2584;

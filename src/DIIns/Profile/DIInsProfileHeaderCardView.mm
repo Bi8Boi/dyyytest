@@ -327,7 +327,7 @@ DYVal hook_or_fn_0x432468(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     if (!arg0) goto label_0x4324fc;
     r1 = DYMsg(objc_getClass("DIProfImageSaveProxy"), @selector(new));
     if (arg1) goto label_0x4324c4;
-    r2 = objc_getClass("UIApplication").sharedApplication;
+    r2 = DYMsg(objc_getClass("UIApplication"), @selector(sharedApplication));
     r3 = DYMsg(r2, @selector(keyWindow));
     r4 = DYMsg(r1, @selector(setWindow:), r3);
     if (arg1) goto label_0x4324d8;
@@ -339,7 +339,7 @@ label_0x4324d8: ;
 
 label_0x4324fc: ;
     if (arg1) goto label_0x432528;
-    r7 = objc_getClass("UIApplication").sharedApplication;
+    r7 = DYMsg(objc_getClass("UIApplication"), @selector(sharedApplication));
     r8 = DYMsg(r7, @selector(keyWindow));
 
 label_0x432528: ;
@@ -378,7 +378,7 @@ DYVal hook_or_fn_0x432600(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3;
     if (arg0[0x20]) goto label_0x43261c;
     if (*(arg0 + 0x30)) goto label_0x432650;
-    r1 = objc_getClass("UIApplication").sharedApplication;
+    r1 = DYMsg(objc_getClass("UIApplication"), @selector(sharedApplication));
     r2 = DYMsg(r1, @selector(keyWindow));
     r3 = hook_or_fn_0x432468(arg0[0x28], r2, arg2, arg3);
     if (*(arg0 + 0x30)) goto label_0x432664;
@@ -419,11 +419,11 @@ label_0x432650: ;
     r7 = DYMsg(((DIInsProfileHeaderCardView *)(id)DYVal(r1))->_avatarOuterRing, @selector(setBackgroundColor:), r6);
     r8 = DYMsg(((DIInsProfileHeaderCardView *)(id)DYVal(r1))->_avatarOuterRing, @selector(setUserInteractionEnabled:), 0);
     r9 = DYMsg(((DIInsProfileHeaderCardView *)(id)DYVal(r1))->_avatarOuterRing, @selector(setHidden:), 1);
-    r10 = objc_getClass("CAGradientLayer").layer;
+    r10 = DYMsg(objc_getClass("CAGradientLayer"), @selector(layer));
     ((DIInsProfileHeaderCardView *)(id)DYVal(r1))->_avatarRingGradLayer = r10;
     r11 = DYMsg(((DIInsProfileHeaderCardView *)(id)DYVal(r1))->_avatarRingGradLayer, @selector(setStartPoint:), 1);
     r12 = DYMsg(((DIInsProfileHeaderCardView *)(id)DYVal(r1))->_avatarRingGradLayer, @selector(setEndPoint:), 1);
-    r13 = objc_getClass("CAShapeLayer").layer;
+    r13 = DYMsg(objc_getClass("CAShapeLayer"), @selector(layer));
     ((DIInsProfileHeaderCardView *)(id)DYVal(r1))->_avatarRingMaskLayer = r13;
     r14 = DYMsg(objc_getClass("UIColor"), @selector(clearColor));
     r15 = DYMsg(r14, @selector(CGColor));
@@ -549,7 +549,7 @@ label_0x42d44c: ;
     r113 = DYMsg(r1, @selector(addSubview:), ((DIInsProfileHeaderCardView *)(id)DYVal(r1))->_primaryBtn);
     r114 = DYMsg(r1, @selector(addSubview:), ((DIInsProfileHeaderCardView *)(id)DYVal(r1))->_secondaryBtn);
     r115 = DYMsg(r1, @selector(addSubview:), ((DIInsProfileHeaderCardView *)(id)DYVal(r1))->_discoverBtn);
-    r116 = objc_getClass("NSNotificationCenter").defaultCenter;
+    r116 = DYMsg(objc_getClass("NSNotificationCenter"), @selector(defaultCenter));
     r117 = DYMsg(r116, @selector(addObserver:selector:name:object:), r1, @selector(handleMyAvatarUpdated:), @"DIInsCurrentUserAvatarUpdated", 0);
 
 label_0x42d6ac: ;
@@ -562,7 +562,7 @@ label_0x42d4ac: ;
 // [0x42d6b8..0x42d700]
 - (void)dealloc {
     DYVal r1, r2, r3;
-    r1 = objc_getClass("NSNotificationCenter").defaultCenter;
+    r1 = DYMsg(objc_getClass("NSNotificationCenter"), @selector(defaultCenter));
     r2 = DYMsg(r1, @selector(removeObserver:), self);
     r3 = DYMsgSuper(self, class_getSuperclass(objc_getClass("DIInsProfileHeaderCardView")), @selector(dealloc));
     return;
@@ -1088,7 +1088,7 @@ label_0x42e8d0: ;
     r161 = DYMsg(self, @selector(noteBubbleView));
     r162 = DYMsg(r161, @selector(setHidden:), (r156 != 0));
     if (!r160) goto label_0x42ed34;
-    r163 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r163 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r164 = DYMsg(r163, @selector(stringForKey:), @"DYInsStyleProfileNoteText");
     r165 = DYMsg(r163, @selector(stringForKey:), @"DYInsStyleProfileNoteMusic");
     r166 = DYMsg(r163, @selector(stringForKey:), @"DYInsStyleProfileNoteLoc");
@@ -1254,7 +1254,7 @@ label_0x42f0f8: ;
     goto label_0x42f18c;
 
 label_0x42f110: ;
-    r257 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r257 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r258 = DYMsg(r257, @selector(objectForKey:), (v29 - 0x100)[0]);
     if (((r258 == 0) & 1)) goto label_0x42f164;
     r259 = DYMsg(r257, @selector(integerForKey:), (v29 - 0x100)[0]);

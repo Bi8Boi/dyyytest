@@ -1327,7 +1327,7 @@ DYVal hook_or_fn_0x2a8a5c(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     if (arg0[0x28] != 0x88bfbc) goto label_0x2a8ad8;
     r1 = hook_or_fn_0x190cc4(@"liveAnalysis.enabled", arg1, arg2, arg3);
     if (!r1) goto label_0x2a8ad8;
-    r2 = objc_getClass("NSNotificationCenter").defaultCenter;
+    r2 = DYMsg(objc_getClass("NSNotificationCenter"), @selector(defaultCenter));
     r3 = DYMsg(r2, @selector(postNotificationName:object:userInfo:), @"DY778LANativeMessageNotification", 0, arg0[0x20]);
     return r2;
 

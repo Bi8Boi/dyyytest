@@ -16,7 +16,7 @@
 // [0x1f1824..0x1f188c] // GlobalBlock struct @ 0x742128 | Refs: NSNotificationCenter, NSOperationQueue
 DYVal __global_block_invoke_0x1f1824(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3;
-    r1 = objc_getClass("NSNotificationCenter").defaultCenter;
+    r1 = DYMsg(objc_getClass("NSNotificationCenter"), @selector(defaultCenter));
     r2 = DYMsg(objc_getClass("NSOperationQueue"), @selector(mainQueue));
     r3 = DYMsg(r1, @selector(addObserverForName:object:queue:usingBlock:), DYVal(UIApplicationWillResignActiveNotification), 0, r2, __global_block_0x1f188c);
     return r1;
@@ -93,7 +93,7 @@ label_0x1f1a6c: ;
 label_0x1f1a74: ;
     r1 = hook_or_fn_0x3812a4();
     if (!r1) goto label_0x1f1b2c;
-    r2 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r2 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r3 = DYMsg(r2, @selector(boolForKey:), @"DYInsPro_LiveAutoLikeEnabled");
     if (!r3) goto label_0x1f1b2c;
     r4 = DYCallSDK(CACurrentMediaTime, r2, @"DYInsPro_LiveAutoLikeEnabled");
@@ -407,7 +407,7 @@ DYVal hook_or_fn_0x1f2398(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     if ((g_data_0x88be25 & 1)) goto label_0x1f2460;
     r2 = hook_or_fn_0x3812a4(r1, arg1, arg2, v30);
     if (!r2) goto label_0x1f2460;
-    r3 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r3 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r4 = DYMsg(r3, @selector(boolForKey:), @"DYInsPro_LiveAutoLikeEnabled");
     if (!(r4 & 1)) goto label_0x1f245c;
     r5 = DYMsg(objc_getClass("UITapGestureRecognizer"), @selector(class));
@@ -492,7 +492,7 @@ label_0x1f3ca4: ;
 // [0x1f3cc8..0x1f3d34] // Keys: DYInsPro_SFTargets_v1 | Refs: NSArray, NSMutableArray, NSUserDefaults
 DYVal hook_or_fn_0x1f3cc8(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4, r5, r6;
-    r1 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r1 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r2 = DYMsg(r1, @selector(arrayForKey:), @"DYInsPro_SFTargets_v1");
     r3 = DYMsg(objc_getClass("NSArray"), @selector(class));
     r4 = DYCallSDK(objc_opt_isKindOfClass, r2, r3, @"DYInsPro_SFTargets_v1", arg3);
@@ -510,7 +510,7 @@ label_0x1f3d24: ;
 // [0x1f3d34..0x1f3d84] // Keys: DYInsPro_SFTargets_v1 | Refs: NSUserDefaults
 DYVal hook_or_fn_0x1f3d34(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2;
-    r1 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r1 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r2 = DYMsg(r1, @selector(setObject:forKey:), ((arg0 == 0) ? DYVal(NSArray0__struct ) : DYVal(arg0)), @"DYInsPro_SFTargets_v1");
     return r1;
 }
@@ -905,9 +905,9 @@ DYVal hook_or_fn_0x1f4b54(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     goto label_0x1f4c40;
 
 label_0x1f4c58: ;
-    r11 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r11 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r12 = DYMsg(r11, @selector(setObject:forKey:), r2, @"DYInsPro_SFEvents_v1");
-    r13 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r13 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r14 = DYMsg(r13, @selector(boolForKey:), @"DYInsPro_SpecialFollowAlerts");
     if (!r14) goto label_0x1f4cec;
     r15 = DYMsg(arg1, @selector(length));
@@ -927,7 +927,7 @@ label_0x1f4cf0: ;
 // [0x1f4d10..0x1f4d7c] // Keys: DYInsPro_SFEvents_v1 | Refs: NSArray, NSMutableArray, NSUserDefaults
 DYVal hook_or_fn_0x1f4d10(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4, r5, r6;
-    r1 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r1 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r2 = DYMsg(r1, @selector(arrayForKey:), @"DYInsPro_SFEvents_v1");
     r3 = DYMsg(objc_getClass("NSArray"), @selector(class));
     r4 = DYCallSDK(objc_opt_isKindOfClass, r2, r3, @"DYInsPro_SFEvents_v1", arg3);
@@ -1122,7 +1122,7 @@ DYVal hook_or_fn_0x1f5360(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
 // [0x1f5378..0x1f53e8] // Keys: DYInsPro_SpecialFollowInterval | Refs: NSUserDefaults
 DYVal hook_or_fn_0x1f5378(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3;
-    r1 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r1 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r2 = DYMsg(r1, @selector(objectForKey:), @"DYInsPro_SpecialFollowInterval");
     if (!r2) goto label_0x1f53d4;
     r3 = DYMsg(r1, @selector(integerForKey:), @"DYInsPro_SpecialFollowInterval");
@@ -1455,7 +1455,7 @@ label_0x1f29d0: ;
 // [0x1f2a00..0x1f2a48] // Keys: DYInsPro_SFEvents_v1
 - (void)onClearEvents {
     DYVal r1, r2;
-    r1 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r1 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r2 = DYMsg(r1, @selector(setObject:forKey:), NSArray0__struct, @"DYInsPro_SFEvents_v1");
     DYMsg(self, @selector(reloadDataList));
     return;
@@ -1666,7 +1666,7 @@ label_0x1f321c: ;
     if ((0 + 1) < r4) goto label_0x1f3220;
     r8 = DYMsg(r3, @selector(countByEnumeratingWithState:objects:count:), &local_0x10, &local_0x50, 16);
     if (r8) goto label_0x1f321c;
-    r9 = addUserDict.mutableCopy;
+    r9 = DYMsg(addUserDict, @selector(mutableCopy));
     r10 = DYMsg(addUserDict, @selector(objectForKeyedSubscript:), @"awemeCount");
     r11 = DYMsg(r10, @selector(longLongValue));
     r12 = DYMsg(objc_getClass("NSNumber"), @selector(numberWithBool:), @"awemeCount");
@@ -1890,9 +1890,9 @@ label_0x1f3a54: ;
     r4 = DYMsg(r3, @selector(count));
     if (!r4) goto label_0x1f3b5c;
     *&local_0x38 = /* weak */ self;
-    r5 = DYMsg(UIContextualAction, @selector(contextualActionWithStyle:title:handler:), 1, @"移除", &local_0x8);
+    r5 = DYMsg(objc_getClass("UIContextualAction"), @selector(contextualActionWithStyle:title:handler:), 1, @"移除", &local_0x8);
     r6 = DYMsg(objc_getClass("NSArray"), @selector(arrayWithObjects:count:), &local_0x40, 1);
-    r7 = DYMsg(UISwipeActionsConfiguration, @selector(configurationWithActions:), r6);
+    r7 = DYMsg(objc_getClass("UISwipeActionsConfiguration"), @selector(configurationWithActions:), r6);
     goto label_0x1f3b60;
 
 label_0x1f3b5c: ;

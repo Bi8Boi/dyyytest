@@ -575,7 +575,7 @@ DYVal hook_or_fn_0x0200e0(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     double d0 = 0.0, d8 = 0.0;
     r1 = DYCallSDK(objc_getAssociatedObject, arg0, 0x88bdc2, arg2, arg3);
     if (!r1) goto label_0x0201ec;
-    r2 = objc_getClass("UIDevice").currentDevice;
+    r2 = DYMsg(objc_getClass("UIDevice"), @selector(currentDevice));
     r3 = DYMsg(r2, @selector(userInterfaceIdiom));
     if (r3 != 1) goto label_0x0201ec;
     r4 = DYCallSDK(objc_getAssociatedObject, arg0, 0x88bdc3, arg2, arg3);
@@ -606,7 +606,7 @@ label_0x0201f4: ;
 // [0x020208..0x0202a8] // Refs: UIDevice
 DYVal hook_or_fn_0x020208(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4, r5, r6;
-    r1 = objc_getClass("UIDevice").currentDevice;
+    r1 = DYMsg(objc_getClass("UIDevice"), @selector(currentDevice));
     r2 = DYMsg(r1, @selector(userInterfaceIdiom));
     if (r2 != 1) goto label_0x020254;
     r3 = hook_or_fn_0x020734(r1, arg1, arg2, arg3);
@@ -696,7 +696,7 @@ DYVal hook_or_fn_0x0203d4(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     r4 = DYMsg(objc_getClass("NSNumber"), @selector(numberWithDouble:), (d8 + -0.5));
     r5 = DYCallSDK(objc_setAssociatedObject, arg0, 0x88bdc2, r4, 1);
     r6 = DYMsg(g_data_0x88ca78, @selector(addObject:), arg0);
-    r7 = objc_getClass("UIDevice").currentDevice;
+    r7 = DYMsg(objc_getClass("UIDevice"), @selector(currentDevice));
     r8 = DYMsg(r7, @selector(userInterfaceIdiom));
     if (r8 != 1) goto label_0x02050c;
     r9 = DYMsg(objc_getClass("NSNumber"), @selector(numberWithDouble:), (d8 - d12));

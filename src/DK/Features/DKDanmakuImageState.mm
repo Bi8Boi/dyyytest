@@ -193,7 +193,7 @@ label_0x2aad14: ;
     r71 = DYMsg(r4, @selector(traitCollection));
     r72 = DYMsg(r71, @selector(displayScale));
     if (d0 > 0.0) goto label_0x2aad58;
-    r73 = objc_getClass("UIScreen").mainScreen;
+    r73 = DYMsg(objc_getClass("UIScreen"), @selector(mainScreen));
     r74 = DYMsg(r73, @selector(scale));
     goto label_0x2aad70;
 

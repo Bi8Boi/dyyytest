@@ -136,7 +136,7 @@ label_0x4491d4: ;
     g_data_0x88bca8 = r9;
     r10 = DYMsg(g_data_0x88bca8, @selector(showInWindow:itemID:onUndo:), r8, arg0, arg2);
     r11 = hook_or_fn_0x3e5f94(arg0, 1, r8, arg0);
-    r12 = objc_getClass("NSNotificationCenter").defaultCenter;
+    r12 = DYMsg(objc_getClass("NSNotificationCenter"), @selector(defaultCenter));
     r13 = DYMsg(r12, @selector(postNotificationName:object:), @"DIInsRepostStateChangedNotification", arg0);
     return arg0;
 
@@ -577,7 +577,7 @@ DYVal hook_or_fn_0x449ff8(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4, r5, r6, r7;
     DYVal local_0x0;
     r1 = DYMsg(objc_getClass("UIGraphicsImageRendererFormat"), @selector(preferredFormat));
-    r2 = objc_getClass("UIScreen").mainScreen;
+    r2 = DYMsg(objc_getClass("UIScreen"), @selector(mainScreen));
     r3 = DYMsg(r2, @selector(scale));
     r4 = DYMsg(r1, @selector(setScale:), arg2);
     r5 = DYMsg(r1, @selector(setOpaque:), 0);
@@ -631,7 +631,7 @@ label_0x44a1dc: ;
 
 label_0x44a1ec: ;
     if (0) goto label_0x44a298;
-    r13 = objc_getClass("CAShapeLayer").layer;
+    r13 = DYMsg(objc_getClass("CAShapeLayer"), @selector(layer));
     r14 = DYMsg(r13, @selector(setName:), @"di_live_pulse_ring");
     r15 = DYMsg(objc_getClass("UIColor"), @selector(clearColor));
     r16 = DYMsg(r15, @selector(CGColor));

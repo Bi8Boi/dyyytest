@@ -34,7 +34,7 @@ label_0x1f0250: ;
 DYVal hook_or_fn_0x1f025c(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4, r5, r6, r7, r8, r9, r10, r11;
     r1 = DYMsg(objc_getClass("DKPromptContent"), @selector(new));
-    r2 = DYMsg(UIImageSymbolConfiguration, @selector(configurationWithPointSize:weight:), 6, arg3);
+    r2 = DYMsg(objc_getClass("UIImageSymbolConfiguration"), @selector(configurationWithPointSize:weight:), 6, arg3);
     r3 = DYMsg(objc_getClass("UIImage"), @selector(systemImageNamed:withConfiguration:), @"checkmark", r2);
     r4 = DYMsg(r1, @selector(setIcon:), r3);
     r5 = DYMsg(r1, @selector(setTitle:), arg0[0x20]);
@@ -290,7 +290,7 @@ DYVal __global_block_invoke_0x1f1138(DYVal arg0, DYVal arg1, DYVal arg2, DYVal a
 // [0x1f1190..0x1f1304] // GlobalBlock struct @ 0x742008 | Keys: DYInsPro_LuckyHistoryLogs | Refs: NSMutableArray, NSString, NSUserDefaults
 DYVal __global_block_invoke_0x1f1190(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4, r5, r6, r7, r8, r9, r10, r11, r12, r13;
-    r1 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r1 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r2 = DYMsg(r1, @selector(arrayForKey:), @"DYInsPro_LuckyHistoryLogs");
     r3 = DYMsg(r2, @selector(count));
     if (!r3) goto label_0x1f12e4;
@@ -367,7 +367,7 @@ DYVal __global_block_invoke_0x1f140c(DYVal arg0, DYVal arg1, DYVal arg2, DYVal a
 // [0x1f1460..0x1f14b0] // GlobalBlock struct @ 0x741ee8 | Keys: DYInsPro_LiveAutoLikeEnabled | Refs: DIProLiveLikeEngine, NSUserDefaults
 DYVal __global_block_invoke_0x1f1460(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4;
-    r1 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r1 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r2 = DYMsg(r1, @selector(boolForKey:), @"DYInsPro_LiveAutoLikeEnabled");
     if ((r2 & 1)) goto label_0x1f14a8;
     r3 = DYMsg(objc_getClass("DIProLiveLikeEngine"), @selector(shared));
@@ -495,7 +495,7 @@ label_0x1f04b0: ;
     DYVal r1, r2, r3, r4, r5, r6, r7, r8, r9, r10, r11, r12, r13, r14;
     DYVal local_0x20, local_0x8;
     DYVal stack_chk_guard;
-    r1 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r1 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r2 = DYMsg(r1, @selector(arrayForKey:), @"DYInsPro_LuckyHistoryLogs");
     r3 = DYMsg(r2, @selector(mutableCopy));
     if (!r3) goto label_0x1f0548;
@@ -529,7 +529,7 @@ label_0x1f055c: ;
     DYVal r1, r2, r3, r4, r5, r6, r7, r8, r9, r10, r11, r12, r13, r14, r15;
     r1 = hook_or_fn_0x3812a4(fragment, observeLottery, fragment);
     if (!r1) goto label_0x1f076c;
-    r2 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r2 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r3 = DYMsg(r2, @selector(boolForKey:), @"DYInsPro_LiveLuckyEnabled");
     if (!observeLottery) goto label_0x1f076c;
     if (!r3) goto label_0x1f076c;
@@ -567,19 +567,19 @@ label_0x1f076c: ;
     DYVal v30;
     r1 = hook_or_fn_0x3812a4(floatingView, v30, onCountdownSeconds, floatingView);
     if (!r1) goto label_0x1f0a10;
-    r2 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r2 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r3 = DYMsg(r2, @selector(boolForKey:), @"DYInsPro_LiveLuckyEnabled");
     if (!r3) goto label_0x1f0a10;
-    r4 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r4 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r5 = DYMsg(r4, @selector(boolForKey:), @"DYInsPro_LiveLuckyAutoJoin");
     if (!r5) goto label_0x1f0a10;
     r6 = DYMsg(self, @selector(joinedCurrent));
     if (onCountdownSeconds < 1) goto label_0x1f0a10;
     if ((r6 & 1)) goto label_0x1f0a10;
-    r7 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r7 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r8 = DYMsg(r7, @selector(integerForKey:), @"DYInsPro_LiveLuckyLeadSec");
     if (onCountdownSeconds > (((r8 - 16) < -15) ? 3 : r8)) goto label_0x1f0a10;
-    r9 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r9 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r10 = DYMsg(r9, @selector(boolForKey:), @"DYInsPro_LiveLuckySkipFans");
     if (!r10) goto label_0x1f0938;
     r11 = hook_or_fn_0x1edce8(floatingView, @"store", @"DYInsPro_LiveLuckySkipFans", floatingView);

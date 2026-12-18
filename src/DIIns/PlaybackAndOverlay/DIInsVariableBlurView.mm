@@ -499,7 +499,7 @@ label_0x3987bc: ;
     r12 = DYMsg(self, @selector(setEffect:), r11);
     r13 = DYMsg(objc_getClass("UIView"), @selector(new));
     self->_fallbackMaskHost = r13;
-    r14 = objc_getClass("CAGradientLayer").layer;
+    r14 = DYMsg(objc_getClass("CAGradientLayer"), @selector(layer));
     self->_fallbackMaskLayer = r14;
     r15 = DYMsg(objc_getClass("UIColor"), @selector(colorWithWhite:alpha:), r11, @"inputNormalizeEdges");
     r16 = DYMsg(r15, @selector(CGColor));

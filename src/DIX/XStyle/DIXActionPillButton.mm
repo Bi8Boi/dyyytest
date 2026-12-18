@@ -411,7 +411,7 @@ DYVal hook_or_fn_0x4a3d00(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
 // [0x4a46e0..0x4a474c] // Keys: DYInsXCtrl_iconAdjust_size | Refs: NSUserDefaults
 DYVal hook_or_fn_0x4a46e0(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3;
-    r1 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r1 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r2 = DYMsg(r1, @selector(objectForKey:), @"DYInsXCtrl_iconAdjust_size");
     if (!r2) goto label_0x4a4738;
     r3 = DYMsg(r1, @selector(doubleForKey:), @"DYInsXCtrl_iconAdjust_size");
@@ -467,7 +467,7 @@ label_0x4a4828: ;
     goto label_0x4a4b58;
 
 label_0x4a4854: ;
-    r5 = DYMsg(DYMsg(AVAssetImageGenerator, @selector(alloc)), @selector(initWithAsset:), r2);
+    r5 = DYMsg(DYMsg(objc_getClass("AVAssetImageGenerator"), @selector(alloc)), @selector(initWithAsset:), r2);
     r6 = DYMsg(r5, @selector(setAppliesPreferredTrackTransform:), 1);
     r7 = DYMsg(r5, @selector(setMaximumSize:), 1);
     r8 = DYCallSDK(CMTimeMakeWithSeconds, 600, 1);

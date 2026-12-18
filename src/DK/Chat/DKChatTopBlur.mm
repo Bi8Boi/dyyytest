@@ -97,7 +97,7 @@ label_0x02ba20: ;
     goto label_0x02ba84;
 
 label_0x02ba28: ;
-    r5 = DYMsg(NSLocale, @selector(localeWithLocaleIdentifier:), @"zh_Hans_CN");
+    r5 = DYMsg(objc_getClass("NSLocale"), @selector(localeWithLocaleIdentifier:), @"zh_Hans_CN");
     r6 = DYMsg(r5, @selector(localizedStringForCountryCode:), r2);
     r7 = DYMsg(r6, @selector(length));
     if (!r7) goto label_0x02ba74;
@@ -188,7 +188,7 @@ label_0x02be8c: ;
     r4 = DYMsg(r1[0x10], @selector(setUserInteractionEnabled:), 0);
     r5 = DYMsg(objc_getClass("UIView"), @selector(new));
     *(r1 + 0x18) = r5;
-    r6 = objc_getClass("CAGradientLayer").layer;
+    r6 = DYMsg(objc_getClass("CAGradientLayer"), @selector(layer));
     *(r1 + 0x20) = r6;
     r7 = DYMsg(objc_getClass("UIColor"), @selector(blackColor));
     r8 = DYMsg(r7, @selector(CGColor));

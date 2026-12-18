@@ -29,7 +29,7 @@ label_0x4509dc: ;
 // [0x4509e8..0x450a44] // Refs: NSUserDefaults
 DYVal hook_or_fn_0x4509e8(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3;
-    r1 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r1 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r2 = DYMsg(r1, @selector(objectForKey:), arg0);
     if (!r2) goto label_0x450a30;
     r3 = DYMsg(r1, @selector(boolForKey:), arg0);

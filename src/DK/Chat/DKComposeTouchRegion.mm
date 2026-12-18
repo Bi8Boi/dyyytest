@@ -17,7 +17,7 @@
 DYVal hook_or_fn_0x02a9ec(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3;
     DYVal v0;
-    r1 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r1 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r2 = DYMsg(r1, @selector(integerForKey:), @"DYInsDanmakuColorMode");
     if (((r2 >> 63) & 1)) goto label_0x02aa4c;
     r3 = DYMsg(@[@"固定颜色", @"随机纯色", @"随机渐变", @"固定彩虹", @"自定义渐变", @"旋转彩虹"], @selector(count));
@@ -32,7 +32,7 @@ label_0x02aa50: ;
 // [0x02aa58..0x02aaf4] // Refs: NSUserDefaults
 DYVal hook_or_fn_0x02aa58(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3;
-    r1 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r1 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r2 = DYMsg(r1, @selector(objectForKey:), arg0);
     r3 = hook_or_fn_0x02a81c(r2, arg1, 0, arg3);
     return ((r3 == 0) ? ((arg1 != 0) ? DYVal(@"#FF2C55,#25F4EE,#FE2C55" ) : DYVal(@"#FFFFFF")) : r3);

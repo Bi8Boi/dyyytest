@@ -344,7 +344,7 @@ label_0x01bbc0: ;
 
 label_0x01bbdc: ;
     if (r3) goto label_0x01bc98;
-    r17 = objc_getClass("CAGradientLayer").layer;
+    r17 = DYMsg(objc_getClass("CAGradientLayer"), @selector(layer));
     r18 = DYMsg(r17, @selector(setStartPoint:), v2);
     r19 = DYMsg(r17, @selector(setEndPoint:), v2);
     r20 = DYMsg(objc_getClass("UIColor"), @selector(blackColor));

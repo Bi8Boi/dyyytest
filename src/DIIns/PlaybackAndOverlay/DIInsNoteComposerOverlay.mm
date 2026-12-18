@@ -140,7 +140,7 @@ DYVal hook_or_fn_0x42a900(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal local_0x8;
     DYVal v30;
     r1 = DYMsg(objc_getClass("UIGraphicsImageRendererFormat"), @selector(preferredFormat));
-    r2 = objc_getClass("UIScreen").mainScreen;
+    r2 = DYMsg(objc_getClass("UIScreen"), @selector(mainScreen));
     r3 = DYMsg(r2, @selector(scale));
     r4 = DYMsg(r1, @selector(setScale:), v30);
     r5 = DYMsg(r1, @selector(setOpaque:), 0);
@@ -395,7 +395,7 @@ label_0x42acdc: ;
     r139 = DYMsg(DYMsg(objc_getClass("UITapGestureRecognizer"), @selector(alloc)), @selector(initWithTarget:action:), r1, @selector(handleBackgroundTap));
     r140 = DYMsg(r139, @selector(setCancelsTouchesInView:), 0);
     r141 = DYMsg(r1, @selector(addGestureRecognizer:), r139);
-    r142 = objc_getClass("NSNotificationCenter").defaultCenter;
+    r142 = DYMsg(objc_getClass("NSNotificationCenter"), @selector(defaultCenter));
     r143 = DYMsg(r142, @selector(addObserver:selector:name:object:), r1, @selector(handleKeyboard:), DYVal(UIKeyboardWillChangeFrameNotification), 0);
 
 label_0x4287f0: ;
@@ -405,7 +405,7 @@ label_0x4287f0: ;
 // [0x42880c..0x428858]
 - (void)dealloc {
     DYVal r1, r2, r3;
-    r1 = objc_getClass("NSNotificationCenter").defaultCenter;
+    r1 = DYMsg(objc_getClass("NSNotificationCenter"), @selector(defaultCenter));
     r2 = DYMsg(r1, @selector(removeObserver:), self);
     r3 = DYMsgSuper(self, class_getSuperclass(objc_getClass("DIInsNoteComposerOverlay")), @selector(dealloc));
     return;
@@ -861,7 +861,7 @@ label_0x429c78: ;
     if (!r1) goto label_0x429cac;
     r2 = DYMsg(DYMsg(objc_getClass("UIImpactFeedbackGenerator"), @selector(alloc)), @selector(initWithStyle:), 1);
     r3 = DYMsg(r2, @selector(impactOccurred));
-    r4 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r4 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r5 = DYMsg(self, @selector(textView));
     r6 = DYMsg(r5, @selector(text));
     r7 = DYMsg(objc_getClass("NSCharacterSet"), @selector(whitespaceAndNewlineCharacterSet));
@@ -911,7 +911,7 @@ label_0x429dd0: ;
 - (void)handleDeleteNote {
     DYVal r1, r2, r3, r4, r5, r6, r7, r8;
     DYVal local_0x8;
-    r1 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r1 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r2 = DYMsg(r1, @selector(removeObjectForKey:), @"DYInsStyleProfileNoteText");
     r3 = DYMsg(r1, @selector(removeObjectForKey:), @"DYInsStyleProfileNoteMusic");
     r4 = DYMsg(r1, @selector(removeObjectForKey:), @"DYInsStyleProfileNoteLoc");
@@ -938,7 +938,7 @@ label_0x429dd0: ;
     double d0 = 0.0, d1 = 0.0, d2 = 0.0, d3 = 0.0;
     if (!presentInWindow) goto label_0x42a1bc;
     r1 = DYMsg(self, @selector(setOnSaved:), onSaved);
-    r2 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r2 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r3 = DYMsg(r2, @selector(stringForKey:), @"DYInsStyleProfileNoteText");
     r4 = DYMsg(r2, @selector(stringForKey:), @"DYInsStyleProfileNoteMusic");
     r5 = DYMsg(self, @selector(setMusicText:), ((r4 == 0) ? DYVal(@"" ) : DYVal(r4)));
@@ -979,7 +979,7 @@ label_0x42a0d0: ;
 
 label_0x42a0f4: ;
     if (r22) goto label_0x42a0fc;
-    r29 = presentInWindow.bounds;
+    r29 = DYMsg(presentInWindow, @selector(bounds));
     r30 = DYMsg(self, @selector(setFrame:), CGRectMake(d0, d1, d2, d3));
     r31 = DYMsg(presentInWindow, @selector(addSubview:), self);
     r32 = DYMsg(presentInWindow, @selector(bringSubviewToFront:), self);

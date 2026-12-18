@@ -159,9 +159,9 @@ label_0x4c08b0: ;
 // [0x4c08bc..0x4c0924] // GlobalBlock struct @ 0x74fdb8 | Keys: DYInsWelcomeShown_v1 | Refs: NSUserDefaults
 DYVal __global_block_invoke_0x4c08bc(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4;
-    r1 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r1 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r2 = DYMsg(r1, @selector(setBool:forKey:), 1, @"DYInsWelcomeShown_v1");
-    r3 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r3 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r4 = DYMsg(r3, @selector(synchronize));
     g_data_0x88bf4e = 0;
     return DYCallSDK(dispatch_async, dispatch_main_q, __global_block_0x4c0924, 1, @"DYInsWelcomeShown_v1");
@@ -187,7 +187,7 @@ DYVal hook_or_fn_0x4c0948(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     r1 = DYMsg(objc_getClass("DIInsTextInputModalVC"), @selector(new));
     r2 = DYMsg(r1, @selector(setDialogTitle:), arg1);
     r3 = DYMsg(r1, @selector(setDialogMessage:), @"留空或点击「恢复默认」即同步当前抖音账号资料");
-    r4 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r4 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r5 = DYMsg(r4, @selector(stringForKey:), arg0);
     r6 = DYMsg(r1, @selector(setInitialText:), r5);
     r7 = DYMsg(r1, @selector(setPlaceholderText:), arg2);
@@ -206,9 +206,9 @@ label_0x4c0a6c: ;
 // [0x4c0a88..0x4c0ae0] // Refs: NSUserDefaults
 DYVal hook_or_fn_0x4c0a88(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4;
-    r1 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r1 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r2 = DYMsg(r1, @selector(removeObjectForKey:), arg0[0x20]);
-    r3 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r3 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r4 = DYMsg(r3, @selector(synchronize));
     if (!arg0[0x28]) goto label_0x4c0ad8;
     return (arg0[0x28][0x10])(arg0[0x28], arg1, arg0[0x20], arg3);
@@ -221,12 +221,12 @@ label_0x4c0ad8: ;
 DYVal hook_or_fn_0x4c0ae0(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4, r5, r6, r7;
     r1 = DYMsg(arg1, @selector(length));
-    r2 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r2 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     if (!r1) goto label_0x4c0b24;
     r3 = DYMsg(r2, @selector(setObject:forKey:), arg1, arg0[0x20]);
     goto label_0x4c0b28;
     r4 = DYMsg(r3, @selector(removeObjectForKey:), arg0[0x20]);
-    r5 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r5 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r6 = DYMsg(r5, @selector(synchronize));
     if (!arg0[0x28]) goto label_0x4c0b50;
     return (arg0[0x28][0x10])(arg0[0x28], arg1, arg0[0x20], arg0[0x20]);

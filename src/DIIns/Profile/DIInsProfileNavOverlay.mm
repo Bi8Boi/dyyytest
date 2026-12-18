@@ -468,7 +468,7 @@ label_0x42b830: ;
     r54 = DYMsg(self, @selector(starBtn));
     r55 = DYMsg(r54, @selector(setHidden:), r51);
     if ((r51 & 1)) goto label_0x42b90c;
-    r56 = DYMsg(UIImageSymbolConfiguration, @selector(configurationWithPointSize:weight:), 4, v3);
+    r56 = DYMsg(objc_getClass("UIImageSymbolConfiguration"), @selector(configurationWithPointSize:weight:), 4, v3);
     r57 = DYMsg(objc_getClass("UIImage"), @selector(systemImageNamed:withConfiguration:), @"star.circle", r56);
     r58 = DYMsg(r57, @selector(imageWithRenderingMode:), 2);
     r59 = DYMsg(self, @selector(starBtn));

@@ -65,7 +65,7 @@ label_0x432e58: ;
     r10 = DYMsg(r9, @selector(window));
     if (!r10) goto label_0x432e8c;
     goto label_0x432eb4;
-    r11 = objc_getClass("UIApplication").sharedApplication;
+    r11 = DYMsg(objc_getClass("UIApplication"), @selector(sharedApplication));
     r12 = DYMsg(r11, @selector(keyWindow));
     r13 = hook_or_fn_0x42c810(r5, @"avatarImageView");
     r14 = DYMsg(objc_getClass("UIImageView"), @selector(class));

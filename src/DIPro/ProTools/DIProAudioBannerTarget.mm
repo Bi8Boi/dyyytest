@@ -31,7 +31,7 @@ DYVal hook_or_fn_0x1d9d20(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal stack_chk_guard, v8;
     r1 = hook_or_fn_0x3812a4(arg3, arg1, arg2, arg3);
     if (!r1) goto label_0x1d9e4c;
-    r2 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r2 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r3 = DYMsg(r2, @selector(boolForKey:), @"DYInsPro_VoiceEmojiEnabled");
     if (!(r3 & 1)) goto label_0x1d9e4c;
     r4 = DYMsg(@[@"p_emoticonModelAtIndexPath:", @"emoticonModelAtIndexPath:", @"modelAtIndexPath:"], @selector(countByEnumeratingWithState:objects:count:), &local_0x80, &local_0xe0, 16);
@@ -140,7 +140,7 @@ DYVal hook_or_fn_0x1da130(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r17, r18;
     DYVal local_0x10, local_0x50, local_0x90;
     DYVal stack_chk_guard, v29, v8;
-    r1 = objc_getClass("UIApplication").sharedApplication;
+    r1 = DYMsg(objc_getClass("UIApplication"), @selector(sharedApplication));
     r2 = DYMsg(r1, @selector(connectedScenes));
     r3 = DYMsg(r2, @selector(countByEnumeratingWithState:objects:count:), &local_0x50, (v29 - 0xe0), 16);
     if (!r3) goto label_0x1da27c;
@@ -280,7 +280,7 @@ label_0x1da56c: ;
 
 label_0x1da598: ;
     r20 = DYMsg(objc_getClass("NSURL"), @selector(fileURLWithPath:), arg2);
-    r21 = DYMsg(DYMsg(AVAudioFile, @selector(alloc)), @selector(initForReading:error:), r20, &local_0x880);
+    r21 = DYMsg(DYMsg(objc_getClass("AVAudioFile"), @selector(alloc)), @selector(initForReading:error:), r20, &local_0x880);
     if (0) goto label_0x1da8bc;
     if (!r21) goto label_0x1da8bc;
     r22 = DYMsg(r21, @selector(length));
@@ -308,11 +308,11 @@ label_0x1da660: ;
     r36 = DYMsg(r35, @selector(commonFormat));
     r37 = DYMsg(r21, @selector(processingFormat));
     r38 = DYMsg(r37, @selector(isInterleaved));
-    r39 = DYMsg(DYMsg(AVAudioFile, @selector(alloc)), @selector(initForWriting:settings:commonFormat:interleaved:error:), r34, r33, r36, r38, &local_0x800);
+    r39 = DYMsg(DYMsg(objc_getClass("AVAudioFile"), @selector(alloc)), @selector(initForWriting:settings:commonFormat:interleaved:error:), r34, r33, r36, r38, &local_0x800);
     if (0) goto label_0x1da8b4;
     if (!r39) goto label_0x1da8b4;
     r40 = DYMsg(r21, @selector(processingFormat));
-    r41 = DYMsg(DYMsg(AVAudioPCMBuffer, @selector(alloc)), @selector(initWithPCMFormat:frameCapacity:), r40, 0x2000);
+    r41 = DYMsg(DYMsg(objc_getClass("AVAudioPCMBuffer"), @selector(alloc)), @selector(initWithPCMFormat:frameCapacity:), r40, 0x2000);
 
 label_0x1da810: ;
     r42 = DYMsg(r21, @selector(framePosition));
@@ -792,8 +792,8 @@ DYVal hook_or_fn_0x1db9d4(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     if (!r10) goto label_0x1dbb08;
     r11 = DYMsg(r7, @selector(sheetPresentationController));
     if (!r11) goto label_0x1dbb04;
-    r12 = DYMsg(UISheetPresentationControllerDetent, @selector(mediumDetent));
-    r13 = DYMsg(UISheetPresentationControllerDetent, @selector(largeDetent));
+    r12 = DYMsg(objc_getClass("UISheetPresentationControllerDetent"), @selector(mediumDetent));
+    r13 = DYMsg(objc_getClass("UISheetPresentationControllerDetent"), @selector(largeDetent));
     r14 = DYMsg(objc_getClass("NSArray"), @selector(arrayWithObjects:count:), &local_0x28, 2);
     r15 = DYMsg(r11, @selector(setDetents:), r14);
     r16 = DYMsg(r11, @selector(setPrefersGrabberVisible:), 1);
@@ -896,7 +896,7 @@ label_0x1dbcf4: ;
     if (r18) goto label_0x1dbc90;
 
 label_0x1dbd60: ;
-    r19 = DYMsg(UIResponder, @selector(class));
+    r19 = DYMsg(objc_getClass("UIResponder"), @selector(class));
     r20 = DYCallSDK(objc_opt_isKindOfClass, arg0, r19);
     if (!(r20 & 1)) goto label_0x1dbf78;
     r21 = DYMsg(arg0, @selector(nextResponder));

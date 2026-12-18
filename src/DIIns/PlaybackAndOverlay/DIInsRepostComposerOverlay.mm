@@ -97,7 +97,7 @@ DYVal hook_or_fn_0x4467f0(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     g_data_0x890350 = arg0;
     r5 = DYMsg(objc_getClass("NSThread"), @selector(isMainThread));
     if (!r5) goto label_0x446880;
-    r6 = objc_getClass("NSNotificationCenter").defaultCenter;
+    r6 = DYMsg(objc_getClass("NSNotificationCenter"), @selector(defaultCenter));
     r7 = DYMsg(r6, @selector(postNotificationName:object:), @"DIInsCurrentUserAvatarUpdated", arg0);
     goto label_0x4468a4;
     r8 = DYCallSDK(dispatch_async, dispatch_main_q, &local_0x8, @"DIInsCurrentUserAvatarUpdated", arg0);
@@ -113,7 +113,7 @@ label_0x4468a8: ;
 // [0x4468b4..0x4468f0] // Refs: NSNotificationCenter
 DYVal hook_or_fn_0x4468b4(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2;
-    r1 = objc_getClass("NSNotificationCenter").defaultCenter;
+    r1 = DYMsg(objc_getClass("NSNotificationCenter"), @selector(defaultCenter));
     r2 = DYMsg(r1, @selector(postNotificationName:object:), @"DIInsCurrentUserAvatarUpdated", arg0[0x20]);
     return r1;
 }
@@ -166,7 +166,7 @@ DYVal hook_or_fn_0x446aa0(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal local_0x0, local_0x40, local_0x80;
     DYVal stack_chk_guard, v29, v8;
     double d0 = 0.0, d8 = 0.0;
-    r1 = objc_getClass("UIApplication").sharedApplication;
+    r1 = DYMsg(objc_getClass("UIApplication"), @selector(sharedApplication));
     r2 = DYMsg(r1, @selector(connectedScenes));
     r3 = DYMsg(r2, @selector(countByEnumeratingWithState:objects:count:), &local_0x40, (v29 - 0xf0), 16);
     if (!r3) goto label_0x446bcc;
@@ -385,9 +385,9 @@ DYVal hook_or_fn_0x448768(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     r96 = DYMsg(r95, @selector(setCornerCurve:), DYVal(kCACornerCurveContinuous));
     r97 = DYMsg(((DIInsRepostComposerOverlay *)(id)DYVal(r1))->_saveButton, @selector(addTarget:action:forControlEvents:), r1, @selector(handleSaveTap), 64);
     r98 = DYMsg(((DIInsRepostComposerOverlay *)(id)DYVal(r1))->_contentContainer, @selector(addSubview:), ((DIInsRepostComposerOverlay *)(id)DYVal(r1))->_saveButton);
-    r99 = objc_getClass("NSNotificationCenter").defaultCenter;
+    r99 = DYMsg(objc_getClass("NSNotificationCenter"), @selector(defaultCenter));
     r100 = DYMsg(r99, @selector(addObserver:selector:name:object:), r1, @selector(handleKeyboardFrame:), DYVal(UIKeyboardWillChangeFrameNotification), 0);
-    r101 = objc_getClass("NSNotificationCenter").defaultCenter;
+    r101 = DYMsg(objc_getClass("NSNotificationCenter"), @selector(defaultCenter));
     r102 = DYMsg(r101, @selector(addObserver:selector:name:object:), r1, @selector(handleAvatarUpdated:), @"DIInsCurrentUserAvatarUpdated", 0);
 
 label_0x447214: ;
@@ -397,7 +397,7 @@ label_0x447214: ;
 // [0x447238..0x447284]
 - (void)dealloc {
     DYVal r1, r2, r3;
-    r1 = objc_getClass("NSNotificationCenter").defaultCenter;
+    r1 = DYMsg(objc_getClass("NSNotificationCenter"), @selector(defaultCenter));
     r2 = DYMsg(r1, @selector(removeObserver:), self);
     r3 = DYMsgSuper(self, class_getSuperclass(objc_getClass("DIInsRepostComposerOverlay")), @selector(dealloc));
     return;
@@ -808,7 +808,7 @@ label_0x447ea8: ;
     DYVal stack_chk_guard, v29, v30, v5, v6, v7;
     double d2 = 0.0, d3 = 0.0;
     if (!presentInWindow) goto label_0x44830c;
-    r1 = itemID.length;
+    r1 = DYMsg(itemID, @selector(length));
     if (!r1) goto label_0x44830c;
     r2 = DYMsg(self, @selector(setItemID:), itemID);
     r3 = DYMsg(self, @selector(setKeyboardHeight:), itemID);
@@ -826,7 +826,7 @@ label_0x447ea8: ;
     r15 = hook_or_fn_0x445c44(itemID, v30, r12, r11);
     r16 = DYMsg(self, @selector(textField));
     r17 = DYMsg(r16, @selector(setText:), ((r15 == 0) ? DYVal(@"" ) : DYVal(r15)));
-    r18 = presentInWindow.bounds;
+    r18 = DYMsg(presentInWindow, @selector(bounds));
     r19 = DYMsg(self, @selector(setFrame:), CGRectMake(16, DYVal(UIFontWeightMedium), d2, d3));
     r20 = DYMsg(self, @selector(superview));
     if (r20 == presentInWindow) goto label_0x448254;

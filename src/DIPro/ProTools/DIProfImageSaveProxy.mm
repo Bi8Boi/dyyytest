@@ -99,7 +99,7 @@ label_0x427458: ;
     r1 = DYMsg(self, @selector(window));
     if (!r1) goto label_0x427068;
     goto label_0x42708c;
-    r2 = objc_getClass("UIApplication").sharedApplication;
+    r2 = DYMsg(objc_getClass("UIApplication"), @selector(sharedApplication));
     r3 = DYMsg(r2, @selector(keyWindow));
     r4 = DYCallSDK(dispatch_async, dispatch_main_q, &local_0x0, v30, didFinishSavingWithError);
     r5 = DYCallSDK(objc_setAssociatedObject, self, 0, 1);
