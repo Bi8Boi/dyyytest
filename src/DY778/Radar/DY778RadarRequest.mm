@@ -869,7 +869,7 @@ DYVal hook_or_fn_0x31301c(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     r4 = DYMsg(r3, @selector(numberOfArguments));
     r5 = DYMsg(arg2, @selector(count));
     if (r4 != (r5 + 2)) goto label_0x31334c;
-    r6 = DYMsg(NSInvocation, @selector(invocationWithMethodSignature:), r3);
+    r6 = DYMsg(objc_getClass("NSInvocation"), @selector(invocationWithMethodSignature:), r3);
     r7 = DYMsg(r6, @selector(setTarget:), arg0);
     r8 = DYMsg(r6, @selector(setSelector:), r1);
     r9 = DYMsg(arg2, @selector(count));

@@ -643,7 +643,7 @@ label_0x33f560: ;
 label_0x33f5e8: ;
     r11 = DYMsg(r7, @selector(isEqual:), @"");
     if ((r11 & 1)) goto label_0x33f5d8;
-    r12 = DYMsg(NSDecimalNumber, @selector(class));
+    r12 = DYMsg(objc_getClass("NSDecimalNumber"), @selector(class));
     r13 = DYCallSDK(objc_opt_isKindOfClass, r7, r12, @"");
     if (!(r13 & 1)) goto label_0x33f640;
     r14 = DYMsg(r7, @selector(stringValue));
@@ -1913,7 +1913,7 @@ DYVal hook_or_fn_0x341a2c(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     r17 = hook_or_fn_0x341e24(r16, arg1, (v29 - 0x78), &local_0x88);
     if (!r17) goto label_0x341cd0;
     *&local_0x40 = /* weak */ arg0;
-    r18 = DYMsg(WKContentWorld, @selector(worldWithName:), @"DY778RedEnvelopeWeb");
+    r18 = DYMsg(objc_getClass("WKContentWorld"), @selector(worldWithName:), @"DY778RedEnvelopeWeb");
     r19 = DYMsg(arg0, @selector(evaluateJavaScript:inFrame:inContentWorld:completionHandler:), r17, 0, r18, &local_0x8);
     goto label_0x341cdc;
     r20 = DYMsg(arg1, @selector(copy));
@@ -1992,7 +1992,7 @@ DYVal hook_or_fn_0x341da4(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     if ((r4 & 1)) goto label_0x341e10;
     r5 = hook_or_fn_0x341964(arg0, r2, arg2, arg3);
     if (!r5) goto label_0x341e10;
-    r6 = objc_getClass("UIApplication").sharedApplication;
+    r6 = DYMsg(objc_getClass("UIApplication"), @selector(sharedApplication));
     r7 = DYMsg(r6, @selector(applicationState));
     goto label_0x341e14;
 

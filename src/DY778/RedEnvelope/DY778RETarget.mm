@@ -470,10 +470,10 @@ DYVal __global_block_invoke_0x319200(DYVal arg0, DYVal arg1, DYVal arg2, DYVal a
     g_data_0x88eba0 = r1;
     r2 = DYMsg(objc_getClass("NSHashTable"), @selector(weakObjectsHashTable));
     g_data_0x88eba8 = r2;
-    r3 = objc_getClass("NSNotificationCenter").defaultCenter;
+    r3 = DYMsg(objc_getClass("NSNotificationCenter"), @selector(defaultCenter));
     r4 = DYMsg(objc_getClass("NSOperationQueue"), @selector(mainQueue));
     r5 = DYMsg(r3, @selector(addObserverForName:object:queue:usingBlock:), @"DYInsSparkPreferencesChangedNotification", 0, r4, __global_block_0x3193c0);
-    r6 = objc_getClass("NSNotificationCenter").defaultCenter;
+    r6 = DYMsg(objc_getClass("NSNotificationCenter"), @selector(defaultCenter));
     r7 = DYMsg(r6, @selector(addObserverForName:object:queue:usingBlock:), DYVal(NSBundleDidLoadNotification), 0, 0, __global_block_0x3192cc);
     return r6;
 }

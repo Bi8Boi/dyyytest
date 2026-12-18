@@ -69,7 +69,7 @@ label_0x316890: ;
 
 label_0x3168c0: ;
     if (!arg3) goto label_0x316954;
-    r33 = DYMsg(UIImageSymbolConfiguration, @selector(configurationWithPointSize:weight:), 6, v3);
+    r33 = DYMsg(objc_getClass("UIImageSymbolConfiguration"), @selector(configurationWithPointSize:weight:), 6, v3);
     r34 = DYMsg(objc_getClass("UIImage"), @selector(systemImageNamed:withConfiguration:), @"chevron.right", r33);
     r35 = DYMsg(r34, @selector(imageWithRenderingMode:), 2);
     r36 = DYMsg(DYMsg(objc_getClass("UIImageView"), @selector(alloc)), @selector(initWithImage:), r35);
@@ -97,7 +97,7 @@ DYVal hook_or_fn_0x316970(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     r2 = DYMsg(objc_getClass("DAITheme"), @selector(monoSoftBg));
     r3 = DYMsg(r2, @selector(setFill));
     r4 = DYMsg(r1, @selector(fill));
-    r5 = DYMsg(UIImageSymbolConfiguration, @selector(configurationWithPointSize:weight:), 5, arg3);
+    r5 = DYMsg(objc_getClass("UIImageSymbolConfiguration"), @selector(configurationWithPointSize:weight:), 5, arg3);
     r6 = DYMsg(objc_getClass("UIImage"), @selector(systemImageNamed:withConfiguration:), arg0[0x20], r5);
     if (r6) goto label_0x316a28;
     r7 = DYMsg(objc_getClass("UIImage"), @selector(systemImageNamed:withConfiguration:), @"sparkles", r5);
@@ -284,9 +284,9 @@ label_0x315d00: ;
     r53 = DYMsg(r49, @selector(constraintEqualToAnchor:constant:), r52, ((r4 == 0) ? DYVal(@"" ) : DYVal(r4)));
     r54 = DYMsg(objc_getClass("NSArray"), @selector(arrayWithObjects:count:), (v29 - 0xa0), 8);
     r55 = DYMsg(objc_getClass("NSLayoutConstraint"), @selector(activateConstraints:), r54);
-    r56 = objc_getClass("NSNotificationCenter").defaultCenter;
+    r56 = DYMsg(objc_getClass("NSNotificationCenter"), @selector(defaultCenter));
     r57 = DYMsg(r56, @selector(addObserver:selector:name:object:), self, @selector(refresh), @"DYInsSparkPreferencesChangedNotification", 0);
-    r58 = objc_getClass("NSNotificationCenter").defaultCenter;
+    r58 = DYMsg(objc_getClass("NSNotificationCenter"), @selector(defaultCenter));
     r59 = DYMsg(r58, @selector(addObserver:selector:name:object:), self, @selector(refresh), @"DY778Radar.StoreChanged", 0);
     if (stack_chk_guard != @selector(realignDockTools)) goto label_0x316290;
     return;
@@ -316,7 +316,7 @@ label_0x316320: ;
 // [0x316328..0x316378]
 - (void)dealloc {
     DYVal r1, r2, r3;
-    r1 = objc_getClass("NSNotificationCenter").defaultCenter;
+    r1 = DYMsg(objc_getClass("NSNotificationCenter"), @selector(defaultCenter));
     r2 = DYMsg(r1, @selector(removeObserver:), self);
     r3 = DYMsgSuper(self, class_getSuperclass(objc_getClass("DY778RadarTableController")), @selector(dealloc));
     return;
@@ -365,7 +365,7 @@ label_0x316320: ;
 - (BOOL)checkAccount:(id)checkAccount {
     DYVal r1, r2, r3;
     r1 = hook_or_fn_0x191df0(checkAccount, checkAccount);
-    r2 = checkAccount.length;
+    r2 = DYMsg(checkAccount, @selector(length));
     if (!r2) goto label_0x316530;
     r3 = DYMsg(checkAccount, @selector(isEqualToString:), ((r1 == 0) ? DYVal(@"" ) : DYVal(r1)));
     goto label_0x316534;

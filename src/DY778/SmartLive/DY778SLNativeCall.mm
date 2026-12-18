@@ -198,7 +198,7 @@ DYVal hook_or_fn_0x356f18(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     r3 = hook_or_fn_0x2f7764(arg0, arg1, arg2, arg3);
     r4 = DYMsg(arg1, @selector(isEqual:), r3);
     if (!r4) goto label_0x356f9c;
-    r5 = objc_getClass("UIApplication").sharedApplication;
+    r5 = DYMsg(objc_getClass("UIApplication"), @selector(sharedApplication));
     r6 = DYMsg(r5, @selector(applicationState));
     if (r6) goto label_0x356f98;
     r7 = DYMsg(arg0, @selector(isBeingDismissed));
@@ -293,7 +293,7 @@ label_0x357160: ;
 
 label_0x357194: ;
     r12 = DYCallSDK(method_getTypeEncoding, r11);
-    r13 = DYMsg(NSMethodSignature, @selector(signatureWithObjCTypes:), r12);
+    r13 = DYMsg(objc_getClass("NSMethodSignature"), @selector(signatureWithObjCTypes:), r12);
     r14 = hook_or_fn_0x3573a0(r13, "@", "");
     if (!r14) goto label_0x3571e0;
     r15 = DYMsg(r13, @selector(methodReturnType));

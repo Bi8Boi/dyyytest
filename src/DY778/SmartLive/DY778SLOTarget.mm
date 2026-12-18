@@ -766,7 +766,7 @@ DYVal hook_or_fn_0x35a574(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal v30;
     r1 = DYMsg(objc_getClass("NSThread"), @selector(isMainThread));
     if (!r1) goto label_0x35a5f4;
-    r2 = objc_getClass("UIApplication").sharedApplication;
+    r2 = DYMsg(objc_getClass("UIApplication"), @selector(sharedApplication));
     r3 = DYMsg(r2, @selector(applicationState));
     if (r3) goto label_0x35a5e8;
     r4 = DYCallSDK(objc_opt_isKindOfClass, arg1, DYCallSDK(NSClassFromString, @"IESLiveAudienceViewController"), arg2, v30);
@@ -1123,7 +1123,7 @@ DYVal hook_or_fn_0x35af1c(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     r2 = DYCallSDK(class_getInstanceMethod, arg0, r1, arg2, arg3);
     if (!r2) goto label_0x35af90;
     r3 = DYCallSDK(method_getTypeEncoding, r2, r1, arg2, arg3);
-    r4 = DYMsg(NSMethodSignature, @selector(signatureWithObjCTypes:), r3);
+    r4 = DYMsg(objc_getClass("NSMethodSignature"), @selector(signatureWithObjCTypes:), r3);
     r5 = hook_or_fn_0x35afac(r4, @"@", arg2, arg3);
     goto label_0x35af94;
     if (@"@" != 1) goto label_0x35afa8;

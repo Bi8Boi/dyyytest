@@ -109,7 +109,7 @@ DYVal hook_or_fn_0x2f1ed0(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     r2 = DYMsg(*(arg0 + 0x20), @selector(hostView));
     r3 = DYMsg(r2, @selector(window));
     if (!r3) goto label_0x2f1f48;
-    r4 = objc_getClass("UIApplication").sharedApplication;
+    r4 = DYMsg(objc_getClass("UIApplication"), @selector(sharedApplication));
     r5 = DYMsg(r4, @selector(applicationState));
     if (!r5) goto label_0x2f1f6c;
 
@@ -766,7 +766,7 @@ DYVal hook_or_fn_0x2f3134(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     r4 = DYMsg(g_data_0x88e888, @selector(containsObject:), r2);
     if ((r4 & 1)) goto label_0x2f3334;
     r5 = DYCallSDK(method_getTypeEncoding, r3, r1, r2, arg3);
-    r6 = DYMsg(NSMethodSignature, @selector(signatureWithObjCTypes:), r5);
+    r6 = DYMsg(objc_getClass("NSMethodSignature"), @selector(signatureWithObjCTypes:), r5);
     r7 = DYMsg(r6, @selector(methodReturnType));
     if ((*DYVal(r7)) != 0x76) goto label_0x2f3330;
     r8 = DYMsg(r6, @selector(numberOfArguments));
@@ -977,7 +977,7 @@ DYVal __global_block_invoke_0x2f3760(DYVal arg0, DYVal arg1, DYVal arg2, DYVal a
     r1 = DYCallSDK(dispatch_queue_attr_make_with_qos_class, 0, 17, 0, arg3);
     r2 = DYCallSDK(dispatch_queue_create, "com.dy778.preview-install", r1, 0, arg3);
     g_data_0x88e880 = r2;
-    r3 = objc_getClass("NSNotificationCenter").defaultCenter;
+    r3 = DYMsg(objc_getClass("NSNotificationCenter"), @selector(defaultCenter));
     r4 = DYMsg(r3, @selector(addObserverForName:object:queue:usingBlock:), DYVal(NSBundleDidLoadNotification), 0, 0, __global_block_0x2f37e8);
     return r3;
 }

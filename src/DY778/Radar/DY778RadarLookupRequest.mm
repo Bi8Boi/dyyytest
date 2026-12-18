@@ -221,7 +221,7 @@ label_0x30b34c: ;
     goto label_0x30a690;
 
 label_0x30a648: ;
-    r2 = objc_getClass("UIApplication").sharedApplication;
+    r2 = DYMsg(objc_getClass("UIApplication"), @selector(sharedApplication));
     r3 = DYMsg(r2, @selector(applicationState));
     if (!r3) goto label_0x30a66c;
     goto label_0x30a68c;

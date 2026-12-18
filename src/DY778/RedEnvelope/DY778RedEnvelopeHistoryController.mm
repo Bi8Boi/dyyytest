@@ -34,7 +34,7 @@ DYVal hook_or_fn_0x334994(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     r6 = DYMsg(r5, @selector(enumerateIndexesUsingBlock:), &local_0x0);
     r7 = DYMsg(r3, @selector(records));
     r8 = DYMsg(r7, @selector(removeObjectsAtIndexes:), r5);
-    r9 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r9 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r10 = DYMsg(r3, @selector(records));
     r11 = DYMsg(r9, @selector(setObject:forKey:), r10, @"redEnvelope.records");
     r12 = DYMsg(*(arg0 + 0x28), @selector(reload));
@@ -913,7 +913,7 @@ DYVal hook_or_fn_0x336a80(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
 // [0x336a90..0x336ac8] // GlobalBlock struct @ 0x747a38 | Refs: NSUserDefaults
 DYVal __global_block_invoke_0x336a90(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2;
-    r1 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r1 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r2 = DYMsg(r1, @selector(registerDefaults:), @{@"redEnvelope.autoClaim": @(0x0001ef), @"redEnvelope.cardX": @(1.0), @"redEnvelope.cardY": @(0.45), @"redEnvelope.enabled": @(0x0001ef), @"redEnvelope.showEntry": @(0x0001f0)});
     return r1;
 }
@@ -1228,7 +1228,7 @@ label_0x333be0: ;
     DYVal r1, r2, r3, r4, r5;
     r1 = DYMsg(objc_getClass("NSDateFormatter"), @selector(new));
     r2 = DYMsg(r1, @selector(setDateFormat:), @"MM-dd HH:mm:ss");
-    r3 = dateText.doubleValue;
+    r3 = DYMsg(dateText, @selector(doubleValue));
     r4 = DYMsg(objc_getClass("NSDate"), @selector(dateWithTimeIntervalSince1970:), @"MM-dd HH:mm:ss");
     r5 = DYMsg(r1, @selector(stringFromDate:), r4);
     return r5;

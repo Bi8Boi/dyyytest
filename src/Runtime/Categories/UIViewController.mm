@@ -87,7 +87,7 @@ label_0x191318: ;
     r8 = DYCallSDK(objc_opt_isKindOfClass, arg1, r7);
     if ((r8 & 1)) goto label_0x191528;
     r9 = DYMsg(DYMsg(objc_getClass("UINavigationController"), @selector(alloc)), @selector(initWithRootViewController:), arg1);
-    r10 = DYMsg(UINavigationBarAppearance, @selector(new));
+    r10 = DYMsg(objc_getClass("UINavigationBarAppearance"), @selector(new));
     r11 = DYMsg(r10, @selector(configureWithOpaqueBackground));
     r12 = DYMsg(objc_getClass("DAITheme"), @selector(canvasBg));
     r13 = DYMsg(r10, @selector(setBackgroundColor:), r12);
@@ -126,7 +126,7 @@ label_0x1914f0: ;
     if (!r36) goto label_0x1915a0;
     r37 = DYMsg(r30, @selector(sheetPresentationController));
     if (!r37) goto label_0x19159c;
-    r38 = DYMsg(UISheetPresentationControllerDetent, @selector(largeDetent));
+    r38 = DYMsg(objc_getClass("UISheetPresentationControllerDetent"), @selector(largeDetent));
     r39 = DYMsg(objc_getClass("NSArray"), @selector(arrayWithObjects:count:), &local_0x0, 1);
     r40 = DYMsg(r37, @selector(setDetents:), r39);
     r41 = DYMsg(r37, @selector(setPrefersGrabberVisible:), 1);
@@ -192,7 +192,7 @@ DYVal hook_or_fn_0x1916ec(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal local_0x20, local_0x60, local_0xa0;
     DYVal stack_chk_guard, v29, v8;
     double d0 = 0.0, d8 = 0.0, d9 = 0.0;
-    r1 = objc_getClass("UIApplication").sharedApplication;
+    r1 = DYMsg(objc_getClass("UIApplication"), @selector(sharedApplication));
     r2 = DYMsg(r1, @selector(connectedScenes));
     r3 = DYMsg(r2, @selector(countByEnumeratingWithState:objects:count:), &local_0x60, (v29 - 0xf0), 16);
     if (!r3) goto label_0x191884;
@@ -277,7 +277,7 @@ DYVal __global_block_invoke_0x1918b4(DYVal arg0, DYVal arg1, DYVal arg2, DYVal a
 // [0x191908..0x191938] // GlobalBlock struct @ 0x73f4c0 | Keys: DYInsSparkPreferencesChangedNotification | Refs: NSNotificationCenter
 DYVal __global_block_invoke_0x191908(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2;
-    r1 = objc_getClass("NSNotificationCenter").defaultCenter;
+    r1 = DYMsg(objc_getClass("NSNotificationCenter"), @selector(defaultCenter));
     r2 = DYMsg(r1, @selector(postNotificationName:object:), @"DYInsSparkPreferencesChangedNotification", 0);
     return r1;
 }
@@ -336,7 +336,7 @@ label_0x191ae8: ;
     if ((0 + 1) < r20) goto label_0x191aec;
     r25 = DYMsg(r17, @selector(countByEnumeratingWithState:objects:count:), &local_0x0, &local_0xc0, 16);
     if (r25) goto label_0x191ae8;
-    r26 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r26 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r27 = DYMsg(r26, @selector(registerDefaults:), r19);
     if (stack_chk_guard != @selector(iconOnlyMode)) goto label_0x191b9c;
     return r17;
@@ -361,7 +361,7 @@ label_0x191b48: ;
 // [0x191ba4..0x191bfc] // Refs: NSUserDefaults
 DYVal hook_or_fn_0x191ba4(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3;
-    r1 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r1 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r2 = hook_or_fn_0x190fc4(arg0, arg1, arg2, arg3);
     r3 = DYMsg(r1, @selector(doubleForKey:), r2);
     return r1;
@@ -371,7 +371,7 @@ DYVal hook_or_fn_0x191ba4(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
 DYVal hook_or_fn_0x191bfc(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4, r5;
     DYVal cond;
-    r1 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r1 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r2 = hook_or_fn_0x190fc4(arg0, arg1, arg2, arg3);
     r3 = DYMsg(r1, @selector(objectForKey:), r2);
     r4 = DYMsg(objc_getClass("NSString"), @selector(class));
@@ -383,7 +383,7 @@ DYVal hook_or_fn_0x191bfc(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
 DYVal hook_or_fn_0x191c70(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4, r5, r6, r7, r8, r9;
     r1 = hook_or_fn_0x190fc4(arg0, arg1, arg2, arg3);
-    r2 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r2 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     if (!arg1) goto label_0x191cbc;
     r3 = DYMsg(r2, @selector(setObject:forKey:), arg1, r1);
     goto label_0x191cc0;
@@ -391,7 +391,7 @@ DYVal hook_or_fn_0x191c70(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     r5 = DYMsg(r2, @selector(synchronize));
     r6 = DYMsg(objc_getClass("NSThread"), @selector(isMainThread));
     if (!r6) goto label_0x191cfc;
-    r7 = objc_getClass("NSNotificationCenter").defaultCenter;
+    r7 = DYMsg(objc_getClass("NSNotificationCenter"), @selector(defaultCenter));
     r8 = DYMsg(r7, @selector(postNotificationName:object:), @"DYInsSparkPreferencesChangedNotification", 0);
     goto label_0x191d0c;
     r9 = DYCallSDK(dispatch_async, dispatch_main_q, __global_block_0x191d20, @"DYInsSparkPreferencesChangedNotification", 0);
@@ -407,7 +407,7 @@ label_0x191d0c: ;
 // [0x191d20..0x191d50] // GlobalBlock struct @ 0x73f400 | Keys: DYInsSparkPreferencesChangedNotification | Refs: NSNotificationCenter
 DYVal __global_block_invoke_0x191d20(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2;
-    r1 = objc_getClass("NSNotificationCenter").defaultCenter;
+    r1 = DYMsg(objc_getClass("NSNotificationCenter"), @selector(defaultCenter));
     r2 = DYMsg(r1, @selector(postNotificationName:object:), @"DYInsSparkPreferencesChangedNotification", 0);
     return r1;
 }

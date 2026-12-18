@@ -36,7 +36,7 @@ DYVal hook_or_fn_0x3158ac(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
 - (id)targets {
     DYVal r1, r2, r3, r4;
     DYVal cond;
-    r1 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r1 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r2 = DYMsg(r1, @selector(arrayForKey:), @"DYInsPro_SFTargets_v1");
     r3 = DYMsg(objc_getClass("NSArray"), @selector(class));
     r4 = DYCallSDK(objc_opt_isKindOfClass, r2, r3, @"DYInsPro_SFTargets_v1");
@@ -68,7 +68,7 @@ DYVal hook_or_fn_0x3158ac(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4, r5, r6, r7, r8, r9, r10;
     DYVal local_0x0, local_0x40;
     DYVal stack_chk_guard, v8;
-    r1 = target.length;
+    r1 = DYMsg(target, @selector(length));
     if (!r1) goto label_0x315a4c;
     r2 = DYMsg(self, @selector(targets));
     r3 = DYMsg(r2, @selector(countByEnumeratingWithState:objects:count:), &local_0x0, &local_0x40, 16);

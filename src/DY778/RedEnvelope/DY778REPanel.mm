@@ -94,7 +94,7 @@
     r45 = DYMsg(objc_getClass("DAITheme"), @selector(monoAccentBg));
     r46 = DYMsg(self, @selector(label:color:), DYVal(UIFontTextStyleTitle2), r45);
     self->_clockLabel = r46;
-    r47 = DYMsg(UIFontMetrics, @selector(metricsForTextStyle:), DYVal(UIFontTextStyleTitle2));
+    r47 = DYMsg(objc_getClass("UIFontMetrics"), @selector(metricsForTextStyle:), DYVal(UIFontTextStyleTitle2));
     r48 = DYMsg(objc_getClass("UIFont"), @selector(monospacedDigitSystemFontOfSize:weight:), DYVal(UIFontTextStyleTitle2), r45);
     r49 = DYMsg(r47, @selector(scaledFontForFont:), r48);
     r50 = DYMsg(self->_clockLabel, @selector(setFont:), r49);

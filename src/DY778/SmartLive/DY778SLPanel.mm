@@ -158,7 +158,7 @@ label_0x362320: ;
     r41 = hook_or_fn_0x361f20(DYVal(UIFontTextStyleTitle3), r40, 1);
     self->_clockLabel = r41;
     r42 = DYMsg(self->_clockLabel, @selector(setTextAlignment:), 1);
-    r43 = DYMsg(UIFontMetrics, @selector(metricsForTextStyle:), DYVal(UIFontTextStyleTitle3));
+    r43 = DYMsg(objc_getClass("UIFontMetrics"), @selector(metricsForTextStyle:), DYVal(UIFontTextStyleTitle3));
     r44 = DYMsg(objc_getClass("UIFont"), @selector(monospacedDigitSystemFontOfSize:weight:), DYVal(UIFontTextStyleTitle3), v3);
     r45 = DYMsg(r43, @selector(scaledFontForFont:maximumPointSize:), r44, v3);
     r46 = DYMsg(self->_clockLabel, @selector(setFont:), r45);

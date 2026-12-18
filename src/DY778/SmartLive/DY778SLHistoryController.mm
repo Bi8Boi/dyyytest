@@ -44,7 +44,7 @@ label_0x362e00: ;
 // [0x362e18..0x362e68] // GlobalBlock struct @ 0x748110 | Refs: DY778SLRecords, NSUserDefaults
 DYVal __global_block_invoke_0x362e18(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2;
-    r1 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r1 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r2 = DYMsg(DYMsg(objc_getClass("DY778SLRecords"), @selector(alloc)), @selector(initWithDefaults:), r1);
     g_data_0x88ee70 = r2;
     return r1;
@@ -167,7 +167,7 @@ label_0x362500: ;
     if (!(r2 & 1)) goto label_0x36273c;
     r3 = DYMsg(objc_getClass("NSDateFormatter"), @selector(new));
     r4 = DYMsg(r3, @selector(setDateFormat:), @"MM-dd HH:mm:ss");
-    r5 = dateText.doubleValue;
+    r5 = DYMsg(dateText, @selector(doubleValue));
     r6 = DYMsg(objc_getClass("NSDate"), @selector(dateWithTimeIntervalSince1970:), @"MM-dd HH:mm:ss");
     r7 = DYMsg(r3, @selector(stringFromDate:), r6);
     goto label_0x362744;
