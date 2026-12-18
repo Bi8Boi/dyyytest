@@ -68,7 +68,7 @@ DYVal hook_or_fn_0x4be860(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     if (!r2) goto label_0x4be8b8;
     r3 = hook_or_fn_0x3812a4(r2, arg1, arg2, arg3);
     if ((r3 & 1)) goto label_0x4be8b8;
-    r4 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r4 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r5 = DYMsg(r4, @selector(setBool:forKey:), 1, @"DYInsStyleEnabled");
 
 label_0x4be8b8: ;
@@ -277,7 +277,7 @@ DYVal hook_or_fn_0x4bf288(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
 // [0x4bf2ac..0x4bf338] // Keys: DYInsSettingsCustomName | Refs: NSCharacterSet, NSUserDefaults
 DYVal hook_or_fn_0x4bf2ac(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4, r5;
-    r1 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r1 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r2 = DYMsg(r1, @selector(stringForKey:), @"DYInsSettingsCustomName");
     r3 = DYMsg(objc_getClass("NSCharacterSet"), @selector(whitespaceAndNewlineCharacterSet));
     r4 = DYMsg(r2, @selector(stringByTrimmingCharactersInSet:), r3);
@@ -346,7 +346,7 @@ DYVal hook_or_fn_0x4bf2ac(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     r41 = DYMsg(objc_getClass("UIButton"), @selector(buttonWithType:), 1);
     ((DISettingsRowCell *)(id)DYVal(r1))->_infoBtn = r41;
     r42 = DYMsg(((DISettingsRowCell *)(id)DYVal(r1))->_infoBtn, @selector(setHidden:), 1);
-    r43 = DYMsg(UIImageSymbolConfiguration, @selector(configurationWithPointSize:weight:), 5, @selector(handleRowLongPress:));
+    r43 = DYMsg(objc_getClass("UIImageSymbolConfiguration"), @selector(configurationWithPointSize:weight:), 5, @selector(handleRowLongPress:));
     r44 = DYMsg(objc_getClass("UIImage"), @selector(systemImageNamed:withConfiguration:), @"exclamationmark.circle", r43);
     r45 = DYMsg(((DISettingsRowCell *)(id)DYVal(r1))->_infoBtn, @selector(setImage:forState:), r44, 0);
     r46 = hook_or_fn_0x4b079c(r44, @selector(initWithStyle:reuseIdentifier:), r44, 0);
@@ -365,7 +365,7 @@ DYVal hook_or_fn_0x4bf2ac(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     r58 = DYMsg(r57, @selector(setCornerCurve:), DYVal(kCACornerCurveContinuous));
     r59 = DYMsg(((DISettingsRowCell *)(id)DYVal(r1))->_detailPill, @selector(setClipsToBounds:), 1);
     r60 = DYMsg(((DISettingsRowCell *)(id)DYVal(r1))->_cardBg, @selector(addSubview:), ((DISettingsRowCell *)(id)DYVal(r1))->_detailPill);
-    r61 = DYMsg(UIImageSymbolConfiguration, @selector(configurationWithPointSize:weight:), 6, @selector(handleInfoTap));
+    r61 = DYMsg(objc_getClass("UIImageSymbolConfiguration"), @selector(configurationWithPointSize:weight:), 6, @selector(handleInfoTap));
     r62 = DYMsg(objc_getClass("UIImage"), @selector(systemImageNamed:withConfiguration:), @"chevron.right", r61);
     r63 = DYMsg(r62, @selector(imageWithRenderingMode:), 2);
     r64 = DYMsg(DYMsg(objc_getClass("UIImageView"), @selector(alloc)), @selector(initWithImage:), r63);
@@ -654,7 +654,7 @@ label_0x4bcdec: ;
 
 label_0x4bcdf4: ;
     if (!r67) goto label_0x4bcf34;
-    r89 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r89 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r90 = DYMsg(r67, @selector(key));
     r91 = DYMsg(r89, @selector(integerForKey:), r90);
     if (((r91 >> 63) & 1)) goto label_0x4bce50;
@@ -679,7 +679,7 @@ label_0x4bce54: ;
 
 label_0x4bcf34: ;
     if (!((r67 != 0) ? 0 : ((r66 == 6) ? 0 : (r68 != 0)))) goto label_0x4bcfd8;
-    r103 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r103 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r104 = DYMsg(r68, @selector(key));
     r105 = DYMsg(r103, @selector(integerForKey:), r104);
     if (((r105 >> 63) & 1)) goto label_0x4bcf8c;
@@ -755,13 +755,13 @@ label_0x4bd228: ;
     if (0 >= r147) goto label_0x4bd2cc;
     r148 = DYMsg(r68, @selector(options));
     r149 = DYMsg(r148, @selector(objectAtIndexedSubscript:), 0);
-    r150 = DYMsg(UIAction, @selector(actionWithTitle:image:identifier:handler:), r149, 0, 0, &local_0x48);
+    r150 = DYMsg(objc_getClass("UIAction"), @selector(actionWithTitle:image:identifier:handler:), r149, 0, 0, &local_0x48);
     r151 = DYMsg(r150, @selector(setState:), (0 == 0));
     r152 = DYMsg(r145, @selector(addObject:), r150);
     goto label_0x4bd228;
 
 label_0x4bd2cc: ;
-    r153 = DYMsg(UIMenu, @selector(menuWithTitle:children:), @"", r145);
+    r153 = DYMsg(objc_getClass("UIMenu"), @selector(menuWithTitle:children:), @"", r145);
     r154 = DYMsg(self, @selector(menuChoiceBtn));
     r155 = DYMsg(r154, @selector(setMenu:), r153);
     r156 = DYMsg(self, @selector(detailPill));
@@ -953,7 +953,7 @@ label_0x4bd72c: ;
 
 label_0x4bd8e8: ;
     if (!r12) goto label_0x4bd97c;
-    r24 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r24 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r25 = DYMsg(r12, @selector(key));
     r26 = DYMsg(r24, @selector(integerForKey:), r25);
     if (((r26 >> 63) & 1)) goto label_0x4bd940;
@@ -1034,7 +1034,7 @@ label_0x4bdac0: ;
     r4 = DYCallSDK(objc_getAssociatedObject, r1, 0x88bf45);
     r5 = hook_or_fn_0x4b3434(r4, 0x88bf45);
     if ((*DYVal(0x891058))) goto label_0x4bdcbc;
-    r6 = objc_getClass("UIApplication").sharedApplication;
+    r6 = DYMsg(objc_getClass("UIApplication"), @selector(sharedApplication));
     r7 = DYMsg(r6, @selector(connectedScenes));
     r8 = DYMsg(r7, @selector(countByEnumeratingWithState:objects:count:), &local_0x70, (v29 - 0xe0), 16);
     if (!r8) goto label_0x4bdcb0;
@@ -1126,7 +1126,7 @@ label_0x4bdd24: ;
     r8 = DYMsg(r1, @selector(identifier));
     r9 = DYMsg(r8, @selector(isEqualToString:), @"DYInsStyleEnabled");
     if ((r9 & 1)) goto label_0x4bdde8;
-    r10 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r10 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r11 = DYMsg(r10, @selector(setBool:forKey:), 1, @"DYInsStyleEnabled");
 
 label_0x4bdde8: ;
@@ -1270,7 +1270,7 @@ label_0x4be34c: ;
     r80 = DYMsg(self, @selector(sepLine));
     r81 = DYMsg(r80, @selector(isHidden));
     if ((r81 & 1)) goto label_0x4be484;
-    r82 = objc_getClass("UIScreen").mainScreen;
+    r82 = DYMsg(objc_getClass("UIScreen"), @selector(mainScreen));
     r83 = DYMsg(r82, @selector(scale));
     r84 = DYMsg(self, @selector(sepLine));
     r85 = DYMsg(r84, @selector(setFrame:), CGRectMake((d8 - d10), -14, 34, d3));
@@ -1465,7 +1465,7 @@ label_0x4bec24: ;
 
 label_0x4bec34: ;
     if (!w8) goto label_0x4becfc;
-    r13 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r13 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r14 = DYMsg(DYVal(NSFontAttributeName), @selector(key));
     r15 = DYMsg(r13, @selector(integerForKey:), r14);
     if (((r15 >> 63) & 1)) goto label_0x4bec8c;

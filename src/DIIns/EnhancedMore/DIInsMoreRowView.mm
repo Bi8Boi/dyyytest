@@ -450,7 +450,7 @@ label_0x3ce69c: ;
     *&local_0x28 = /* weak */ self;
     r4 = DYMsg(objc_getClass("NSTimer"), @selector(scheduledTimerWithTimeInterval:repeats:block:), 1, &local_0x0, v4);
     r5 = DYMsg(self, @selector(setAltTimer:), r4);
-    r6 = DYMsg(NSRunLoop, @selector(mainRunLoop));
+    r6 = DYMsg(objc_getClass("NSRunLoop"), @selector(mainRunLoop));
     r7 = DYMsg(self, @selector(altTimer));
     r8 = DYMsg(r6, @selector(addTimer:forMode:), r7, DYVal(NSRunLoopCommonModes));
 
@@ -581,7 +581,7 @@ label_0x3ceb54: ;
 
 label_0x3ceb58: ;
     r27 = DYMsg(self, @selector(setCurrentMusicID:), v2);
-    r28 = syncMusicModeForVC.view;
+    r28 = DYMsg(syncMusicModeForVC, @selector(view));
     r29 = hook_or_fn_0x3d0128(r28, @"AWEMusicCoverButton", 0);
     r30 = hook_or_fn_0x45c090(r29, @"AWEMusicCoverButton", 0);
     if (!r30) goto label_0x3cebdc;
@@ -877,7 +877,7 @@ label_0x3cf53c: ;
 label_0x3cf594: ;
     r20 = DYMsg(objc_getClass("NSURL"), @selector(URLWithString:), r11);
     if (!r20) goto label_0x3cf604;
-    r21 = objc_getClass("UIApplication").sharedApplication;
+    r21 = DYMsg(objc_getClass("UIApplication"), @selector(sharedApplication));
     r22 = DYMsg(r21, @selector(openURL:options:completionHandler:), r20, NSDictionary0__struct, 0);
     goto label_0x3cf684;
 

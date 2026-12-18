@@ -19,7 +19,7 @@ DYVal hook_or_fn_0x3bc304(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal v0;
     r1 = hook_or_fn_0x3812a4(arg0, arg1, arg2, arg3);
     if (!r1) goto label_0x3bc340;
-    r2 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r2 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r3 = DYMsg(r2, @selector(boolForKey:), @"DYInsAutoPlayNext");
 
 label_0x3bc340: ;
@@ -50,7 +50,7 @@ label_0x3bc3a0: ;
 // [0x3bc3b4..0x3bc418] // Refs: NSUserDefaults
 DYVal hook_or_fn_0x3bc3b4(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3;
-    r1 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r1 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r2 = DYMsg(r1, @selector(objectForKey:), arg0);
     if (!r2) goto label_0x3bc400;
     r3 = DYMsg(r1, @selector(boolForKey:), arg0);
@@ -161,7 +161,7 @@ label_0x3bc660: ;
 // [0x3bc6bc..0x3bc730] // Keys: DYInsEnhancedMoreBtnScale | Refs: NSUserDefaults
 DYVal hook_or_fn_0x3bc6bc(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3;
-    r1 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r1 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r2 = DYMsg(r1, @selector(objectForKey:), @"DYInsEnhancedMoreBtnScale");
     if (!r2) goto label_0x3bc71c;
     r3 = DYMsg(r2, @selector(doubleValue));
@@ -177,7 +177,7 @@ label_0x3bc720: ;
 // [0x3bc730..0x3bc7a4] // Keys: DYInsEnhancedMoreBtnAlpha | Refs: NSUserDefaults
 DYVal hook_or_fn_0x3bc730(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3;
-    r1 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r1 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r2 = DYMsg(r1, @selector(objectForKey:), @"DYInsEnhancedMoreBtnAlpha");
     if (!r2) goto label_0x3bc790;
     r3 = DYMsg(r2, @selector(doubleValue));
@@ -288,7 +288,7 @@ label_0x3bcac4: ;
 // [0x3bcad4..0x3bcb2c] // Keys: DYInsEnhancedMore_PetSlug | Refs: NSUserDefaults
 DYVal hook_or_fn_0x3bcad4(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3;
-    r1 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r1 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r2 = DYMsg(r1, @selector(stringForKey:), @"DYInsEnhancedMore_PetSlug");
     r3 = DYMsg(r2, @selector(length));
     return ((r3 == 0) ? DYVal(0 ) : DYVal(r2));
@@ -352,7 +352,7 @@ DYVal hook_or_fn_0x3bcc68(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     if (d8 <= 16) goto label_0x3bcd78;
 
 label_0x3bcd00: ;
-    r7 = objc_getClass("UIScreen").mainScreen;
+    r7 = DYMsg(objc_getClass("UIScreen"), @selector(mainScreen));
     r8 = DYMsg(r7, @selector(scale));
     r9 = DYMsg(objc_getClass("UIImage"), @selector(imageWithCGImage:scale:orientation:), r3, 0, v4);
     r10 = DYCallSDK(CGImageRelease, r3, r3, 0);
@@ -507,7 +507,7 @@ DYVal hook_or_fn_0x3bd1cc(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     r4 = DYCallSDK(CGImageSourceCreateImageAtIndex, r2, 0, 0, arg3);
     r5 = DYCallSDK(CFRelease, r2, 0, 0, arg3);
     if (!r4) goto label_0x3bd3e0;
-    r6 = objc_getClass("UIScreen").mainScreen;
+    r6 = DYMsg(objc_getClass("UIScreen"), @selector(mainScreen));
     r7 = DYMsg(r6, @selector(scale));
     r8 = DYMsg(objc_getClass("UIImage"), @selector(imageWithCGImage:scale:orientation:), r4, 0, v4);
     r9 = DYCallSDK(CGImageRelease, r4, 0, r4, 0);
@@ -533,7 +533,7 @@ label_0x3bd2cc: ;
     r16 = DYMsg(r15, @selector(doubleValue));
 
 label_0x3bd338: ;
-    r17 = objc_getClass("UIScreen").mainScreen;
+    r17 = DYMsg(objc_getClass("UIScreen"), @selector(mainScreen));
     r18 = DYMsg(r17, @selector(scale));
     r19 = DYMsg(objc_getClass("UIImage"), @selector(imageWithCGImage:scale:orientation:), r11, 0, v4);
     r20 = DYMsg(r10, @selector(addObject:), r19);
@@ -931,7 +931,7 @@ DYVal hook_or_fn_0x3bdcf8(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal v0;
     r1 = hook_or_fn_0x3812a4(arg0, arg1, arg2, arg3);
     if (!r1) goto label_0x3bdd34;
-    r2 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r2 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r3 = DYMsg(r2, @selector(boolForKey:), @"DYInsEnhancedMoreEnabled");
 
 label_0x3bdd34: ;
@@ -941,7 +941,7 @@ label_0x3bdd34: ;
 // [0x3bdd3c..0x3bdd78] // Keys: DYInsEnhancedMoreStyle | Refs: NSUserDefaults
 DYVal hook_or_fn_0x3bdd3c(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2;
-    r1 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r1 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r2 = DYMsg(r1, @selector(integerForKey:), @"DYInsEnhancedMoreStyle");
     return ((r2 < 3) ? DYVal(r2 ) : DYVal(0));
 }
@@ -958,7 +958,7 @@ label_0x3bdd98: ;
     if (!r1) goto label_0x3bde10;
     r2 = hook_or_fn_0x02b0e4(r1, 26, 0, 0);
     if (!r2) goto label_0x3bde10;
-    r3 = DYMsg(UIGlassEffect, @selector(effectWithStyle:), (v0 == 1));
+    r3 = DYMsg(objc_getClass("UIGlassEffect"), @selector(effectWithStyle:), (v0 == 1));
     r4 = DYMsg(objc_getClass("UITraitCollection"), @selector(currentTraitCollection));
     r5 = DYMsg(r4, @selector(userInterfaceStyle));
     if (v0 != 1) goto label_0x3bde3c;
@@ -1149,7 +1149,7 @@ DYVal hook_or_fn_0x3be708(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4, r5, r6, r7, r8, r9;
     DYVal local_0x0, local_0x48;
     DYVal stack_chk_guard, v8;
-    r1 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r1 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r2 = DYMsg(r1, @selector(setDouble:forKey:), @"DYInsEnhancedMore_FloatPosX", arg3);
     r3 = DYMsg(r1, @selector(setDouble:forKey:), @"DYInsEnhancedMore_FloatPosY", arg3);
     r4 = DYMsg(g_data_0x88f3a0, @selector(allObjects));
@@ -1814,7 +1814,7 @@ label_0x3bf9ec: ;
 
 label_0x3bfa00: ;
     r14 = DYMsg(arg0, @selector(layer));
-    r15 = DYMsg(CAMetalLayer, @selector(class));
+    r15 = DYMsg(objc_getClass("CAMetalLayer"), @selector(class));
     r16 = DYCallSDK(objc_opt_isKindOfClass, r14, r15);
     goto label_0x3bf9e4;
 
@@ -1826,7 +1826,7 @@ label_0x3bf9f0: ;
 // [0x3bfa2c..0x3bfa90] // Refs: NSUserDefaults
 DYVal hook_or_fn_0x3bfa2c(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3;
-    r1 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r1 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r2 = DYMsg(r1, @selector(objectForKey:), arg0);
     if (!r2) goto label_0x3bfa78;
     r3 = DYMsg(r1, @selector(boolForKey:), arg0);

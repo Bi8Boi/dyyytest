@@ -73,7 +73,7 @@ DYVal hook_or_fn_0x4361e0(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     r3 = DYMsg(*(arg0 + 0x28), @selector(window));
     if (!r3) goto label_0x436240;
     goto label_0x436264;
-    r4 = objc_getClass("UIApplication").sharedApplication;
+    r4 = DYMsg(objc_getClass("UIApplication"), @selector(sharedApplication));
     r5 = DYMsg(r4, @selector(keyWindow));
     r6 = DYMsg(*(arg0 + 0x28), @selector(dismissNativeMenuVC));
     r7 = DYCallSDK(dispatch_time, 0, 0x7270e00, arg0[0x20], arg3);
@@ -1581,7 +1581,7 @@ label_0x434848: ;
     DYVal stack_chk_guard, v2, v29, v8;
     r1 = hook_or_fn_0x42c810(collectEntriesFromMenuVC, @"contentView", collectEntriesFromMenuVC);
     if (r1) goto label_0x434904;
-    r2 = collectEntriesFromMenuVC.viewIfLoaded;
+    r2 = DYMsg(collectEntriesFromMenuVC, @selector(viewIfLoaded));
     if (!r2) goto label_0x435234;
 
 label_0x434904: ;

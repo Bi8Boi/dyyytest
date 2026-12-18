@@ -81,7 +81,7 @@ label_0x454c98: ;
     goto label_0x454d14;
     r16 = DYMsg(r2, @selector(length));
     r17 = DYMsg(@"DYInsWeatherCache_", @selector(stringByAppendingString:), ((r16 == 0) ? DYVal(@"__local__" ) : DYVal(r2)));
-    r18 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r18 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r19 = DYMsg(r18, @selector(dictionaryForKey:), r17);
     r20 = DYMsg(r19, @selector(objectForKeyedSubscript:), @"icon");
     r21 = DYMsg(objc_getClass("NSString"), @selector(class));
@@ -149,7 +149,7 @@ label_0x45501c: ;
     goto label_0x455134;
     r54 = DYMsg(r2, @selector(length));
     if (!r54) goto label_0x45512c;
-    r55 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r55 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r56 = DYMsg(r55, @selector(dictionaryForKey:), @"DYInsWeatherCache___local__");
     r57 = DYMsg(r56, @selector(objectForKeyedSubscript:), @"icon");
     r58 = DYMsg(objc_getClass("NSString"), @selector(class));
@@ -299,7 +299,7 @@ label_0x4555a0: ;
     goto label_0x4556e8;
 
 label_0x45568c: ;
-    r36 = DYMsg(DYMsg(NSTextAttachment, @selector(alloc)), @selector(init));
+    r36 = DYMsg(DYMsg(objc_getClass("NSTextAttachment"), @selector(alloc)), @selector(init));
     r37 = hook_or_fn_0x455a0c(v0, r30);
     r38 = DYMsg(r36, @selector(setImage:), r37);
     r39 = DYMsg(r36, @selector(setBounds:), r37);
@@ -341,7 +341,7 @@ label_0x455834: ;
 
 label_0x455854: ;
     if (!0) goto label_0x455954;
-    r50 = DYMsg(DYMsg(NSTextAttachment, @selector(alloc)), @selector(init));
+    r50 = DYMsg(DYMsg(objc_getClass("NSTextAttachment"), @selector(alloc)), @selector(init));
     r51 = hook_or_fn_0x455a0c(((v4 != 0) ? DYVal(v4 ) : DYVal(v0)), ((v4 != 0) ? DYVal(v4 ) : DYVal(v0)));
     r52 = DYMsg(r50, @selector(setImage:), r51);
     r53 = DYMsg(r50, @selector(setBounds:), r51);
@@ -412,7 +412,7 @@ DYVal hook_or_fn_0x455a0c(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
 label_0x455a54: ;
     r2 = DYMsg(objc_getClass("UIGraphicsImageRendererFormat"), @selector(defaultFormat));
     r3 = DYMsg(r2, @selector(setOpaque:), 0);
-    r4 = objc_getClass("UIScreen").mainScreen;
+    r4 = DYMsg(objc_getClass("UIScreen"), @selector(mainScreen));
     r5 = DYMsg(r4, @selector(scale));
     r6 = DYMsg(r2, @selector(setScale:), 0);
     r7 = DYMsg(DYMsg(objc_getClass("UIGraphicsImageRenderer"), @selector(alloc)), @selector(initWithSize:format:), r2, v3);
@@ -619,7 +619,7 @@ label_0x456474: ;
     r19 = DYCallSDK(CFAbsoluteTimeGetCurrent, r18, arg0[0x20], arg0[0x20]);
     r20 = DYMsg(objc_getClass("NSNumber"), @selector(numberWithDouble:), (d0 + 180));
     r21 = DYMsg(objc_getClass("NSDictionary"), @selector(dictionaryWithObjects:forKeys:count:), &local_0x18, &local_0x8, 2);
-    r22 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r22 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r23 = DYMsg(r22, @selector(setObject:forKey:), r21, r18);
     r24 = DYCallSDK(dispatch_async, dispatch_main_q, __global_block_0x456868, r21, r18);
     if (stack_chk_guard != stack_chk_guard) goto label_0x456744;
@@ -916,7 +916,7 @@ DYVal hook_or_fn_0x456be4(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     r12 = DYMsg(r2, @selector(addSubview:), r6);
     r13 = DYMsg(r2, @selector(bringSubviewToFront:), r6);
     (*DYVal(0x8904f0)) = /* weak */ r6;
-    r14 = objc_getClass("NSNotificationCenter").defaultCenter;
+    r14 = DYMsg(objc_getClass("NSNotificationCenter"), @selector(defaultCenter));
     r15 = DYMsg(r14, @selector(postNotificationName:object:), @"DIInsRightStackHUDStateDidChangeNotification", 0);
     r16 = DYMsg(objc_getClass("UIView"), @selector(animateWithDuration:delay:options:animations:completion:), 0x20000, &local_0x8, 0, v5, v6);
     return r2;
@@ -993,7 +993,7 @@ DYVal hook_or_fn_0x456ea8(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal local_0x10, local_0x150, local_0x50, local_0x90, local_0xd0;
     DYVal stack_chk_guard, v29, v8;
     double d0 = 0.0, d8 = 0.0, d9 = 0.0;
-    r1 = objc_getClass("UIApplication").sharedApplication;
+    r1 = DYMsg(objc_getClass("UIApplication"), @selector(sharedApplication));
     r2 = DYMsg(r1, @selector(connectedScenes));
     r3 = DYMsg(r2, @selector(countByEnumeratingWithState:objects:count:), &local_0x90, (v29 - 0xf0), 16);
     if (!r3) goto label_0x457078;
@@ -1059,7 +1059,7 @@ label_0x457060: ;
     return r27;
 
 label_0x4570e0: ;
-    r28 = objc_getClass("UIApplication").sharedApplication;
+    r28 = DYMsg(objc_getClass("UIApplication"), @selector(sharedApplication));
     r29 = DYMsg(r28, @selector(keyWindow));
     goto label_0x4570bc;
 
@@ -1147,7 +1147,7 @@ label_0x4572ec: ;
 // [0x4572fc..0x457338] // Keys: DYInsStyleFeedDateColorMode | Refs: NSUserDefaults
 DYVal hook_or_fn_0x4572fc(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2;
-    r1 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r1 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r2 = DYMsg(r1, @selector(integerForKey:), @"DYInsStyleFeedDateColorMode");
     return ((r2 < 4) ? DYVal(r2 ) : DYVal(0));
 }
@@ -1156,7 +1156,7 @@ DYVal hook_or_fn_0x4572fc(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
 DYVal hook_or_fn_0x457338(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4;
     DYVal v4, v5;
-    r1 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r1 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r2 = DYMsg(r1, @selector(stringForKey:), @"DYInsStyleFeedDateColor1Hex");
     r3 = DYMsg(objc_getClass("UIColor"), @selector(colorWithRed:green:blue:alpha:), @"DYInsStyleFeedDateColor1Hex", arg3, v4, v5);
     r4 = hook_or_fn_0x455b30(r2, r3, @"DYInsStyleFeedDateColor1Hex", arg3);
@@ -1167,7 +1167,7 @@ DYVal hook_or_fn_0x457338(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
 DYVal hook_or_fn_0x4573bc(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4;
     DYVal v4, v5;
-    r1 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r1 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r2 = DYMsg(r1, @selector(stringForKey:), @"DYInsStyleFeedDateColor2Hex");
     r3 = DYMsg(objc_getClass("UIColor"), @selector(colorWithRed:green:blue:alpha:), @"DYInsStyleFeedDateColor2Hex", arg3, v4, v5);
     r4 = hook_or_fn_0x455b30(r2, r3, @"DYInsStyleFeedDateColor2Hex", arg3);
@@ -1178,7 +1178,7 @@ DYVal hook_or_fn_0x4573bc(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
 DYVal hook_or_fn_0x457448(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4;
     DYVal cond;
-    r1 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r1 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r2 = DYMsg(r1, @selector(dictionaryForKey:), @"DYInsStyleFeedDatePartColors");
     r3 = DYMsg(objc_getClass("NSDictionary"), @selector(class));
     r4 = DYCallSDK(objc_opt_isKindOfClass, r2, r3, @"DYInsStyleFeedDatePartColors", arg3);
@@ -1188,7 +1188,7 @@ DYVal hook_or_fn_0x457448(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
 // [0x4574a4..0x457528] // Keys: DYInsStyleFeedDateCustomFmt | Refs: NSCharacterSet, NSString, NSUserDefaults
 DYVal hook_or_fn_0x4574a4(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4, r5, r6;
-    r1 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r1 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r2 = DYMsg(r1, @selector(stringForKey:), @"DYInsStyleFeedDateCustomFmt");
     r3 = DYMsg(objc_getClass("NSString"), @selector(class));
     r4 = DYCallSDK(objc_opt_isKindOfClass, r2, r3, @"DYInsStyleFeedDateCustomFmt", arg3);
@@ -1319,7 +1319,7 @@ DYVal hook_or_fn_0x4578bc(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4, r5, r6, r7, r8, r9, r10, r11, r12, r13;
     DYVal local_0x0, local_0x48;
     DYVal stack_chk_guard, v8;
-    r1 = objc_getClass("UIApplication").sharedApplication;
+    r1 = DYMsg(objc_getClass("UIApplication"), @selector(sharedApplication));
     r2 = DYMsg(r1, @selector(connectedScenes));
     r3 = DYMsg(r2, @selector(countByEnumeratingWithState:objects:count:), &local_0x0, &local_0x48, 16);
     if (!r3) goto label_0x457968;
@@ -1338,7 +1338,7 @@ label_0x45790c: ;
     if ((0 + 1) < r3) goto label_0x457910;
     r10 = DYMsg(r2, @selector(countByEnumeratingWithState:objects:count:), &local_0x0, &local_0x48, 16);
     if (r10) goto label_0x45790c;
-    r11 = objc_getClass("UIScreen").mainScreen;
+    r11 = DYMsg(objc_getClass("UIScreen"), @selector(mainScreen));
     r12 = DYMsg(r11, @selector(traitCollection));
     r13 = DYMsg(r12, @selector(userInterfaceStyle));
     if (stack_chk_guard != @selector(iconOnlyMode)) goto label_0x4579b4;
@@ -1358,7 +1358,7 @@ label_0x457998: ;
 DYVal hook_or_fn_0x458300(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4, r5, r6;
     return (g_data_0x890510)(arg0, arg1, arg2, arg3);
-    r1 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r1 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     if (arg0 == r1) goto label_0x458344;
     goto label_0x458388;
 
@@ -1420,7 +1420,7 @@ label_0x45840c: ;
 DYVal hook_or_fn_0x458418(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3;
     return (g_data_0x890518)(arg0, arg1, arg2, arg3);
-    r1 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r1 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     if (arg0 == r1) goto label_0x45845c;
     goto label_0x458474;
 
@@ -1442,7 +1442,7 @@ DYVal hook_or_fn_0x458480(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
 
 label_0x458490: ;
     *(v8 + 0xcc9) = 1;
-    r1 = objc_getClass("NSNotificationCenter").defaultCenter;
+    r1 = DYMsg(objc_getClass("NSNotificationCenter"), @selector(defaultCenter));
     r2 = DYMsg(objc_getClass("NSOperationQueue"), @selector(mainQueue));
     r3 = DYMsg(r1, @selector(addObserverForName:object:queue:usingBlock:), DYVal(UIApplicationDidBecomeActiveNotification), 0, r2, __global_block_0x45b944);
     return r1;
@@ -1485,7 +1485,7 @@ DYVal hook_or_fn_0x458590(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
 // [0x4585a8..0x458634] // Refs: NSUserDefaults
 DYVal hook_or_fn_0x4585a8(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4, r5;
-    r1 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r1 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r2 = DYMsg(r1, @selector(objectForKey:), arg0[0x20]);
     if (r2) goto label_0x4585f4;
     r3 = DYMsg(r1, @selector(setInteger:forKey:), arg0[0x38], arg0[0x20]);
@@ -1602,7 +1602,7 @@ DYVal __global_block_invoke_0x458824(DYVal arg0, DYVal arg1, DYVal arg2, DYVal a
 // [0x4588b8..0x458964] // Keys: DYInsStyleTopBarReelsTitle | Refs: NSCharacterSet, NSString, NSUserDefaults
 DYVal hook_or_fn_0x4588b8(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4, r5, r6, r7;
-    r1 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r1 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r2 = DYMsg(r1, @selector(stringForKey:), @"DYInsStyleTopBarReelsTitle");
     r3 = DYMsg(objc_getClass("NSString"), @selector(class));
     r4 = DYCallSDK(objc_opt_isKindOfClass, r2, r3, @"DYInsStyleTopBarReelsTitle", arg3);
@@ -1628,7 +1628,7 @@ label_0x458954: ;
 // [0x458964..0x458a10] // Keys: DYInsStyleTopBarFriendsTitle | Refs: NSCharacterSet, NSString, NSUserDefaults
 DYVal hook_or_fn_0x458964(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4, r5, r6, r7;
-    r1 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r1 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r2 = DYMsg(r1, @selector(stringForKey:), @"DYInsStyleTopBarFriendsTitle");
     r3 = DYMsg(objc_getClass("NSString"), @selector(class));
     r4 = DYCallSDK(objc_opt_isKindOfClass, r2, r3, @"DYInsStyleTopBarFriendsTitle", arg3);
@@ -1692,11 +1692,11 @@ DYVal hook_or_fn_0x458b18(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     r14 = DYMsg(((r10 == 0) ? DYVal(@"" ) : DYVal(r10)), @selector(substringToIndex:), 16);
 
 label_0x458c74: ;
-    r15 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r15 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r16 = DYMsg(r15, @selector(setObject:forKey:), r12, @"DYInsStyleTopBarReelsTitle");
-    r17 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r17 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r18 = DYMsg(r17, @selector(setObject:forKey:), r14, @"DYInsStyleTopBarFriendsTitle");
-    r19 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r19 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r20 = DYMsg(r19, @selector(synchronize));
     r21 = hook_or_fn_0x4588b8(r19, r14, @"DYInsStyleTopBarFriendsTitle");
     r22 = hook_or_fn_0x458964(r21, r14, @"DYInsStyleTopBarFriendsTitle");
@@ -1714,7 +1714,7 @@ label_0x458c4c: ;
 DYVal __global_block_invoke_0x458d4c(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4, r5;
     r1 = DYMsg(arg1, @selector(setPlaceholder:), @"好友 自定义文字（默认 好友）");
-    r2 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r2 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r3 = DYMsg(r2, @selector(stringForKey:), @"DYInsStyleTopBarFriendsTitle");
     r4 = DYMsg(arg1, @selector(setText:), ((r3 == 0) ? DYVal(@"" ) : DYVal(r3)));
     r5 = DYMsg(arg1, @selector(setClearButtonMode:), 1);
@@ -1725,7 +1725,7 @@ DYVal __global_block_invoke_0x458d4c(DYVal arg0, DYVal arg1, DYVal arg2, DYVal a
 DYVal __global_block_invoke_0x458dbc(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4, r5;
     r1 = DYMsg(arg1, @selector(setPlaceholder:), @"Reels 自定义文字（默认 Reels）");
-    r2 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r2 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r3 = DYMsg(r2, @selector(stringForKey:), @"DYInsStyleTopBarReelsTitle");
     r4 = DYMsg(arg1, @selector(setText:), ((r3 == 0) ? DYVal(@"" ) : DYVal(r3)));
     r5 = DYMsg(arg1, @selector(setClearButtonMode:), 1);
@@ -1827,7 +1827,7 @@ DYVal hook_or_fn_0x459084(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal v0;
     r1 = hook_or_fn_0x4590c8(arg0, arg1, arg2, arg3);
     if (!r1) goto label_0x4590c0;
-    r2 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r2 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r3 = DYMsg(r2, @selector(boolForKey:), @"DYInsStyleTopBarAlwaysVisible");
 
 label_0x4590c0: ;
@@ -1997,7 +1997,7 @@ DYVal hook_or_fn_0x459450(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     r10 = DYMsg(r2, @selector(addSubview:), r6);
     r11 = DYMsg(r2, @selector(bringSubviewToFront:), r6);
     (*DYVal(0x8904e0)) = /* weak */ r6;
-    r12 = objc_getClass("NSNotificationCenter").defaultCenter;
+    r12 = DYMsg(objc_getClass("NSNotificationCenter"), @selector(defaultCenter));
     r13 = DYMsg(r12, @selector(postNotificationName:object:), @"DIInsRightStackHUDStateDidChangeNotification", 0);
     r14 = DYMsg(objc_getClass("UIView"), @selector(animateWithDuration:delay:options:animations:completion:), 0x20000, &local_0x8, 0, v5, v6);
     return r2;
@@ -2074,7 +2074,7 @@ DYVal hook_or_fn_0x4596cc(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     r10 = DYMsg(r2, @selector(addSubview:), r6);
     r11 = DYMsg(r2, @selector(bringSubviewToFront:), r6);
     (*DYVal(0x8904e8)) = /* weak */ r6;
-    r12 = objc_getClass("NSNotificationCenter").defaultCenter;
+    r12 = DYMsg(objc_getClass("NSNotificationCenter"), @selector(defaultCenter));
     r13 = DYMsg(r12, @selector(postNotificationName:object:), @"DIInsRightStackHUDStateDidChangeNotification", 0);
     r14 = DYMsg(objc_getClass("UIView"), @selector(animateWithDuration:delay:options:animations:completion:), 0x20000, &local_0x8, 0, v5, v6);
     return r2;
@@ -2184,9 +2184,9 @@ label_0x459a78: ;
 // [0x459a90..0x459b1c] // Keys: DYInsStyleFeedDateCustomFmt | Refs: NSUserDefaults
 DYVal hook_or_fn_0x459a90(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4, r5, r6, r7;
-    r1 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r1 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r2 = DYMsg(r1, @selector(setObject:forKey:), ((arg1 == 0) ? DYVal(@"" ) : DYVal(arg1)), @"DYInsStyleFeedDateCustomFmt");
-    r3 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r3 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r4 = DYMsg(r3, @selector(synchronize));
     r5 = DYMsg(arg1, @selector(length));
     r6 = DYMsg(arg0[0x20], @selector(setDetail:), ((r5 == 0) ? DYVal(@"yyyy-MM-dd HH) : DYVal(mm" : arg1)));
@@ -2258,7 +2258,7 @@ DYVal __global_block_invoke_0x459ca0(DYVal arg0, DYVal arg1, DYVal arg2, DYVal a
 DYVal __global_block_invoke_0x459cf0(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4, r5, r6, r7;
     DYVal local_0x0, local_0x28;
-    r1 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r1 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r2 = DYMsg(r1, @selector(boolForKey:), @"DYInsStyleFeedUI");
     if (!r2) goto label_0x459d8c;
     r3 = DYMsg(r1, @selector(boolForKey:), @"DYInsXStyleEnabled");
@@ -2420,7 +2420,7 @@ DYVal __global_block_invoke_0x45a0f8(DYVal arg0, DYVal arg1, DYVal arg2, DYVal a
 // [0x451ab0..0x451afc]
 - (void)dealloc {
     DYVal r1, r2, r3;
-    r1 = objc_getClass("NSNotificationCenter").defaultCenter;
+    r1 = DYMsg(objc_getClass("NSNotificationCenter"), @selector(defaultCenter));
     r2 = DYMsg(r1, @selector(removeObserver:), self);
     r3 = DYMsgSuper(self, class_getSuperclass(objc_getClass("DIDateFormatEditorViewController")), @selector(dealloc));
     return;
@@ -2479,18 +2479,18 @@ label_0x451cbc: ;
     r21 = DYMsg(r20, @selector(bounds));
     r22 = DYCallSDK(CGRectGetHeight, r21, r9);
     if (d10 <= 260) goto label_0x451d58;
-    r23 = objc_getClass("UIScreen").mainScreen;
+    r23 = DYMsg(objc_getClass("UIScreen"), @selector(mainScreen));
     r24 = DYMsg(r23, @selector(bounds));
     r25 = DYCallSDK(CGRectGetWidth, r24, r9);
 
 label_0x451d58: ;
     if (d14 <= 400) goto label_0x451d8c;
-    r26 = objc_getClass("UIScreen").mainScreen;
+    r26 = DYMsg(objc_getClass("UIScreen"), @selector(mainScreen));
     r27 = DYMsg(r26, @selector(bounds));
     r28 = DYCallSDK(CGRectGetHeight, r27);
 
 label_0x451d8c: ;
-    r29 = objc_getClass("UIApplication").sharedApplication;
+    r29 = DYMsg(objc_getClass("UIApplication"), @selector(sharedApplication));
     r30 = DYMsg(r29, @selector(connectedScenes));
     r31 = DYMsg(r30, @selector(countByEnumeratingWithState:objects:count:), &local_0x1c0, &local_0x318, 16);
     if (!r31) goto label_0x451eb8;
@@ -2747,7 +2747,7 @@ label_0x4529a4: ;
     r222 = DYMsg(self->_gradPreviewBar, @selector(layer));
     r223 = DYMsg(r222, @selector(setCornerRadius:), 4);
     r224 = DYMsg(self->_gradPreviewBar, @selector(setClipsToBounds:), 1);
-    r225 = objc_getClass("CAGradientLayer").layer;
+    r225 = DYMsg(objc_getClass("CAGradientLayer"), @selector(layer));
     self->_gradPreviewLayer = r225;
     r226 = DYMsg(self->_gradPreviewBar, @selector(bounds));
     r227 = DYMsg(self->_gradPreviewLayer, @selector(setFrame:), CGRectMake(4, 14, d2, 8));
@@ -2824,7 +2824,7 @@ label_0x452ec8: ;
     r289 = DYMsg(self->_scrollView, @selector(addSubview:), self->_liveAdjustBtn);
     r290 = DYMsg(self, @selector(syncColorControlsLayout));
     r291 = DYMsg(self, @selector(updatePreview));
-    r292 = objc_getClass("NSNotificationCenter").defaultCenter;
+    r292 = DYMsg(objc_getClass("NSNotificationCenter"), @selector(defaultCenter));
     r293 = DYMsg(r292, @selector(addObserver:selector:name:object:), self, @selector(handleKeyboardWillChange:), DYVal(UIKeyboardWillChangeFrameNotification), 0);
     if (stack_chk_guard != UIKeyboardWillChangeFrameNotification) goto label_0x453154;
     return;
@@ -3114,7 +3114,7 @@ label_0x453974: ;
     r2 = DYMsg(r1, @selector(text));
     r3 = DYMsg(objc_getClass("NSCharacterSet"), @selector(whitespaceAndNewlineCharacterSet));
     r4 = DYMsg(((r2 == 0) ? DYVal(@"" ) : DYVal(r2)), @selector(stringByTrimmingCharactersInSet:), r3);
-    r5 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r5 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r6 = DYMsg(r5, @selector(setObject:forKey:), ((r4 == 0) ? DYVal(@"" ) : DYVal(r4)), @"DYInsStyleFeedDateCustomFmt");
     r7 = DYMsg(r5, @selector(setInteger:forKey:), self->_colorMode, @"DYInsStyleFeedDateColorMode");
     r8 = hook_or_fn_0x457130(self->_pickedColor1, self->_colorMode, @"DYInsStyleFeedDateColorMode");

@@ -1130,7 +1130,7 @@ DYVal hook_or_fn_0x393a5c(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4, r5, r6, r7, r8, r9, r10, r11, r12, r13, r14, r15, r16;
     DYVal r17, r18, r19, r20, r21, r22;
     DYVal w8;
-    r1 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r1 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r2 = DYMsg(r1, @selector(stringForKey:), @"DYInsCustomCommentTextColor");
     r3 = hook_or_fn_0x394be0(r2, arg1, @"DYInsCustomCommentTextColor", arg3);
     g_data_0x88f0d0 = r3;
@@ -1204,7 +1204,7 @@ DYVal hook_or_fn_0x393db4(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4, r5, r6, r7, r8, r9, r10, r11, r12, r13, r14;
     DYVal local_0x0, local_0x40, local_0xa8;
     DYVal stack_chk_guard, v8;
-    r1 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r1 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r2 = DYMsg(objc_getClass("NSArray"), @selector(arrayWithObjects:count:), &local_0x40, 13);
     r3 = DYMsg(r2, @selector(countByEnumeratingWithState:objects:count:), &local_0x0, &local_0xa8, 16);
     if (!r3) goto label_0x393ec8;
@@ -1220,7 +1220,7 @@ label_0x393e94: ;
     r8 = hook_or_fn_0x393a5c(r7, &local_0x0, &local_0xa8);
     r9 = hook_or_fn_0x45686c(r8, &local_0x0, &local_0xa8);
     r10 = hook_or_fn_0x487404(r9, &local_0x0, &local_0xa8);
-    r11 = objc_getClass("NSNotificationCenter").defaultCenter;
+    r11 = DYMsg(objc_getClass("NSNotificationCenter"), @selector(defaultCenter));
     r12 = DYMsg(r11, @selector(postNotificationName:object:), @"TKKSConfigDidChangeNotification", 0);
     r13 = hook_or_fn_0x393f34(r11, @"TKKSConfigDidChangeNotification", 0);
     r14 = hook_or_fn_0x4b5278(r13, @"TKKSConfigDidChangeNotification", 0);
@@ -1250,7 +1250,7 @@ DYVal __global_block_invoke_0x393f4c(DYVal arg0, DYVal arg1, DYVal arg2, DYVal a
     DYVal r1, r2, r3, r4, r5, r6, r7, r8, r9, r10, r11, r12, r13;
     DYVal local_0x0, local_0x40, local_0x80;
     DYVal stack_chk_guard, v29, v8;
-    r1 = objc_getClass("UIApplication").sharedApplication;
+    r1 = DYMsg(objc_getClass("UIApplication"), @selector(sharedApplication));
     r2 = DYMsg(r1, @selector(connectedScenes));
     r3 = DYMsg(r2, @selector(countByEnumeratingWithState:objects:count:), &local_0x40, (v29 - 0xe0), 16);
     if (!r3) goto label_0x394048;
@@ -1355,7 +1355,7 @@ label_0x394158: ;
 // [0x394170..0x3941f4] // GlobalBlock struct @ 0x7493e8 | Keys: DYInsGentleTextCustomColors | Refs: NSUserDefaults
 DYVal __global_block_invoke_0x394170(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4;
-    r1 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r1 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r2 = DYMsg(r1, @selector(stringForKey:), @"DYInsGentleTextCustomColors");
     r3 = DYMsg(r2, @selector(length));
     r4 = hook_or_fn_0x4c2740(@"DYInsGentleTextCustomColors", @"自定义炫彩三色", ((r3 == 0) ? DYVal(@"默认粉紫蓝" ) : DYVal(r2)), __global_block_0x3941f4);
@@ -1421,12 +1421,12 @@ DYVal hook_or_fn_0x3943f0(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     r2 = DYMsg(arg0[0x20], @selector(addObject:), r1);
     r3 = DYMsg(arg0[0x20], @selector(count));
     if (r3 < 3) goto label_0x3944cc;
-    r4 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r4 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r5 = DYMsg(arg0[0x20], @selector(componentsJoinedByString:), @",");
     r6 = DYMsg(r4, @selector(setObject:forKey:), r5, @"DYInsGentleTextCustomColors");
-    r7 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r7 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r8 = DYMsg(r7, @selector(setInteger:forKey:), 14, @"DYInsGentleTextPalette");
-    r9 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r9 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r10 = DYMsg(r9, @selector(synchronize));
     r11 = hook_or_fn_0x3945c4(r9, arg1, 14, @"DYInsGentleTextPalette");
     return hook_or_fn_0x4b5278(r11, arg1, 14, @"DYInsGentleTextPalette");
@@ -1465,7 +1465,7 @@ DYVal hook_or_fn_0x3945c4(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     r1 = hook_or_fn_0x393a5c(arg0, arg1, arg2, arg3);
     r2 = hook_or_fn_0x45686c(r1, arg1, arg2, arg3);
     r3 = hook_or_fn_0x487404(r2, arg1, arg2, arg3);
-    r4 = objc_getClass("NSNotificationCenter").defaultCenter;
+    r4 = DYMsg(objc_getClass("NSNotificationCenter"), @selector(defaultCenter));
     r5 = DYMsg(r4, @selector(postNotificationName:object:), @"TKKSConfigDidChangeNotification", 0);
     r6 = hook_or_fn_0x393f34(r4, arg1, @"TKKSConfigDidChangeNotification", 0);
     return hook_or_fn_0x4b5278(r6, arg1, @"TKKSConfigDidChangeNotification", 0);
@@ -1511,7 +1511,7 @@ DYVal __global_block_invoke_0x3946dc(DYVal arg0, DYVal arg1, DYVal arg2, DYVal a
 DYVal hook_or_fn_0x3946f0(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4;
     DYVal local_0x0;
-    r1 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r1 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r2 = DYMsg(r1, @selector(stringForKey:), arg0);
     r3 = DYMsg(r2, @selector(length));
     r4 = hook_or_fn_0x4c2740(arg0, arg1, ((r3 == 0) ? DYVal(@"默认" ) : DYVal(r2)), &local_0x0);
@@ -1524,7 +1524,7 @@ DYVal hook_or_fn_0x3947a8(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal local_0x18, local_0x40, local_0x70, local_0x78;
     DYVal stack_chk_guard, v29;
     if (!arg2) goto label_0x3949e4;
-    r1 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r1 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r2 = DYMsg(r1, @selector(stringForKey:), (*DYVal(arg0)));
     r3 = DYMsg(r2, @selector(length));
     if (!r3) goto label_0x3949b4;
@@ -1562,7 +1562,7 @@ DYVal hook_or_fn_0x394a20(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     r1 = DYMsg(objc_getClass("UIColorPickerViewController"), @selector(new));
     r2 = DYMsg(r1, @selector(setTitle:), arg0[0x20]);
     r3 = DYMsg(r1, @selector(setSupportsAlpha:), 0);
-    r4 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r4 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r5 = DYMsg(r4, @selector(stringForKey:), arg0[0x28]);
     r6 = hook_or_fn_0x394be0(r5, v30, arg0[0x28], arg3);
     if (!r6) goto label_0x394a98;
@@ -1585,15 +1585,15 @@ label_0x394b28: ;
 // [0x394b34..0x394bdc] // Keys: DYInsStyleHomeTagColor, DYInsStyleHomeTagColorHex | Refs: NSUserDefaults
 DYVal hook_or_fn_0x394b34(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4, r5, r6, r7, r8, r9;
-    r1 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r1 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r2 = DYMsg(r1, @selector(removeObjectForKey:), arg0[0x20]);
     r3 = DYMsg(arg0[0x20], @selector(isEqualToString:), @"DYInsStyleHomeTagColorHex");
     if (!r3) goto label_0x394ba0;
-    r4 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r4 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r5 = DYMsg(r4, @selector(removeObjectForKey:), @"DYInsStyleHomeTagColor");
 
 label_0x394ba0: ;
-    r6 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r6 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r7 = DYMsg(r6, @selector(synchronize));
     r8 = DYMsg(*(arg0 + 0x28), @selector(setDetail:), @"默认");
     r9 = hook_or_fn_0x3945c4(*(arg0 + 0x28), @"默认");
@@ -1654,9 +1654,9 @@ label_0x394d6c: ;
 DYVal hook_or_fn_0x394d7c(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4, r5, r6, r7, r8;
     r1 = hook_or_fn_0x394504(arg1, arg1, arg2, arg3);
-    r2 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r2 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r3 = DYMsg(r2, @selector(setObject:forKey:), r1, arg0[0x20]);
-    r4 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r4 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r5 = DYMsg(r4, @selector(synchronize));
     r6 = DYMsg(*(arg0 + 0x28), @selector(setDetail:), r1);
     r7 = hook_or_fn_0x3945c4(*(arg0 + 0x28), arg1, r1, arg0[0x20]);

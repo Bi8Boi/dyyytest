@@ -382,7 +382,7 @@ DYVal hook_or_fn_0x4c2910(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal local_0x10;
     DYVal v29, v30, v4;
     r1 = hook_or_fn_0x4c010c(arg0, arg1, 26, @"input");
-    r2 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r2 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r3 = DYMsg(r2, @selector(stringForKey:), arg0);
     r4 = DYMsg(r3, @selector(length));
     r5 = DYMsg(r1, @selector(setDetail:), ((r4 == 0) ? ((v4 == 0) ? DYVal(@"默认" ) : DYVal(v4)) : r3));
@@ -419,7 +419,7 @@ DYVal hook_or_fn_0x4c2af0(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     r2 = DYMsg(objc_getClass("DIInsTextInputModalVC"), @selector(new));
     r3 = DYMsg(r2, @selector(setDialogTitle:), arg0[0x20]);
     r4 = DYMsg(r2, @selector(setDialogMessage:), arg0[0x28]);
-    r5 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r5 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r6 = DYMsg(r5, @selector(stringForKey:), arg0[0x30]);
     r7 = DYMsg(r2, @selector(setInitialText:), r6);
     r8 = DYMsg(r2, @selector(setPlaceholderText:), arg0[0x38]);
@@ -443,9 +443,9 @@ label_0x4c2c74: ;
 // [0x4c2c7c..0x4c2ce8] // Refs: NSUserDefaults
 DYVal hook_or_fn_0x4c2c7c(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4, r5, r6, r7;
-    r1 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r1 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r2 = DYMsg(r1, @selector(removeObjectForKey:), arg0[0x20]);
-    r3 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r3 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r4 = DYMsg(r3, @selector(synchronize));
     r5 = DYMsg(*(arg0 + 0x30), @selector(setDetail:), arg0[0x28]);
     r6 = hook_or_fn_0x4b5278(*(arg0 + 0x30), arg1, arg0[0x28], arg3);
@@ -457,12 +457,12 @@ DYVal hook_or_fn_0x4c2c7c(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
 DYVal hook_or_fn_0x4c2ce8(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4, r5, r6, r7, r8, r9, r10;
     r1 = DYMsg(arg1, @selector(length));
-    r2 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r2 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     if (!r1) goto label_0x4c2d2c;
     r3 = DYMsg(r2, @selector(setObject:forKey:), arg1, arg0[0x20]);
     goto label_0x4c2d30;
     r4 = DYMsg(r3, @selector(removeObjectForKey:), arg0[0x20]);
-    r5 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r5 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r6 = DYMsg(r5, @selector(synchronize));
     r7 = DYMsg(arg1, @selector(length));
     if (r7) goto label_0x4c2d5c;
@@ -674,7 +674,7 @@ DYVal DKMakeSwitchSettingItem(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4, r5, r6;
     DYVal local_0x0, local_0x28;
     r1 = hook_or_fn_0x4c010c(arg0, arg1, 6, @"switch");
-    r2 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r2 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r3 = DYMsg(r2, @selector(boolForKey:), arg0);
     r4 = DYMsg(r1, @selector(setIsSwitchOn:), r3);
     *&local_0x28 = /* weak */ r1;
@@ -692,7 +692,7 @@ DYVal hook_or_fn_0x4c3320(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     if (!r1) goto label_0x4c3398;
     r2 = DYMsg(*(arg0 + 0x20), @selector(isSwitchOn));
     r3 = DYMsg(*(arg0 + 0x20), @selector(setIsSwitchOn:), arg2);
-    r4 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r4 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r5 = DYMsg(*(arg0 + 0x20), @selector(identifier));
     r6 = DYMsg(r4, @selector(setBool:forKey:), arg2, r5);
     r7 = hook_or_fn_0x4b5278(r4, arg1, arg2, r5);
@@ -707,7 +707,7 @@ DYVal hook_or_fn_0x4c33a4(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4, r5, r6, r7;
     DYVal local_0x38, local_0x8;
     r1 = hook_or_fn_0x4c010c(arg0, arg1, 6, @"switch");
-    r2 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r2 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r3 = DYMsg(r2, @selector(boolForKey:), arg0);
     r4 = DYMsg(r1, @selector(setIsSwitchOn:), r3);
     *&local_0x38 = /* weak */ r1;
@@ -741,7 +741,7 @@ DYVal hook_or_fn_0x4c3484(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
 
 label_0x4c352c: ;
     r6 = DYMsg(*(arg0 + 0x28), @selector(setIsSwitchOn:), v2);
-    r7 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r7 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r8 = DYMsg(*(arg0 + 0x28), @selector(identifier));
     r9 = DYMsg(r7, @selector(setBool:forKey:), v2, r8);
     r10 = hook_or_fn_0x4b5278(r7, r8);
@@ -756,7 +756,7 @@ label_0x4c3578: ;
 DYVal hook_or_fn_0x4c3584(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4, r5;
     r1 = DYMsg(arg0[0x20], @selector(setIsSwitchOn:), 1);
-    r2 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r2 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r3 = DYMsg(arg0[0x20], @selector(identifier));
     r4 = DYMsg(r2, @selector(setBool:forKey:), 1, r3);
     r5 = hook_or_fn_0x4b5278(r2, arg1, 1, r3);
@@ -796,7 +796,7 @@ DYVal hook_or_fn_0x4c36c4(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     if (!*(arg0 + 0x40)) goto label_0x4c3760;
     r1 = DYMsg(*(arg0 + 0x40), @selector(isEnable));
     if (!r1) goto label_0x4c3760;
-    r2 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r2 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r3 = DYMsg(r2, @selector(integerForKey:), arg0[0x20]);
     if (((r3 >> 63) & 1)) goto label_0x4c373c;
     r4 = DYMsg(arg0[0x28], @selector(count));
@@ -816,9 +816,9 @@ label_0x4c3740: ;
 // [0x4c376c..0x4c37e0] // Refs: NSUserDefaults
 DYVal hook_or_fn_0x4c376c(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4, r5, r6, r7;
-    r1 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r1 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r2 = DYMsg(r1, @selector(setInteger:forKey:), arg0[0x38], arg0[0x20]);
-    r3 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r3 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r4 = DYMsg(r3, @selector(synchronize));
     r5 = DYMsg(*(arg0 + 0x30), @selector(setDetail:), arg0[0x28]);
     r6 = hook_or_fn_0x4b5278(*(arg0 + 0x30), arg1, arg0[0x28], arg0[0x20]);
@@ -832,7 +832,7 @@ DYVal hook_or_fn_0x4c37e0(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r17, r18, r19, r20, r21, r22, r23, r24;
     DYVal local_0x18, local_0x58, local_0x60, local_0xa0;
     DYVal stack_chk_guard, v8;
-    r1 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r1 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r2 = DYMsg(r1, @selector(integerForKey:), arg0);
     if (((r2 >> 63) & 1)) goto label_0x4c3834;
     r3 = DYMsg(arg2, @selector(count));

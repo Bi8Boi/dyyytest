@@ -795,7 +795,7 @@ DYVal __global_block_invoke_0x37e4cc(DYVal arg0, DYVal arg1, DYVal arg2, DYVal a
     DYVal stack_chk_guard, v29, v8;
     r1 = DYMsg(objc_getClass("NSMutableString"), @selector(string));
     r2 = DYMsg(objc_getClass("NSMutableArray"), @selector(array));
-    r3 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r3 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r4 = DYMsg(r3, @selector(dictionaryRepresentation));
     r5 = DYMsg(r4, @selector(allKeys));
     r6 = DYMsg(r5, @selector(sortedArrayUsingSelector:), @selector(compare:));
@@ -1565,9 +1565,9 @@ DYVal hook_or_fn_0x380070(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
 DYVal hook_or_fn_0x380090(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4, r5;
     r1 = hook_or_fn_0x380e08(arg0, arg1, arg2, arg3);
-    r2 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r2 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r3 = DYMsg(r2, @selector(setBool:forKey:), arg2, @"DYInsInternal_AuthorWrenchOn");
-    r4 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r4 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r5 = DYMsg(r4, @selector(synchronize));
     return hook_or_fn_0x3801bc(r4, arg1, arg2, @"DYInsInternal_AuthorWrenchOn");
 }
@@ -1647,7 +1647,7 @@ label_0x3802e8: ;
     return v0;
 
 label_0x3802f0: ;
-    r10 = objc_getClass("UIScreen").mainScreen;
+    r10 = DYMsg(objc_getClass("UIScreen"), @selector(mainScreen));
     r11 = DYMsg(r10, @selector(bounds));
     r12 = DYMsg(r9, @selector(initWithFrame:), CGRectMake(d0, d1, d2, d3));
     g_data_0x88ef20 = r12;
@@ -1688,7 +1688,7 @@ DYVal hook_or_fn_0x3803ec(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal v0;
     r1 = hook_or_fn_0x380e08(arg0, arg1, arg2, arg3);
     if (!r1) goto label_0x38042c;
-    r2 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r2 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r3 = DYMsg(r2, @selector(boolForKey:), @"DYInsInternal_AuthorWrenchOn");
 
 label_0x38042c: ;
@@ -1705,7 +1705,7 @@ DYVal hook_or_fn_0x380434(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     if (!r2) goto label_0x380488;
     r3 = DYMsg(r1, @selector(windowScene));
     goto label_0x380518;
-    r4 = objc_getClass("UIApplication").sharedApplication;
+    r4 = DYMsg(objc_getClass("UIApplication"), @selector(sharedApplication));
     r5 = DYMsg(r4, @selector(connectedScenes));
     r6 = DYMsg(r5, @selector(countByEnumeratingWithState:objects:count:), &local_0x0, &local_0x48, 16);
     if (!r6) goto label_0x380504;
@@ -2141,7 +2141,7 @@ DYVal hook_or_fn_0x3812d4(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
 
 label_0x3812e4: ;
     g_data_0x88bea9 = 1;
-    r1 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r1 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r2 = DYMsg(r1, @selector(boolForKey:), @"DYInsAutoFollowDone_v1");
     g_data_0x88bea7 = r2;
     return r1;
@@ -2183,7 +2183,7 @@ DYVal hook_or_fn_0x3813b0(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     r3 = DYMsg(r2, @selector(systemUptime));
     if (d0 > 0.0) goto label_0x381518;
     g_data_0x88ef78 = d8;
-    r4 = objc_getClass("UIApplication").sharedApplication;
+    r4 = DYMsg(objc_getClass("UIApplication"), @selector(sharedApplication));
     r5 = DYMsg(r4, @selector(applicationState));
     if (!r5) goto label_0x38146c;
     return hook_or_fn_0x381520(r4, arg1, arg2, arg3);
@@ -2708,7 +2708,7 @@ DYVal hook_or_fn_0x3822d4(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     return arg0;
 
 label_0x382314: ;
-    r1 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r1 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     if (arg0[0x20][0x8][0x18] != 1) goto label_0x382364;
     g_data_0x88bbf8 = 0;
     g_data_0x88ab88 = 0x404e000000000000;
@@ -2869,7 +2869,7 @@ label_0x382630: ;
     r9 = DYMsg(r8, @selector(containsObject:), r6);
     if (!r9) goto label_0x3826bc;
     g_data_0x88bea8 = 0;
-    r10 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r10 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r11 = DYMsg(r10, @selector(setBool:forKey:), 0, @"DYInsAutoFollowDone_v1");
     r12 = DYMsg(r10, @selector(synchronize));
     r13 = hook_or_fn_0x381578(0, 0, @"DYInsAutoFollowDone_v1");
@@ -3211,7 +3211,7 @@ label_0x3830b8: ;
     r6 = DYMsg(r1, @selector(countByEnumeratingWithState:objects:count:), &local_0xf0, (v29 - 0xf0), 16);
     if (r6) goto label_0x3830a4;
     if (!DYCallSDK(NSClassFromString, @"AWECommentInputViewSwiftImpl.CommentInputContainerView")) goto label_0x3832e0;
-    r7 = objc_getClass("UIApplication").sharedApplication;
+    r7 = DYMsg(objc_getClass("UIApplication"), @selector(sharedApplication));
     r8 = DYMsg(r7, @selector(connectedScenes));
     r9 = DYMsg(r8, @selector(countByEnumeratingWithState:objects:count:), &local_0xb0, &local_0x230, 16);
     if (!r9) goto label_0x3832dc;

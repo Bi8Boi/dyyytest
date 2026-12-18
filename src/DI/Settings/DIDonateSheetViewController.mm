@@ -144,7 +144,7 @@ DYVal hook_or_fn_0x364560(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     if (!(r6 & 1)) goto label_0x36477c;
     r7 = DYMsg(objc_getClass("NSBundle"), @selector(mainBundle));
     r8 = DYMsg(r7, @selector(objectForInfoDictionaryKey:), @"CFBundleShortVersionString");
-    r9 = objc_getClass("UIDevice").currentDevice;
+    r9 = DYMsg(objc_getClass("UIDevice"), @selector(currentDevice));
     r10 = DYMsg(r9, @selector(systemVersion));
     r11 = DYCallSDK(uname, &local_0x90, arg1, @"CFBundleShortVersionString", v30);
     if (r11) goto label_0x364718;
@@ -152,7 +152,7 @@ DYVal hook_or_fn_0x364560(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     r12 = DYMsg(objc_getClass("NSString"), @selector(stringWithUTF8String:), (&local_0x90 + 0x400));
 
 label_0x364718: ;
-    r13 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r13 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r14 = DYMsg(r13, @selector(stringForKey:), @"DYInsFeedbackDeviceID");
     r15 = DYMsg(objc_getClass("NSString"), @selector(class));
     r16 = DYCallSDK(objc_opt_isKindOfClass, r14, r15, @"DYInsFeedbackDeviceID");
@@ -210,7 +210,7 @@ DYVal hook_or_fn_0x364958(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
 // [0x36496c..0x3649a8] // Keys: DYInsMutePluginUpdate | Refs: NSUserDefaults
 DYVal hook_or_fn_0x36496c(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2;
-    r1 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r1 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r2 = DYMsg(r1, @selector(boolForKey:), @"DYInsMutePluginUpdate");
     return r2;
 }
@@ -599,7 +599,7 @@ label_0x363e04: ;
     r4 = DYMsg(r3, @selector(setTitle:forState:), @"提交中…", 0);
     r5 = DYCallSDK(arc4random_uniform, 251, v30, @"提交中…", 0);
     r6 = hook_or_fn_0x3642c0(submitDonationCode, v30, @"提交中…", 0);
-    r7 = note.length;
+    r7 = DYMsg(note, @selector(length));
     if (!r7) goto label_0x363ecc;
     r8 = hook_or_fn_0x3642c0(note, v30, @"提交中…", 0);
     goto label_0x363ed0;

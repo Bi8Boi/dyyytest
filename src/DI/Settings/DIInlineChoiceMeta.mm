@@ -26,7 +26,7 @@ DYVal hook_or_fn_0x4ad024(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     if (!r4) goto label_0x4ad098;
     r5 = DYMsg(DYMsg(objc_getClass("DIXPassthroughWindow"), @selector(alloc)), @selector(initWithWindowScene:), r4);
     goto label_0x4ad0b4;
-    r6 = objc_getClass("UIScreen").mainScreen;
+    r6 = DYMsg(objc_getClass("UIScreen"), @selector(mainScreen));
     r7 = DYMsg(r6, @selector(bounds));
     r8 = DYMsg(r5, @selector(initWithFrame:), CGRectMake(1.5, d1, d2, d3));
     r9 = DYMsg(objc_getClass("UIColor"), @selector(clearColor));
@@ -472,7 +472,7 @@ label_0x4adc40: ;
 // [0x4adc68..0x4adca8] // Keys: DYInsNumberUnitStyle | Refs: NSUserDefaults
 DYVal hook_or_fn_0x4adc68(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2;
-    r1 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r1 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r2 = DYMsg(r1, @selector(integerForKey:), @"DYInsNumberUnitStyle");
     return ((r2 < 3) ? DYVal(r2 ) : DYVal(0));
 }
@@ -749,7 +749,7 @@ DYVal __global_block_invoke_0x4ae524(DYVal arg0, DYVal arg1, DYVal arg2, DYVal a
 // [0x4ae57c..0x4ae5b8] // GlobalBlock struct @ 0x74f9a8 | Refs: NSNotificationCenter
 DYVal __global_block_invoke_0x4ae57c(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2;
-    r1 = objc_getClass("NSNotificationCenter").defaultCenter;
+    r1 = DYMsg(objc_getClass("NSNotificationCenter"), @selector(defaultCenter));
     r2 = DYMsg(r1, @selector(postNotificationName:object:), @"TKKSConfigDidChangeNotification", 0);
     return r1;
 }
@@ -759,10 +759,10 @@ DYVal hook_or_fn_0x4ae670(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4, r5, r6, r7, r8, r9, r10, r11;
     DYVal local_0x0, local_0x48;
     DYVal stack_chk_guard, v8;
-    r1 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r1 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r2 = DYMsg(r1, @selector(boolForKey:), @"DYInsTouchVisualizerEnabled");
     g_data_0x88bf43 = r2;
-    r3 = objc_getClass("UIScreen").mainScreen;
+    r3 = DYMsg(objc_getClass("UIScreen"), @selector(mainScreen));
     r4 = DYMsg(r3, @selector(isCaptured));
     g_data_0x88bf44 = r4;
     if (g_data_0x88bf43 != 1) goto label_0x4ae6f4;
@@ -1147,7 +1147,7 @@ DYVal hook_or_fn_0x4af470(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
 DYVal hook_or_fn_0x4af4c0(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4, r5, r6, r7, r8, r9, r10;
     DYVal v2;
-    r1 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r1 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r2 = DYMsg(r1, @selector(objectForKey:), @"DYInsPromptMaterialMode");
     if (r2) goto label_0x4af588;
     r3 = DYMsg(r1, @selector(boolForKey:), @"DYInsMediaSaveGlass");
@@ -1191,13 +1191,13 @@ DYVal __global_block_invoke_0x4af594(DYVal arg0, DYVal arg1, DYVal arg2, DYVal a
 DYVal __global_block_invoke_0x4af5fc(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4, r5, r6, r7, r8, r9, r10;
     DYVal v8;
-    r1 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r1 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r2 = DYMsg(r1, @selector(integerForKey:), @"DYInsPromptMaterialMode");
-    r3 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r3 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r4 = DYMsg(r3, @selector(setBool:forKey:), (r2 == 1), @"DYInsPromptInsSolid");
-    r5 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r5 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r6 = DYMsg(r5, @selector(setBool:forKey:), (v8 == 2), @"DYInsMediaSaveGlass");
-    r7 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r7 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r8 = DYMsg(r7, @selector(setBool:forKey:), (r2 == 3), @"DYInsMediaSaveGlassClear");
     r9 = DYMsg(objc_getClass("DKPromptCoordinator"), @selector(shared));
     r10 = DYMsg(r9, @selector(refreshAppearance));

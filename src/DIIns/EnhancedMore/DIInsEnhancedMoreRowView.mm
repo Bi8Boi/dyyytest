@@ -476,7 +476,7 @@ DYVal hook_or_fn_0x3c0da4(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
 DYVal hook_or_fn_0x3c0da8(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4, r5, r6, r7, r8, r9, r10, r11;
     DYVal v4;
-    r1 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r1 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r2 = DYMsg(r1, @selector(dictionaryForKey:), @"DYInsEnhancedMore_LiveEnabled_v1");
     r3 = DYMsg(r2, @selector(objectForKeyedSubscript:), arg1);
     if (!r3) goto label_0x3c0e50;
@@ -571,7 +571,7 @@ DYVal hook_or_fn_0x3c0fec(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4, r5, r6, r7, r8, r9, r10, r11, r12, r13, r14, r15, r16;
     DYVal local_0x10, local_0x50;
     DYVal stack_chk_guard, v8;
-    r1 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r1 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r2 = DYMsg(r1, @selector(dictionaryForKey:), @"DYInsEnhancedMore_Enabled_v2");
     r3 = DYMsg(objc_getClass("NSMutableDictionary"), @selector(dictionary));
     r4 = hook_or_fn_0x3b9f74(r3, arg1, @"DYInsEnhancedMore_Enabled_v2", arg3);
@@ -641,7 +641,7 @@ DYVal hook_or_fn_0x3c1f6c(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4, r5, r6, r7, r8;
     DYVal local_0x0, local_0x48;
     DYVal stack_chk_guard, v8;
-    r1 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r1 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r2 = DYMsg(r1, @selector(setDouble:forKey:), @"DYInsEnhancedMore_OffsetX", arg3);
     r3 = DYMsg(r1, @selector(setDouble:forKey:), @"DYInsEnhancedMore_OffsetY", arg3);
     r4 = DYMsg(g_data_0x88f3a0, @selector(allObjects));
@@ -800,7 +800,7 @@ label_0x3c14c0: ;
     r3 = DYMsg(self, @selector(bounds));
     r4 = DYCallSDK(CGRectGetHeight, r3, v30);
     r5 = hook_or_fn_0x4509b4(r4, v30);
-    r6 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r6 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r7 = DYMsg(r6, @selector(objectForKey:), @"DYInsEnhancedMore_FloatPosX");
     r8 = DYMsg(r6, @selector(objectForKey:), @"DYInsEnhancedMore_FloatPosY");
     r9 = DYMsg(self, @selector(di_screenCoordHost));
@@ -818,7 +818,7 @@ label_0x3c14c0: ;
     goto label_0x3c16f8;
 
 label_0x3c15e0: ;
-    r16 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r16 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r17 = DYMsg(r16, @selector(doubleForKey:), @"DYInsEnhancedMore_OffsetX");
     r18 = DYMsg(r16, @selector(doubleForKey:), @"DYInsEnhancedMore_OffsetY");
     r19 = DYMsg(self, @selector(dotBtn));

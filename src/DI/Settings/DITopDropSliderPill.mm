@@ -46,12 +46,12 @@
     r15 = DYMsg(((DITopDropSliderPill *)(id)DYVal(r1))->_fillBar, @selector(setUserInteractionEnabled:), 0);
     r16 = DYMsg(((DITopDropSliderPill *)(id)DYVal(r1))->_glassBg, @selector(contentView));
     r17 = DYMsg(r16, @selector(addSubview:), ((DITopDropSliderPill *)(id)DYVal(r1))->_fillBar);
-    r18 = title.length;
+    r18 = DYMsg(title, @selector(length));
     r19 = DYMsg(DYMsg(objc_getClass("UIImageView"), @selector(alloc)), @selector(initWithFrame:), CGRectMake(11, 0.26, 15, 15));
     ((DITopDropSliderPill *)(id)DYVal(r1))->_iconIV = r19;
     r20 = DYMsg(((DITopDropSliderPill *)(id)DYVal(r1))->_iconIV, @selector(setContentMode:), 1);
     if (!r18) goto label_0x46a7c4;
-    r21 = DYMsg(UIImageSymbolConfiguration, @selector(configurationWithPointSize:weight:), 6, title);
+    r21 = DYMsg(objc_getClass("UIImageSymbolConfiguration"), @selector(configurationWithPointSize:weight:), 6, title);
     r22 = DYMsg(objc_getClass("UIImage"), @selector(systemImageNamed:withConfiguration:), title, r21);
     r23 = DYMsg(r22, @selector(imageWithRenderingMode:), 2);
     r24 = DYMsg(((DITopDropSliderPill *)(id)DYVal(r1))->_iconIV, @selector(setImage:), r23);

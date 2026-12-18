@@ -56,7 +56,7 @@ DYVal hook_or_fn_0x3aaa1c(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4, r5, r6, r7, r8, r9, r10, r11, r12, r13, r14;
     r1 = DYMsg(arg0, @selector(length));
     if (!r1) goto label_0x3aaae8;
-    r2 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r2 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r3 = DYMsg(r2, @selector(stringForKey:), arg0);
     r4 = DYMsg(objc_getClass("NSString"), @selector(class));
     r5 = DYCallSDK(objc_opt_isKindOfClass, r3, r4, arg0, arg3);
@@ -182,9 +182,9 @@ label_0x3aac7c: ;
     r37 = DYMsg(self, @selector(cardHost));
     r38 = DYMsg(r36, @selector(addSubview:), r37);
     r39 = DYMsg(self, @selector(buildContent));
-    r40 = objc_getClass("NSNotificationCenter").defaultCenter;
+    r40 = DYMsg(objc_getClass("NSNotificationCenter"), @selector(defaultCenter));
     r41 = DYMsg(r40, @selector(addObserver:selector:name:object:), self, @selector(onKeyboardChange:), DYVal(UIKeyboardWillChangeFrameNotification), 0);
-    r42 = objc_getClass("NSNotificationCenter").defaultCenter;
+    r42 = DYMsg(objc_getClass("NSNotificationCenter"), @selector(defaultCenter));
     r43 = DYMsg(r42, @selector(addObserver:selector:name:object:), self, @selector(onKeyboardHide:), DYVal(UIKeyboardWillHideNotification), 0);
     return;
 }
@@ -192,7 +192,7 @@ label_0x3aac7c: ;
 // [0x3a8ff4..0x3a9044]
 - (void)dealloc {
     DYVal r1, r2, r3;
-    r1 = objc_getClass("NSNotificationCenter").defaultCenter;
+    r1 = DYMsg(objc_getClass("NSNotificationCenter"), @selector(defaultCenter));
     r2 = DYMsg(r1, @selector(removeObserver:), self);
     r3 = DYMsgSuper(self, class_getSuperclass(objc_getClass("DIWorkDataAPIConfigVC")), @selector(dealloc));
     return;
@@ -201,7 +201,7 @@ label_0x3aac7c: ;
 // [0x3a9044..0x3a9088]
 - (BOOL)gestureRecognizer:(id)gestureRecognizer shouldReceiveTouch:(id)shouldReceiveTouch {
     DYVal r1, r2;
-    r1 = shouldReceiveTouch.view;
+    r1 = DYMsg(shouldReceiveTouch, @selector(view));
     r2 = DYMsg(self, @selector(dimView));
     return (r1 == r2);
 }
@@ -294,14 +294,14 @@ label_0x3a9344: ;
 
 label_0x3a9438: ;
     r17 = DYMsg(objc_getClass("UIColor"), @selector(colorWithRed:green:blue:alpha:), v2, v3, v4, v5);
-    r18 = objc_getClass("UIScreen").mainScreen;
+    r18 = DYMsg(objc_getClass("UIScreen"), @selector(mainScreen));
     r19 = DYMsg(r18, @selector(bounds));
     r20 = DYCallSDK(CGRectGetWidth, r19);
     r21 = DYMsg(DYMsg(objc_getClass("UIView"), @selector(alloc)), @selector(initWithFrame:), CGRectMake(20, 25, 3.5, 18));
     r22 = DYMsg(r21, @selector(layer));
     r23 = DYMsg(r22, @selector(setCornerRadius:), 1.75);
     r24 = DYMsg(r21, @selector(setClipsToBounds:), 1);
-    r25 = objc_getClass("CAGradientLayer").layer;
+    r25 = DYMsg(objc_getClass("CAGradientLayer"), @selector(layer));
     r26 = DYMsg(r21, @selector(bounds));
     r27 = DYMsg(r25, @selector(setFrame:), CGRectMake(1.75, 25, 3.5, 18));
     r28 = DYMsg(objc_getClass("UIColor"), @selector(colorWithRed:green:blue:alpha:), 1, v3, v4, v5);
@@ -349,7 +349,7 @@ label_0x3a9438: ;
     r70 = DYMsg(r59, @selector(setClipsToBounds:), 1);
     r71 = DYMsg(self, @selector(cardHost));
     r72 = DYMsg(r71, @selector(addSubview:), r59);
-    r73 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r73 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r74 = DYMsg(DYMsg(objc_getClass("UITextField"), @selector(alloc)), @selector(initWithFrame:), CGRectMake(14, 0.0, (((0.94 + -36) + -40) + -10), 88));
     r75 = DYMsg(self, @selector(setKeyField:), r74);
     r76 = DYMsg(objc_getClass("UIFont"), @selector(systemFontOfSize:weight:), r74, 3);
@@ -541,7 +541,7 @@ label_0x3aa300: ;
     DYVal r1, r2, r3;
     r1 = DYMsg(objc_getClass("NSURL"), @selector(URLWithString:), @"https://user.tikhub.io");
     if (!r1) goto label_0x3aa35c;
-    r2 = objc_getClass("UIApplication").sharedApplication;
+    r2 = DYMsg(objc_getClass("UIApplication"), @selector(sharedApplication));
     r3 = DYMsg(r2, @selector(openURL:options:completionHandler:), r1, NSDictionary0__struct, 0);
 
 label_0x3aa35c: ;
@@ -562,7 +562,7 @@ label_0x3aa35c: ;
     r8 = DYMsg(r7, @selector(text));
     r9 = DYMsg(objc_getClass("NSCharacterSet"), @selector(whitespaceAndNewlineCharacterSet));
     r10 = DYMsg(r8, @selector(stringByTrimmingCharactersInSet:), r9);
-    r11 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r11 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r12 = DYMsg(((r6 == 0) ? DYVal(@"" ) : DYVal(r6)), @selector(length));
     if (!r12) goto label_0x3aa48c;
     r13 = DYMsg(r11, @selector(setObject:forKey:), ((r6 == 0) ? DYVal(@"" ) : DYVal(r6)), @"DYInsWorkDataAPIKey");
@@ -600,9 +600,9 @@ label_0x3aa4b0: ;
     DYVal r1, r2, r3, r4, r5, r6, r7, r8, r9, r10, r11, r12, r13, r14, r15, r16;
     r1 = DYMsg(self, @selector(view));
     r2 = DYMsg(r1, @selector(endEditing:), 1);
-    r3 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r3 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r4 = DYMsg(r3, @selector(removeObjectForKey:), @"DYInsWorkDataAPIKey");
-    r5 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r5 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r6 = DYMsg(r5, @selector(removeObjectForKey:), @"DYInsWorkDataAPIURL");
     r7 = hook_or_fn_0x3aaa1c(@"DYInsWorkDataAPIKey", @"DYInsWorkDataAPIURL");
     r8 = hook_or_fn_0x3aaa1c(@"DYInsWorkDataAPIURL", @"DYInsWorkDataAPIURL");

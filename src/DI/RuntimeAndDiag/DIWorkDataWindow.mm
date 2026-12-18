@@ -16,7 +16,7 @@
 // [0x3a8c78..0x3a8d34] // Keys: DYInsMediaSaveGlass, DYInsMediaSaveGlassClear, DYInsPromptInsSolid, DYInsPromptMaterialMode | Refs: NSUserDefaults
 DYVal hook_or_fn_0x3a8c78(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4, r5, r6, r7;
-    r1 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r1 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r2 = DYMsg(r1, @selector(objectForKey:), @"DYInsPromptMaterialMode");
     if (!r2) goto label_0x3a8cd8;
     r3 = DYMsg(r1, @selector(integerForKey:), @"DYInsPromptMaterialMode");

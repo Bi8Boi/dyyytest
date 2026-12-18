@@ -240,7 +240,7 @@ label_0x433580: ;
 label_0x433590: ;
     r18 = DYMsg(entry, @selector(iconKind));
     r19 = DYMsg(objc_getClass("UIGraphicsImageRendererFormat"), @selector(preferredFormat));
-    r20 = objc_getClass("UIScreen").mainScreen;
+    r20 = DYMsg(objc_getClass("UIScreen"), @selector(mainScreen));
     r21 = DYMsg(r20, @selector(scale));
     r22 = DYMsg(r19, @selector(setScale:), v2);
     r23 = DYMsg(r19, @selector(setOpaque:), 0);

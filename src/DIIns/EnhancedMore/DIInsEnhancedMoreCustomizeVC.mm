@@ -17,9 +17,9 @@
 DYVal hook_or_fn_0x3c82b8(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4, r5, r6, r7, r8, r9, r10, r11, r12;
     DYVal v0;
-    r1 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r1 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r2 = DYMsg(r1, @selector(removeObjectForKey:), @"DYInsEnhancedMore_PetSlug");
-    r3 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r3 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r4 = DYMsg(r3, @selector(removeObjectForKey:), @"DYInsEnhancedMore_PetName");
     g_data_0x88f348 = 0;
     g_data_0x88bec9 = 1;
@@ -48,7 +48,7 @@ DYVal hook_or_fn_0x3c969c(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4, r5, r6, r7, r8, r9, r10, r11, r12;
     DYVal local_0x0, local_0x40;
     DYVal stack_chk_guard, v2, v8;
-    r1 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r1 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r2 = DYMsg(r1, @selector(dictionaryForKey:), @"DYInsEnhancedMore_LiveEnabled_v1");
     r3 = DYMsg(objc_getClass("NSMutableDictionary"), @selector(dictionary));
     r4 = hook_or_fn_0x3b9f10(r3, arg1, @"DYInsEnhancedMore_LiveEnabled_v1", arg3);
@@ -681,7 +681,7 @@ DYVal hook_or_fn_0x3cac50(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4;
     r1 = (g_data_0x88f5e0)(arg0, arg1, arg2, arg3);
     (*DYVal(0x88f388)) = /* weak */ arg0;
-    r2 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r2 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r3 = DYMsg(r2, @selector(integerForKey:), @"DYInsDefaultLiveQuality");
     if (r3 < 1) goto label_0x3caca8;
     r4 = hook_or_fn_0x3c0948(arg0, r3, @"DYInsDefaultLiveQuality", arg3);
@@ -957,13 +957,13 @@ label_0x3c8abc: ;
 - (void)resetDefaults {
     DYVal r1, r2, r3, r4, r5, r6, r7, r8, r9, r10, r11, r12, r13, r14, r15, r16;
     DYVal r17, r18, r19;
-    r1 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r1 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r2 = DYMsg(r1, @selector(removeObjectForKey:), @"DYInsEnhancedMore_Order_v2");
-    r3 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r3 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r4 = DYMsg(r3, @selector(removeObjectForKey:), @"DYInsEnhancedMore_Enabled_v2");
-    r5 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r5 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r6 = DYMsg(r5, @selector(removeObjectForKey:), @"DYInsEnhancedMore_LiveOrder_v1");
-    r7 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r7 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r8 = DYMsg(r7, @selector(removeObjectForKey:), @"DYInsEnhancedMore_LiveEnabled_v1");
     r9 = hook_or_fn_0x3b9aec(r7, @"DYInsEnhancedMore_LiveEnabled_v1");
     r10 = DYMsg(self, @selector(setOrder:), r9);
@@ -1124,7 +1124,7 @@ label_0x3c90b4: ;
     r11 = DYMsg(r10, @selector(setObject:forKeyedSubscript:), r9, r7);
     r12 = DYMsg(self, @selector(enabledMap));
     if (!r12) goto label_0x3c91f0;
-    r13 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r13 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r14 = DYMsg(r13, @selector(setObject:forKey:), r12, @"DYInsEnhancedMore_Enabled_v2");
     r15 = hook_or_fn_0x4b5278(r12, r12, @"DYInsEnhancedMore_Enabled_v2");
 
@@ -1152,11 +1152,11 @@ label_0x3c91f0: ;
     r9 = DYMsg(objc_getClass("NSNumber"), @selector(numberWithBool:), r8);
     r10 = DYMsg(self, @selector(liveEnabledMap));
     r11 = DYMsg(r10, @selector(setObject:forKeyedSubscript:), r9, r7);
-    r12 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r12 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r13 = DYMsg(self, @selector(liveEnabledMap));
     r14 = DYMsg(r13, @selector(copy));
     r15 = DYMsg(r12, @selector(setObject:forKey:), r14, @"DYInsEnhancedMore_LiveEnabled_v1");
-    r16 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r16 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r17 = DYMsg(r16, @selector(synchronize));
 
 label_0x3c9318: ;

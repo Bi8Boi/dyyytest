@@ -97,7 +97,7 @@ label_0x4c3f1c: ;
 DYVal hook_or_fn_0x4c3f24(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3;
     DYVal v0, v8, v9;
-    r1 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r1 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r2 = DYMsg(r1, @selector(objectForKey:), arg0[0x20]);
     if (!r2) goto label_0x4c3f68;
     r3 = DYMsg(r2, @selector(integerValue));
@@ -134,7 +134,7 @@ label_0x4c40dc: ;
 DYVal hook_or_fn_0x4c4100(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4;
     DYVal v0;
-    r1 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r1 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r2 = DYMsg(r1, @selector(setInteger:forKey:), arg1, arg0[0x20]);
     r3 = DYMsg(objc_getClass("NSString"), @selector(stringWithFormat:), @"%ld%@");
     r4 = DYMsg(*(arg0 + 0x38), @selector(setDetail:), r3);
@@ -149,7 +149,7 @@ label_0x4c417c: ;
 DYVal hook_or_fn_0x4c4184(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4, r5;
     DYVal v0;
-    r1 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r1 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r2 = DYMsg(r1, @selector(setInteger:forKey:), arg1, arg0[0x20]);
     r3 = DYMsg(objc_getClass("NSString"), @selector(stringWithFormat:), @"%ld%@");
     r4 = DYMsg(*(arg0 + 0x38), @selector(setDetail:), r3);
@@ -177,7 +177,7 @@ DYVal hook_or_fn_0x4c4244(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal local_0x58, local_0x8;
     DYVal v29;
     r1 = DYMsg(arg0, @selector(stringByAppendingString:), @".DISeg");
-    r2 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r2 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r3 = DYMsg(r2, @selector(boolForKey:), arg0);
     if (!r3) goto label_0x4c42b4;
     r4 = DYMsg(r2, @selector(boolForKey:), arg1);
@@ -325,7 +325,7 @@ label_0x4c4760: ;
 DYVal hook_or_fn_0x4c476c(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4, r5, r6, r7;
     DYVal local_0x0, local_0x38;
-    r1 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r1 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r2 = DYMsg(r1, @selector(stringForKey:), @"DYInsDanmakuFixedColor");
     r3 = hook_or_fn_0x4c010c(@"DYInsDanmakuFixedColor", arg0, 26, @"action");
     r4 = DYMsg(r2, @selector(length));
@@ -349,7 +349,7 @@ DYVal hook_or_fn_0x4c4874(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     r2 = DYMsg(objc_getClass("UIColorPickerViewController"), @selector(new));
     r3 = DYMsg(r2, @selector(setTitle:), arg0[0x20]);
     r4 = DYMsg(r2, @selector(setSupportsAlpha:), 0);
-    r5 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r5 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r6 = DYMsg(r5, @selector(stringForKey:), arg0[0x28]);
     r7 = hook_or_fn_0x02a614(r6, v30, arg0[0x28], arg3);
     if (!r7) goto label_0x4c4934;
@@ -389,7 +389,7 @@ DYVal hook_or_fn_0x4c49d8(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     goto label_0x4c4a84;
 
 label_0x4c4a7c: ;
-    r4 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r4 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r5 = DYMsg(r4, @selector(setObject:forKey:), @"#FFFFFF", arg0[0x20]);
     r6 = DYMsg(*(arg0 + 0x28), @selector(setDetail:), @"#FFFFFF");
     r7 = hook_or_fn_0x4b5278(*(arg0 + 0x28), @"#FFFFFF", arg0[0x20]);
@@ -434,7 +434,7 @@ label_0x4c4d5c: ;
 DYVal hook_or_fn_0x4c4d70(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4, r5, r6, r7, r8;
     r1 = DYMsg(arg1, @selector(length));
-    r2 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r2 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     if (!r1) goto label_0x4c4dac;
     r3 = DYMsg(r2, @selector(setObject:forKey:), arg1, arg0[0x20]);
     goto label_0x4c4db0;
@@ -495,7 +495,7 @@ DYVal hook_or_fn_0x4c4f4c(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
 // [0x4c4f54..0x4c4fbc] // Refs: NSUserDefaults
 DYVal hook_or_fn_0x4c4f54(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4;
-    r1 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r1 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r2 = DYMsg(r1, @selector(stringForKey:), arg0[0x20]);
     r3 = DYMsg(arg1, @selector(setText:), r2);
     r4 = DYMsg(arg1, @selector(setPlaceholder:), @"#FF3040,#455EFF");

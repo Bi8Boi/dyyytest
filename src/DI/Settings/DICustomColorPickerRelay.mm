@@ -20,7 +20,7 @@ DYVal hook_or_fn_0x38beb0(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     if (r1 <= 50) goto label_0x38bef0;
     r2 = DYMsg(arg1, @selector(subarrayWithRange:), 0);
     goto label_0x38bef8;
-    r3 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r3 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r4 = DYMsg(r3, @selector(setObject:forKey:), arg1, ((arg0 == 0) ? DYVal(@"DYInsBugFeedbackHistory_v1" ) : DYVal(arg0)));
     return arg1;
 
@@ -43,7 +43,7 @@ DYVal hook_or_fn_0x38bf50(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     r1 = DYMsg(arg0[0x20], @selector(window));
     r2 = DYMsg(r1, @selector(windowScene));
     if (r2) goto label_0x38c020;
-    r3 = objc_getClass("UIApplication").sharedApplication;
+    r3 = DYMsg(objc_getClass("UIApplication"), @selector(sharedApplication));
     r4 = DYMsg(r3, @selector(connectedScenes));
     r5 = DYMsg(r4, @selector(countByEnumeratingWithState:objects:count:), &local_0x0, &local_0x48, 16);
     if (!r5) goto label_0x38c010;
@@ -316,7 +316,7 @@ DYVal hook_or_fn_0x38c918(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     if (!r1) goto label_0x38c9d0;
     r2 = DYMsg(objc_getClass("NSURL"), @selector(fileURLWithPath:), arg0);
     r3 = DYMsg(objc_getClass("AVURLAsset"), @selector(assetWithURL:), r2);
-    r4 = DYMsg(AVAssetImageGenerator, @selector(assetImageGeneratorWithAsset:), r3);
+    r4 = DYMsg(objc_getClass("AVAssetImageGenerator"), @selector(assetImageGeneratorWithAsset:), r3);
     r5 = DYMsg(r4, @selector(setAppliesPreferredTrackTransform:), 1);
     r6 = DYMsg(r4, @selector(setMaximumSize:), 1);
     r7 = DYCallSDK(CMTimeMake, 0, 1, 1, arg3);
@@ -460,7 +460,7 @@ DYVal hook_or_fn_0x38cda8(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal local_0x30, local_0x38;
     if (!arg0) goto label_0x38cff0;
     *&local_0x30 = /* weak */ arg0;
-    r1 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r1 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r2 = DYMsg(r1, @selector(stringForKey:), @"DYInsInternal_LastMetaJSON");
     r3 = DYMsg(r2, @selector(length));
     if (!r3) goto label_0x38cfb0;
@@ -551,7 +551,7 @@ DYVal hook_or_fn_0x38d1b8(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3;
     r1 = DYMsg(objc_getClass("NSURL"), @selector(URLWithString:), arg0[0x20]);
     if (!r1) goto label_0x38d204;
-    r2 = objc_getClass("UIApplication").sharedApplication;
+    r2 = DYMsg(objc_getClass("UIApplication"), @selector(sharedApplication));
     r3 = DYMsg(r2, @selector(openURL:options:completionHandler:), r1, NSDictionary0__struct, 0);
 
 label_0x38d204: ;
@@ -2000,7 +2000,7 @@ label_0x38fe40: ;
     r70 = DYMsg(0, @selector(bounds));
     r71 = DYCallSDK(CGRectGetWidth, r70);
     if (d8 <= 100) goto label_0x38fe88;
-    r72 = objc_getClass("UIScreen").mainScreen;
+    r72 = DYMsg(objc_getClass("UIScreen"), @selector(mainScreen));
     r73 = DYMsg(r72, @selector(bounds));
 
 label_0x38fe88: ;
@@ -2438,7 +2438,7 @@ DYVal hook_or_fn_0x390b24(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     if (arg0 != 14) goto label_0x390cac;
     *arg2 = 4.69212e-306;
     *(arg2 + 0x8) = 0x5ad1ff;
-    r1 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r1 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r2 = DYMsg(r1, @selector(stringForKey:), @"DYInsGentleTextCustomColors");
     r3 = DYMsg(r2, @selector(componentsSeparatedByString:), @",");
 

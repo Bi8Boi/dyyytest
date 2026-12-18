@@ -130,7 +130,7 @@ DYVal hook_or_fn_0x374abc(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal v0;
     r1 = hook_or_fn_0x380e08(arg0, arg1, arg2, arg3);
     if (!r1) goto label_0x374af8;
-    r2 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r2 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r3 = DYMsg(r2, @selector(boolForKey:), @"DYInsAuthorDiagPill");
 
 label_0x374af8: ;
@@ -142,7 +142,7 @@ DYVal hook_or_fn_0x374b00(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4;
     DYVal local_0x8;
     r1 = hook_or_fn_0x380e08(arg0, arg1, arg2, arg3);
-    r2 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r2 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r3 = DYMsg(r2, @selector(setBool:forKey:), arg0, @"DYInsAuthorDiagPill");
     r4 = DYCallSDK(dispatch_async, dispatch_main_q, &local_0x8, arg0, @"DYInsAuthorDiagPill");
     return r4;
