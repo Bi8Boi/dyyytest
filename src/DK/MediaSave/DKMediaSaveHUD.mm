@@ -720,7 +720,7 @@ label_0x4e4468: ;
     if (!r1) goto label_0x4e450c;
     *(r1 + 0x8) = scene;
     *(r1 + 16) = /* weak */ windowScene;
-    r2 = onCancel.copy;
+    r2 = DYMsg(onCancel, @selector(copy));
     *(r1 + 0x18) = r2;
     return r1;
 
@@ -739,7 +739,7 @@ label_0x4e454c: ;
     r1 = DYMsg(@[@"arrow.down", @"photo", @"livephoto", @"photo.on.rectangle.angled", @"square.stack.3d.up", @"face.smiling", @"music.note"], @selector(objectAtIndexedSubscript:), v0[0x8]);
 
 label_0x4e4568: ;
-    r2 = DYMsg(UIImageSymbolConfiguration, @selector(configurationWithPointSize:weight:), 7, v3);
+    r2 = DYMsg(objc_getClass("UIImageSymbolConfiguration"), @selector(configurationWithPointSize:weight:), 7, v3);
     r3 = DYMsg(objc_getClass("UIImage"), @selector(systemImageNamed:withConfiguration:), r1, r2);
     return r3;
 }
@@ -830,7 +830,7 @@ label_0x4e4800: ;
     *(self + 0x18) = 0;
     r1 = DYMsg(title, @selector(stringByReplacingOccurrencesOfString:withString:), @"保存", @"下载");
     if (showResult != 3) goto label_0x4e48bc;
-    r2 = subtitle.length;
+    r2 = DYMsg(subtitle, @selector(length));
     if (!r2) goto label_0x4e48bc;
     r3 = DYMsg(subtitle, @selector(stringByReplacingOccurrencesOfString:withString:), @"保存", @"下载");
     goto label_0x4e48c0;

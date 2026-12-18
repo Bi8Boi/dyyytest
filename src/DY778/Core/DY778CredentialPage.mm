@@ -230,9 +230,9 @@ label_0x215970: ;
     r81 = DYMsg(r27, @selector(websiteDataStore));
     r82 = DYMsg(r81, @selector(httpCookieStore));
     r83 = DYMsg(r82, @selector(addObserver:), self);
-    r84 = objc_getClass("NSNotificationCenter").defaultCenter;
+    r84 = DYMsg(objc_getClass("NSNotificationCenter"), @selector(defaultCenter));
     r85 = DYMsg(r84, @selector(addObserver:selector:name:object:), self, @selector(pause), DYVal(UIApplicationWillResignActiveNotification), 0);
-    r86 = objc_getClass("NSNotificationCenter").defaultCenter;
+    r86 = DYMsg(objc_getClass("NSNotificationCenter"), @selector(defaultCenter));
     r87 = DYMsg(r86, @selector(addObserver:selector:name:object:), self, @selector(inspect), DYVal(UIApplicationDidBecomeActiveNotification), 0);
     if (stack_chk_guard != UIApplicationDidBecomeActiveNotification) goto label_0x215d5c;
     return;
@@ -282,7 +282,7 @@ label_0x215e0c: ;
     goto label_0x215e5c;
 
 label_0x215e3c: ;
-    r11 = objc_getClass("UIApplication").sharedApplication;
+    r11 = DYMsg(objc_getClass("UIApplication"), @selector(sharedApplication));
     r12 = DYMsg(r11, @selector(applicationState));
     goto label_0x215dd8;
 
@@ -337,7 +337,7 @@ label_0x215e64: ;
 // [0x215f84..0x216028]
 - (void)dealloc {
     DYVal r1, r2, r3, r4, r5, r6, r7, r8;
-    r1 = objc_getClass("NSNotificationCenter").defaultCenter;
+    r1 = DYMsg(objc_getClass("NSNotificationCenter"), @selector(defaultCenter));
     r2 = DYMsg(r1, @selector(removeObserver:), self);
     r3 = DYMsg(self->_web, @selector(configuration));
     r4 = DYMsg(r3, @selector(websiteDataStore));

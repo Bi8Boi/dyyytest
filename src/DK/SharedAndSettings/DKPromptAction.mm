@@ -225,7 +225,7 @@ label_0x02d174: ;
 
 label_0x02d1a4: ;
     if (r1) goto label_0x02d1cc;
-    r8 = objc_getClass("CALayer").layer;
+    r8 = DYMsg(objc_getClass("CALayer"), @selector(layer));
     r9 = DYCallSDK(objc_setAssociatedObject, arg0, 0x88b923, r8, 1);
 
 label_0x02d1cc: ;

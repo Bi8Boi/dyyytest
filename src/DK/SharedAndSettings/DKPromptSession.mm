@@ -302,7 +302,7 @@ label_0x02e500: ;
     r1 = DYCallSDK(objc_sync_enter, self, onDismiss);
     r2 = DYMsg(self, @selector(closed));
     if ((((onDismiss == 0) ? DYVal(0 ) : DYVal(r2)) & 1)) goto label_0x02d968;
-    r3 = onDismiss.copy;
+    r3 = DYMsg(onDismiss, @selector(copy));
     *(self + 0x8) = r3;
     r4 = DYCallSDK(objc_sync_exit, self, onDismiss);
     return;
@@ -341,7 +341,7 @@ label_0x02da38: ;
 - (void)update:(id)update {
     DYVal r1, r2;
     DYVal local_0x0;
-    r1 = update.copy;
+    r1 = DYMsg(update, @selector(copy));
     r2 = hook_or_fn_0x02dc50(&local_0x0, update);
     return;
 }
@@ -350,7 +350,7 @@ label_0x02da38: ;
 - (void)finish:(id)finish {
     DYVal r1, r2;
     DYVal local_0x0;
-    r1 = finish.copy;
+    r1 = DYMsg(finish, @selector(copy));
     r2 = hook_or_fn_0x02dc50(&local_0x0, finish);
     return;
 }

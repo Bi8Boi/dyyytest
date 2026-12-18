@@ -363,7 +363,7 @@ DYVal hook_or_fn_0x004b44(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     double d0 = 0.0, d8 = 0.0;
     r1 = DYMsg(g_data_0x88c048, @selector(allObjects));
     r2 = DYMsg(objc_getClass("NSMutableSet"), @selector(setWithArray:), ((r1 == 0) ? DYVal(NSArray0__struct ) : DYVal(r1)));
-    r3 = objc_getClass("UIApplication").sharedApplication;
+    r3 = DYMsg(objc_getClass("UIApplication"), @selector(sharedApplication));
     r4 = DYMsg(r3, @selector(connectedScenes));
     r5 = DYMsg(r4, @selector(countByEnumeratingWithState:objects:count:), &local_0xa0, (v29 - 0xf0), 16);
     if (!r5) goto label_0x004cc8;
@@ -709,7 +709,7 @@ label_0x00543c: ;
     r65 = DYMsg(r55, @selector(bounds));
     r66 = DYCallSDK(CGRectGetHeight, r65);
     if ((d0 - d9) > 40) goto label_0x0058d8;
-    r67 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r67 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r68 = DYMsg(r67, @selector(boolForKey:), @"DYInsDetailHideBottomComment");
     if (!r68) goto label_0x0058cc;
     goto label_0x0058d8;
@@ -823,7 +823,7 @@ label_0x0057e0: ;
     if ((((v0 != 0) ? w8 : (0 + 1)) & 1)) goto label_0x005974;
     r110 = DYMsg(v0, @selector(superview));
     if (!r110) goto label_0x005974;
-    r111 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r111 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r112 = DYMsg(r111, @selector(boolForKey:), @"DYInsDetailHideBottomComment");
     if (!(r112 & 1)) goto label_0x00582c;
     goto label_0x00596c;
@@ -910,7 +910,7 @@ label_0x005af8: ;
     r151 = DYMsg(v8[0], @selector(setBackgroundColor:), r150);
     r152 = DYCallSDK(objc_getAssociatedObject, v8[0], 0x88bd6d, r150);
     if (r152) goto label_0x005b64;
-    r153 = objc_getClass("CALayer").layer;
+    r153 = DYMsg(objc_getClass("CALayer"), @selector(layer));
     r154 = DYMsg(r153, @selector(setFrame:), CGRectMake(0.0, d1, d2, d3));
     r155 = DYCallSDK(objc_setAssociatedObject, v8[0], 0x88bd6d, r153, 1);
 
@@ -1582,7 +1582,7 @@ DYVal hook_or_fn_0x006c28(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4, r5, r6, r7;
     DYVal v3;
     double d0 = 0.0;
-    r1 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r1 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r2 = DYMsg(r1, @selector(objectForKey:), arg0);
     r3 = DYMsg(objc_getClass("NSNumber"), @selector(class));
     r4 = DYCallSDK(objc_opt_isKindOfClass, r2, r3, arg0, arg3);
@@ -1592,7 +1592,7 @@ DYVal hook_or_fn_0x006c28(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     goto label_0x006cc8;
 
 label_0x006cac: ;
-    r6 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r6 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r7 = DYMsg(r6, @selector(setDouble:forKey:), arg0, v3);
 
 label_0x006cc8: ;
@@ -1932,7 +1932,7 @@ label_0x007490: ;
     goto label_0x007580;
     r44 = hook_or_fn_0x005ff8(arg0);
     if (!r44) goto label_0x007560;
-    r45 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r45 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r46 = DYMsg(r45, @selector(boolForKey:), @"DYInsDetailHideBottomComment");
     if (!(r46 & 1)) goto label_0x0075bc;
     if ((d12 - d10) <= 40) goto label_0x007590;

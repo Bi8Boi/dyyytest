@@ -88,7 +88,7 @@ label_0x2100e0: ;
     goto label_0x210158;
 
 label_0x21010c: ;
-    r5 = DYMsg(UIGlassEffect, @selector(effectWithStyle:), (v8 == 2));
+    r5 = DYMsg(objc_getClass("UIGlassEffect"), @selector(effectWithStyle:), (v8 == 2));
     r6 = hook_or_fn_0x2103a4(arg1, arg2, (v8 == 2));
     r7 = DYMsg(r5, @selector(setTintColor:), r6);
     r8 = DYMsg(r5, @selector(setInteractive:), 1);
@@ -139,7 +139,7 @@ label_0x210308: ;
 // [0x210314..0x210380] // Keys: DYInsCommentGlassAlpha | Refs: NSUserDefaults
 DYVal hook_or_fn_0x210314(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3;
-    r1 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r1 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r2 = DYMsg(r1, @selector(objectForKey:), @"DYInsCommentGlassAlpha");
     if (!r2) goto label_0x21036c;
     r3 = DYMsg(r1, @selector(integerForKey:), @"DYInsCommentGlassAlpha");
@@ -457,7 +457,7 @@ label_0x210a90: ;
 
 label_0x210b24: ;
     r16 = DYMsg(v8[0], @selector(effect));
-    r17 = DYMsg(UIGlassEffect, @selector(class));
+    r17 = DYMsg(objc_getClass("UIGlassEffect"), @selector(class));
     r18 = DYCallSDK(objc_opt_isKindOfClass, r16, r17);
     if (!(r18 & 1)) goto label_0x210bc0;
     r19 = DYMsg(v8[0], @selector(effect));
@@ -694,7 +694,7 @@ DYVal __global_block_invoke_0x2111b0(DYVal arg0, DYVal arg1, DYVal arg2, DYVal a
 // [0x2111d8..0x211278] // GlobalBlock struct @ 0x7435d0 | Keys: DYInsCommentGlass, DYInsCommentGlassClear, DYInsCommentGlassCustom | Refs: NSUserDefaults
 DYVal __global_block_invoke_0x2111d8(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4, r5, r6, r7, r8, r9, r10;
-    r1 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r1 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r2 = DYMsg(r1, @selector(boolForKey:), @"DYInsCommentGlass");
     if (!r2) goto label_0x21122c;
     r3 = DYMsg(r1, @selector(boolForKey:), @"DYInsCommentGlassCustom");
@@ -770,13 +770,13 @@ label_0x2113c4: ;
 DYVal __global_block_invoke_0x2113dc(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4, r5, r6, r7, r8, r9;
     DYVal local_0x0, local_0x48, local_0xa0, local_0xa8;
-    r1 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r1 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r2 = hook_or_fn_0x4c010c(@"DYInsCommentGlass", @"评论区液态玻璃", 26, @"choice");
     r3 = (DYVal(&local_0xa8[0x10]))(&local_0xa8, @"评论区液态玻璃", 26, @"choice");
     r4 = DYMsg(@[@"关闭", @"标准液态", @"清透液态", @"自定义透明度"], @selector(objectAtIndexedSubscript:), r3);
     r5 = DYMsg(r2, @selector(setDetail:), r4);
     *&local_0xa0 = /* weak */ r2;
-    r6 = __global_block_0x211658.copy;
+    r6 = DYMsg(__global_block_0x211658, @selector(copy));
     r7 = DYMsg(r2, @selector(setCellTappedBlock:), &local_0x0);
     r8 = hook_or_fn_0x4c31dc(r2, &local_0xa0, &local_0x0, @"choice");
     return r2;
@@ -1068,7 +1068,7 @@ DYVal __global_block_invoke_0x211cfc(DYVal arg0, DYVal arg1, DYVal arg2, DYVal a
     r2 = DYCallSDK(objc_sync_enter, r1, arg1, arg2, arg3);
     g_data_0x88bb18 = 0;
     r3 = DYCallSDK(objc_sync_exit, r1, arg1, arg2, arg3);
-    r4 = objc_getClass("NSNotificationCenter").defaultCenter;
+    r4 = DYMsg(objc_getClass("NSNotificationCenter"), @selector(defaultCenter));
     r5 = DYMsg(r4, @selector(postNotificationName:object:), @"DY778.AccountScopeChanged", 0);
     return r4;
 }
@@ -1325,7 +1325,7 @@ label_0x21231c: ;
 // [0x212338..0x212380] // GlobalBlock struct @ 0x743700 | Refs: NSNotificationCenter
 DYVal __global_block_invoke_0x212338(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2;
-    r1 = objc_getClass("NSNotificationCenter").defaultCenter;
+    r1 = DYMsg(objc_getClass("NSNotificationCenter"), @selector(defaultCenter));
     r2 = DYMsg(r1, @selector(addObserverForName:object:queue:usingBlock:), DYVal(NSBundleDidLoadNotification), 0, 0, __global_block_0x212380);
     return r1;
 }

@@ -358,7 +358,7 @@ DYVal hook_or_fn_0x22d400(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     r6 = DYMsg(r4, @selector(setTabSection:), arg2);
     r7 = hook_or_fn_0x22dcec(arg2, @"viewModel", arg2, 1);
     r8 = hook_or_fn_0x22dcec(r7, @"itemModelsArray", arg2, 1);
-    r9 = DYMsg(NSMutableIndexSet, @selector(indexSet));
+    r9 = DYMsg(objc_getClass("NSMutableIndexSet"), @selector(indexSet));
     r10 = DYMsg(objc_getClass("NSArray"), @selector(class));
     r11 = DYCallSDK(objc_opt_isKindOfClass, r8, r10, arg2, 1);
     if (!(r11 & 1)) goto label_0x22d57c;

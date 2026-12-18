@@ -631,7 +631,7 @@ label_0x01dedc: ;
     r18 = DYMsg((*DYVal(v8))[0], @selector(setBackgroundColor:), r17);
     r19 = DYCallSDK(objc_getAssociatedObject, (*DYVal(v8))[0], 0x88b909, r17);
     if (r19) goto label_0x01dfa4;
-    r20 = objc_getClass("CALayer").layer;
+    r20 = DYMsg(objc_getClass("CALayer"), @selector(layer));
     r21 = DYMsg(r20, @selector(setFrame:), CGRectMake(0.0, d1, d2, d3));
     r22 = DYCallSDK(objc_setAssociatedObject, (*DYVal(v8))[0], 0x88b909, r20, 1);
 

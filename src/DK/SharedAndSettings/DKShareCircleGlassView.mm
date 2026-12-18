@@ -151,7 +151,7 @@ label_0x00dcd4: ;
 // [0x00dcdc..0x00dda4] // Refs: NSNumber, UIGlassEffect
 DYVal hook_or_fn_0x00dcdc(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4, r5, r6, r7, r8, r9;
-    r1 = DYMsg(UIGlassEffect, @selector(effectWithStyle:), arg1);
+    r1 = DYMsg(objc_getClass("UIGlassEffect"), @selector(effectWithStyle:), arg1);
     r2 = hook_or_fn_0x00dda4(arg0, arg1, arg2, arg3);
     r3 = DYMsg(r1, @selector(setTintColor:), r2);
     r4 = DYMsg(r1, @selector(setInteractive:), 1);
@@ -706,8 +706,8 @@ label_0x00edb0: ;
 label_0x00edc0: ;
 
 label_0x00edc4: ;
-    r18 = DYMsg(UICornerRadius, @selector(containerConcentricRadiusWithMinimum:), v2);
-    r19 = DYMsg(UICornerConfiguration, @selector(configurationWithUniformTopRadius:bottomLeftRadius:bottomRightRadius:), r18, 0, 0);
+    r18 = DYMsg(objc_getClass("UICornerRadius"), @selector(containerConcentricRadiusWithMinimum:), v2);
+    r19 = DYMsg(objc_getClass("UICornerConfiguration"), @selector(configurationWithUniformTopRadius:bottomLeftRadius:bottomRightRadius:), r18, 0, 0);
     r20 = hook_or_fn_0x010310(r10, r19, ((r11 == 0) ? DYVal(arg0 ) : DYVal(r11)), 0);
     if (!r9) goto label_0x00ee44;
     r21 = DYMsg(r9, @selector(isHidden));
@@ -853,7 +853,7 @@ label_0x00f294: ;
 
 label_0x00f300: ;
     if (r79) goto label_0x00f320;
-    r84 = DYMsg(UICornerConfiguration, @selector(capsuleConfiguration));
+    r84 = DYMsg(objc_getClass("UICornerConfiguration"), @selector(capsuleConfiguration));
     r85 = DYMsg(r80, @selector(setCornerConfiguration:), r84);
     r86 = hook_or_fn_0x010c58(r80, v8[0], 0);
     r87 = hook_or_fn_0x00d9e4(r80, ((r11 == 0) ? DYVal(arg0 ) : DYVal(r11)), 0);
@@ -1019,8 +1019,8 @@ DYVal hook_or_fn_0x00f614(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     if (8 == d8) goto label_0x00f770;
 
 label_0x00f704: ;
-    r13 = DYMsg(UICornerRadius, @selector(fixedRadius:), v2);
-    r14 = DYMsg(UICornerConfiguration, @selector(configurationWithUniformRadius:), r13);
+    r13 = DYMsg(objc_getClass("UICornerRadius"), @selector(fixedRadius:), v2);
+    r14 = DYMsg(objc_getClass("UICornerConfiguration"), @selector(configurationWithUniformRadius:), r13);
     r15 = DYMsg(r8, @selector(setCornerConfiguration:), r14);
     r16 = DYMsg(objc_getClass("NSNumber"), @selector(numberWithDouble:), d0);
     r17 = DYCallSDK(objc_setAssociatedObject, arg0, 0x88bd86, r16, 1);
@@ -1266,7 +1266,7 @@ DYVal hook_or_fn_0x00fdb0(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     if (!r2) goto label_0x00fe54;
     if (r2 == (*DYVal(0x88b8b8))) goto label_0x00fe54;
     (*DYVal(0x88b8b8)) = /* weak */ r2;
-    r3 = DYMsg(UITraitUserInterfaceStyle, @selector(class));
+    r3 = DYMsg(objc_getClass("UITraitUserInterfaceStyle"), @selector(class));
     r4 = DYMsg(objc_getClass("NSArray"), @selector(arrayWithObjects:count:), &local_0x0, 1);
     r5 = DYMsg(r2, @selector(registerForTraitChanges:withHandler:), r4, __global_block_0x011510);
     if (stack_chk_guard != stack_chk_guard) goto label_0x00fe68;
@@ -1979,7 +1979,7 @@ DYVal hook_or_fn_0x010f00(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     r1 = DYMsg(arg0, @selector(overrideUserInterfaceStyle));
     if (r1 != ((arg1 != 0) ? DYVal(0 ) : DYVal(arg2))) goto label_0x011020;
     r2 = DYMsg(arg0, @selector(effect));
-    r3 = DYMsg(UIGlassEffect, @selector(class));
+    r3 = DYMsg(objc_getClass("UIGlassEffect"), @selector(class));
     r4 = DYCallSDK(objc_opt_isKindOfClass, r2, r3, arg2, v30);
     if (!(r4 & 1)) goto label_0x011028;
     r5 = DYMsg(arg0, @selector(effect));
@@ -2624,7 +2624,7 @@ DYVal hook_or_fn_0x012068(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     r5 = DYMsg(DYMsg(objc_getClass("DKShareCircleGlassView"), @selector(alloc)), @selector(initWithEffect:), 0);
     r6 = DYMsg(r5, @selector(setUserInteractionEnabled:), 0);
     r7 = DYMsg(r5, @selector(setTranslatesAutoresizingMaskIntoConstraints:), 0);
-    r8 = DYMsg(UICornerConfiguration, @selector(capsuleConfiguration));
+    r8 = DYMsg(objc_getClass("UICornerConfiguration"), @selector(capsuleConfiguration));
     r9 = DYMsg(r5, @selector(setCornerConfiguration:), r8);
     r10 = DYMsg(r5, @selector(setFlexSourceView:), arg0);
     r11 = DYCallSDK(objc_setAssociatedObject, arg0, 0x88bd9c, r5, 1);
@@ -2720,8 +2720,8 @@ label_0x01249c: ;
     r27 = hook_or_fn_0x00fb4c();
     r28 = DYMsg(r14, @selector(layer));
     r29 = DYMsg(r28, @selector(cornerRadius));
-    r30 = DYMsg(UICornerRadius, @selector(containerConcentricRadiusWithMinimum:), v2);
-    r31 = DYMsg(UICornerConfiguration, @selector(configurationWithUniformTopRadius:bottomLeftRadius:bottomRightRadius:), r30, 0, 0);
+    r30 = DYMsg(objc_getClass("UICornerRadius"), @selector(containerConcentricRadiusWithMinimum:), v2);
+    r31 = DYMsg(objc_getClass("UICornerConfiguration"), @selector(configurationWithUniformTopRadius:bottomLeftRadius:bottomRightRadius:), r30, 0, 0);
     r32 = DYMsg(r27, @selector(setCornerConfiguration:), r31);
     r33 = DYMsg(r27, @selector(setFlexSourceView:), r13);
     r34 = DYCallSDK(objc_setAssociatedObject, r13, 0x88bda3, r27, 1);
@@ -2770,7 +2770,7 @@ label_0x012670: ;
     if (!(r60 & 1)) goto label_0x012788;
     r61 = hook_or_fn_0x012e74(r42, @selector(glassButtonConfiguration), r57, 1);
     r62 = DYCallSDK(objc_getAssociatedObject, r42, 0x88bd9e, r57, 1);
-    r63 = DYMsg(UIButtonConfiguration, @selector(glassButtonConfiguration));
+    r63 = DYMsg(objc_getClass("UIButtonConfiguration"), @selector(glassButtonConfiguration));
     r64 = DYMsg(r63, @selector(setCornerStyle:), 4);
     r65 = DYMsg(r63, @selector(setContentInsets:), 4);
     if (!r62) goto label_0x012758;
@@ -3039,7 +3039,7 @@ label_0x012da8: ;
     r7 = DYCallSDK(objc_getAssociatedObject, arg0, 0x88bda1);
     if (r7) goto label_0x012e28;
     r8 = hook_or_fn_0x00fb4c(r7, 0x88bda1);
-    r9 = DYMsg(UICornerConfiguration, @selector(capsuleConfiguration));
+    r9 = DYMsg(objc_getClass("UICornerConfiguration"), @selector(capsuleConfiguration));
     r10 = DYMsg(r8, @selector(setCornerConfiguration:), r9);
     r11 = DYMsg(r8, @selector(setFlexSourceView:), arg0);
     r12 = DYCallSDK(objc_setAssociatedObject, arg0, 0x88bda1, r8, 1);
@@ -3281,7 +3281,7 @@ DYVal __global_block_invoke_0x013398(DYVal arg0, DYVal arg1, DYVal arg2, DYVal a
     r1 = hook_or_fn_0x038560(v30, 26, 0, 0);
     if (!r1) goto label_0x013878;
     if (g_data_0x88c320) goto label_0x0133f8;
-    r2 = objc_getClass("UIScreen").mainScreen;
+    r2 = DYMsg(objc_getClass("UIScreen"), @selector(mainScreen));
     r3 = DYMsg(r2, @selector(traitCollection));
     r4 = DYMsg(r3, @selector(userInterfaceStyle));
 

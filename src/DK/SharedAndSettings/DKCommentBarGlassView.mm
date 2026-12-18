@@ -298,7 +298,7 @@ DYVal __global_block_invoke_0x20d1a4(DYVal arg0, DYVal arg1, DYVal arg2, DYVal a
 // [0x20d1fc..0x20d22c] // GlobalBlock struct @ 0x7432b0 | Keys: DYInsSparkPreferencesChangedNotification | Refs: NSNotificationCenter
 DYVal __global_block_invoke_0x20d1fc(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3;
-    r1 = objc_getClass("NSNotificationCenter").defaultCenter;
+    r1 = DYMsg(objc_getClass("NSNotificationCenter"), @selector(defaultCenter));
     r2 = DYMsg(r1, @selector(postNotificationName:object:), @"DYInsSparkPreferencesChangedNotification", 0);
     r3 = hook_or_fn_0x1fbc0c(r1, arg1, @"DYInsSparkPreferencesChangedNotification", 0);
     return hook_or_fn_0x4b5278(r3, arg1, @"DYInsSparkPreferencesChangedNotification", 0);
@@ -320,7 +320,7 @@ DYVal __global_block_invoke_0x20d250(DYVal arg0, DYVal arg1, DYVal arg2, DYVal a
 // [0x20d2a8..0x20d2d4] // GlobalBlock struct @ 0x743250 | Keys: DYInsSparkPreferencesChangedNotification | Refs: NSNotificationCenter
 DYVal __global_block_invoke_0x20d2a8(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2;
-    r1 = objc_getClass("NSNotificationCenter").defaultCenter;
+    r1 = DYMsg(objc_getClass("NSNotificationCenter"), @selector(defaultCenter));
     r2 = DYMsg(r1, @selector(postNotificationName:object:), @"DYInsSparkPreferencesChangedNotification", 0);
     return r1;
 }
@@ -336,7 +336,7 @@ DYVal __global_block_invoke_0x20d2d4(DYVal arg0, DYVal arg1, DYVal arg2, DYVal a
 // [0x20d32c..0x20d358] // GlobalBlock struct @ 0x743210 | Keys: DYInsSparkPreferencesChangedNotification | Refs: NSNotificationCenter
 DYVal __global_block_invoke_0x20d32c(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2;
-    r1 = objc_getClass("NSNotificationCenter").defaultCenter;
+    r1 = DYMsg(objc_getClass("NSNotificationCenter"), @selector(defaultCenter));
     r2 = DYMsg(r1, @selector(postNotificationName:object:), @"DYInsSparkPreferencesChangedNotification", 0);
     return hook_or_fn_0x4b5278(r1, arg1, @"DYInsSparkPreferencesChangedNotification", 0);
 }
@@ -362,7 +362,7 @@ DYVal hook_or_fn_0x20d398(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
 // [0x20d3d8..0x20d408] // GlobalBlock struct @ 0x7434d0 | Keys: DYInsSparkPreferencesChangedNotification | Refs: NSNotificationCenter
 DYVal __global_block_invoke_0x20d3d8(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2;
-    r1 = objc_getClass("NSNotificationCenter").defaultCenter;
+    r1 = DYMsg(objc_getClass("NSNotificationCenter"), @selector(defaultCenter));
     r2 = DYMsg(r1, @selector(postNotificationName:object:), @"DYInsSparkPreferencesChangedNotification", 0);
     return hook_or_fn_0x304da4(r1, arg1, @"DYInsSparkPreferencesChangedNotification", 0);
 }
@@ -490,7 +490,7 @@ DYVal __global_block_invoke_0x20d6b0(DYVal arg0, DYVal arg1, DYVal arg2, DYVal a
 // [0x20d708..0x20d740] // GlobalBlock struct @ 0x742ef0 | Keys: DYInsLiveMysteryRevealEnabled | Refs: NSUserDefaults
 DYVal __global_block_invoke_0x20d708(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3;
-    r1 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r1 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r2 = DYMsg(r1, @selector(boolForKey:), @"DYInsLiveMysteryRevealEnabled");
     if (!r2) goto label_0x20d738;
     r3 = hook_or_fn_0x201200(r1, arg1, @"DYInsLiveMysteryRevealEnabled", arg3);
@@ -607,7 +607,7 @@ label_0x20dabc: ;
     r24 = DYMsg((*DYVal(0x88e088)), @selector(superview));
     r25 = DYMsg((*DYVal(0x88e098)), @selector(isDescendantOfView:), r24);
     if (!r25) goto label_0x20d984;
-    r26 = objc_getClass("UIView").bounds;
+    r26 = DYMsg(objc_getClass("UIView"), @selector(bounds));
     r27 = DYMsg(objc_getClass("UIView"), @selector(convertRect:toView:), (*DYVal(0x88e088)), v3);
     r28 = DYMsg((*DYVal(0x88e088)), @selector(bounds));
     r29 = DYCallSDK(CGRectGetMinX, r28, (*DYVal(0x88e088)));
@@ -1383,7 +1383,7 @@ label_0x20f0c0: ;
     if (!r16) goto label_0x20f178;
     if (r16 == (*DYVal(0x88e080))) goto label_0x20f178;
     (*DYVal(0x88e080)) = /* weak */ r16;
-    r17 = DYMsg(UITraitUserInterfaceStyle, @selector(class));
+    r17 = DYMsg(objc_getClass("UITraitUserInterfaceStyle"), @selector(class));
     r18 = DYMsg(objc_getClass("NSArray"), @selector(arrayWithObjects:count:), &local_0x40, 1);
     r19 = DYMsg(r16, @selector(registerForTraitChanges:withHandler:), r18, __global_block_0x210d70);
     r20 = hook_or_fn_0x20fd64(0, r16, r18, __global_block_0x210d70);
@@ -1771,8 +1771,8 @@ label_0x20fafc: ;
     r14 = DYMsg(r8, @selector(setFlexSourceView:), arg0);
     if (0 == 1) goto label_0x20fbb0;
     if (0 != 2) goto label_0x20fc08;
-    r15 = DYMsg(UICornerRadius, @selector(fixedRadius:), arg0);
-    r16 = DYMsg(UICornerConfiguration, @selector(configurationWithUniformRadius:), r15);
+    r15 = DYMsg(objc_getClass("UICornerRadius"), @selector(fixedRadius:), arg0);
+    r16 = DYMsg(objc_getClass("UICornerConfiguration"), @selector(configurationWithUniformRadius:), r15);
     r17 = DYMsg(r8, @selector(setCornerConfiguration:), r16);
     goto label_0x20fcc8;
 
@@ -1780,12 +1780,12 @@ label_0x20fbb0: ;
     r18 = DYMsg(arg0, @selector(layer));
     r19 = DYMsg(r18, @selector(cornerRadius));
     if (d8 <= 0.0) goto label_0x20fca4;
-    r20 = DYMsg(UICornerRadius, @selector(fixedRadius:), v2);
-    r21 = DYMsg(UICornerConfiguration, @selector(configurationWithUniformRadius:), r20);
+    r20 = DYMsg(objc_getClass("UICornerRadius"), @selector(fixedRadius:), v2);
+    r21 = DYMsg(objc_getClass("UICornerConfiguration"), @selector(configurationWithUniformRadius:), r20);
     goto label_0x20fcb8;
 
 label_0x20fc08: ;
-    r22 = DYMsg(UICornerRadius, @selector(fixedRadius:), v2);
+    r22 = DYMsg(objc_getClass("UICornerRadius"), @selector(fixedRadius:), v2);
     if (r21) goto label_0x20fc34;
     r23 = hook_or_fn_0x45cc34(r22);
     if (0.0 > 0.0) goto label_0x20fcf4;
@@ -1793,10 +1793,10 @@ label_0x20fc08: ;
 label_0x20fc34: ;
     r24 = DYMsg(arg0, @selector(layer));
     r25 = DYMsg(r24, @selector(cornerRadius));
-    r26 = DYMsg(UICornerRadius, @selector(containerConcentricRadiusWithMinimum:), v2);
+    r26 = DYMsg(objc_getClass("UICornerRadius"), @selector(containerConcentricRadiusWithMinimum:), v2);
 
 label_0x20fc74: ;
-    r27 = DYMsg(UICornerConfiguration, @selector(configurationWithUniformTopRadius:bottomLeftRadius:bottomRightRadius:), v0, r22, r22);
+    r27 = DYMsg(objc_getClass("UICornerConfiguration"), @selector(configurationWithUniformTopRadius:bottomLeftRadius:bottomRightRadius:), v0, r22, r22);
     r28 = DYMsg(r8, @selector(setCornerConfiguration:), r27);
     goto label_0x20fcc8;
 
@@ -1807,7 +1807,7 @@ label_0x20fca4: ;
     return r8;
 
 label_0x20fcf4: ;
-    r31 = DYMsg(UICornerRadius, @selector(fixedRadius:), v2);
+    r31 = DYMsg(objc_getClass("UICornerRadius"), @selector(fixedRadius:), v2);
     goto label_0x20fc74;
 
 label_0x20fb54: ;

@@ -615,7 +615,7 @@ label_0x00c660: ;
     r4 = DYMsg(arg0[0x20], @selector(animationForKey:), v8[0]);
     r5 = DYMsg(arg0[0x28], @selector(containsObject:), v8[0]);
     if ((r5 & 1)) goto label_0x00c700;
-    r6 = DYMsg(CAPropertyAnimation, @selector(class));
+    r6 = DYMsg(objc_getClass("CAPropertyAnimation"), @selector(class));
     r7 = DYCallSDK(objc_opt_isKindOfClass, r4, r6, v8[0]);
     if (!(r7 & 1)) goto label_0x00c700;
     r8 = DYMsg(r4, @selector(keyPath));

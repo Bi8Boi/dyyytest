@@ -28,7 +28,7 @@ DYVal hook_or_fn_0x4df948(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     r5 = DKPrefBool(@"DYInsMediaSaveMusic", arg1, arg2, v30);
     r6 = hook_or_fn_0x3812a4(r5, arg1, arg2, v30);
     if (!r6) goto label_0x4dfa0c;
-    r7 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r7 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r8 = DYMsg(r7, @selector(boolForKey:), @"DYInsCustomParseEnabled");
     if (!r8) goto label_0x4dfa10;
     r9 = hook_or_fn_0x3b06d0(r7, arg1, @"DYInsCustomParseEnabled", v30);
@@ -908,7 +908,7 @@ DYVal hook_or_fn_0x4e1d70(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
 // [0x4e1db8..0x4e1df4] // Refs: PHAssetCreationRequest
 DYVal hook_or_fn_0x4e1db8(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2;
-    r1 = DYMsg(PHAssetCreationRequest, @selector(creationRequestForAsset));
+    r1 = DYMsg(objc_getClass("PHAssetCreationRequest"), @selector(creationRequestForAsset));
     r2 = DYMsg(r1, @selector(addResourceWithType:fileURL:options:), 2, arg0[0x20], 0);
     return r1;
 }
@@ -943,13 +943,13 @@ label_0x4e1ebc: ;
 // [0x4e1ed8..0x4e1f44] // Refs: PHAssetCreationRequest, PHAssetResourceCreationOptions
 DYVal hook_or_fn_0x4e1ed8(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4, r5;
-    r1 = DYMsg(PHAssetResourceCreationOptions, @selector(new));
+    r1 = DYMsg(objc_getClass("PHAssetResourceCreationOptions"), @selector(new));
     r2 = DYMsg(arg0[0x20], @selector(length));
     if (!r2) goto label_0x4e1f0c;
     r3 = DYMsg(r1, @selector(setUniformTypeIdentifier:), arg0[0x20]);
 
 label_0x4e1f0c: ;
-    r4 = DYMsg(PHAssetCreationRequest, @selector(creationRequestForAsset));
+    r4 = DYMsg(objc_getClass("PHAssetCreationRequest"), @selector(creationRequestForAsset));
     r5 = DYMsg(r4, @selector(addResourceWithType:data:options:), 1, arg0[0x28], r1);
     return r1;
 }
@@ -957,7 +957,7 @@ label_0x4e1f0c: ;
 // [0x4e1f44..0x4e1f90] // Refs: PHAssetCreationRequest
 DYVal hook_or_fn_0x4e1f44(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3;
-    r1 = DYMsg(PHAssetCreationRequest, @selector(creationRequestForAsset));
+    r1 = DYMsg(objc_getClass("PHAssetCreationRequest"), @selector(creationRequestForAsset));
     r2 = DYMsg(r1, @selector(addResourceWithType:fileURL:options:), 1, arg0[0x20], 0);
     r3 = DYMsg(r1, @selector(addResourceWithType:fileURL:options:), 9, arg0[0x28], 0);
     return r1;
@@ -992,7 +992,7 @@ DYVal hook_or_fn_0x4e2020(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     if (!arg1) goto label_0x4e2104;
     r1 = DYMsg(arg1, @selector(activationState));
     if (r1) goto label_0x4e2104;
-    r2 = objc_getClass("UIApplication").sharedApplication;
+    r2 = DYMsg(objc_getClass("UIApplication"), @selector(sharedApplication));
     r3 = DYMsg(r2, @selector(connectedScenes));
     r4 = DYMsg(r3, @selector(containsObject:), arg1);
     if (!(r4 & 1)) goto label_0x4e2104;
@@ -1094,11 +1094,11 @@ label_0x4e239c: ;
     r21 = DYCallSDK(CFRelease, r7, r7, 0, r10);
     if (!(r19 & 1)) goto label_0x4e2950;
     r22 = DYMsg(objc_getClass("AVURLAsset"), @selector(URLAssetWithURL:options:), r7, 0);
-    r23 = DYMsg(AVAssetReader, @selector(assetReaderWithAsset:error:), r22, &local_0x158);
+    r23 = DYMsg(objc_getClass("AVAssetReader"), @selector(assetReaderWithAsset:error:), r22, &local_0x158);
     if (!r23) goto label_0x4e2988;
     r24 = DYMsg(objc_getClass("AVAssetWriter"), @selector(assetWriterWithURL:fileType:error:), r6, DYVal(AVFileTypeQuickTimeMovie), &local_0x150);
     if (!r24) goto label_0x4e2990;
-    r25 = DYMsg(AVMutableMetadataItem, @selector(metadataItem));
+    r25 = DYMsg(objc_getClass("AVMutableMetadataItem"), @selector(metadataItem));
     r26 = DYMsg(r25, @selector(setKeySpace:), DYVal(AVMetadataKeySpaceQuickTimeMetadata));
     r27 = DYMsg(r25, @selector(setKey:), DYVal(AVMetadataQuickTimeMetadataKeyContentIdentifier));
     r28 = DYMsg(r25, @selector(setValue:), r2);
@@ -1127,7 +1127,7 @@ label_0x4e2650: ;
     if (!r38) goto label_0x4e27e4;
 
 label_0x4e2678: ;
-    r39 = DYMsg(AVAssetReaderTrackOutput, @selector(assetReaderTrackOutputWithTrack:outputSettings:), v8[0], 0);
+    r39 = DYMsg(objc_getClass("AVAssetReaderTrackOutput"), @selector(assetReaderTrackOutputWithTrack:outputSettings:), v8[0], 0);
     r40 = DYMsg(v8[0], @selector(formatDescriptions));
     r41 = DYMsg(r40, @selector(firstObject));
     r42 = DYMsg(v8[0], @selector(mediaType));
@@ -1174,7 +1174,7 @@ label_0x4e27c0: ;
     r64 = DYMsg(r24, @selector(canAddInput:), r62);
     if (!r64) goto label_0x4e29e8;
     r65 = DYMsg(r24, @selector(addInput:), r62);
-    r66 = DYMsg(AVAssetWriterInputMetadataAdaptor, @selector(assetWriterInputMetadataAdaptorWithAssetWriterInput:), r62);
+    r66 = DYMsg(objc_getClass("AVAssetWriterInputMetadataAdaptor"), @selector(assetWriterInputMetadataAdaptorWithAssetWriterInput:), r62);
     goto label_0x4e29ec;
     r67 = DYCallSDK(CFRelease, r60, 0x6d656278, r62, 0);
 
@@ -1207,7 +1207,7 @@ label_0x4e29e8: ;
     if (!(r71 & 1)) goto label_0x4e2cf0;
     r72 = DYMsg(r69, @selector(startSessionAtSourceTime:), &local_0x1b0);
     if (!0) goto label_0x4e2b30;
-    r73 = DYMsg(AVMutableMetadataItem, @selector(metadataItem));
+    r73 = DYMsg(objc_getClass("AVMutableMetadataItem"), @selector(metadataItem));
     r74 = DYMsg(r73, @selector(setKeySpace:), DYVal(AVMetadataKeySpaceQuickTimeMetadata));
     r75 = DYMsg(r73, @selector(setKey:), @"com.apple.quicktime.still-image-time");
     r76 = DYMsg(r73, @selector(setValue:), @(9007199261256542));
@@ -1216,7 +1216,7 @@ label_0x4e29e8: ;
     r79 = DYCallSDK(CMTimeMake, 200, 0xbb8, DYVal(kCMMetadataBaseDataType_SInt8));
     r80 = DYCallSDK(CMTimeRangeMake, &local_0x160, &local_0x230, DYVal(kCMMetadataBaseDataType_SInt8));
     r81 = DYMsg(objc_getClass("NSArray"), @selector(arrayWithObjects:count:), &local_0x270, 1);
-    r82 = DYMsg(DYMsg(AVTimedMetadataGroup, @selector(alloc)), @selector(initWithItems:timeRange:), r81, &local_0x160);
+    r82 = DYMsg(DYMsg(objc_getClass("AVTimedMetadataGroup"), @selector(alloc)), @selector(initWithItems:timeRange:), r81, &local_0x160);
     r83 = DYMsg(0, @selector(appendTimedMetadataGroup:), r82);
     r84 = DYMsg(0, @selector(assetWriterInput));
     r85 = DYMsg(r84, @selector(markAsFinished));
@@ -1350,7 +1350,7 @@ label_0x4e0d2c: ;
     r1 = DYMsg(self, @selector(cancelled));
     if (!r1) goto label_0x4e0e54;
     goto label_0x4e10c4;
-    r2 = attempt.count;
+    r2 = DYMsg(attempt, @selector(count));
     if (candidate >= r2) goto label_0x4e10b0;
     r3 = DYMsg(attempt, @selector(objectAtIndexedSubscript:), candidate);
     r4 = DYMsg(r3, @selector(urls));
@@ -1361,7 +1361,7 @@ label_0x4e0d2c: ;
     r8 = DYMsg(objc_getClass("NSURL"), @selector(URLWithString:), r7);
     if (!r8) goto label_0x4e1104;
     r9 = DYMsg(objc_getClass("NSMutableURLRequest"), @selector(requestWithURL:), r8);
-    r10 = accept.length;
+    r10 = DYMsg(accept, @selector(length));
     if (!r10) goto label_0x4e0f70;
     r11 = DYMsg(r9, @selector(setValue:forHTTPHeaderField:), accept, @"Accept");
 

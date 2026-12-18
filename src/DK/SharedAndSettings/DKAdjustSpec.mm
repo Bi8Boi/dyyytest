@@ -662,7 +662,7 @@ DYVal __global_block_invoke_0x027f24(DYVal arg0, DYVal arg1, DYVal arg2, DYVal a
 DYVal __global_block_invoke_0x027f88(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4, r5, r6;
     DYVal local_0x0, local_0x28;
-    r1 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r1 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r2 = hook_or_fn_0x02c590(@"DYInsChatTopCenter", arg1, arg2, arg3);
     if (r2 != 1) goto label_0x028020;
     r3 = DYMsg(r1, @selector(boolForKey:), @"DYInsDYskinChatEnabled");
@@ -729,7 +729,7 @@ label_0x028170: ;
     r10 = DYMsg(r9, @selector(animationForKey:), v8[0]);
     r11 = DYMsg(arg0[0x30], @selector(containsObject:), v8[0]);
     if ((r11 & 1)) goto label_0x028224;
-    r12 = DYMsg(CAPropertyAnimation, @selector(class));
+    r12 = DYMsg(objc_getClass("CAPropertyAnimation"), @selector(class));
     r13 = DYCallSDK(objc_opt_isKindOfClass, r10, r12, v8[0]);
     if (!(r13 & 1)) goto label_0x028224;
     r14 = DYMsg(r10, @selector(keyPath));
@@ -806,7 +806,7 @@ DYVal hook_or_fn_0x0283d4(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal v1;
     r1 = hook_or_fn_0x028480(arg0, arg1, arg2, arg3);
     if (!r1) goto label_0x028440;
-    r2 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r2 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r3 = DYMsg(r2, @selector(objectForKey:), arg0);
     r4 = DYCallSDK(objc_opt_respondsToSelector, r3, @selector(integerValue), arg0, arg3);
     if (!(r4 & 1)) goto label_0x028448;
@@ -850,7 +850,7 @@ label_0x0284d4: ;
 // [0x028500..0x0285a8] // Keys: DYInsAdjustRangeExtended | Refs: NSUserDefaults
 DYVal hook_or_fn_0x028500(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4, r5;
-    r1 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r1 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r2 = DYMsg(r1, @selector(boolForKey:), @"DYInsAdjustRangeExtended");
     r3 = hook_or_fn_0x028480(arg0, arg1, @"DYInsAdjustRangeExtended", arg3);
     if (!r2) goto label_0x028578;

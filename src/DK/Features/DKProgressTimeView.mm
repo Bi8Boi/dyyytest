@@ -200,7 +200,7 @@ DYVal hook_or_fn_0x008ac8(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal local_0x30, local_0x70;
     DYVal stack_chk_guard, v2, v30, v8;
     double d0 = 0.0, d10 = 0.0, d8 = 0.0, d9 = 0.0;
-    r1 = objc_getClass("UIDevice").currentDevice;
+    r1 = DYMsg(objc_getClass("UIDevice"), @selector(currentDevice));
     r2 = DYMsg(r1, @selector(userInterfaceIdiom));
     if (!arg0) goto label_0x008b50;
     if (r2 != 1) goto label_0x008b50;
@@ -463,7 +463,7 @@ label_0x009268: ;
 // [0x00927c..0x0092f4] // GlobalBlock struct @ 0x7393c8 | Refs: NSShadow, UIColor
 DYVal __global_block_invoke_0x00927c(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4;
-    r1 = DYMsg(NSShadow, @selector(new));
+    r1 = DYMsg(objc_getClass("NSShadow"), @selector(new));
     g_data_0x88c160 = r1;
     r2 = DYMsg(objc_getClass("UIColor"), @selector(colorWithWhite:alpha:), arg2, arg3);
     r3 = DYMsg(g_data_0x88c160, @selector(setShadowColor:), r2);
@@ -955,7 +955,7 @@ label_0x00a18c: ;
     r57 = DYMsg(arg0, @selector(window));
     if (r57 == r56) goto label_0x00a238;
     goto label_0x00a28c;
-    r58 = objc_getClass("UIApplication").sharedApplication;
+    r58 = DYMsg(objc_getClass("UIApplication"), @selector(sharedApplication));
     r59 = DYMsg(r58, @selector(windows));
     r60 = DYMsg(r59, @selector(countByEnumeratingWithState:objects:count:), &local_0x50, &local_0x140, 16);
     if (!r60) goto label_0x00a230;
@@ -1019,7 +1019,7 @@ label_0x00a3d4: ;
     r87 = DYMsg(r86, @selector(windows));
     r88 = DYMsg(r87, @selector(firstObject));
     if (r88) goto label_0x00a18c;
-    r89 = objc_getClass("UIScreen").mainScreen;
+    r89 = DYMsg(objc_getClass("UIScreen"), @selector(mainScreen));
     r90 = DYMsg(r89, @selector(bounds));
     r91 = DYCallSDK(CGRectGetHeight, r90);
     goto label_0x00a29c;

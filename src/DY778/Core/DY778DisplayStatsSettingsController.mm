@@ -701,7 +701,7 @@ DYVal __global_block_invoke_0x21e10c(DYVal arg0, DYVal arg1, DYVal arg2, DYVal a
 label_0x21e198: ;
     if ((*DYVal(v8)) == @selector(iconOnlyMode)) goto label_0x21e1a8;
     r5 = DYCallSDK(objc_enumerationMutation, r3);
-    r6 = objc_getClass("NSNotificationCenter").defaultCenter;
+    r6 = DYMsg(objc_getClass("NSNotificationCenter"), @selector(defaultCenter));
     r7 = DYMsg(objc_getClass("NSOperationQueue"), @selector(mainQueue));
     r8 = DYMsg(r6, @selector(addObserverForName:object:queue:usingBlock:), (*DYVal(v8))[0], 0, r7, __global_block_0x21e21c);
     if ((0 + 1) < r4) goto label_0x21e19c;
@@ -1341,7 +1341,7 @@ label_0x21f5b0: ;
 // [0x21c3a4..0x21c410]
 - (BOOL)validateAccount:(id)validateAccount {
     DYVal r1, r2, r3, r4;
-    r1 = validateAccount.length;
+    r1 = DYMsg(validateAccount, @selector(length));
     if (!r1) goto label_0x21c3e4;
     r2 = hook_or_fn_0x191df0(r1, validateAccount);
     r3 = DYMsg(validateAccount, @selector(isEqualToString:), r2);

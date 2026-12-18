@@ -21,7 +21,7 @@ DYVal hook_or_fn_0x4e50c4(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     if (!r1) goto label_0x4e517c;
     if (!(*DYVal(arg2))) goto label_0x4e5178;
     r2 = DYCallSDK(method_getTypeEncoding, r1, arg1, arg2, arg3);
-    r3 = DYMsg(NSMethodSignature, @selector(signatureWithObjCTypes:), r2);
+    r3 = DYMsg(objc_getClass("NSMethodSignature"), @selector(signatureWithObjCTypes:), r2);
     r4 = DYMsg(r3, @selector(numberOfArguments));
     r5 = DYCallSDK(strlen, arg2, arg1, r2, arg3);
     if (r4 != (r5 + 1)) goto label_0x4e516c;

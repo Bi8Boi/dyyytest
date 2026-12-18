@@ -103,7 +103,7 @@ label_0x013ff0: ;
     if (!r6) goto label_0x0140b8;
     if (r6 == (*DYVal(0x88c4a8))) goto label_0x0140b8;
     (*DYVal(0x88c4a8)) = /* weak */ r6;
-    r7 = DYMsg(UITraitUserInterfaceStyle, @selector(class));
+    r7 = DYMsg(objc_getClass("UITraitUserInterfaceStyle"), @selector(class));
     r8 = DYMsg(objc_getClass("NSArray"), @selector(arrayWithObjects:count:), &local_0x0, 1);
     r9 = DYMsg(r6, @selector(registerForTraitChanges:withHandler:), r8, __global_block_0x014d98);
     r10 = hook_or_fn_0x01466c(arg0, r6, r8, __global_block_0x014d98);
@@ -162,8 +162,8 @@ label_0x014260: ;
     r44 = DYMsg(r43, @selector(cornerRadius));
 
 label_0x0142e8: ;
-    r45 = DYMsg(UICornerRadius, @selector(fixedRadius:), v2);
-    r46 = DYMsg(UICornerConfiguration, @selector(configurationWithUniformRadius:), r45);
+    r45 = DYMsg(objc_getClass("UICornerRadius"), @selector(fixedRadius:), v2);
+    r46 = DYMsg(objc_getClass("UICornerConfiguration"), @selector(configurationWithUniformRadius:), r45);
     r47 = DYMsg(r34, @selector(setCornerConfiguration:), r46);
     if (!r34) goto label_0x0143dc;
     r48 = DYMsg(r34, @selector(bounds));
@@ -466,7 +466,7 @@ label_0x014a74: ;
 // [0x014a80..0x014b50] // Refs: NSNumber, UIGlassEffect
 DYVal hook_or_fn_0x014a80(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4, r5, r6, r7, r8, r9;
-    r1 = DYMsg(UIGlassEffect, @selector(effectWithStyle:), arg1);
+    r1 = DYMsg(objc_getClass("UIGlassEffect"), @selector(effectWithStyle:), arg1);
     r2 = hook_or_fn_0x014b50(arg1, arg2, arg1, arg3);
     r3 = DYMsg(r1, @selector(setTintColor:), r2);
     r4 = DYMsg(r1, @selector(setInteractive:), 1);
@@ -497,7 +497,7 @@ DYVal hook_or_fn_0x014b78(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     r1 = DYMsg(arg0, @selector(overrideUserInterfaceStyle));
     if (r1 != ((arg1 != 0) ? DYVal(0 ) : DYVal(arg2))) goto label_0x014c94;
     r2 = DYMsg(arg0, @selector(effect));
-    r3 = DYMsg(UIGlassEffect, @selector(class));
+    r3 = DYMsg(objc_getClass("UIGlassEffect"), @selector(class));
     r4 = DYCallSDK(objc_opt_isKindOfClass, r2, r3, arg2, v30);
     if (!(r4 & 1)) goto label_0x014c9c;
     r5 = DYMsg(arg0, @selector(effect));
@@ -2629,7 +2629,7 @@ DYVal hook_or_fn_0x01899c(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4, r5, r6, r7, r8, r9, r10, r11, r12, r13, r14, r15;
     DYVal local_0x0, local_0x40;
     DYVal stack_chk_guard, v8;
-    r1 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r1 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r2 = DYMsg(r1, @selector(objectForKey:), @"DYInsTopChannelCatalog");
     r3 = DYMsg(objc_getClass("NSArray"), @selector(class));
     r4 = DYCallSDK(objc_opt_isKindOfClass, r2, r3, @"DYInsTopChannelCatalog", arg3);
@@ -2694,7 +2694,7 @@ DYVal hook_or_fn_0x018b08(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3;
     r1 = DYMsg(arg0, @selector(isEqualToArray:), arg1);
     if ((r1 & 1)) goto label_0x018b4c;
-    r2 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r2 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r3 = DYMsg(r2, @selector(setObject:forKey:), arg0, @"DYInsTopChannelCatalog");
 
 label_0x018b4c: ;
@@ -3237,7 +3237,7 @@ DYVal hook_or_fn_0x019ce4(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     r1 = (g_data_0x88c758)(arg0, arg1, arg2, arg3);
     r2 = hook_or_fn_0x3812a4(r1, arg1, arg2, arg3);
     if (!r2) goto label_0x019d88;
-    r3 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r3 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r4 = DYMsg(r3, @selector(boolForKey:), @"DYInsVideoHighestQuality");
     if (!(r4 & 1)) goto label_0x019d88;
     if (d0 <= 0.0) goto label_0x019dac;

@@ -106,7 +106,7 @@ DYVal DKPrefBool(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3;
     r1 = hook_or_fn_0x3812a4(arg0, arg1, arg2, arg3);
     if (!r1) goto label_0x02c57c;
-    r2 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r2 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r3 = DYMsg(r2, @selector(boolForKey:), arg0);
     goto label_0x02c580;
 
@@ -122,7 +122,7 @@ DYVal hook_or_fn_0x02c590(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3;
     r1 = hook_or_fn_0x3812a4(arg0, arg1, arg2, arg3);
     if (!r1) goto label_0x02c5d0;
-    r2 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r2 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r3 = DYMsg(r2, @selector(integerForKey:), arg0);
     goto label_0x02c5d4;
 
@@ -153,7 +153,7 @@ DYVal hook_or_fn_0x02c624(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4, r5;
     r1 = hook_or_fn_0x3812a4(arg0, arg1, arg2, arg3);
     if (!r1) goto label_0x02c684;
-    r2 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r2 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r3 = DYMsg(r2, @selector(objectForKey:), arg0);
     r4 = DYCallSDK(objc_opt_respondsToSelector, r3, @selector(integerValue), arg0, arg3);
     if (!(r4 & 1)) goto label_0x02c68c;
@@ -403,7 +403,7 @@ label_0x02bf34: ;
 label_0x02bf70: ;
     r7 = DYMsg(g_data_0x88cec8, @selector(containsObject:), didStartElement);
     if (!r7) goto label_0x02bfb8;
-    r8 = namespaceURI.length;
+    r8 = DYMsg(namespaceURI, @selector(length));
     if (!r8) goto label_0x02bf98;
     r9 = DYMsg(namespaceURI, @selector(isEqualToString:), @"http://www.w3.org/2000/svg");
     if (!r9) goto label_0x02bfb8;

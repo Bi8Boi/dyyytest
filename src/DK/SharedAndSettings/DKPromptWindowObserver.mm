@@ -81,7 +81,7 @@ label_0x02e7d0: ;
     r3 = DYMsg(r1, @selector(setAutoresizingMask:), 18);
     r4 = hook_or_fn_0x038560(r3, 17, 0, 0);
     if (!r4) goto label_0x02e68c;
-    r5 = DYMsg(UITraitUserInterfaceStyle, @selector(class));
+    r5 = DYMsg(objc_getClass("UITraitUserInterfaceStyle"), @selector(class));
     r6 = DYMsg(objc_getClass("NSArray"), @selector(arrayWithObjects:count:), &local_0x10, 1);
     r7 = DYMsg(r1, @selector(registerForTraitChanges:withHandler:), r6, __global_block_0x02e790);
     if (stack_chk_guard != stack_chk_guard) goto label_0x02e6a4;

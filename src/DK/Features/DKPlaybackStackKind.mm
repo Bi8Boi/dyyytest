@@ -80,7 +80,7 @@ DYVal hook_or_fn_0x4f82d0(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     *((0x891d38 + (arg0 << 3)) + 0x2e0) = r3;
     r4 = DYMsg(objc_getClass("NSMutableArray"), @selector(array));
     *((0x891d38 + (arg0 << 3)) + 0x2f0) = r4;
-    r5 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r5 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r6 = hook_or_fn_0x4f81cc(arg0, v30, arg2, arg3);
     r7 = DYMsg(r5, @selector(objectForKey:), r6);
     r8 = DYMsg(objc_getClass("NSArray"), @selector(class));
@@ -337,7 +337,7 @@ DYVal hook_or_fn_0x4f8b9c(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     r1 = hook_or_fn_0x4f8b24(arg0, arg1, arg2, arg3);
     r2 = DYMsg(r1, @selector(length));
     if (!r2) goto label_0x4f8c30;
-    r3 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r3 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r4 = DYMsg(r3, @selector(objectForKey:), r1);
     r5 = DYMsg(objc_getClass("NSString"), @selector(class));
     r6 = DYCallSDK(objc_opt_isKindOfClass, r4, r5, r1, arg3);
@@ -1028,7 +1028,7 @@ label_0x4fa100: ;
     r55 = DYMsg(r5, @selector(identifier));
     r56 = DYMsg((0x891d38 + (v21 << 3))[0x2c0], @selector(setObject:forKeyedSubscript:), r41, r55);
     r57 = DYMsg(r5, @selector(setRecorded:), 1);
-    r58 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r58 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r59 = DYMsg((0x891d38 + (v21 << 3))[0x2d0], @selector(copy));
     r60 = hook_or_fn_0x4f81cc(r15, 1, r55);
     r61 = DYMsg(r58, @selector(setObject:forKey:), r59, r60);
@@ -2195,7 +2195,7 @@ DYVal __global_block_invoke_0x4fc864(DYVal arg0, DYVal arg1, DYVal arg2, DYVal a
 DYVal __global_block_invoke_0x4fc8cc(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4, r5, r6;
     DYVal local_0x0, local_0x28;
-    r1 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r1 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r2 = DYMsg(r1, @selector(boolForKey:), @"DYInsChatInputGlass");
     if (!r2) goto label_0x4fc968;
     r3 = DYMsg(r1, @selector(boolForKey:), @"DYInsDYskinChatEnabled");
@@ -5078,7 +5078,7 @@ label_0x5022e8: ;
     r46 = DYMsg(g_data_0x891c38, @selector(containsObject:), r45);
     if ((r46 & 1)) goto label_0x50238c;
     r47 = DYMsg(g_data_0x891c38, @selector(addObject:), r45);
-    r48 = DYMsg(UITraitUserInterfaceStyle, @selector(class));
+    r48 = DYMsg(objc_getClass("UITraitUserInterfaceStyle"), @selector(class));
     r49 = DYMsg(objc_getClass("NSArray"), @selector(arrayWithObjects:count:), &local_0x218, 1);
     r50 = DYMsg(r45, @selector(registerForTraitChanges:withHandler:), r49, __global_block_0x4fd0c4);
     if (!r38) goto label_0x502498;

@@ -302,7 +302,7 @@ label_0x214828: ;
     r18 = DYMsg(r15, @selector(setBackgroundColor:), r17);
     r19 = DYMsg(r15, @selector(layer));
     r20 = DYMsg(r19, @selector(setCornerRadius:), 22);
-    r21 = objc_getClass("CAShapeLayer").layer;
+    r21 = DYMsg(objc_getClass("CAShapeLayer"), @selector(layer));
     ((DY778CredentialCard *)(id)DYVal(r1))->_check = r21;
     r22 = DYMsg(((DY778CredentialCard *)(id)DYVal(r1))->_check, @selector(setFillColor:), 0);
     r23 = DYMsg(objc_getClass("UIColor"), @selector(systemGreenColor));
