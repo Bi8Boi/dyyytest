@@ -148,7 +148,7 @@ DYVal hook_or_fn_0x04af7c(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     r7 = DYMsg(self, @selector(navigationItem));
     r8 = DYMsg(r7, @selector(setLeftBarButtonItem:), r6);
     *&local_0x28 = /* weak */ self;
-    r9 = objc_getClass("NSNotificationCenter").defaultCenter;
+    r9 = DYMsg(objc_getClass("NSNotificationCenter"), @selector(defaultCenter));
     r10 = DYMsg(objc_getClass("NSOperationQueue"), @selector(mainQueue));
     r11 = DYMsg(r9, @selector(addObserverForName:object:queue:usingBlock:), @"TKKSConfigPresetsDidChangeNotification", 0, r10, &local_0x0);
     self->_observer = r11;
@@ -169,7 +169,7 @@ label_0x04a578: ;
 - (void)dealloc {
     DYVal r1, r2, r3;
     if (!self->_observer) goto label_0x04a5c8;
-    r1 = objc_getClass("NSNotificationCenter").defaultCenter;
+    r1 = DYMsg(objc_getClass("NSNotificationCenter"), @selector(defaultCenter));
     r2 = DYMsg(r1, @selector(removeObserver:), self->_observer);
 
 label_0x04a5c8: ;

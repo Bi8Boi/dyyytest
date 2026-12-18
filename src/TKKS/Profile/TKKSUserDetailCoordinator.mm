@@ -970,7 +970,7 @@ DYVal hook_or_fn_0x0e4a48(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     r1 = DYMsg(objc_getClass("TKKSConfig"), @selector(shared));
     r2 = DYMsg(r1, @selector(homeDockEnabled));
     if (!r2) goto label_0x0e4a98;
-    r3 = objc_getClass("UIDevice").currentDevice;
+    r3 = DYMsg(objc_getClass("UIDevice"), @selector(currentDevice));
     r4 = DYMsg(r3, @selector(userInterfaceIdiom));
     if (!r4) goto label_0x0e4ab0;
 
@@ -1401,7 +1401,7 @@ label_0x0e5084: ;
 
 label_0x0e50fc: ;
     if (!depth) goto label_0x0e5160;
-    r4 = inView.subviews;
+    r4 = DYMsg(inView, @selector(subviews));
     r5 = DYMsg(r4, @selector(countByEnumeratingWithState:objects:count:), &local_0x0, &local_0x48, 16);
     if (!r5) goto label_0x0e515c;
 
@@ -1460,7 +1460,7 @@ label_0x0e526c: ;
 
 label_0x0e5284: ;
     if (!depth) goto label_0x0e52dc;
-    r13 = clearBackgroundsInView.subviews;
+    r13 = DYMsg(clearBackgroundsInView, @selector(subviews));
     r14 = DYMsg(r13, @selector(countByEnumeratingWithState:objects:count:), &local_0x0, &local_0x48, 16);
     if (!r14) goto label_0x0e52d8;
 
@@ -1498,7 +1498,7 @@ label_0x0e52dc: ;
 
 label_0x0e5344: ;
     if (!depth) goto label_0x0e539c;
-    r4 = restoreBackgroundsInView.subviews;
+    r4 = DYMsg(restoreBackgroundsInView, @selector(subviews));
     r5 = DYMsg(r4, @selector(countByEnumeratingWithState:objects:count:), &local_0x0, &local_0x48, 16);
     if (!r5) goto label_0x0e5398;
 
@@ -1527,7 +1527,7 @@ label_0x0e53a0: ;
     DYVal r1, r2, r3, r4, r5, r6, r7, r8, r9, r10, r11, r12;
     DYVal local_0x0, local_0x40;
     DYVal stack_chk_guard, v8;
-    r1 = scanNativeNavUrgeButtonInRoot.subviews;
+    r1 = DYMsg(scanNativeNavUrgeButtonInRoot, @selector(subviews));
     r2 = DYMsg(r1, @selector(countByEnumeratingWithState:objects:count:), &local_0x0, &local_0x40, 16);
     if (!r2) goto label_0x0e54a8;
 
@@ -1589,7 +1589,7 @@ label_0x0e54a8: ;
 
 label_0x0e5550: ;
     if (!depth) goto label_0x0e55b4;
-    r8 = findUrgeButtonInView.subviews;
+    r8 = DYMsg(findUrgeButtonInView, @selector(subviews));
     r9 = DYMsg(r8, @selector(countByEnumeratingWithState:objects:count:), &local_0x0, &local_0x48, 16);
     if (!r9) goto label_0x0e55b0;
 
@@ -1638,7 +1638,7 @@ label_0x0e55c4: ;
     goto label_0x0e566c;
 
 label_0x0e565c: ;
-    r6 = captureFollowAreaView.subviews;
+    r6 = DYMsg(captureFollowAreaView, @selector(subviews));
 
 label_0x0e566c: ;
     r7 = DYMsg(v0, @selector(countByEnumeratingWithState:objects:count:), &local_0x60, (v29 - 0xf0), 16);
@@ -2846,7 +2846,7 @@ label_0x0e7e2c: ;
 label_0x0e7eac: ;
 
 label_0x0e7eb0: ;
-    r7 = objc_getClass("UIScreen").mainScreen;
+    r7 = DYMsg(objc_getClass("UIScreen"), @selector(mainScreen));
     r8 = DYMsg(r7, @selector(bounds));
     if (!0) goto label_0x0e7ed4;
 
@@ -2955,7 +2955,7 @@ label_0x0e8188: ;
 
 label_0x0e8214: ;
     if (!depth) goto label_0x0e8288;
-    r6 = findFirstAvatarImageInView.subviews;
+    r6 = DYMsg(findFirstAvatarImageInView, @selector(subviews));
     r7 = DYMsg(r6, @selector(countByEnumeratingWithState:objects:count:), &local_0x0, &local_0x48, 16);
     if (!r7) goto label_0x0e8274;
 
@@ -3025,7 +3025,7 @@ label_0x0e830c: ;
 
 label_0x0e8380: ;
     if (!depth) goto label_0x0e83f4;
-    r6 = findFirstLargeImageInView.subviews;
+    r6 = DYMsg(findFirstLargeImageInView, @selector(subviews));
     r7 = DYMsg(r6, @selector(countByEnumeratingWithState:objects:count:), &local_0x0, &local_0x48, 16);
     if (!r7) goto label_0x0e83e0;
 
@@ -3081,7 +3081,7 @@ label_0x0e83f8: ;
 
 label_0x0e84a0: ;
     if (!depth) goto label_0x0e84f8;
-    r9 = silenceBannersInView.subviews;
+    r9 = DYMsg(silenceBannersInView, @selector(subviews));
     r10 = DYMsg(r9, @selector(countByEnumeratingWithState:objects:count:), &local_0x0, &local_0x48, 16);
     if (!r10) goto label_0x0e84f4;
 
@@ -3303,7 +3303,7 @@ label_0x0e8b54: ;
     r20 = DYMsg(r1, @selector(view));
     r21 = DYMsg(r20, @selector(bounds));
     if (d8 <= 40) goto label_0x0e8b90;
-    r22 = objc_getClass("UIScreen").mainScreen;
+    r22 = DYMsg(objc_getClass("UIScreen"), @selector(mainScreen));
     r23 = DYMsg(r22, @selector(bounds));
 
 label_0x0e8b90: ;
@@ -3824,7 +3824,7 @@ label_0x0ea154: ;
     if (!r1) goto label_0x0ea324;
     r2 = DYMsg(self, @selector(isEnabled));
     if (!r2) goto label_0x0ea324;
-    r3 = styleChildListViewController.view;
+    r3 = DYMsg(styleChildListViewController, @selector(view));
     r4 = DYMsg(self, @selector(clearBackgroundsInView:depth:), r3, 5);
     r5 = DYMsg(objc_getClass("TKKSRuntime"), @selector(safeObjectFrom:selectors:), styleChildListViewController, @[@"collectionView", @"postCollectionView"]);
     r6 = DYMsg(objc_getClass("UICollectionView"), @selector(class));
@@ -3858,7 +3858,7 @@ label_0x0ea2ac: ;
     if (r21) goto label_0x0ea280;
 
 label_0x0ea2e4: ;
-    r22 = styleChildListViewController.view;
+    r22 = DYMsg(styleChildListViewController, @selector(view));
     r23 = DYMsg(self, @selector(backdropView));
     r24 = DYMsg(r23, @selector(isLightBackdrop));
     r25 = hook_or_fn_0x0f112c(r22, r24, 8);
@@ -3889,10 +3889,10 @@ label_0x0ea324: ;
     if (clearCollectionInnerChromeInView == skipView) goto label_0x0ea460;
     r1 = DYMsg(objc_getClass("UIColor"), @selector(clearColor));
     r2 = DYMsg(clearCollectionInnerChromeInView, @selector(setBackgroundColor:), r1);
-    r3 = clearCollectionInnerChromeInView.layer;
+    r3 = DYMsg(clearCollectionInnerChromeInView, @selector(layer));
     r4 = DYMsg(r3, @selector(borderWidth));
     if (d8 <= 0.0) goto label_0x0ea3c0;
-    r5 = clearCollectionInnerChromeInView.layer;
+    r5 = DYMsg(clearCollectionInnerChromeInView, @selector(layer));
     r6 = DYMsg(r5, @selector(setBorderWidth:), 0.0);
     r7 = DYMsg(objc_getClass("UILabel"), @selector(class));
     r8 = DYCallSDK(objc_opt_isKindOfClass, clearCollectionInnerChromeInView, r7, r1, depth);
@@ -3900,16 +3900,16 @@ label_0x0ea324: ;
     r9 = DYMsg(objc_getClass("UIImageView"), @selector(class));
     r10 = DYCallSDK(objc_opt_isKindOfClass, clearCollectionInnerChromeInView, r9, r1, depth);
     if ((r10 & 1)) goto label_0x0ea404;
-    r11 = clearCollectionInnerChromeInView.bounds;
+    r11 = DYMsg(clearCollectionInnerChromeInView, @selector(bounds));
     if (skipView <= 0.0) goto label_0x0ea404;
-    r12 = clearCollectionInnerChromeInView.bounds;
+    r12 = DYMsg(clearCollectionInnerChromeInView, @selector(bounds));
     if (skipView > 2) goto label_0x0ea404;
-    r13 = clearCollectionInnerChromeInView.bounds;
+    r13 = DYMsg(clearCollectionInnerChromeInView, @selector(bounds));
     if (d3 >= 10) goto label_0x0ea478;
 
 label_0x0ea404: ;
     if (!depth) goto label_0x0ea460;
-    r14 = clearCollectionInnerChromeInView.subviews;
+    r14 = DYMsg(clearCollectionInnerChromeInView, @selector(subviews));
     r15 = DYMsg(r14, @selector(countByEnumeratingWithState:objects:count:), &local_0x0, &local_0x48, 16);
     if (!r15) goto label_0x0ea45c;
 
@@ -3964,7 +3964,7 @@ label_0x0ea524: ;
     r8 = DYMsg(objc_getClass("UIImageView"), @selector(class));
     r9 = DYCallSDK(objc_opt_isKindOfClass, applyCollectionPillInkToView, r8, v0);
     if (!(r9 & 1)) goto label_0x0ea5c0;
-    r10 = applyCollectionPillInkToView.bounds;
+    r10 = DYMsg(applyCollectionPillInkToView, @selector(bounds));
     if (d2 > 0.0) goto label_0x0ea5b8;
     if (d3 > 0.0) goto label_0x0ea5b8;
     r11 = DYMsg(applyCollectionPillInkToView, @selector(image));
@@ -3979,7 +3979,7 @@ label_0x0ea5b8: ;
 
 label_0x0ea5c0: ;
     if (!r13) goto label_0x0ea628;
-    r16 = applyCollectionPillInkToView.subviews;
+    r16 = DYMsg(applyCollectionPillInkToView, @selector(subviews));
     r17 = DYMsg(r16, @selector(countByEnumeratingWithState:objects:count:), &local_0x0, &local_0x48, 16);
     if (!r17) goto label_0x0ea620;
 
@@ -4023,13 +4023,13 @@ label_0x0ea62c: ;
     r6 = DYMsg(objc_getClass("UICollectionViewCell"), @selector(class));
     r7 = DYCallSDK(objc_opt_isKindOfClass, polishIndividualMixChipCell, r6, r4);
     if (!(r7 & 1)) goto label_0x0ea6c4;
-    r8 = polishIndividualMixChipCell.contentView;
+    r8 = DYMsg(polishIndividualMixChipCell, @selector(contentView));
     goto label_0x0ea6cc;
 
 label_0x0ea6cc: ;
     r9 = DYMsg(objc_getClass("UIColor"), @selector(clearColor));
     r10 = DYMsg(polishIndividualMixChipCell, @selector(setBackgroundColor:), r9);
-    r11 = polishIndividualMixChipCell.bounds;
+    r11 = DYMsg(polishIndividualMixChipCell, @selector(bounds));
     if (d2 > 24) goto label_0x0ea878;
     r12 = DYCallSDK(CGRectInset, r11, r9);
     if (d3 <= 26) goto label_0x0ea74c;
@@ -4163,32 +4163,32 @@ label_0x0eaac0: ;
     if (!polishPostWorkCell) goto label_0x0ead34;
     r1 = DYMsg(self, @selector(isEnabled));
     if (!r1) goto label_0x0ead34;
-    r2 = polishPostWorkCell.superview;
+    r2 = DYMsg(polishPostWorkCell, @selector(superview));
     r3 = DYMsg(objc_getClass("UICollectionView"), @selector(class));
     r4 = DYCallSDK(objc_opt_isKindOfClass, r2, r3, polishPostWorkCell, isHorizontal);
     if (!(r4 & 1)) goto label_0x0eac50;
-    r5 = polishPostWorkCell.superview;
+    r5 = DYMsg(polishPostWorkCell, @selector(superview));
     r6 = DYMsg(r5, @selector(backgroundColor));
     r7 = DYMsg(objc_getClass("UIColor"), @selector(clearColor));
     if (r6 == r7) goto label_0x0eab88;
     r8 = DYMsg(objc_getClass("UIColor"), @selector(clearColor));
-    r9 = polishPostWorkCell.superview;
+    r9 = DYMsg(polishPostWorkCell, @selector(superview));
     r10 = DYMsg(r9, @selector(setBackgroundColor:), r8);
 
 label_0x0eab88: ;
-    r11 = polishPostWorkCell.superview;
+    r11 = DYMsg(polishPostWorkCell, @selector(superview));
     r12 = DYMsg(r11, @selector(superview));
     if (!r12) goto label_0x0eac4c;
-    r13 = polishPostWorkCell.superview;
+    r13 = DYMsg(polishPostWorkCell, @selector(superview));
     r14 = DYMsg(r13, @selector(superview));
     r15 = DYMsg(r14, @selector(backgroundColor));
     r16 = DYMsg(objc_getClass("UIColor"), @selector(clearColor));
     if (r15 == r16) goto label_0x0eac50;
     r17 = DYMsg(objc_getClass("UIColor"), @selector(clearColor));
-    r18 = polishPostWorkCell.superview;
+    r18 = DYMsg(polishPostWorkCell, @selector(superview));
     r19 = DYMsg(r18, @selector(superview));
     r20 = DYMsg(r19, @selector(setBackgroundColor:), r17);
-    r21 = polishPostWorkCell.bounds;
+    r21 = DYMsg(polishPostWorkCell, @selector(bounds));
     if ((isHorizontal & 1)) goto label_0x0eac7c;
     if (d2 < 240) goto label_0x0ead40;
     if (d3 > 74) goto label_0x0ead40;
@@ -4197,7 +4197,7 @@ label_0x0eac7c: ;
     r22 = DYMsg(objc_getClass("UIColor"), @selector(clearColor));
     r23 = DYMsg(polishPostWorkCell, @selector(setBackgroundColor:), r22);
     r24 = DYMsg(objc_getClass("UIColor"), @selector(clearColor));
-    r25 = polishPostWorkCell.contentView;
+    r25 = DYMsg(polishPostWorkCell, @selector(contentView));
     r26 = DYMsg(r25, @selector(setBackgroundColor:), r24);
     r27 = DYCallSDK(objc_getAssociatedObject, polishPostWorkCell, g_data_0x88a470, r24);
     if (!r27) goto label_0x0eacec;
@@ -4205,9 +4205,9 @@ label_0x0eac7c: ;
     r29 = DYCallSDK(objc_setAssociatedObject, polishPostWorkCell, g_data_0x88a470, 0, 1);
 
 label_0x0eacec: ;
-    r30 = polishPostWorkCell.contentView;
+    r30 = DYMsg(polishPostWorkCell, @selector(contentView));
     r31 = DYMsg(self, @selector(clearCollectionInnerChromeInView:depth:skipView:), r30, 4, 0);
-    r32 = polishPostWorkCell.contentView;
+    r32 = DYMsg(polishPostWorkCell, @selector(contentView));
     r33 = DYMsg(self, @selector(polishNestedMixChipsInView:depth:), r32, 4);
 
 label_0x0ead34: ;
@@ -4224,13 +4224,13 @@ label_0x0ead40: ;
     if ((r37 & 1)) goto label_0x0ead34;
     r38 = DYMsg(objc_getClass("TKKSConfig"), @selector(shared));
     r39 = DYMsg(r38, @selector(userDetailStyle));
-    r40 = polishPostWorkCell.contentView;
+    r40 = DYMsg(polishPostWorkCell, @selector(contentView));
     r41 = DYMsg(r40, @selector(layer));
     r42 = DYMsg(r41, @selector(setCornerRadius:), 10);
-    r43 = polishPostWorkCell.contentView;
+    r43 = DYMsg(polishPostWorkCell, @selector(contentView));
     r44 = DYMsg(r43, @selector(layer));
     r45 = DYMsg(r44, @selector(setCornerCurve:), DYVal(kCACornerCurveContinuous));
-    r46 = polishPostWorkCell.contentView;
+    r46 = DYMsg(polishPostWorkCell, @selector(contentView));
     r47 = DYMsg(r46, @selector(setClipsToBounds:), 1);
     r48 = DYMsg(objc_getClass("UIColor"), @selector(clearColor));
     r49 = DYMsg(polishPostWorkCell, @selector(setBackgroundColor:), r48);
@@ -4245,7 +4245,7 @@ label_0x0ead30: ;
 // [0x0eae60..0x0eaf70]
 - (void)showToast:(id)showToast {
     DYVal r1, r2, r3, r4, r5, r6, r7, r8, r9, r10, r11, r12, r13;
-    r1 = showToast.length;
+    r1 = DYMsg(showToast, @selector(length));
     if (!r1) goto label_0x0eaf64;
     r2 = DYMsg(self, @selector(detailVC));
     r3 = DYMsg(r2, @selector(view));
@@ -4432,7 +4432,7 @@ label_0x0eb3e4: ;
     double d1 = 0.0, d2 = 0.0, d3 = 0.0;
     r1 = DYMsg(self, @selector(detailVC));
     if (!r1) goto label_0x0eb62c;
-    r2 = uRL.length;
+    r2 = DYMsg(uRL, @selector(length));
     if (!r2) goto label_0x0eb62c;
     r3 = DYMsg(DYMsg(objc_getClass("UIViewController"), @selector(alloc)), @selector(init));
     r4 = DYMsg(r3, @selector(setModalPresentationStyle:), 5);
@@ -4463,7 +4463,7 @@ label_0x0eb50c: ;
     r24 = DYMsg(r23, @selector(bounds));
     r25 = DYMsg(r22, @selector(setFrame:), CGRectMake(240, d1, d2, d3));
     r26 = DYMsg(r22, @selector(setAutoresizingMask:), 18);
-    r27 = DYMsg(UIAction, @selector(actionWithHandler:), &local_0x0);
+    r27 = DYMsg(objc_getClass("UIAction"), @selector(actionWithHandler:), &local_0x0);
     r28 = DYMsg(r22, @selector(addAction:forControlEvents:), r27, 64);
     r29 = DYMsg(r3, @selector(view));
     r30 = DYMsg(r29, @selector(addSubview:), r22);
@@ -4557,7 +4557,7 @@ label_0x0eb858: ;
 // [0x0eb868..0x0eb8f4]
 - (void)userDetailHeaderDidTapCopyDouyinID:(id)userDetailHeaderDidTapCopyDouyinID {
     DYVal r1, r2, r3, r4, r5, r6, r7;
-    r1 = userDetailHeaderDidTapCopyDouyinID.length;
+    r1 = DYMsg(userDetailHeaderDidTapCopyDouyinID, @selector(length));
     if (!r1) goto label_0x0eb8e8;
     r2 = DYMsg(objc_getClass("UIPasteboard"), @selector(generalPasteboard));
     r3 = DYMsg(r2, @selector(setString:), userDetailHeaderDidTapCopyDouyinID);
@@ -5072,7 +5072,7 @@ label_0x0ec834: ;
     DYVal local_0x0, local_0x48;
     DYVal stack_chk_guard, v8;
     if (!inView) goto label_0x0ec934;
-    r1 = findExtensionCellMatchingTitle.length;
+    r1 = DYMsg(findExtensionCellMatchingTitle, @selector(length));
     if (((depth >> 63) & 1)) goto label_0x0ec938;
     if (!r1) goto label_0x0ec938;
     r2 = DYMsg(objc_getClass("UICollectionViewCell"), @selector(class));
@@ -5092,7 +5092,7 @@ label_0x0ec894: ;
 
 label_0x0ec8d0: ;
     if (!depth) goto label_0x0ec934;
-    r9 = inView.subviews;
+    r9 = DYMsg(inView, @selector(subviews));
     r10 = DYMsg(r9, @selector(countByEnumeratingWithState:objects:count:), &local_0x0, &local_0x48, 16);
     if (!r10) goto label_0x0ec930;
 

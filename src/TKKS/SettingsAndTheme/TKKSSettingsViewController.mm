@@ -285,7 +285,7 @@ DYVal hook_or_fn_0x04f37c(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     g_data_0x88b938 = r1;
     r3 = DYMsg(DYMsg(objc_getClass("PHPickerConfiguration"), @selector(alloc)), @selector(init));
     r4 = DYMsg(r3, @selector(setSelectionLimit:), 1);
-    r5 = DYMsg(PHPickerFilter, @selector(imagesFilter));
+    r5 = DYMsg(objc_getClass("PHPickerFilter"), @selector(imagesFilter));
     r6 = DYMsg(r3, @selector(setFilter:), r5);
     r7 = DYMsg(r3, @selector(setPreferredAssetRepresentationMode:), 1);
     r8 = DYMsg(DYMsg(objc_getClass("PHPickerViewController"), @selector(alloc)), @selector(initWithConfiguration:), r3);
@@ -305,7 +305,7 @@ DYVal hook_or_fn_0x050468(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal local_0x0, local_0x40, local_0x78;
     DYVal stack_chk_guard, v8;
     r1 = DYMsg(objc_getClass("TKKSConfig"), @selector(shared));
-    r2 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r2 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r3 = DYMsg(r1, @selector(enabled));
     if ((r3 & 1)) goto label_0x05051c;
     r4 = DYMsg(r1, @selector(chatGlassEnabled));
@@ -362,7 +362,7 @@ label_0x050608: ;
 // [0x050614..0x050650] // Keys: DYInsDYskinMasterEnabled | Refs: NSUserDefaults
 DYVal hook_or_fn_0x050614(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2;
-    r1 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r1 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r2 = DYMsg(r1, @selector(boolForKey:), @"DYInsDYskinMasterEnabled");
     return r2;
 }
@@ -381,7 +381,7 @@ DYVal hook_or_fn_0x050650(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r145, r146, r147, r148, r149, r150, r151, r152, r153, r154, r155, r156, r157, r158, r159;
     DYVal v2;
     r1 = DYMsg(objc_getClass("TKKSConfig"), @selector(shared));
-    r2 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r2 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r3 = DYMsg(r1, @selector(appearanceMode));
     r4 = DYMsg(r2, @selector(setInteger:forKey:), r3, @"DYInsDYskinAppearanceMode");
     r5 = DYMsg(r1, @selector(liquidGlassMode));
@@ -589,7 +589,7 @@ DYVal hook_or_fn_0x050dcc(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r17, r18, r19, r20, r21, r22, r23, r24, r25, r26, r27;
     DYVal v2;
     r1 = DYMsg(objc_getClass("TKKSConfig"), @selector(shared));
-    r2 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r2 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r3 = hook_or_fn_0x050614(r2, arg1, arg2, arg3);
     if (!(r3 & 1)) goto label_0x050e70;
     r4 = DYMsg(r2, @selector(boolForKey:), @"DYInsDYskinMsgEnabled");
@@ -841,7 +841,7 @@ DYVal hook_or_fn_0x0516a4(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
 // [0x0516e4..0x051730] // Refs: NSUserDefaults
 DYVal hook_or_fn_0x0516e4(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2;
-    r1 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r1 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r2 = DYMsg(r1, @selector(integerForKey:), arg0);
     return r2;
 }
@@ -850,7 +850,7 @@ DYVal hook_or_fn_0x0516e4(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
 DYVal __global_block_invoke_0x051730(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4, r5, r6, r7;
     DYVal v8;
-    r1 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r1 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r2 = DYMsg(r1, @selector(setInteger:forKey:), (((v8 < 2) ? DYVal(v8 ) : DYVal(2)) + 1), @"DYInsDYskinUserDetailStyle");
     r3 = DYMsg(r1, @selector(synchronize));
     r4 = DYMsg(r1, @selector(boolForKey:), @"DYInsDYskinUserDetailEnabled");
@@ -878,7 +878,7 @@ DYVal __global_block_invoke_0x051808(DYVal arg0, DYVal arg1, DYVal arg2, DYVal a
     DYVal v30;
     r1 = hook_or_fn_0x05115c(v30, arg1, arg2, arg3);
     r2 = DKPrefBool(@"DYInsDYskinUserDetailEnabled", arg1, arg2, arg3);
-    r3 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r3 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r4 = hook_or_fn_0x0516e4(@"DYInsDYskinUserDetailStyle", arg1, arg2, arg3);
     if (!r2) goto label_0x0518d0;
     r5 = DYMsg(r3, @selector(boolForKey:), @"DYInsStyleOtherProfileUI");
@@ -1062,7 +1062,7 @@ label_0x051e04: ;
 // [0x051e0c..0x051e70] // GlobalBlock struct @ 0x73b8a8 | Keys: DYInsDYskinProfileMode | Refs: NSUserDefaults, TKKSConfig
 DYVal __global_block_invoke_0x051e0c(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4, r5, r6;
-    r1 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r1 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r2 = DYMsg(r1, @selector(setInteger:forKey:), arg1, @"DYInsDYskinProfileMode");
     r3 = DYMsg(r1, @selector(synchronize));
     r4 = DYMsg(objc_getClass("TKKSConfig"), @selector(shared));
@@ -1086,7 +1086,7 @@ DYVal __global_block_invoke_0x051ec4(DYVal arg0, DYVal arg1, DYVal arg2, DYVal a
     DYVal v30;
     r1 = hook_or_fn_0x05115c(v30, arg1, arg2, arg3);
     r2 = DKPrefBool(@"DYInsDYskinProfileEnabled", arg1, arg2, arg3);
-    r3 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r3 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     if (!r2) goto label_0x051f64;
     r4 = DYMsg(r3, @selector(boolForKey:), @"DYInsStyleProfileUI");
     if (!r4) goto label_0x051f64;
@@ -1406,7 +1406,7 @@ label_0x04e878: ;
     DYVal r1, r2;
     DYVal local_0x0;
     if (!fromViewController) goto label_0x04e8fc;
-    r1 = presentNamedImagePickerForKey.length;
+    r1 = DYMsg(presentNamedImagePickerForKey, @selector(length));
     if (!r1) goto label_0x04e8fc;
     r2 = hook_or_fn_0x04f37c(fromViewController, &local_0x0, presentNamedImagePickerForKey, fromViewController);
     return;

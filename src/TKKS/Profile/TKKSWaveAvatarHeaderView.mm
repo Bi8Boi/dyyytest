@@ -52,7 +52,7 @@ label_0x18ecf0: ;
     r5 = DYMsg(objc_getClass("NSMutableArray"), @selector(array));
     ((TKKSWaveAvatarHeaderView *)(id)DYVal(r1))->_nodes = r5;
     ((TKKSWaveAvatarHeaderView *)(id)DYVal(r1))->_orbitAngle = ((0 | (0xcccd << 0)) | (0x3fdc << 48));
-    r6 = objc_getClass("CAShapeLayer").layer;
+    r6 = DYMsg(objc_getClass("CAShapeLayer"), @selector(layer));
     ((TKKSWaveAvatarHeaderView *)(id)DYVal(r1))->_orbitRingLayer = r6;
     r7 = DYMsg(objc_getClass("UIColor"), @selector(clearColor));
     r8 = DYMsg(r7, @selector(CGColor));
@@ -211,14 +211,14 @@ label_0x18e254: ;
     if (r17) goto label_0x18e244;
     r18 = DYMsg(self, @selector(nodes));
     r19 = DYMsg(r18, @selector(removeAllObjects));
-    r20 = avatars.count;
+    r20 = DYMsg(avatars, @selector(count));
     if (!r20) goto label_0x18e42c;
     r21 = DYMsg(objc_getClass("NSMutableArray"), @selector(array));
-    r22 = avatars.count;
+    r22 = DYMsg(avatars, @selector(count));
 
 label_0x18e2d0: ;
     if (((((r22 > 6) ? DYVal(r22 ) : DYVal(6)) < 8) ? ((r22 > 6) ? DYVal(r22 ) : DYVal(6)) : 8) == 0) goto label_0x18e300;
-    r23 = avatars.count;
+    r23 = DYMsg(avatars, @selector(count));
     r24 = DYMsg(avatars, @selector(objectAtIndexedSubscript:), v2);
     r25 = DYMsg(r21, @selector(addObject:), r24);
     goto label_0x18e2d0;
@@ -292,7 +292,7 @@ label_0x18e4c4: ;
 
 label_0x18e588: ;
     r9 = DYMsg(self, @selector(displayLink));
-    r10 = DYMsg(NSRunLoop, @selector(mainRunLoop));
+    r10 = DYMsg(objc_getClass("NSRunLoop"), @selector(mainRunLoop));
     r11 = DYMsg(r9, @selector(addToRunLoop:forMode:), r10, DYVal(NSRunLoopCommonModes));
     return;
 

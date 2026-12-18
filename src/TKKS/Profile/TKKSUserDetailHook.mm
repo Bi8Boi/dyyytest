@@ -293,7 +293,7 @@ DYVal hook_or_fn_0x0efe10(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     if ((r5 & 1)) goto label_0x0efedc;
 
 label_0x0efe90: ;
-    r6 = objc_getClass("CALayer").layer;
+    r6 = DYMsg(objc_getClass("CALayer"), @selector(layer));
     r7 = DYMsg(r6, @selector(setFrame:), CGRectMake(d0, d1, d2, d3));
     r8 = DYCallSDK(objc_setAssociatedObject, r6, g_data_0x88a5a0, kCFBooleanTrue, 1);
     r9 = DYMsg(arg0, @selector(layer));
@@ -820,7 +820,7 @@ label_0x0f0cac: ;
 // [0x0f0cc4..0x0f0d50] // Refs: NSNotificationCenter, NSOperationQueue
 DYVal hook_or_fn_0x0f0cc4(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4, r5;
-    r1 = objc_getClass("NSNotificationCenter").defaultCenter;
+    r1 = DYMsg(objc_getClass("NSNotificationCenter"), @selector(defaultCenter));
     r2 = DYMsg(objc_getClass("NSOperationQueue"), @selector(mainQueue));
     r3 = DYMsg(r1, @selector(addObserverForName:object:queue:usingBlock:), @"TKKSConfigDidChangeNotification", 0, r2, __global_block_0x0f0d50);
     r4 = DYMsg(arg0[0x20], @selector(hookUserDetailViewControllers));
@@ -1030,7 +1030,7 @@ label_0x0ee2f4: ;
     if (!r3) goto label_0x0ee36c;
     r4 = DYMsg(handleHeaderContainerEvent, @selector(isViewLoaded));
     if (!r4) goto label_0x0ee368;
-    r5 = handleHeaderContainerEvent.view;
+    r5 = DYMsg(handleHeaderContainerEvent, @selector(view));
     r6 = hook_or_fn_0x0f0f98(r5, 1, handleHeaderContainerEvent);
     r7 = DYMsg(r1, @selector(scheduleRefreshUI));
     return;

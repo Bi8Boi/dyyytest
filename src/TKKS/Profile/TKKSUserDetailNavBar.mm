@@ -72,7 +72,7 @@ label_0x18153c: ;
     DYVal r33, r34, r35, r36, r37, r38, r39, r40, r41, r42, r43, r44, r45, r46, r47, r48;
     DYVal r49, r50, r51, r52, r53, r54, r55, r56, r57, r58, r59, r60, r61, r62, r63, r64;
     DYVal v21, v3, v30;
-    r1 = DYMsg(UIImageSymbolConfiguration, @selector(configurationWithPointSize:weight:), v21, v3);
+    r1 = DYMsg(objc_getClass("UIImageSymbolConfiguration"), @selector(configurationWithPointSize:weight:), v21, v3);
     r2 = DYMsg(DYMsg(objc_getClass("TKKSGlassCardView"), @selector(alloc)), @selector(initWithCornerRadius:tintAlpha:), v21, v3);
     self->_backGlass = r2;
     r3 = DYMsg(self->_backGlass, @selector(setInteractiveGlass:), 1);
@@ -99,7 +99,7 @@ label_0x18153c: ;
     r20 = DYMsg(objc_getClass("UIFont"), @selector(systemFontOfSize:weight:), 1, @selector(tapBack));
     r21 = DYMsg(self->_urgeButton, @selector(titleLabel));
     r22 = DYMsg(r21, @selector(setFont:), r20);
-    r23 = DYMsg(UIImageSymbolConfiguration, @selector(configurationWithPointSize:weight:), v21, @selector(tapBack));
+    r23 = DYMsg(objc_getClass("UIImageSymbolConfiguration"), @selector(configurationWithPointSize:weight:), v21, @selector(tapBack));
     r24 = DYMsg(objc_getClass("UIImage"), @selector(systemImageNamed:withConfiguration:), @"sparkles", r23);
     r25 = DYMsg(self->_urgeButton, @selector(setImage:forState:), r24, 0);
     r26 = DYMsg(self->_urgeButton, @selector(setTitle:forState:), @" 求更新", 0);
@@ -208,7 +208,7 @@ label_0x181a7c: ;
 // [0x181a8c..0x181af8]
 - (void)setCollapsedTitle:(id)collapsedTitle progress:(double)progress {
     DYVal r1, r2, r3, r4, r5;
-    r1 = collapsedTitle.length;
+    r1 = DYMsg(collapsedTitle, @selector(length));
     if (!r1) goto label_0x181adc;
     r2 = DYMsg(self->_collapsedTitleLabel, @selector(text));
     r3 = DYMsg(r2, @selector(isEqualToString:), collapsedTitle);

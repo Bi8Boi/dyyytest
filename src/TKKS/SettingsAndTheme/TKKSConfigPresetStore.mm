@@ -16,11 +16,11 @@
 // [0x049ddc..0x049e5c] // Refs: NSNotificationCenter
 DYVal hook_or_fn_0x049ddc(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4, r5, r6;
-    r1 = objc_getClass("NSNotificationCenter").defaultCenter;
+    r1 = DYMsg(objc_getClass("NSNotificationCenter"), @selector(defaultCenter));
     r2 = DYMsg(r1, @selector(postNotificationName:object:), @"TKKSUnifiedCardsDidChangeNotification", 0);
-    r3 = objc_getClass("NSNotificationCenter").defaultCenter;
+    r3 = DYMsg(objc_getClass("NSNotificationCenter"), @selector(defaultCenter));
     r4 = DYMsg(r3, @selector(postNotificationName:object:), @"TKKSConfigDidChangeNotification", arg0[0x20]);
-    r5 = objc_getClass("NSNotificationCenter").defaultCenter;
+    r5 = DYMsg(objc_getClass("NSNotificationCenter"), @selector(defaultCenter));
     r6 = DYMsg(r5, @selector(postNotificationName:object:), @"TKKSConfigPresetsDidChangeNotification", arg0[0x28]);
     return r5;
 }
@@ -28,7 +28,7 @@ DYVal hook_or_fn_0x049ddc(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
 // [0x049e5c..0x049e94] // Refs: NSNotificationCenter
 DYVal hook_or_fn_0x049e5c(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2;
-    r1 = objc_getClass("NSNotificationCenter").defaultCenter;
+    r1 = DYMsg(objc_getClass("NSNotificationCenter"), @selector(defaultCenter));
     r2 = DYMsg(r1, @selector(postNotificationName:object:), @"TKKSConfigPresetsDidChangeNotification", arg0[0x20]);
     return r1;
 }
@@ -45,7 +45,7 @@ DYVal hook_or_fn_0x049e5c(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal stack_chk_guard, v1;
     double d0 = 0.0;
     r1 = DYMsg(objc_getClass("TKKSConfig"), @selector(shared));
-    r2 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r2 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r3 = DYMsg(r2, @selector(arrayForKey:), @"tkks.naiwa.cards.unifiedInstances.v1");
     r4 = DYMsg(r1, @selector(customTextColorHex));
     r5 = DYMsg(r1, @selector(headerMode));
@@ -109,7 +109,7 @@ label_0x048de0: ;
     DYVal r1, r2, r3, r4, r5, r6, r7, r8, r9, r10, r11, r12;
     DYVal local_0x10, local_0x50;
     DYVal stack_chk_guard, v1, v8;
-    r1 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r1 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r2 = DYMsg(r1, @selector(arrayForKey:), @"tkks.naiwa.config.presets.v1");
     r3 = DYMsg(objc_getClass("NSMutableArray"), @selector(array));
     r4 = DYMsg(((r2 == 0) ? DYVal(NSArray0__struct ) : DYVal(r2)), @selector(countByEnumeratingWithState:objects:count:), &local_0x10, &local_0x50, 16);
@@ -146,7 +146,7 @@ label_0x048f6c: ;
     DYVal r1, r2, r3;
     DYVal local_0x8;
     DYVal v1;
-    r1 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r1 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r2 = DYMsg(r1, @selector(setObject:forKey:), saveRawPresetDicts, @"tkks.naiwa.config.presets.v1");
     r3 = DYCallSDK(dispatch_async, dispatch_main_q, &local_0x8, saveRawPresetDicts, @"tkks.naiwa.config.presets.v1");
     return;
@@ -237,7 +237,7 @@ label_0x049258: ;
 - (id)activePresetId {
     DYVal r1, r2;
     DYVal v1;
-    r1 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r1 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r2 = DYMsg(r1, @selector(stringForKey:), @"tkks.naiwa.config.activePresetId.v1");
     return r2;
 }
@@ -247,7 +247,7 @@ label_0x049258: ;
     DYVal r1, r2, r3, r4, r5, r6, r7;
     DYVal local_0x0, local_0x48;
     DYVal stack_chk_guard, v8;
-    r1 = presetForId.length;
+    r1 = DYMsg(presetForId, @selector(length));
     if (!r1) goto label_0x049348;
     r2 = DYMsg(self, @selector(allPresets));
     r3 = DYMsg(r2, @selector(countByEnumeratingWithState:objects:count:), &local_0x0, &local_0x48, 16);
@@ -307,7 +307,7 @@ label_0x0493f8: ;
     r14 = DYMsg(self, @selector(captureCurrentSnapshot));
     r15 = DYMsg(objc_getClass("NSDictionary"), @selector(dictionaryWithObjects:forKeys:count:), &local_0x38, &local_0x18, 4);
     r16 = DYMsg(r3, @selector(addObject:), r15);
-    r17 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r17 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r18 = DYMsg(r17, @selector(setObject:forKey:), r10, @"tkks.naiwa.config.activePresetId.v1");
     r19 = DYMsg(self, @selector(saveRawPresetDicts:), r3);
     r20 = DYMsg(self, @selector(presetFromDict:), r15);
@@ -323,7 +323,7 @@ label_0x049550: ;
     DYVal r1, r2, r3, r4, r5, r6, r7, r8, r9, r10, r11, r12, r13, r14, r15, r16;
     DYVal r17, r18;
     DYVal v1;
-    r1 = id_1.length;
+    r1 = DYMsg(id_1, @selector(length));
     if (!r1) goto label_0x049694;
     r2 = DYMsg(self, @selector(rawPresetDicts));
     r3 = DYMsg(r2, @selector(count));
@@ -342,7 +342,7 @@ label_0x049550: ;
     r13 = DYMsg(self, @selector(captureCurrentSnapshot));
     r14 = DYMsg(r8, @selector(setObject:forKeyedSubscript:), r13, @"snapshot");
     r15 = DYMsg(r2, @selector(setObject:atIndexedSubscript:), r8, (0 + 1));
-    r16 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r16 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r17 = DYMsg(r16, @selector(setObject:forKey:), id_1, @"tkks.naiwa.config.activePresetId.v1");
     r18 = DYMsg(self, @selector(saveRawPresetDicts:), r2);
 
@@ -360,7 +360,7 @@ label_0x049690: ;
     DYVal r1, r2, r3, r4, r5, r6, r7, r8, r9, r10, r11, r12, r13, r14;
     r1 = DYMsg(objc_getClass("NSCharacterSet"), @selector(whitespaceAndNewlineCharacterSet));
     r2 = DYMsg(toName, @selector(stringByTrimmingCharactersInSet:), r1);
-    r3 = id_1.length;
+    r3 = DYMsg(id_1, @selector(length));
     if (!r3) goto label_0x049794;
     r4 = DYMsg(r2, @selector(length));
     if (!r4) goto label_0x049794;
@@ -390,7 +390,7 @@ label_0x049794: ;
 - (void)deletePresetWithId:(id)id_1 {
     DYVal r1, r2, r3, r4, r5, r6, r7, r8, r9, r10, r11, r12;
     DYVal v1;
-    r1 = id_1.length;
+    r1 = DYMsg(id_1, @selector(length));
     if (!r1) goto label_0x04987c;
     r2 = DYMsg(self, @selector(rawPresetDicts));
     r3 = DYMsg(r2, @selector(count));
@@ -404,7 +404,7 @@ label_0x049794: ;
     r8 = DYMsg(self, @selector(activePresetId));
     r9 = DYMsg(r8, @selector(isEqualToString:), id_1);
     if (!r9) goto label_0x049870;
-    r10 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r10 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r11 = DYMsg(r10, @selector(removeObjectForKey:), @"tkks.naiwa.config.activePresetId.v1");
     r12 = DYMsg(self, @selector(saveRawPresetDicts:), r2);
 
@@ -438,7 +438,7 @@ label_0x049878: ;
     r7 = DYMsg(objc_getClass("NSArray"), @selector(class));
     r8 = DYCallSDK(objc_opt_isKindOfClass, r6, r7, @"unifiedInstances");
     if (!(r8 & 1)) goto label_0x04996c;
-    r9 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r9 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r10 = DYMsg(r4, @selector(objectForKeyedSubscript:), @"unifiedInstances");
     r11 = DYMsg(r9, @selector(setObject:forKey:), r10, @"tkks.naiwa.cards.unifiedInstances.v1");
 
@@ -542,7 +542,7 @@ label_0x049d1c: ;
     r68 = DYMsg(r5, @selector(setChatStyle:), r67);
 
 label_0x049d64: ;
-    r69 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r69 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r70 = DYMsg(r69, @selector(setObject:forKey:), id_1, @"tkks.naiwa.config.activePresetId.v1");
     r71 = DYCallSDK(dispatch_async, dispatch_main_q, &local_0x0, id_1, @"tkks.naiwa.config.activePresetId.v1");
     goto label_0x049dc8;
