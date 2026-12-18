@@ -18,7 +18,7 @@ DYVal __global_block_invoke_0x45a14c(DYVal arg0, DYVal arg1, DYVal arg2, DYVal a
     DYVal r1, r2, r3, r4, r5, r6, r7, r8, r9;
     DYVal local_0x0, local_0x28;
     DYVal w8;
-    r1 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r1 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r2 = DYMsg(r1, @selector(boolForKey:), @"DYInsStyleOtherProfileUI");
     r3 = DYMsg(r1, @selector(boolForKey:), @"DYInsDYskinUserDetailEnabled");
     if (!(r3 & 1)) goto label_0x45a19c;
@@ -75,7 +75,7 @@ DYVal __global_block_invoke_0x45a2bc(DYVal arg0, DYVal arg1, DYVal arg2, DYVal a
 DYVal __global_block_invoke_0x45a310(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4, r5, r6, r7;
     DYVal local_0x0, local_0x28;
-    r1 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r1 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r2 = DYMsg(r1, @selector(boolForKey:), @"DYInsStyleProfileUI");
     if (!r2) goto label_0x45a3ac;
     r3 = DYMsg(r1, @selector(boolForKey:), @"DYInsDYskinProfileEnabled");
@@ -126,10 +126,10 @@ DYVal __global_block_invoke_0x45a44c(DYVal arg0, DYVal arg1, DYVal arg2, DYVal a
 // [0x45a4c8..0x45a55c] // GlobalBlock struct @ 0x74d028 | Keys: DYInsStyleHomeFeed, DYInsStyleTabBar | Refs: NSUserDefaults
 DYVal __global_block_invoke_0x45a4c8(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4, r5, r6, r7, r8;
-    r1 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r1 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r2 = DYMsg(r1, @selector(boolForKey:), @"DYInsStyleHomeFeed");
     if (!r2) goto label_0x45a54c;
-    r3 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r3 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r4 = DYMsg(r3, @selector(boolForKey:), @"DYInsStyleTabBar");
     if (!(r4 & 1)) goto label_0x45a520;
     goto label_0x45a54c;
@@ -137,7 +137,7 @@ DYVal __global_block_invoke_0x45a4c8(DYVal arg0, DYVal arg1, DYVal arg2, DYVal a
 label_0x45a520: ;
     r5 = hook_or_fn_0x45a55c();
     if ((r5 & 1)) goto label_0x45a550;
-    r6 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r6 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r7 = DYMsg(r6, @selector(setBool:forKey:), 1, @"DYInsStyleTabBar");
 
 label_0x45a550: ;
@@ -151,7 +151,7 @@ label_0x45a54c: ;
 // [0x45a55c..0x45a5ac] // Keys: DYInsTabBarGlassStyle | Refs: NSUserDefaults
 DYVal hook_or_fn_0x45a55c(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3;
-    r1 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r1 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r2 = DYMsg(r1, @selector(objectForKey:), @"DYInsTabBarGlassStyle");
     if (!r2) goto label_0x45a59c;
     r3 = DYMsg(r1, @selector(integerForKey:), @"DYInsTabBarGlassStyle");
@@ -247,7 +247,7 @@ label_0x45a764: ;
 // [0x45a780..0x45a7c4] // Keys: DYInsFauxGlassStyle | Refs: NSUserDefaults
 DYVal hook_or_fn_0x45a780(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2;
-    r1 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r1 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r2 = DYMsg(r1, @selector(integerForKey:), @"DYInsFauxGlassStyle");
     return (r2 == 1);
 }
@@ -321,7 +321,7 @@ label_0x45aa0c: ;
 // [0x45aa1c..0x45aaa0] // Keys: DYInsTabBarBlurPercent | Refs: NSUserDefaults
 DYVal hook_or_fn_0x45aa1c(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3;
-    r1 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r1 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r2 = DYMsg(r1, @selector(objectForKey:), @"DYInsTabBarBlurPercent");
     if (!r2) goto label_0x45aa74;
     r3 = DYMsg(r1, @selector(integerForKey:), @"DYInsTabBarBlurPercent");
@@ -464,7 +464,7 @@ label_0x45ae54: ;
 // [0x45ae60..0x45aef4] // Keys: DYInsTabBarForceFauxGlass, DYInsTabBarGlassStyle | Refs: NSUserDefaults
 DYVal hook_or_fn_0x45ae60(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4, r5, r6, r7;
-    r1 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r1 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r2 = DYMsg(r1, @selector(objectForKey:), @"DYInsTabBarGlassStyle");
     if (!r2) goto label_0x45aeb8;
     r3 = DYMsg(r1, @selector(integerForKey:), @"DYInsTabBarGlassStyle");
@@ -616,7 +616,7 @@ DYVal __global_block_invoke_0x45b25c(DYVal arg0, DYVal arg1, DYVal arg2, DYVal a
     DYVal r1, r2, r3, r4, r5, r6, r7, r8, r9;
     DYVal local_0x8;
     DYVal v2;
-    r1 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r1 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r2 = hook_or_fn_0x45b354(r1, arg1, arg2, arg3);
     if (!(r2 & 1)) goto label_0x45b290;
     goto label_0x45b2d4;
@@ -649,7 +649,7 @@ label_0x45b2d4: ;
 // [0x45b354..0x45b3a4] // Keys: DYInsTabBarGlassStyle | Refs: NSUserDefaults
 DYVal hook_or_fn_0x45b354(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3;
-    r1 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r1 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r2 = DYMsg(r1, @selector(objectForKey:), @"DYInsTabBarGlassStyle");
     if (!r2) goto label_0x45b394;
     r3 = DYMsg(r1, @selector(integerForKey:), @"DYInsTabBarGlassStyle");
@@ -668,7 +668,7 @@ DYVal hook_or_fn_0x45b3a4(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     if ((r2 & 1)) goto label_0x45b40c;
     r3 = hook_or_fn_0x3812a4(r2, arg1, arg2, arg3);
     if (!r3) goto label_0x45b40c;
-    r4 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r4 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r5 = DYMsg(r4, @selector(objectForKey:), @"DYInsStyleTabBar");
     if (!r5) goto label_0x45b41c;
     r6 = DYMsg(r4, @selector(boolForKey:), @"DYInsStyleTabBar");
@@ -703,7 +703,7 @@ DYVal hook_or_fn_0x45b470(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4, r5, r6, r7, r8, r9, r10, r11, r12, r13, r14, r15, r16;
     DYVal r17, r18;
     DYVal v0, v2, v3;
-    r1 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r1 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r2 = DYMsg(r1, @selector(integerForKey:), @"DYInsTabBarUnifiedMode");
     if (r2 > 6) goto label_0x45b4d8;
     return ((0x45b4cc + (DYVal(0x5c23ce)[r2] << 2)))(arg0[0x20], arg1, @"DYInsTabBarUnifiedMode", arg3);
@@ -915,7 +915,7 @@ DYVal hook_or_fn_0x45b9f4(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
 DYVal __global_block_invoke_0x45b9fc(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3;
     g_data_0x88bcca = 0;
-    r1 = objc_getClass("NSNotificationCenter").defaultCenter;
+    r1 = DYMsg(objc_getClass("NSNotificationCenter"), @selector(defaultCenter));
     r2 = DYMsg(r1, @selector(postNotificationName:object:), @"DYInsThemeDidChangeNotification", 0);
     r3 = hook_or_fn_0x45686c(r1, arg1, @"DYInsThemeDidChangeNotification", 0);
     return hook_or_fn_0x45a620(r3, arg1, @"DYInsThemeDidChangeNotification", 0);
@@ -1055,7 +1055,7 @@ label_0x45bd0c: ;
 // [0x45bd14..0x45bd90] // Keys: DYInsXStyleActionGlass | Refs: NSUserDefaults
 DYVal hook_or_fn_0x45bd14(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3;
-    r1 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r1 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r2 = DYMsg(r1, @selector(objectForKey:), @"DYInsXStyleActionGlass");
     if (!r2) goto label_0x45bd78;
     r3 = DYMsg(r1, @selector(integerForKey:), @"DYInsXStyleActionGlass");
@@ -1071,7 +1071,7 @@ label_0x45bd7c: ;
 // [0x45bd90..0x45bdcc] // Keys: DYInsDuoDockIconStyle | Refs: NSUserDefaults
 DYVal hook_or_fn_0x45bd90(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2;
-    r1 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r1 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r2 = DYMsg(r1, @selector(integerForKey:), @"DYInsDuoDockIconStyle");
     return ((r2 < 3) ? DYVal(r2 ) : DYVal(0));
 }
@@ -1079,7 +1079,7 @@ DYVal hook_or_fn_0x45bd90(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
 // [0x45bdcc..0x45be08] // Keys: DYInsDuoDockSide | Refs: NSUserDefaults
 DYVal hook_or_fn_0x45bdcc(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2;
-    r1 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r1 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r2 = DYMsg(r1, @selector(integerForKey:), @"DYInsDuoDockSide");
     return ((r2 < 4) ? DYVal(r2 ) : DYVal(0));
 }
@@ -1087,7 +1087,7 @@ DYVal hook_or_fn_0x45bdcc(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
 // [0x45be08..0x45be44] // Keys: DYInsXStyleAvatarStoryRing | Refs: NSUserDefaults
 DYVal hook_or_fn_0x45be08(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2;
-    r1 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r1 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r2 = DYMsg(r1, @selector(boolForKey:), @"DYInsXStyleAvatarStoryRing");
     return r2;
 }
@@ -1095,7 +1095,7 @@ DYVal hook_or_fn_0x45be08(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
 // [0x45be44..0x45bec4] // Keys: DYInsDuoDockScale | Refs: NSUserDefaults
 DYVal hook_or_fn_0x45be44(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3;
-    r1 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r1 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r2 = DYMsg(r1, @selector(objectForKey:), @"DYInsDuoDockScale");
     if (!r2) goto label_0x45beb0;
     r3 = DYMsg(r1, @selector(doubleForKey:), @"DYInsDuoDockScale");
@@ -1111,7 +1111,7 @@ label_0x45beb4: ;
 // [0x45bec4..0x45bf40] // Keys: DYInsDuoDockOffsetX | Refs: NSUserDefaults
 DYVal hook_or_fn_0x45bec4(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3;
-    r1 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r1 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r2 = DYMsg(r1, @selector(objectForKey:), @"DYInsDuoDockOffsetX");
     if (!r2) goto label_0x45bf2c;
     r3 = DYMsg(r1, @selector(doubleForKey:), @"DYInsDuoDockOffsetX");
@@ -1127,7 +1127,7 @@ label_0x45bf30: ;
 // [0x45bf40..0x45bfb4] // Keys: DYInsDuoDockOffsetY | Refs: NSUserDefaults
 DYVal hook_or_fn_0x45bf40(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3;
-    r1 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r1 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r2 = DYMsg(r1, @selector(objectForKey:), @"DYInsDuoDockOffsetY");
     if (!r2) goto label_0x45bfa0;
     r3 = DYMsg(r1, @selector(doubleForKey:), @"DYInsDuoDockOffsetY");
@@ -1143,7 +1143,7 @@ label_0x45bfa4: ;
 // [0x45bfb4..0x45c014] // Keys: DYInsDuoExtraBtnAction | Refs: NSUserDefaults
 DYVal hook_or_fn_0x45bfb4(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3;
-    r1 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r1 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r2 = DYMsg(r1, @selector(objectForKey:), @"DYInsDuoExtraBtnAction");
     if (!r2) goto label_0x45c004;
     r3 = DYMsg(r1, @selector(integerForKey:), @"DYInsDuoExtraBtnAction");
@@ -1156,7 +1156,7 @@ label_0x45c004: ;
 // [0x45c014..0x45c054] // Keys: DYInsDuoDockAutoCollapse | Refs: NSUserDefaults
 DYVal hook_or_fn_0x45c014(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2;
-    r1 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r1 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r2 = DYMsg(r1, @selector(integerForKey:), @"DYInsDuoDockAutoCollapse");
     return ((@selector(iconOnlyMode) < 30) ? @selector(iconOnlyMode) : 30);
 }
@@ -1164,7 +1164,7 @@ DYVal hook_or_fn_0x45c014(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
 // [0x45c054..0x45c090] // Keys: DYInsXStyleMusicDiscPos | Refs: NSUserDefaults
 DYVal hook_or_fn_0x45c054(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2;
-    r1 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r1 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r2 = DYMsg(r1, @selector(integerForKey:), @"DYInsXStyleMusicDiscPos");
     return ((r2 < 3) ? DYVal(r2 ) : DYVal(0));
 }
@@ -1434,7 +1434,7 @@ DYVal hook_or_fn_0x45c628(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal v0;
     r1 = hook_or_fn_0x45b3a4(arg0, arg1, arg2, arg3);
     if (!r1) goto label_0x45c66c;
-    r2 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r2 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r3 = DYMsg(r2, @selector(integerForKey:), @"DYInsTabBarIdleShrinkSec");
     goto label_0x45c670;
 
@@ -1447,7 +1447,7 @@ label_0x45c670: ;
 // [0x45c678..0x45c6b4] // Keys: DYInsTabBarIdleShrinkPos | Refs: NSUserDefaults
 DYVal hook_or_fn_0x45c678(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2;
-    r1 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r1 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r2 = DYMsg(r1, @selector(integerForKey:), @"DYInsTabBarIdleShrinkPos");
     return ((r2 < 3) ? DYVal(r2 ) : DYVal(0));
 }
@@ -1455,7 +1455,7 @@ DYVal hook_or_fn_0x45c678(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
 // [0x45c6b4..0x45c6f4] // Keys: DYInsTabBarIdleShrinkMode | Refs: NSUserDefaults
 DYVal hook_or_fn_0x45c6b4(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2;
-    r1 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r1 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r2 = DYMsg(r1, @selector(integerForKey:), @"DYInsTabBarIdleShrinkMode");
     return ((r2 < 7) ? DYVal(r2 ) : DYVal(0));
 }
@@ -1463,7 +1463,7 @@ DYVal hook_or_fn_0x45c6b4(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
 // [0x45c6f4..0x45c768] // Keys: DYInsTabBarIdleShrinkSize | Refs: NSUserDefaults
 DYVal hook_or_fn_0x45c6f4(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3;
-    r1 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r1 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r2 = DYMsg(r1, @selector(objectForKey:), @"DYInsTabBarIdleShrinkSize");
     if (!r2) goto label_0x45c754;
     r3 = DYMsg(r1, @selector(doubleForKey:), @"DYInsTabBarIdleShrinkSize");
@@ -1508,7 +1508,7 @@ DYVal hook_or_fn_0x45c7b8(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal v0;
     r1 = hook_or_fn_0x3812a4(arg0, arg1, arg2, arg3);
     if (!r1) goto label_0x45c7e8;
-    r2 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r2 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r3 = DYMsg(r2, @selector(boolForKey:), @"DYInsStyleHomeFeed");
 
 label_0x45c7e8: ;
@@ -1518,7 +1518,7 @@ label_0x45c7e8: ;
 // [0x45c7f0..0x45c82c] // Keys: DYInsStyleHomeTheme | Refs: NSUserDefaults
 DYVal hook_or_fn_0x45c7f0(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2;
-    r1 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r1 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r2 = DYMsg(r1, @selector(integerForKey:), @"DYInsStyleHomeTheme");
     return ((r2 < 3) ? DYVal(r2 ) : DYVal(0));
 }
@@ -1527,7 +1527,7 @@ DYVal hook_or_fn_0x45c7f0(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
 DYVal hook_or_fn_0x45c82c(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4, r5;
     DYVal v0;
-    r1 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r1 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r2 = DYMsg(r1, @selector(objectForKey:), @"DYInsStyleStartupTab");
     if (!r2) goto label_0x45c884;
     r3 = DYMsg(r1, @selector(integerForKey:), @"DYInsStyleStartupTab");
@@ -1553,7 +1553,7 @@ DYVal hook_or_fn_0x45c8b4(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4, r5, r6, r7, r8, r9, r10, r11, r12, r13, r14, r15, r16;
     DYVal local_0xc;
     DYVal v0, v2, v3, v4, v5;
-    r1 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r1 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r2 = DYMsg(r1, @selector(stringForKey:), @"DYInsStyleHomeTagColorHex");
     r3 = DYMsg(objc_getClass("NSString"), @selector(class));
     r4 = DYCallSDK(objc_opt_isKindOfClass, r2, r3, @"DYInsStyleHomeTagColorHex", arg3);
@@ -1582,7 +1582,7 @@ label_0x45c9e0: ;
     goto label_0x45cba0;
 
 label_0x45ca04: ;
-    r13 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r13 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r14 = DYMsg(r13, @selector(integerForKey:), @"DYInsStyleHomeTagColor");
     if ((r14 - 1) > 4) goto label_0x45cad4;
     return ((0x45ca50 + (DYVal(0x5c23d5)[(r14 - 1)] << 2)))(objc_getClass("UIColor"), @"DYInsStyleHomeTagColor");
@@ -1651,7 +1651,7 @@ label_0x45cbd0: ;
 // [0x45cbd8..0x45cc34] // Refs: NSUserDefaults
 DYVal hook_or_fn_0x45cbd8(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3;
-    r1 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r1 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r2 = DYMsg(r1, @selector(objectForKey:), arg0);
     if (!r2) goto label_0x45cc20;
     r3 = DYMsg(r1, @selector(boolForKey:), arg0);
@@ -1667,7 +1667,7 @@ DYVal hook_or_fn_0x45cc34(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal v0;
     r1 = hook_or_fn_0x3812a4(arg0, arg1, arg2, arg3);
     if (!r1) goto label_0x45cc88;
-    r2 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r2 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r3 = DYMsg(r2, @selector(integerForKey:), @"DYInsCommentCornerRadius");
 
 label_0x45cc88: ;
@@ -1680,7 +1680,7 @@ DYVal hook_or_fn_0x45cc94(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal v0;
     r1 = hook_or_fn_0x3812a4(arg0, arg1, arg2, arg3);
     if (!r1) goto label_0x45ccd8;
-    r2 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r2 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r3 = DYMsg(r2, @selector(integerForKey:), @"DYInsProgressStyle");
     goto label_0x45ccdc;
 
@@ -1698,7 +1698,7 @@ DYVal hook_or_fn_0x45cce4(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     if ((r1 & 1)) goto label_0x45cd00;
     r2 = hook_or_fn_0x44d0c8(r1, arg1, arg2, arg3);
     if (!r2) goto label_0x45cd28;
-    r3 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r3 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r4 = DYMsg(r3, @selector(boolForKey:), @"DYInsStyleFeedNoticeUnderAuthor");
 
 label_0x45cd28: ;
@@ -1716,7 +1716,7 @@ DYVal hook_or_fn_0x45cd30(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     if ((r1 & 1)) goto label_0x45cd4c;
     r2 = hook_or_fn_0x44d0c8(r1, arg1, arg2, arg3);
     if (!r2) goto label_0x45cd74;
-    r3 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r3 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r4 = DYMsg(r3, @selector(boolForKey:), @"DYInsStyleFeedNoticeSimplify");
 
 label_0x45cd74: ;
@@ -1926,7 +1926,7 @@ DYVal hook_or_fn_0x45d250(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal v0;
     r1 = hook_or_fn_0x3812a4(arg0, arg1, arg2, arg3);
     if (!r1) goto label_0x45d28c;
-    r2 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r2 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r3 = DYMsg(r2, @selector(boolForKey:), @"DYInsStyleFeedDateNextToFollow");
 
 label_0x45d28c: ;
@@ -1936,7 +1936,7 @@ label_0x45d28c: ;
 // [0x45d294..0x45d2d0] // Keys: DYInsStyleFeedDatePosition | Refs: NSUserDefaults
 DYVal hook_or_fn_0x45d294(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2;
-    r1 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r1 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r2 = DYMsg(r1, @selector(integerForKey:), @"DYInsStyleFeedDatePosition");
     return (r2 == 1);
 }
@@ -1947,7 +1947,7 @@ DYVal hook_or_fn_0x45d2d0(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal v0;
     r1 = hook_or_fn_0x3812a4(arg0, arg1, arg2, arg3);
     if (!r1) goto label_0x45d30c;
-    r2 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r2 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r3 = DYMsg(r2, @selector(boolForKey:), @"DYInsStyleFeedShowIP");
 
 label_0x45d30c: ;
@@ -2100,7 +2100,7 @@ label_0x45d744: ;
     goto label_0x45daf0;
 
 label_0x45da7c: ;
-    r67 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r67 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r68 = DYMsg(r67, @selector(objectForKey:), @"DYInsStyleFeedDateMode");
     if (!r68) goto label_0x45dc58;
     r69 = DYMsg(r67, @selector(integerForKey:), @"DYInsStyleFeedDateMode");
@@ -2392,7 +2392,7 @@ label_0x45e56c: ;
 // [0x45e584..0x45e5c0] // Keys: DYInsStyleFeedHideRecommendTag | Refs: NSUserDefaults
 DYVal hook_or_fn_0x45e584(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2;
-    r1 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r1 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r2 = DYMsg(r1, @selector(boolForKey:), @"DYInsStyleFeedHideRecommendTag");
     return r2;
 }
@@ -2400,7 +2400,7 @@ DYVal hook_or_fn_0x45e584(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
 // [0x45e5c0..0x45e618] // Keys: DYInsHideDanmakuInputBtn, DYInsPlaybackDanmakuMode | Refs: NSUserDefaults
 DYVal hook_or_fn_0x45e5c0(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3;
-    r1 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r1 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r2 = DYMsg(r1, @selector(integerForKey:), @"DYInsPlaybackDanmakuMode");
     if (!r2) goto label_0x45e5f8;
     goto label_0x45e608;
@@ -2416,7 +2416,7 @@ label_0x45e608: ;
 // [0x45e618..0x45e65c] // Keys: DYInsStyleHomeDefaultSound | Refs: NSUserDefaults
 DYVal hook_or_fn_0x45e618(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2;
-    r1 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r1 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r2 = DYMsg(r1, @selector(integerForKey:), @"DYInsStyleHomeDefaultSound");
     return (r2 == 1);
 }
@@ -2424,7 +2424,7 @@ DYVal hook_or_fn_0x45e618(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
 // [0x45e65c..0x45e698] // Keys: DYInsStyleRightBottomMusicMode | Refs: NSUserDefaults
 DYVal hook_or_fn_0x45e65c(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2;
-    r1 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r1 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r2 = DYMsg(r1, @selector(integerForKey:), @"DYInsStyleRightBottomMusicMode");
     return ((r2 < 4) ? DYVal(r2 ) : DYVal(0));
 }
@@ -2481,7 +2481,7 @@ label_0x45e7c8: ;
 // [0x45e7d8..0x45e814] // Keys: DYInsStyleDoubleTapZoneEnabled | Refs: NSUserDefaults
 DYVal hook_or_fn_0x45e7d8(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2;
-    r1 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r1 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r2 = DYMsg(r1, @selector(integerForKey:), @"DYInsStyleDoubleTapZoneEnabled");
     return ((r2 < 3) ? DYVal(r2 ) : DYVal(0));
 }
@@ -2531,13 +2531,13 @@ DYVal hook_or_fn_0x45e8d4(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal stack_chk_guard, v29, v30, v8;
     r1 = DYMsg(arg0, @selector(length));
     if (!r1) goto label_0x45ea8c;
-    r2 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r2 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r3 = DYMsg(r2, @selector(boolForKey:), arg0);
     if (!(r3 & 1)) goto label_0x45ea88;
     r4 = hook_or_fn_0x45e85c(arg0, arg1, arg0, v30);
     if (r4) goto label_0x45ea8c;
     if ((g_data_0x88bf0b & 1)) goto label_0x45ea90;
-    r5 = objc_getClass("UIApplication").sharedApplication;
+    r5 = DYMsg(objc_getClass("UIApplication"), @selector(sharedApplication));
     r6 = DYMsg(r5, @selector(connectedScenes));
     r7 = DYMsg(r6, @selector(countByEnumeratingWithState:objects:count:), &local_0xa0, (v29 - 0xe0), 16);
     if (!r7) goto label_0x45eab0;
@@ -2655,7 +2655,7 @@ DYVal hook_or_fn_0x45ec6c(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal v0;
     r1 = hook_or_fn_0x4590c8(arg0, arg1, arg2, arg3);
     if (!r1) goto label_0x45eca8;
-    r2 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r2 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r3 = DYMsg(r2, @selector(boolForKey:), @"DYInsStyleTopBarHidePlus");
 
 label_0x45eca8: ;
@@ -2665,7 +2665,7 @@ label_0x45eca8: ;
 // [0x45ecb0..0x45ecec] // Keys: DYInsTopBarChannelGlass | Refs: NSUserDefaults
 DYVal hook_or_fn_0x45ecb0(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2;
-    r1 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r1 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r2 = DYMsg(r1, @selector(boolForKey:), @"DYInsTopBarChannelGlass");
     return r2;
 }
@@ -2673,7 +2673,7 @@ DYVal hook_or_fn_0x45ecb0(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
 // [0x45ecec..0x45ed28] // Keys: DYInsTopBarSideButtonsGlass | Refs: NSUserDefaults
 DYVal hook_or_fn_0x45ecec(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2;
-    r1 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r1 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r2 = DYMsg(r1, @selector(boolForKey:), @"DYInsTopBarSideButtonsGlass");
     return r2;
 }
@@ -2681,7 +2681,7 @@ DYVal hook_or_fn_0x45ecec(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
 // [0x45ed28..0x45ed64] // Keys: DYInsTopBarHideIndicator | Refs: NSUserDefaults
 DYVal hook_or_fn_0x45ed28(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2;
-    r1 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r1 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r2 = DYMsg(r1, @selector(boolForKey:), @"DYInsTopBarHideIndicator");
     return r2;
 }
@@ -2728,7 +2728,7 @@ label_0x45edd8: ;
 // [0x45ede0..0x45ee1c] // Keys: DYInsStyleRepostTapAction | Refs: NSUserDefaults
 DYVal hook_or_fn_0x45ede0(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2;
-    r1 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r1 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r2 = DYMsg(r1, @selector(integerForKey:), @"DYInsStyleRepostTapAction");
     return ((r2 < 3) ? DYVal(r2 ) : DYVal(0));
 }
@@ -2788,7 +2788,7 @@ label_0x45eebc: ;
 // [0x45eec4..0x45ef2c] // Keys: DYInsStyleProfileMoreMenuStyle | Refs: NSUserDefaults
 DYVal hook_or_fn_0x45eec4(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3;
-    r1 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r1 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r2 = DYMsg(r1, @selector(objectForKey:), @"DYInsStyleProfileMoreMenuStyle");
     if (!r2) goto label_0x45ef18;
     r3 = DYMsg(r1, @selector(integerForKey:), @"DYInsStyleProfileMoreMenuStyle");
@@ -2804,7 +2804,7 @@ label_0x45ef1c: ;
 // [0x45ef2c..0x45ef98] // Keys: DYInsStyleProfileStatsCount | Refs: NSUserDefaults
 DYVal hook_or_fn_0x45ef2c(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3;
-    r1 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r1 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r2 = DYMsg(r1, @selector(objectForKey:), @"DYInsStyleProfileStatsCount");
     if (!r2) goto label_0x45ef84;
     r3 = DYMsg(r1, @selector(integerForKey:), @"DYInsStyleProfileStatsCount");

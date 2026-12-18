@@ -246,7 +246,7 @@ DYVal hook_or_fn_0x421dc0(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     r1 = hook_or_fn_0x41b4ac(arg1, arg1, v30, arg3);
     r2 = DYMsg(arg0, @selector(window));
     if (r2) goto label_0x421f68;
-    r3 = objc_getClass("UIApplication").sharedApplication;
+    r3 = DYMsg(objc_getClass("UIApplication"), @selector(sharedApplication));
     r4 = DYMsg(r3, @selector(connectedScenes));
     r5 = DYMsg(r4, @selector(countByEnumeratingWithState:objects:count:), &local_0x190, &local_0x258, 16);
     if (!r5) goto label_0x421f44;

@@ -113,7 +113,7 @@ DYVal hook_or_fn_0x427f3c(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     r14 = DYMsg(((DIInsIconicNoteBubbleView *)(id)DYVal(r1))->_pulseHaloView, @selector(setAlpha:), 0.0);
     r15 = DYMsg(((DIInsIconicNoteBubbleView *)(id)DYVal(r1))->_pulseHaloView, @selector(setUserInteractionEnabled:), 0);
     r16 = DYMsg(r1, @selector(addSubview:), ((DIInsIconicNoteBubbleView *)(id)DYVal(r1))->_pulseHaloView);
-    r17 = objc_getClass("CAShapeLayer").layer;
+    r17 = DYMsg(objc_getClass("CAShapeLayer"), @selector(layer));
     ((DIInsIconicNoteBubbleView *)(id)DYVal(r1))->_bodyAndNubLayer = r17;
     r18 = DYMsg(objc_getClass("UIColor"), @selector(blackColor));
     r19 = DYMsg(r18, @selector(CGColor));
@@ -123,7 +123,7 @@ DYVal hook_or_fn_0x427f3c(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     r23 = DYMsg(((DIInsIconicNoteBubbleView *)(id)DYVal(r1))->_bodyAndNubLayer, @selector(setShadowOffset:), r19);
     r24 = DYMsg(r1, @selector(layer));
     r25 = DYMsg(r24, @selector(addSublayer:), ((DIInsIconicNoteBubbleView *)(id)DYVal(r1))->_bodyAndNubLayer);
-    r26 = objc_getClass("CAShapeLayer").layer;
+    r26 = DYMsg(objc_getClass("CAShapeLayer"), @selector(layer));
     ((DIInsIconicNoteBubbleView *)(id)DYVal(r1))->_smallDotLayer = r26;
     r27 = DYMsg(objc_getClass("UIColor"), @selector(blackColor));
     r28 = DYMsg(r27, @selector(CGColor));

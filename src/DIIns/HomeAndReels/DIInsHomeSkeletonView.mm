@@ -39,7 +39,7 @@ label_0x3f5c78: ;
     if (!r1) goto label_0x3f58b8;
     r2 = DYMsg(r1, @selector(setUserInteractionEnabled:), 0);
     r3 = DYMsg(r1, @selector(setClipsToBounds:), 1);
-    r4 = objc_getClass("CAShapeLayer").layer;
+    r4 = DYMsg(objc_getClass("CAShapeLayer"), @selector(layer));
     ((DIInsHomeSkeletonView *)(id)DYVal(r1))->_shapeLayer = r4;
     r5 = DYMsg(r1, @selector(layer));
     r6 = DYMsg(r5, @selector(addSublayer:), ((DIInsHomeSkeletonView *)(id)DYVal(r1))->_shapeLayer);

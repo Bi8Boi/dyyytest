@@ -59,7 +59,7 @@ label_0x460018: ;
     DYVal r1, r2, r3, r4, r5, r6, r7, r8, r9, r10, r11, r12;
     DYVal v0, v2;
     if (!updateBadge) goto label_0x460090;
-    r1 = updateBadge.length;
+    r1 = DYMsg(updateBadge, @selector(length));
     r2 = DYMsg(self, @selector(redDotView));
     if (!r1) goto label_0x4600a8;
     r3 = DYMsg(r2, @selector(setHidden:), 1);

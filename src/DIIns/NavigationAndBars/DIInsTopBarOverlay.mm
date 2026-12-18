@@ -106,7 +106,7 @@ label_0x3d6c8c: ;
     r12 = DYMsg(r7, @selector(firstObject));
     r13 = DYMsg(objc_getClass("NSURL"), @selector(URLWithString:), r12);
     if (!r13) goto label_0x3d6d1c;
-    r14 = objc_getClass("UIApplication").sharedApplication;
+    r14 = DYMsg(objc_getClass("UIApplication"), @selector(sharedApplication));
     r15 = DYMsg(r14, @selector(openURL:options:completionHandler:), r13, NSDictionary0__struct, 0);
     goto label_0x3d6d1c;
 
@@ -235,7 +235,7 @@ DYVal hook_or_fn_0x3d80c8(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     if (d0 > 2) goto label_0x3d82cc;
     r6 = DYMsg(arg0, @selector(superview));
     if (!r6) goto label_0x3d82cc;
-    r7 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r7 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r8 = DYMsg(r7, @selector(integerForKey:), @"DYInsTopBarGlassStyle");
     r9 = DYCallSDK(objc_getAssociatedObject, arg0, 0x88bc79, @"DYInsTopBarGlassStyle", arg3);
     if (!r9) goto label_0x3d81c0;
@@ -365,7 +365,7 @@ label_0x3d836c: ;
     ((DIInsTopBarOverlay *)(id)DYVal(r1))->_friendsBtn = r30;
     r31 = DYMsg(((DIInsTopBarOverlay *)(id)DYVal(r1))->_titleGroupView, @selector(addSubview:), ((DIInsTopBarOverlay *)(id)DYVal(r1))->_friendsBtn);
     r32 = DYMsg(r1, @selector(setTitlesHidden:animated:), g_data_0x88bedb, 0);
-    r33 = objc_getClass("NSNotificationCenter").defaultCenter;
+    r33 = DYMsg(objc_getClass("NSNotificationCenter"), @selector(defaultCenter));
     r34 = DYMsg(r33, @selector(addObserver:selector:name:object:), r1, @selector(handleRepostToastVisibility:), @"DIInsRepostToastVisibilityChanged", 0);
 
 label_0x3d719c: ;
@@ -381,7 +381,7 @@ label_0x3d7050: ;
 // [0x3d71b4..0x3d7204]
 - (void)dealloc {
     DYVal r1, r2, r3;
-    r1 = objc_getClass("NSNotificationCenter").defaultCenter;
+    r1 = DYMsg(objc_getClass("NSNotificationCenter"), @selector(defaultCenter));
     r2 = DYMsg(r1, @selector(removeObserver:), self);
     r3 = DYMsgSuper(self, class_getSuperclass(objc_getClass("DIInsTopBarOverlay")), @selector(dealloc));
     return;
@@ -633,7 +633,7 @@ label_0x3d791c: ;
     DYVal v2, v30;
     double d0 = 0.0, d11 = 0.0, d2 = 0.0, d3 = 0.0, d8 = 0.0, d9 = 0.0;
     r1 = DYMsg(self, @selector(setHostContainer:), container);
-    r2 = container.bounds;
+    r2 = DYMsg(container, @selector(bounds));
     r3 = DYCallSDK(CGRectGetMidX, container, v30, container);
     r4 = DYCallSDK(CGRectGetMidY, r3, v30, container);
     r5 = DYMsg(self, @selector(bounds));

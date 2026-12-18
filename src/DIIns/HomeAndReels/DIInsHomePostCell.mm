@@ -40,10 +40,10 @@ DYVal hook_or_fn_0x4006b0(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     if (!r3) goto label_0x400894;
     if (!arg2) goto label_0x4008b0;
     r4 = DYMsg(arg0, @selector(attributedText));
-    r5 = DYMsg(DYMsg(NSTextStorage, @selector(alloc)), @selector(initWithAttributedString:), r4);
-    r6 = DYMsg(NSLayoutManager, @selector(new));
+    r5 = DYMsg(DYMsg(objc_getClass("NSTextStorage"), @selector(alloc)), @selector(initWithAttributedString:), r4);
+    r6 = DYMsg(objc_getClass("NSLayoutManager"), @selector(new));
     r7 = DYMsg(arg0, @selector(bounds));
-    r8 = DYMsg(DYMsg(NSTextContainer, @selector(alloc)), @selector(initWithSize:), r4);
+    r8 = DYMsg(DYMsg(objc_getClass("NSTextContainer"), @selector(alloc)), @selector(initWithSize:), r4);
     r9 = DYMsg(r8, @selector(setLineFragmentPadding:), r4);
     r10 = DYMsg(arg0, @selector(numberOfLines));
     r11 = DYMsg(r8, @selector(setMaximumNumberOfLines:), r10);
@@ -690,7 +690,7 @@ DYVal hook_or_fn_0x401cb0(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal local_0x0, local_0x40, local_0x80;
     DYVal stack_chk_guard, v29, v8;
     double d0 = 0.0, d8 = 0.0;
-    r1 = objc_getClass("UIApplication").sharedApplication;
+    r1 = DYMsg(objc_getClass("UIApplication"), @selector(sharedApplication));
     r2 = DYMsg(r1, @selector(connectedScenes));
     r3 = DYMsg(r2, @selector(countByEnumeratingWithState:objects:count:), &local_0x40, (v29 - 0xf0), 16);
     if (!r3) goto label_0x401dd4;
@@ -1008,7 +1008,7 @@ DYVal __global_block_invoke_0x40272c(DYVal arg0, DYVal arg1, DYVal arg2, DYVal a
     r14 = DYMsg(((DIInsHomePostCell *)(id)DYVal(r1))->_carouselSV, @selector(setDelegate:), r1);
     r15 = DYMsg(((DIInsHomePostCell *)(id)DYVal(r1))->_carouselSV, @selector(setHidden:), 1);
     r16 = DYMsg(((DIInsHomePostCell *)(id)DYVal(r1))->_mediaHost, @selector(addSubview:), ((DIInsHomePostCell *)(id)DYVal(r1))->_carouselSV);
-    r17 = objc_getClass("CAGradientLayer").layer;
+    r17 = DYMsg(objc_getClass("CAGradientLayer"), @selector(layer));
     ((DIInsHomePostCell *)(id)DYVal(r1))->_videoTopGrad = r17;
     r18 = DYMsg(((DIInsHomePostCell *)(id)DYVal(r1))->_videoTopGrad, @selector(setStartPoint:), ((DIInsHomePostCell *)(id)DYVal(r1))->_carouselSV);
     r19 = DYMsg(((DIInsHomePostCell *)(id)DYVal(r1))->_videoTopGrad, @selector(setEndPoint:), ((DIInsHomePostCell *)(id)DYVal(r1))->_carouselSV);
@@ -1070,7 +1070,7 @@ DYVal __global_block_invoke_0x40272c(DYVal arg0, DYVal arg1, DYVal arg2, DYVal a
     r71 = DYMsg(objc_getClass("UIView"), @selector(new));
     ((DIInsHomePostCell *)(id)DYVal(r1))->_headerBottomLine = r71;
     r72 = DYMsg(((DIInsHomePostCell *)(id)DYVal(r1))->_headerBox, @selector(addSubview:), ((DIInsHomePostCell *)(id)DYVal(r1))->_headerBottomLine);
-    r73 = objc_getClass("CAGradientLayer").layer;
+    r73 = DYMsg(objc_getClass("CAGradientLayer"), @selector(layer));
     ((DIInsHomePostCell *)(id)DYVal(r1))->_avatarRingGrad = r73;
     r74 = DYMsg(((DIInsHomePostCell *)(id)DYVal(r1))->_avatarRingGrad, @selector(setStartPoint:), ((DIInsHomePostCell *)(id)DYVal(r1))->_headerBottomLine);
     r75 = DYMsg(((DIInsHomePostCell *)(id)DYVal(r1))->_avatarRingGrad, @selector(setEndPoint:), ((DIInsHomePostCell *)(id)DYVal(r1))->_headerBottomLine);
@@ -1084,7 +1084,7 @@ DYVal __global_block_invoke_0x40272c(DYVal arg0, DYVal arg1, DYVal arg2, DYVal a
     r83 = DYMsg(r82, @selector(CGColor));
     r84 = DYMsg(objc_getClass("NSArray"), @selector(arrayWithObjects:count:), &local_0x90, 4);
     r85 = DYMsg(((DIInsHomePostCell *)(id)DYVal(r1))->_avatarRingGrad, @selector(setColors:), r84);
-    r86 = objc_getClass("CAShapeLayer").layer;
+    r86 = DYMsg(objc_getClass("CAShapeLayer"), @selector(layer));
     ((DIInsHomePostCell *)(id)DYVal(r1))->_avatarRingMask = r86;
     r87 = DYMsg(objc_getClass("UIColor"), @selector(clearColor));
     r88 = DYMsg(r87, @selector(CGColor));
@@ -1680,7 +1680,7 @@ label_0x3fd660: ;
     r230 = DYMsg(r229, @selector(bounds));
     r231 = DYCallSDK(CGRectGetWidth, r230, r227, r20);
     if (d0 > 80) goto label_0x3fd6e8;
-    r232 = objc_getClass("UIScreen").mainScreen;
+    r232 = DYMsg(objc_getClass("UIScreen"), @selector(mainScreen));
     r233 = DYMsg(r232, @selector(bounds));
     goto label_0x3fd704;
 
@@ -2260,7 +2260,7 @@ label_0x3fefd8: ;
     r6 = DYMsg(r5, @selector(albumImageURLGroups));
     r7 = DYMsg(r6, @selector(count));
     r8 = DYMsg(scrollViewDidScroll, @selector(contentOffset));
-    r9 = scrollViewDidScroll.bounds;
+    r9 = DYMsg(scrollViewDidScroll, @selector(bounds));
     r10 = DYCallSDK(CGRectGetWidth, r9, v30, scrollViewDidScroll);
     r11 = DYMsg(self, @selector(pageDots));
     r12 = DYMsg(r11, @selector(numberOfPages));
@@ -3110,7 +3110,7 @@ label_0x402790: ;
     r2 = DYMsg(((r1 == 0) ? DYVal(@"" ) : DYVal(r1)), @selector(length));
     if (!r2) goto label_0x402af0;
     if (d8 > 60) goto label_0x402878;
-    r3 = objc_getClass("UIScreen").mainScreen;
+    r3 = DYMsg(objc_getClass("UIScreen"), @selector(mainScreen));
     r4 = DYMsg(r3, @selector(bounds));
 
 label_0x402878: ;

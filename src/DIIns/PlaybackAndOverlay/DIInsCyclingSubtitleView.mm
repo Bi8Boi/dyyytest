@@ -73,7 +73,7 @@ DYVal hook_or_fn_0x3fadc0(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     if ((r2 & 1)) goto label_0x3fae30;
     r3 = DYMsg(objc_getClass("NSURL"), @selector(URLWithString:), arg0);
     if (!r3) goto label_0x3fae2c;
-    r4 = objc_getClass("UIApplication").sharedApplication;
+    r4 = DYMsg(objc_getClass("UIApplication"), @selector(sharedApplication));
     r5 = DYMsg(r4, @selector(openURL:options:completionHandler:), r3, NSDictionary0__struct, 0);
 
 label_0x3fae30: ;
@@ -194,7 +194,7 @@ label_0x3fb01c: ;
     DYVal r17, r18, r19, r20, r21, r22, r23, r24, r25;
     r1 = DYMsg(self, @selector(stopCycling));
     r2 = DYMsg(self, @selector(setActiveIndex:), 0);
-    r3 = musicText.length;
+    r3 = DYMsg(musicText, @selector(length));
     r4 = DYMsg(self, @selector(setCanCycle:), (r3 != 0));
     r5 = DYMsg(self, @selector(recommendLbl));
     r6 = DYMsg(r5, @selector(setText:), @"为你推荐");

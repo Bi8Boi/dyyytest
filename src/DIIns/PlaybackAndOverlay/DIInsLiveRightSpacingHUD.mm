@@ -18,7 +18,7 @@ DYVal hook_or_fn_0x44ce84(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4, r5, r6, r7, r8, r9, r10, r11;
     DYVal w1;
     g_data_0x88bf0a = 1;
-    r1 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r1 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r2 = DYMsg(r1, @selector(setInteger:forKey:), 0, @"DYInsDYskinHomeRailVerticalOffset");
     if (!DYCallSDK(NSClassFromString, @"TKKSConfig")) goto label_0x44cf2c;
     r3 = DYCallSDK(objc_opt_respondsToSelector, DYCallSDK(NSClassFromString, @"TKKSConfig"), @selector(shared), 0, @"DYInsDYskinHomeRailVerticalOffset");
@@ -28,7 +28,7 @@ DYVal hook_or_fn_0x44ce84(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
 
 label_0x44cf2c: ;
     r6 = hook_or_fn_0x44cbd8();
-    r7 = objc_getClass("NSNotificationCenter").defaultCenter;
+    r7 = DYMsg(objc_getClass("NSNotificationCenter"), @selector(defaultCenter));
     r8 = DYMsg(r7, @selector(postNotificationName:object:), @"DIInsRightStackLiveDidChangeNotification", 0);
     return r1;
     if (w1 != 1) goto label_0x44cf70;
@@ -118,7 +118,7 @@ label_0x44d0bc: ;
 // [0x44d0c8..0x44d104] // Keys: DYInsXStyleEnabled | Refs: NSUserDefaults
 DYVal hook_or_fn_0x44d0c8(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2;
-    r1 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r1 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r2 = DYMsg(r1, @selector(boolForKey:), @"DYInsXStyleEnabled");
     return r2;
 }
@@ -306,7 +306,7 @@ label_0x44d6f0: ;
     r6 = DYMsg(self, @selector(slY));
     r7 = DYMsg(r6, @selector(value));
     g_data_0x8904d8 = d0;
-    r8 = objc_getClass("NSNotificationCenter").defaultCenter;
+    r8 = DYMsg(objc_getClass("NSNotificationCenter"), @selector(defaultCenter));
     r9 = DYMsg(r8, @selector(postNotificationName:object:), @"DIInsRightStackLiveDidChangeNotification", 0);
     return;
 }

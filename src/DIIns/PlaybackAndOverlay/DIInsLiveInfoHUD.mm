@@ -17,7 +17,7 @@
 DYVal hook_or_fn_0x44dc40(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3;
     r1 = DYMsg(arg0[0x20], @selector(removeFromSuperview));
-    r2 = objc_getClass("NSNotificationCenter").defaultCenter;
+    r2 = DYMsg(objc_getClass("NSNotificationCenter"), @selector(defaultCenter));
     r3 = DYMsg(r2, @selector(postNotificationName:object:), @"DIInsRightStackHUDStateDidChangeNotification", 0);
     return r2;
 }
@@ -63,7 +63,7 @@ DYVal hook_or_fn_0x45066c(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
 DYVal hook_or_fn_0x450698(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3;
     r1 = DYMsg(arg0[0x20], @selector(removeFromSuperview));
-    r2 = objc_getClass("NSNotificationCenter").defaultCenter;
+    r2 = DYMsg(objc_getClass("NSNotificationCenter"), @selector(defaultCenter));
     r3 = DYMsg(r2, @selector(postNotificationName:object:), @"DIInsRightStackHUDStateDidChangeNotification", 0);
     return r2;
 }
@@ -71,7 +71,7 @@ DYVal hook_or_fn_0x450698(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
 // [0x4506cc..0x45073c] // Refs: NSUserDefaults
 DYVal hook_or_fn_0x4506cc(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3;
-    r1 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r1 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r2 = DYMsg(r1, @selector(objectForKey:), arg0);
     if (!r2) goto label_0x45072c;
     r3 = DYMsg(r2, @selector(floatValue));
@@ -108,7 +108,7 @@ label_0x45078c: ;
     if (!v4) goto label_0x4509a8;
     *v4 = 0x3ff0000000000000;
     goto label_0x4509a8;
-    r3 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r3 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r4 = DYMsg(objc_getClass("NSString"), @selector(stringWithFormat:), @"DYInsElemAdj.%@.");
     r5 = DYMsg(r4, @selector(stringByAppendingString:), @"x");
     r6 = DYMsg(r3, @selector(objectForKey:), r5);
@@ -658,7 +658,7 @@ label_0x44ef88: ;
     DYVal r17, r18, r19, r20;
     DYVal v2;
     r1 = DYMsg(self, @selector(refreshGlobalLabels));
-    r2 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r2 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r3 = DYMsg(self, @selector(slNickS));
     r4 = DYMsg(r3, @selector(value));
     r5 = DYMsg(r2, @selector(setInteger:forKey:), v2, @"DYInsNicknameScale");
@@ -689,7 +689,7 @@ label_0x44f4c0: ;
     DYVal r17, r18, r19;
     DYVal v2;
     r1 = DYMsg(self, @selector(refreshBarsLabels));
-    r2 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r2 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r3 = DYMsg(self, @selector(slProgOff));
     r4 = DYMsg(r3, @selector(value));
     r5 = DYMsg(r2, @selector(setInteger:forKey:), v2, @"DYInsProgressOffset");
@@ -731,7 +731,7 @@ label_0x44f5ac: ;
     r11 = DYMsg(r10, @selector(value));
     r12 = DYMsg(self, @selector(slElemA));
     r13 = DYMsg(r12, @selector(value));
-    r14 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r14 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r15 = DYMsg(objc_getClass("NSString"), @selector(stringWithFormat:), @"DYInsElemAdj.%@.");
     r16 = DYMsg(r15, @selector(stringByAppendingString:), @"x");
     r17 = DYMsg(r14, @selector(setDouble:forKey:), r16, v3);
@@ -781,7 +781,7 @@ label_0x44f7d0: ;
     r8 = DYMsg(self, @selector(slElemA));
     r9 = DYMsg(r8, @selector(value));
     g_data_0x88b3e8 = 0.15;
-    r10 = objc_getClass("NSNotificationCenter").defaultCenter;
+    r10 = DYMsg(objc_getClass("NSNotificationCenter"), @selector(defaultCenter));
     r11 = DYMsg(r10, @selector(postNotificationName:object:), @"DIInsRightStackLiveDidChangeNotification", 0);
     return;
 }
@@ -848,7 +848,7 @@ label_0x44fa50: ;
     goto label_0x44fc18;
 
 label_0x44fad0: ;
-    r38 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r38 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r39 = DYMsg(objc_getClass("NSString"), @selector(stringWithFormat:), @"DYInsElemAdj.%@.");
     r40 = DYMsg(r39, @selector(stringByAppendingString:), @"x");
     r41 = DYMsg(r38, @selector(removeObjectForKey:), r40);
@@ -915,7 +915,7 @@ label_0x44fd44: ;
     DYVal r1, r2, r3, r4, r5, r6, r7, r8, r9, r10, r11, r12, r13, r14, r15, r16;
     DYVal r17, r18, r19, r20, r21, r22, r23, r24, r25;
     DYVal v3, v30;
-    r1 = selectTabByID.length;
+    r1 = DYMsg(selectTabByID, @selector(length));
     if (!r1) goto label_0x44fef4;
     r2 = hook_or_fn_0x450608(r1, v30, selectTabByID);
     r3 = DYMsg(r2, @selector(count));

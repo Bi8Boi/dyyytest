@@ -936,7 +936,7 @@ DYVal hook_or_fn_0x44bf4c(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
 DYVal hook_or_fn_0x44cbd8(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4, r5, r6, r7;
     r1 = hook_or_fn_0x44cce8(arg0, arg1, arg2, arg3);
-    r2 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r2 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r3 = DYMsg(r2, @selector(setDouble:forKey:), @"DYInsStyleRightStackOffsetX", arg3);
     r4 = DYMsg(r2, @selector(setDouble:forKey:), @"DYInsStyleRightStackOffsetY", arg3);
     r5 = DYMsg(r2, @selector(setDouble:forKey:), @"DYInsStyleRightStackScale", arg3);
@@ -959,7 +959,7 @@ DYVal hook_or_fn_0x44cc88(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
 DYVal hook_or_fn_0x44ccb4(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3;
     r1 = DYMsg(arg0[0x20], @selector(removeFromSuperview));
-    r2 = objc_getClass("NSNotificationCenter").defaultCenter;
+    r2 = DYMsg(objc_getClass("NSNotificationCenter"), @selector(defaultCenter));
     r3 = DYMsg(r2, @selector(postNotificationName:object:), @"DIInsRightStackHUDStateDidChangeNotification", 0);
     return r2;
 }
@@ -974,7 +974,7 @@ DYVal hook_or_fn_0x44cce8(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
 
 label_0x44ccf8: ;
     *(v8 + 0xf0a) = 1;
-    r1 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r1 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r2 = DYMsg(r1, @selector(objectForKey:), @"DYInsStyleRightStackOffsetX");
     r3 = DYMsg(r1, @selector(objectForKey:), @"DYInsStyleRightStackOffsetY");
     r4 = DYMsg(r1, @selector(objectForKey:), @"DYInsStyleRightStackScale");
@@ -1196,7 +1196,7 @@ label_0x44c5a0: ;
     r8 = DYMsg(self, @selector(slA));
     r9 = DYMsg(r8, @selector(value));
     g_data_0x88b3e8 = 0.15;
-    r10 = objc_getClass("NSNotificationCenter").defaultCenter;
+    r10 = DYMsg(objc_getClass("NSNotificationCenter"), @selector(defaultCenter));
     r11 = DYMsg(r10, @selector(postNotificationName:object:), @"DIInsRightStackLiveDidChangeNotification", 0);
     return;
 }

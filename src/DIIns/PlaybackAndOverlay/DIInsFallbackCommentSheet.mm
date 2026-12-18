@@ -407,7 +407,7 @@ label_0x3f3a44: ;
     r90 = DYMsg(((DIInsFallbackCommentSheet *)(id)DYVal(r1))->_inputBar, @selector(addSubview:), ((DIInsFallbackCommentSheet *)(id)DYVal(r1))->_sendBtn);
     r91 = DYMsg(DYMsg(objc_getClass("UIPanGestureRecognizer"), @selector(alloc)), @selector(initWithTarget:action:), r1, @selector(handleSheetPan:));
     r92 = DYMsg(((DIInsFallbackCommentSheet *)(id)DYVal(r1))->_sheetView, @selector(addGestureRecognizer:), r91);
-    r93 = objc_getClass("NSNotificationCenter").defaultCenter;
+    r93 = DYMsg(objc_getClass("NSNotificationCenter"), @selector(defaultCenter));
     r94 = DYMsg(r93, @selector(addObserver:selector:name:object:), r1, @selector(handleKeyboard:), DYVal(UIKeyboardWillChangeFrameNotification), 0);
 
 label_0x3f3e04: ;
@@ -421,7 +421,7 @@ label_0x3f3e38: ;
 // [0x3f3e3c..0x3f3e7c]
 - (void)dealloc {
     DYVal r1, r2, r3;
-    r1 = objc_getClass("NSNotificationCenter").defaultCenter;
+    r1 = DYMsg(objc_getClass("NSNotificationCenter"), @selector(defaultCenter));
     r2 = DYMsg(r1, @selector(removeObserver:), self);
     r3 = DYMsgSuper(self, class_getSuperclass(objc_getClass("DIInsFallbackCommentSheet")), @selector(dealloc));
     return;
@@ -954,7 +954,7 @@ label_0x3f4b48: ;
     double d2 = 0.0, d3 = 0.0;
     if (!presentForItem) goto label_0x3f5840;
     if (!inWindow) goto label_0x3f5840;
-    r1 = inWindow.bounds;
+    r1 = DYMsg(inWindow, @selector(bounds));
     r2 = DYMsg(DYMsg(objc_getClass("DIInsFallbackCommentSheet"), @selector(alloc)), @selector(initWithFrame:), CGRectMake(presentForItem, inWindow, d2, d3));
     r3 = DYMsg(r2, @selector(setItem:), presentForItem);
     r4 = DYMsg(inWindow, @selector(addSubview:), r2);

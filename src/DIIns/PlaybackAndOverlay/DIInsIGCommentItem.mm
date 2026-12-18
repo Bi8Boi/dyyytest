@@ -45,7 +45,7 @@ DYVal __global_block_invoke_0x399dbc(DYVal arg0, DYVal arg1, DYVal arg2, DYVal a
     DYVal r1, r2, r3, r4;
     if ((g_data_0x88bc20 & 1)) goto label_0x399e24;
     g_data_0x88bc20 = 1;
-    r1 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r1 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r2 = DYMsg(r1, @selector(boolForKey:), @"DYInsCacheAutoCleanOnLaunch");
     if (!r2) goto label_0x399e24;
     r3 = DYCallSDK(dispatch_time, 0, 0xee6b2800, @"DYInsCacheAutoCleanOnLaunch", arg3);
@@ -92,7 +92,7 @@ DYVal hook_or_fn_0x399efc(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3;
     DYVal local_0x8;
     DYVal v30;
-    r1 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r1 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r2 = DYMsg(r1, @selector(boolForKey:), @"DYInsCacheHidePrompt");
     if ((r2 & 1)) goto label_0x399f78;
     r3 = DYCallSDK(dispatch_async, dispatch_main_q, &local_0x8, @"DYInsCacheHidePrompt", v30);
@@ -112,7 +112,7 @@ DYVal hook_or_fn_0x399f88(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal stack_chk_guard, v10, v25, v29, v8, v9, w1;
     r1 = DYMsg(objc_getClass("NSFileManager"), @selector(defaultManager));
     if ((v25 & 1)) goto label_0x399fec;
-    r2 = DYMsg(NSURLCache, @selector(sharedURLCache));
+    r2 = DYMsg(objc_getClass("NSURLCache"), @selector(sharedURLCache));
     r3 = DYMsg(r2, @selector(removeAllCachedResponses));
 
 label_0x399fec: ;

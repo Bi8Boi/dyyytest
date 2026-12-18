@@ -116,7 +116,7 @@ label_0x3e6838: ;
 // [0x3e6844..0x3e688c]
 - (id)cachedImageForURL:(id)cachedImageForURL {
     DYVal r1, r2;
-    r1 = cachedImageForURL.length;
+    r1 = DYMsg(cachedImageForURL, @selector(length));
     if (!r1) goto label_0x3e6878;
     r2 = DYMsg(self[0x8], @selector(objectForKey:), cachedImageForURL);
     goto label_0x3e687c;
@@ -132,11 +132,11 @@ label_0x3e687c: ;
 - (void)loadURLs:(id)loadURLs index:(NSUInteger)index completion:(id /* block */)completion {
     DYVal r1, r2, r3, r4, r5, r6, r7, r8, r9, r10, r11, r12;
     DYVal local_0x0, local_0x48, local_0x50;
-    r1 = loadURLs.count;
+    r1 = DYMsg(loadURLs, @selector(count));
     if (!r1) goto label_0x3e690c;
-    r2 = loadURLs.count;
+    r2 = DYMsg(loadURLs, @selector(count));
     if (index >= r2) goto label_0x3e690c;
-    r3 = loadURLs.firstObject;
+    r3 = DYMsg(loadURLs, @selector(firstObject));
     r4 = DYMsg(self[0x8], @selector(objectForKey:), r3);
     if (!r4) goto label_0x3e6950;
     if (!completion) goto label_0x3e6a18;

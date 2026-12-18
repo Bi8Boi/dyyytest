@@ -539,7 +539,7 @@ label_0x4465f0: ;
     r43 = DYMsg(((DIInsFloatingRepostBubbleView *)(id)DYVal(r1))->_floatContainer, @selector(addSubview:), ((DIInsFloatingRepostBubbleView *)(id)DYVal(r1))->_bubbleView);
     r44 = DYMsg(DYMsg(objc_getClass("UITapGestureRecognizer"), @selector(alloc)), @selector(initWithTarget:action:), r1, @selector(handleTap));
     r45 = DYMsg(r1, @selector(addGestureRecognizer:), r44);
-    r46 = objc_getClass("NSNotificationCenter").defaultCenter;
+    r46 = DYMsg(objc_getClass("NSNotificationCenter"), @selector(defaultCenter));
     r47 = DYMsg(r46, @selector(addObserver:selector:name:object:), r1, @selector(handleAvatarUpdated:), @"DIInsCurrentUserAvatarUpdated", 0);
     if (g_data_0x890360) goto label_0x4451a0;
     r48 = DYMsg(objc_getClass("NSHashTable"), @selector(weakObjectsHashTable));
@@ -556,7 +556,7 @@ label_0x4451a0: ;
 // [0x4451b4..0x445200]
 - (void)dealloc {
     DYVal r1, r2, r3;
-    r1 = objc_getClass("NSNotificationCenter").defaultCenter;
+    r1 = DYMsg(objc_getClass("NSNotificationCenter"), @selector(defaultCenter));
     r2 = DYMsg(r1, @selector(removeObserver:), self);
     r3 = DYMsgSuper(self, class_getSuperclass(objc_getClass("DIInsFloatingRepostBubbleView")), @selector(dealloc));
     return;

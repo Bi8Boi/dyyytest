@@ -57,7 +57,7 @@ label_0x3f94f4: ;
 
 label_0x3f9504: ;
     if (0) goto label_0x3f959c;
-    r12 = objc_getClass("CAShapeLayer").layer;
+    r12 = DYMsg(objc_getClass("CAShapeLayer"), @selector(layer));
     r13 = DYMsg(r12, @selector(setName:), @"di_home_live_pulse");
     r14 = DYMsg(objc_getClass("UIColor"), @selector(clearColor));
     r15 = DYMsg(r14, @selector(CGColor));
@@ -591,7 +591,7 @@ label_0x3fa1b8: ;
     r68 = DYMsg(openStoryAuthor, @selector(name));
     r69 = DYMsg(r68, @selector(length));
     if (!r69) goto label_0x3fa4a0;
-    r70 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r70 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r71 = DYMsg(r70, @selector(arrayForKey:), @"tkks.msg.cachedDaily.v1");
     r72 = DYMsg(objc_getClass("NSArray"), @selector(class));
     r73 = DYCallSDK(objc_opt_isKindOfClass, r71, r72, @"tkks.msg.cachedDaily.v1");
