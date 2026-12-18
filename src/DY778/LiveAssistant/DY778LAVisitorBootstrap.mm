@@ -717,11 +717,11 @@ DYVal hook_or_fn_0x2b5e10(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4;
     if (!arg0) goto label_0x2b5e54;
     g_data_0x88e660 = (g_data_0x88e660 + 1);
-    r1 = objc_getClass("NSNotificationCenter").defaultCenter;
+    r1 = DYMsg(objc_getClass("NSNotificationCenter"), @selector(defaultCenter));
     r2 = DYMsg(r1, @selector(postNotificationName:object:), @"DY778LAWillInvalidateCredentialsNotification", 0);
 
 label_0x2b5e54: ;
-    r3 = objc_getClass("NSNotificationCenter").defaultCenter;
+    r3 = DYMsg(objc_getClass("NSNotificationCenter"), @selector(defaultCenter));
     r4 = DYMsg(r3, @selector(postNotificationName:object:userInfo:), @"DYInsSparkPreferencesChangedNotification", 0, @{@"key": @"liveAnalysis.credentials"});
     return r3;
 }
@@ -874,7 +874,7 @@ label_0x2b53b4: ;
     DYVal r1, r2, r3, r4, r5, r6;
     r1 = DYMsg(self, @selector(session));
     if (URLSession != r1) goto label_0x2b5450;
-    r2 = didReceiveData.length;
+    r2 = DYMsg(didReceiveData, @selector(length));
     r3 = DYMsg(self, @selector(bodyBytes));
     r4 = DYMsg(self, @selector(setBodyBytes:), (r3 + r2));
     r5 = DYMsg(self, @selector(bodyBytes));
@@ -930,7 +930,7 @@ label_0x2b54f0: ;
     if (r19 != 0xc8) goto label_0x2b5a04;
     r20 = DYMsg(0, @selector(allHeaderFields));
     r21 = DYMsg(0, @selector(URL));
-    r22 = DYMsg(NSHTTPCookie, @selector(cookiesWithResponseHeaderFields:forURL:), r20, r21);
+    r22 = DYMsg(objc_getClass("NSHTTPCookie"), @selector(cookiesWithResponseHeaderFields:forURL:), r20, r21);
     r23 = DYMsg(r22, @selector(countByEnumeratingWithState:objects:count:), &local_0x80, (v29 - 0xf0), 16);
     if (!r23) goto label_0x2b5a14;
 
@@ -959,7 +959,7 @@ label_0x2b56d0: ;
     r37 = DYMsg(r31, @selector(setObject:forKeyedSubscript:), r36, DYVal(NSHTTPCookieExpires));
 
 label_0x2b57c8: ;
-    r38 = DYMsg(NSHTTPCookie, @selector(cookieWithProperties:), r31);
+    r38 = DYMsg(objc_getClass("NSHTTPCookie"), @selector(cookieWithProperties:), r31);
     if (!r38) goto label_0x2b5824;
     r39 = DYMsg(objc_getClass("NSArray"), @selector(arrayWithObjects:count:), (v29 - 0xf8), 1);
     r40 = hook_or_fn_0x2b5aac(r39, (v29 - 0xf8), 1);
@@ -977,7 +977,7 @@ label_0x2b584c: ;
 label_0x2b5854: ;
 
 label_0x2b585c: ;
-    r42 = DYMsg(URLSession, @selector(finishTasksAndInvalidate));
+    r42 = DYMsg(objc_getClass("URLSession"), @selector(finishTasksAndInvalidate));
     r43 = DYMsg(self, @selector(setSession:), 0);
     if ((1 & 1)) goto label_0x2b5888;
     r44 = DYMsg(self, @selector(registration));
@@ -1016,7 +1016,7 @@ label_0x2b591c: ;
     return;
 
 label_0x2b5978: ;
-    r55 = DYMsg(URLSession, @selector(configuration));
+    r55 = DYMsg(objc_getClass("URLSession"), @selector(configuration));
     r56 = DYMsg(r55, @selector(HTTPCookieStorage));
     r57 = DYMsg(objc_getClass("NSURL"), @selector(URLWithString:), @"https://live.douyin.com/");
     r58 = DYMsg(r56, @selector(cookiesForURL:), r57);

@@ -119,7 +119,7 @@ label_0x27997c: ;
 // [0x279980..0x2799e4] // GlobalBlock struct @ 0x745168 | Refs: NSNotificationCenter, NSOperationQueue
 DYVal __global_block_invoke_0x279980(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3;
-    r1 = objc_getClass("NSNotificationCenter").defaultCenter;
+    r1 = DYMsg(objc_getClass("NSNotificationCenter"), @selector(defaultCenter));
     r2 = DYMsg(objc_getClass("NSOperationQueue"), @selector(mainQueue));
     r3 = DYMsg(r1, @selector(addObserverForName:object:queue:usingBlock:), @"DY778LAWillInvalidateCredentialsNotification", 0, r2, __global_block_0x2799e4);
     return r1;
@@ -620,7 +620,7 @@ label_0x27aa48: ;
     r3 = DYMsg(shouldReceiveTouch, @selector(locationInView:), r2);
     if (d8 > 96) goto label_0x27ab64;
     if (d8 > 0.0) goto label_0x27ab64;
-    r4 = shouldReceiveTouch.view;
+    r4 = DYMsg(shouldReceiveTouch, @selector(view));
     if (!r4) goto label_0x27ab34;
 
 label_0x27aadc: ;

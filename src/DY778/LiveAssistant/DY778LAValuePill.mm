@@ -17,7 +17,7 @@ DYVal __global_block_invoke_0x2c694c(DYVal arg0, DYVal arg1, DYVal arg2, DYVal a
     DYVal r1, r2, r3, r4, r5;
     r1 = DYMsg(objc_getClass("NSDateFormatter"), @selector(new));
     g_data_0x88e6a0 = r1;
-    r2 = DYMsg(NSLocale, @selector(localeWithLocaleIdentifier:), @"zh_CN");
+    r2 = DYMsg(objc_getClass("NSLocale"), @selector(localeWithLocaleIdentifier:), @"zh_CN");
     r3 = DYMsg(g_data_0x88e6a0, @selector(setLocale:), r2);
     r4 = DYMsg(objc_getClass("NSTimeZone"), @selector(timeZoneWithName:), @"Asia/Shanghai");
     r5 = DYMsg(g_data_0x88e6a0, @selector(setTimeZone:), r4);
@@ -44,7 +44,7 @@ DYVal hook_or_fn_0x2c6a7c(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     r1 = DYMsg(objc_getClass("DY778LATag"), @selector(new));
     r2 = DYMsg(r1, @selector(setTextAlignment:), 1);
     r3 = DYMsg(r1, @selector(setClipsToBounds:), 1);
-    r4 = DYMsg(UIFontMetrics, @selector(metricsForTextStyle:), DYVal(UIFontTextStyleCaption1));
+    r4 = DYMsg(objc_getClass("UIFontMetrics"), @selector(metricsForTextStyle:), DYVal(UIFontTextStyleCaption1));
     r5 = DYMsg(objc_getClass("UIFont"), @selector(monospacedDigitSystemFontOfSize:weight:), DYVal(UIFontTextStyleCaption1), arg3);
     r6 = DYMsg(r4, @selector(scaledFontForFont:maximumPointSize:), r5, arg3);
     r7 = DYMsg(r1, @selector(setFont:), r6);

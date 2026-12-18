@@ -58,7 +58,7 @@ label_0x29c504: ;
     r3 = DYMsg(v0, @selector(systemFontOfSize:weight:), v2, v3);
 
 label_0x29c510: ;
-    r4 = DYMsg(UIFontMetrics, @selector(metricsForTextStyle:), DYVal(UIFontTextStyleBody));
+    r4 = DYMsg(objc_getClass("UIFontMetrics"), @selector(metricsForTextStyle:), DYVal(UIFontTextStyleBody));
     r5 = DYMsg(r4, @selector(scaledFontForFont:), v0);
     r6 = DYMsg(r1, @selector(setFont:), r5);
     r7 = DYMsg(r1, @selector(setAdjustsFontForContentSizeCategory:), 1);

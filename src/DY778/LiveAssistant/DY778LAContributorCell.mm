@@ -33,7 +33,7 @@
     r8 = DYMsg(objc_getClass("UIColor"), @selector(clearColor));
     r9 = DYMsg(r1, @selector(backgroundView));
     r10 = DYMsg(r9, @selector(setBackgroundColor:), r8);
-    r11 = DYMsg(UIBackgroundConfiguration, @selector(clearConfiguration));
+    r11 = DYMsg(objc_getClass("UIBackgroundConfiguration"), @selector(clearConfiguration));
     r12 = DYMsg(r1, @selector(setBackgroundConfiguration:), r11);
     r13 = DYMsg(r1, @selector(contentView));
     r14 = DYMsg(DYMsg(objc_getClass("DY778LAGroupSurface"), @selector(alloc)), @selector(initIn:), r13);

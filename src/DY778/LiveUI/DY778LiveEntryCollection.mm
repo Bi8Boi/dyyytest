@@ -27,7 +27,7 @@ DYVal hook_or_fn_0x2cd7ac(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
 
 label_0x2cd820: ;
     goto label_0x2cd8b8;
-    r6 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r6 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r7 = DYMsg(@"liveEntries.hideText.", @selector(stringByAppendingString:), arg0);
     r8 = DYMsg(r6, @selector(objectForKey:), r7);
     r9 = DYMsg(objc_getClass("NSNumber"), @selector(class));
@@ -57,7 +57,7 @@ DYVal hook_or_fn_0x2cd8c8(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     DYVal r1, r2, r3, r4, r5, r6, r7, r8;
     r1 = DYMsg(arg0, @selector(length));
     if (!r1) goto label_0x2cd964;
-    r2 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r2 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r3 = DYMsg(@"liveEntries.iconScale.", @selector(stringByAppendingString:), arg0);
     r4 = DYMsg(r2, @selector(objectForKey:), r3);
     r5 = DYMsg(objc_getClass("NSNumber"), @selector(class));
@@ -155,7 +155,7 @@ label_0x2cdb7c: ;
     if ((0 + 1) < r8) goto label_0x2cdb80;
     r11 = DYMsg(r7, @selector(countByEnumeratingWithState:objects:count:), &local_0x0, &local_0x58, 16);
     if (r11) goto label_0x2cdb7c;
-    r12 = objc_getClass("NSNotificationCenter").defaultCenter;
+    r12 = DYMsg(objc_getClass("NSNotificationCenter"), @selector(defaultCenter));
     r13 = DYMsg(@"liveEntries.icon.", @selector(stringByAppendingString:), arg0[0x20]);
     r14 = DYMsg(objc_getClass("NSDictionary"), @selector(dictionaryWithObjects:forKeys:count:), &local_0x50, &local_0x48, 1);
     r15 = DYMsg(r12, @selector(postNotificationName:object:userInfo:), @"DYInsSparkPreferencesChangedNotification", 0, r14);

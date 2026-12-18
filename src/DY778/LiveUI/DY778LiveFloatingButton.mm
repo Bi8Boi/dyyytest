@@ -1132,7 +1132,7 @@ label_0x2d38c8: ;
     return;
 
 label_0x2d3924: ;
-    r14 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r14 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r15 = DYMsg(self, @selector(orientationKey));
     r16 = DYMsg(r14, @selector(objectForKey:), r15);
     r17 = DYMsg(objc_getClass("NSArray"), @selector(class));
@@ -1354,7 +1354,7 @@ label_0x2d40b0: ;
     r23 = DYMsg(self, @selector(setHidden:), 1);
     goto label_0x2d434c;
     r24 = hook_or_fn_0x2d2bc0(self, 1, 1);
-    r25 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r25 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r26 = DYMsg(objc_getClass("NSNumber"), @selector(numberWithDouble:), (d12 - d8));
     r27 = DYMsg(objc_getClass("NSNumber"), @selector(numberWithDouble:), (d12 - d8));
     r28 = DYMsg(objc_getClass("NSArray"), @selector(arrayWithObjects:count:), &local_0x18, 2);

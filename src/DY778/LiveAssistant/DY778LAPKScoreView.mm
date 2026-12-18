@@ -97,7 +97,7 @@ DYVal hook_or_fn_0x2c9630(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     r2 = DYMsg(objc_getClass("DAITheme"), @selector(canvasBg));
     r3 = DYMsg(r1, @selector(contentView));
     r4 = DYMsg(r3, @selector(setBackgroundColor:), r2);
-    r5 = DYMsg(UIBackgroundConfiguration, @selector(clearConfiguration));
+    r5 = DYMsg(objc_getClass("UIBackgroundConfiguration"), @selector(clearConfiguration));
     r6 = DYMsg(r1, @selector(setBackgroundConfiguration:), r5);
     r7 = DYMsg(objc_getClass("UIImage"), @selector(systemImageNamed:), arg1);
     r8 = DYMsg(DYMsg(objc_getClass("UIImageView"), @selector(alloc)), @selector(initWithImage:), r7);

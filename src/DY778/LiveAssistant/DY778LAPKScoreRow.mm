@@ -36,7 +36,7 @@
     r9 = hook_or_fn_0x2bf874(r8, 1, 2);
     ((DY778LAPKScoreRow *)(id)DYVal(r1))->_value = r9;
     r10 = DYMsg(((DY778LAPKScoreRow *)(id)DYVal(r1))->_value, @selector(setNumberOfLines:), 0);
-    r11 = DYMsg(UIFontMetrics, @selector(metricsForTextStyle:), DYVal(UIFontTextStyleCaption1));
+    r11 = DYMsg(objc_getClass("UIFontMetrics"), @selector(metricsForTextStyle:), DYVal(UIFontTextStyleCaption1));
     r12 = DYMsg(objc_getClass("UIFont"), @selector(monospacedDigitSystemFontOfSize:weight:), DYVal(UIFontTextStyleCaption1), v3);
     r13 = DYMsg(r11, @selector(scaledFontForFont:maximumPointSize:), r12, v3);
     r14 = DYMsg(((DY778LAPKScoreRow *)(id)DYVal(r1))->_value, @selector(setFont:), r13);

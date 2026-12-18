@@ -353,11 +353,11 @@ label_0x2eb048: ;
 // [0x2e7ee0..0x2e7f4c]
 - (void)setStatus:(id)status {
     DYVal r1, r2, r3, r4, r5, r6;
-    r1 = status.copy;
+    r1 = DYMsg(status, @selector(copy));
     *(self + 0x38) = r1;
     r2 = DYMsg(self, @selector(host));
     if (!r2) goto label_0x2e7f40;
-    r3 = status.length;
+    r3 = DYMsg(status, @selector(length));
     if (!r3) goto label_0x2e7f40;
     r4 = DYMsg(self, @selector(setLastResult:), status);
     r5 = DYMsg(objc_getClass("NSDate"), @selector(date));
@@ -372,7 +372,7 @@ label_0x2e7f40: ;
     DYVal r1, r2, r3, r4, r5, r6, r7, r8, r9, r10;
     r1 = hook_or_fn_0x190cc4(@"livePoints.enabled");
     if (!r1) goto label_0x2e7f90;
-    r2 = objc_getClass("UIApplication").sharedApplication;
+    r2 = DYMsg(objc_getClass("UIApplication"), @selector(sharedApplication));
     r3 = DYMsg(r2, @selector(applicationState));
     if (!r3) goto label_0x2e7f98;
     goto label_0x2e8018;
@@ -467,7 +467,7 @@ label_0x2e8150: ;
 // [0x2e815c..0x2e8198]
 - (void)notify {
     DYVal r1, r2;
-    r1 = objc_getClass("NSNotificationCenter").defaultCenter;
+    r1 = DYMsg(objc_getClass("NSNotificationCenter"), @selector(defaultCenter));
     r2 = DYMsg(r1, @selector(postNotificationName:object:), @"DY778LivePointsChanged", 0);
     return;
 }
@@ -527,7 +527,7 @@ label_0x2e8278: ;
     r7 = DYMsg(self, @selector(setTimer:), r6);
     r8 = DYMsg(self, @selector(timer));
     r9 = DYMsg(r8, @selector(setTolerance:), r6);
-    r10 = DYMsg(NSRunLoop, @selector(mainRunLoop));
+    r10 = DYMsg(objc_getClass("NSRunLoop"), @selector(mainRunLoop));
     r11 = DYMsg(self, @selector(timer));
     r12 = DYMsg(r10, @selector(addTimer:forMode:), r11, DYVal(NSRunLoopCommonModes));
 
@@ -765,7 +765,7 @@ label_0x2e89dc: ;
 // [0x2e8b6c..0x2e8bb0]
 - (id)completionLedger {
     DYVal r1, r2;
-    r1 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r1 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r2 = DYMsg(r1, @selector(dictionaryForKey:), @"livePoints.completedDay");
     return r2;
 }
@@ -912,7 +912,7 @@ label_0x2e8f94: ;
     r11 = DYMsg(self, @selector(account));
     r12 = DYMsg(v0, @selector(setObject:forKeyedSubscript:), r10, r11);
     r13 = DYMsg(r4, @selector(setObject:forKeyedSubscript:), v0, @"submitted");
-    r14 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r14 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r15 = DYMsg(r14, @selector(setObject:forKey:), r4, @"livePoints.completedDay");
     return 1;
 
@@ -1005,7 +1005,7 @@ label_0x2e92b8: ;
     r44 = DYMsg((0 + 1), @selector(account));
     r45 = DYMsg(r43, @selector(setObject:forKeyedSubscript:), r2, r44);
     r46 = DYMsg(r3, @selector(setObject:forKeyedSubscript:), r43, @"submitted");
-    r47 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r47 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r48 = DYMsg(r47, @selector(setObject:forKey:), r3, @"livePoints.completedDay");
     if (stack_chk_guard != @selector(iconOnlyMode)) goto label_0x2e93dc;
     return;
@@ -1095,7 +1095,7 @@ label_0x2e9658: ;
     r23 = DYMsg(self, @selector(account));
     r24 = DYMsg(NSArray0__struct, @selector(arrayByAddingObject:), r23);
     r25 = DYMsg(r17, @selector(setObject:forKeyedSubscript:), r24, @"unverifiedCredit");
-    r26 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r26 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r27 = DYMsg(r26, @selector(setObject:forKey:), r17, @"livePoints.completedDay");
 
 label_0x2e96c0: ;

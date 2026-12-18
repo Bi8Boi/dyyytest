@@ -849,9 +849,9 @@ label_0x2d1dc4: ;
     r5 = DYMsg(r1, @selector(setContentMode:), 1);
     r6 = DYMsg(r1, @selector(setIsAccessibilityElement:), 0);
     r7 = DYMsg(r1, @selector(setUserInteractionEnabled:), 0);
-    r8 = objc_getClass("NSNotificationCenter").defaultCenter;
+    r8 = DYMsg(objc_getClass("NSNotificationCenter"), @selector(defaultCenter));
     r9 = DYMsg(r8, @selector(addObserver:selector:name:object:), r1, @selector(pauseAnimation:), DYVal(UIApplicationWillResignActiveNotification), 0);
-    r10 = objc_getClass("NSNotificationCenter").defaultCenter;
+    r10 = DYMsg(objc_getClass("NSNotificationCenter"), @selector(defaultCenter));
     r11 = DYMsg(r10, @selector(addObserver:selector:name:object:), r1, @selector(resumeAnimation:), DYVal(UIApplicationDidBecomeActiveNotification), 0);
 
 label_0x2d0dc0: ;
@@ -913,7 +913,7 @@ label_0x2d0ed4: ;
     if (!r2) goto label_0x2d0f60;
     r3 = DYMsg(self, @selector(window));
     if (!r3) goto label_0x2d0f68;
-    r4 = objc_getClass("UIApplication").sharedApplication;
+    r4 = DYMsg(objc_getClass("UIApplication"), @selector(sharedApplication));
     r5 = DYMsg(r4, @selector(applicationState));
     goto label_0x2d0f6c;
 

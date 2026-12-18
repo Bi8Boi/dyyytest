@@ -708,7 +708,7 @@ label_0x2e79c8: ;
     r2 = DYMsg(r1, @selector(setHost:), host);
     r3 = DYMsg(r1, @selector(setRoom:), room);
     r4 = DYMsg(r1, @selector(setAnchor:), anchor);
-    r5 = objc_getClass("NSNotificationCenter").defaultCenter;
+    r5 = DYMsg(objc_getClass("NSNotificationCenter"), @selector(defaultCenter));
     r6 = DYMsg(r5, @selector(addObserver:selector:name:object:), r1, @selector(inactive:), DYVal(UIApplicationWillResignActiveNotification), 0);
     r7 = DYMsg(r5, @selector(addObserver:selector:name:object:), r1, @selector(preferences:), @"DYInsSparkPreferencesChangedNotification", 0);
     return r1;
@@ -982,7 +982,7 @@ label_0x2e5898: ;
 // [0x2e58a4..0x2e590c]
 - (void)dealloc {
     DYVal r1, r2, r3, r4, r5, r6;
-    r1 = objc_getClass("NSNotificationCenter").defaultCenter;
+    r1 = DYMsg(objc_getClass("NSNotificationCenter"), @selector(defaultCenter));
     r2 = DYMsg(r1, @selector(removeObserver:), self);
     r3 = DYMsg(self[0x38], @selector(invalidate));
     r4 = DYMsg(self[0x30], @selector(detach));
@@ -1150,7 +1150,7 @@ label_0x2e5dc4: ;
     r60 = DYMsg(objc_getClass("CADisplayLink"), @selector(displayLinkWithTarget:selector:), r53, @selector(tick:));
     r61 = DYMsg(self, @selector(setLink:), r60);
     r62 = DYMsg(self, @selector(link));
-    r63 = DYMsg(NSRunLoop, @selector(mainRunLoop));
+    r63 = DYMsg(objc_getClass("NSRunLoop"), @selector(mainRunLoop));
     r64 = DYMsg(r62, @selector(addToRunLoop:forMode:), r63, DYVal(NSRunLoopCommonModes));
 
 label_0x2e5fa4: ;

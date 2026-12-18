@@ -98,7 +98,7 @@ DYVal __global_block_invoke_0x2d2990(DYVal arg0, DYVal arg1, DYVal arg2, DYVal a
 label_0x2d2a38: ;
     if ((*DYVal(v8)) == @selector(iconOnlyMode)) goto label_0x2d2a48;
     r5 = DYCallSDK(objc_enumerationMutation, r3);
-    r6 = objc_getClass("NSNotificationCenter").defaultCenter;
+    r6 = DYMsg(objc_getClass("NSNotificationCenter"), @selector(defaultCenter));
     r7 = DYMsg(objc_getClass("NSOperationQueue"), @selector(mainQueue));
     r8 = DYMsg(r6, @selector(addObserverForName:object:queue:usingBlock:), (*DYVal(v8))[0], 0, r7, __global_block_0x2d2ac0);
     if ((0 + 1) < r4) goto label_0x2d2a3c;
@@ -173,7 +173,7 @@ label_0x2d201c: ;
     goto label_0x2d2058;
 
 label_0x2d2028: ;
-    r6 = objc_getClass("UIApplication").sharedApplication;
+    r6 = DYMsg(objc_getClass("UIApplication"), @selector(sharedApplication));
     r7 = DYMsg(r6, @selector(applicationState));
     if (!r7) goto label_0x2d2064;
 

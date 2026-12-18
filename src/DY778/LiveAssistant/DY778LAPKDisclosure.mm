@@ -87,7 +87,7 @@ label_0x29b638: ;
     r20 = DYCallSDK(objc_enumerationMutation, arg0);
 
 label_0x29b648: ;
-    r21 = DYMsg(NSHTTPCookie, @selector(class));
+    r21 = DYMsg(objc_getClass("NSHTTPCookie"), @selector(class));
     r22 = DYCallSDK(objc_opt_isKindOfClass, v8[0], r21);
     if (!(r22 & 1)) goto label_0x29bb10;
     r23 = DYMsg(v8[0], @selector(name));
@@ -350,7 +350,7 @@ label_0x29c194: ;
     r11 = DYMsg(r6, @selector(countByEnumeratingWithState:objects:count:), &local_0x0, &local_0x48, 16);
     if (!r11) goto label_0x29c224;
     goto label_0x29c194;
-    r12 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r12 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r13 = DYMsg(r12, @selector(objectForKey:), r5);
     r14 = DYMsg(objc_getClass("NSNumber"), @selector(class));
     r15 = DYCallSDK(objc_opt_isKindOfClass, r13, r14, r5, &local_0x48);
@@ -400,7 +400,7 @@ label_0x29bd40: ;
     if ((r2 & 1)) goto label_0x29bdb4;
     r3 = DYMsg(self, @selector(expanded));
     r4 = DYMsg(r3, @selector(removeAllObjects));
-    r5 = updateScope.copy;
+    r5 = DYMsg(updateScope, @selector(copy));
     r6 = DYMsg(self, @selector(setScope:), r5);
 
 label_0x29bdb4: ;

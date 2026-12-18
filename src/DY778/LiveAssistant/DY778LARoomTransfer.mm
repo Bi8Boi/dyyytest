@@ -193,7 +193,7 @@ label_0x272798: ;
 // [0x2727c4..0x272810]
 - (void)dealloc {
     DYVal r1, r2, r3;
-    r1 = objc_getClass("NSNotificationCenter").defaultCenter;
+    r1 = DYMsg(objc_getClass("NSNotificationCenter"), @selector(defaultCenter));
     r2 = DYMsg(r1, @selector(removeObserver:), self);
     r3 = DYMsgSuper(self, class_getSuperclass(objc_getClass("DY778LARoomTransfer")), @selector(dealloc));
     return;
@@ -212,7 +212,7 @@ label_0x272834: ;
     return;
 
 label_0x27283c: ;
-    r1 = objc_getClass("UIApplication").sharedApplication;
+    r1 = DYMsg(objc_getClass("UIApplication"), @selector(sharedApplication));
     r2 = DYMsg(r1, @selector(applicationState));
     if (r2) goto label_0x272970;
     r3 = DYMsg(v0, @selector(window));

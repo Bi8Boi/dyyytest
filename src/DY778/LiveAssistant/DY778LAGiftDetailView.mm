@@ -139,7 +139,7 @@ label_0x29e960: ;
     ((DY778LAGiftDetailView *)(id)DYVal(r1))->_rows = NSArray0__struct;
     r66 = hook_or_fn_0x29c24c(((DY778LAGiftDetailView *)(id)DYVal(r1))->_rows, 1, ((DY778LAGiftDetailView *)(id)DYVal(r1))->_empty, @"这里显示接收到的礼物明细，开始记录前的礼物无法从总分还原。");
     ((DY778LAGiftDetailView *)(id)DYVal(r1))->_displayPreferences = r66;
-    r67 = objc_getClass("NSNotificationCenter").defaultCenter;
+    r67 = DYMsg(objc_getClass("NSNotificationCenter"), @selector(defaultCenter));
     r68 = DYMsg(r67, @selector(addObserver:selector:name:object:), r1, @selector(displayChanged:), @"DYInsSparkPreferencesChangedNotification", 0);
     if (stack_chk_guard != @selector(creationRequestForAsset)) goto label_0x29deb8;
     return r1;
@@ -153,7 +153,7 @@ label_0x29de98: ;
 // [0x29debc..0x29df0c]
 - (void)dealloc {
     DYVal r1, r2, r3;
-    r1 = objc_getClass("NSNotificationCenter").defaultCenter;
+    r1 = DYMsg(objc_getClass("NSNotificationCenter"), @selector(defaultCenter));
     r2 = DYMsg(r1, @selector(removeObserver:), self);
     r3 = DYMsgSuper(self, class_getSuperclass(objc_getClass("DY778LAGiftDetailView")), @selector(dealloc));
     return;

@@ -56,7 +56,7 @@ label_0x2c03cc: ;
     r5 = DYMsg(r1, @selector(contentView));
     r6 = DYMsg(r5, @selector(setBackgroundColor:), r4);
     r7 = DYMsg(r1, @selector(setSelectionStyle:), 0);
-    r8 = DYMsg(UIBackgroundConfiguration, @selector(clearConfiguration));
+    r8 = DYMsg(objc_getClass("UIBackgroundConfiguration"), @selector(clearConfiguration));
     r9 = DYMsg(r1, @selector(setBackgroundConfiguration:), r8);
     r10 = DYMsg(objc_getClass("UIView"), @selector(new));
     r11 = DYMsg(r1, @selector(setBackgroundView:), r10);

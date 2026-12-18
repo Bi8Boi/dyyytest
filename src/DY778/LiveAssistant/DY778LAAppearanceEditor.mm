@@ -68,7 +68,7 @@ label_0x27ca80: ;
     r1 = DYMsgSuper(self, class_getSuperclass(objc_getClass("DY778LAAppearanceEditor")), @selector(initWithStyle:), 2);
     if (!r1) goto label_0x27b36c;
     r2 = DYMsg(r1, @selector(setTitle:), @"直播数据弹窗样式");
-    r3 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r3 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r4 = DYMsg(r3, @selector(objectForKey:), @"liveAnalysis.appearance");
     r5 = hook_or_fn_0x27c904(&local_0x0, r4, @"liveAnalysis.appearance");
 
@@ -484,7 +484,7 @@ label_0x27c4ac: ;
     r5 = DYCallSDK(objc_enumerationMutation, @[@"liveAnalysis.panelPosition.portrait", @"liveAnalysis.panelPosition.landscape"]);
 
 label_0x27c4bc: ;
-    r6 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r6 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r7 = DYMsg(r6, @selector(removeObjectForKey:), v8[0]);
     if ((0 + 1) < r4) goto label_0x27c4b0;
     r8 = DYMsg(@[@"liveAnalysis.panelPosition.portrait", @"liveAnalysis.panelPosition.landscape"], @selector(countByEnumeratingWithState:objects:count:), &local_0x30, &local_0xa0, 16);

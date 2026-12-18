@@ -445,7 +445,7 @@ DYVal hook_or_fn_0x278904(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     g_data_0x88e870 = r4;
     r5 = DYMsg(objc_getClass("NSMutableDictionary"), @selector(new));
     r6 = DYMsg(g_data_0x88e870, @selector(setRecords:), r5);
-    r7 = objc_getClass("NSNotificationCenter").defaultCenter;
+    r7 = DYMsg(objc_getClass("NSNotificationCenter"), @selector(defaultCenter));
     r8 = DYMsg(r7, @selector(addObserver:selector:name:object:), g_data_0x88e870, @selector(preferencesChanged), @"DYInsSparkPreferencesChangedNotification", 0);
     r9 = DYMsg(objc_getClass("NSArray"), @selector(arrayWithObjects:count:), &local_0x2e8, 3);
     r10 = DYMsg(r9, @selector(countByEnumeratingWithState:objects:count:), &local_0x120, &local_0x300, 16);
@@ -458,12 +458,12 @@ label_0x278a3c: ;
     r11 = DYCallSDK(objc_enumerationMutation, r9);
 
 label_0x278a4c: ;
-    r12 = objc_getClass("NSNotificationCenter").defaultCenter;
+    r12 = DYMsg(objc_getClass("NSNotificationCenter"), @selector(defaultCenter));
     r13 = DYMsg(r12, @selector(addObserver:selector:name:object:), g_data_0x88e870, @selector(refresh), v8[0], 0);
     if ((0 + 1) < r10) goto label_0x278a3c;
     r14 = DYMsg(r9, @selector(countByEnumeratingWithState:objects:count:), &local_0x120, &local_0x300, 16);
     if (r14) goto label_0x278a30;
-    r15 = objc_getClass("NSNotificationCenter").defaultCenter;
+    r15 = DYMsg(objc_getClass("NSNotificationCenter"), @selector(defaultCenter));
     r16 = DYMsg(r15, @selector(addObserver:selector:name:object:), g_data_0x88e870, @selector(stop), DYVal(UIApplicationWillResignActiveNotification), 0);
 
 label_0x278ac8: ;
@@ -825,7 +825,7 @@ label_0x279658: ;
     DYVal r1, r2, r3;
     r1 = DYMsgSuper(self, class_getSuperclass(objc_getClass("DY778LAEntry")), @selector(init));
     if (!r1) goto label_0x277c30;
-    r2 = objc_getClass("NSNotificationCenter").defaultCenter;
+    r2 = DYMsg(objc_getClass("NSNotificationCenter"), @selector(defaultCenter));
     r3 = DYMsg(r2, @selector(addObserver:selector:name:object:), r1, @selector(visibilityChanged:), @"DY778LiveOverlaysVisibilityDidChange", 0);
 
 label_0x277c30: ;
@@ -835,7 +835,7 @@ label_0x277c30: ;
 // [0x277c3c..0x277c94]
 - (void)dealloc {
     DYVal r1, r2, r3, r4;
-    r1 = objc_getClass("NSNotificationCenter").defaultCenter;
+    r1 = DYMsg(objc_getClass("NSNotificationCenter"), @selector(defaultCenter));
     r2 = DYMsg(r1, @selector(removeObserver:), self);
     if (self[0x8] != 1) goto label_0x277c74;
     r3 = hook_or_fn_0x2a7834(0, self);
@@ -858,13 +858,13 @@ label_0x277c74: ;
     r6 = DYMsg(objc_getClass("NSMutableDictionary"), @selector(new));
     r7 = DYMsg(self, @selector(setRoomRankScores:), r6);
     r8 = DYMsg(self, @selector(setRoomRankClock:), 0);
-    r9 = objc_getClass("NSNotificationCenter").defaultCenter;
+    r9 = DYMsg(objc_getClass("NSNotificationCenter"), @selector(defaultCenter));
     r10 = DYMsg(r9, @selector(addObserver:selector:name:object:), self, @selector(recordGiftMessage:), @"DY778LANativeMessageNotification", 0);
     goto label_0x277d88;
 
 label_0x277d40: ;
     return;
-    r11 = objc_getClass("NSNotificationCenter").defaultCenter;
+    r11 = DYMsg(objc_getClass("NSNotificationCenter"), @selector(defaultCenter));
     r12 = DYMsg(r11, @selector(removeObserver:name:object:), self, @"DY778LANativeMessageNotification", 0);
     r13 = DYMsg(self, @selector(setRoomGifts:), 0);
     r14 = DYMsg(self, @selector(setRoomRankScores:), 0);

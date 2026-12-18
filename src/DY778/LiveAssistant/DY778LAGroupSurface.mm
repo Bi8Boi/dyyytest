@@ -31,7 +31,7 @@ label_0x2bf8d4: ;
     r3 = DYMsg(v0, @selector(systemFontOfSize:weight:), v2, v3);
 
 label_0x2bf8e0: ;
-    r4 = DYMsg(UIFontMetrics, @selector(metricsForTextStyle:), (*((d8 >= 16) ? DYVal(UIFontTextStyleHeadline ) : DYVal(UIFontTextStyleFootnote))));
+    r4 = DYMsg(objc_getClass("UIFontMetrics"), @selector(metricsForTextStyle:), (*((d8 >= 16) ? DYVal(UIFontTextStyleHeadline ) : DYVal(UIFontTextStyleFootnote))));
     r5 = DYMsg(r4, @selector(scaledFontForFont:), v0);
     r6 = DYMsg(r1, @selector(setFont:), r5);
     r7 = DYMsg(r1, @selector(setAdjustsFontForContentSizeCategory:), 1);

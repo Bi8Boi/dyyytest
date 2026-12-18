@@ -260,11 +260,11 @@ label_0x2c4928: ;
 // [0x2c4998..0x2c4a3c]
 - (BOOL)gestureRecognizer:(id)gestureRecognizer shouldReceiveTouch:(id)shouldReceiveTouch {
     DYVal r1, r2, r3, r4, r5;
-    r1 = shouldReceiveTouch.view;
+    r1 = DYMsg(shouldReceiveTouch, @selector(view));
     if (!r1) goto label_0x2c4a18;
 
 label_0x2c49d0: ;
-    r2 = gestureRecognizer.view;
+    r2 = DYMsg(gestureRecognizer, @selector(view));
     if (r1 == r2) goto label_0x2c4a18;
     r3 = DYMsg(objc_getClass("UIControl"), @selector(class));
     r4 = DYCallSDK(objc_opt_isKindOfClass, r1, r3);
@@ -557,7 +557,7 @@ label_0x2c5648: ;
     r134 = DYMsg(objc_getClass("NSString"), @selector(stringWithFormat:), @"%@%@%@");
     if ((r132 & 1)) goto label_0x2c568c;
     goto label_0x2c56fc;
-    r135 = objc_getClass("NSString").length;
+    r135 = DYMsg(objc_getClass("NSString"), @selector(length));
     if (!r135) goto label_0x2c586c;
     r136 = DYMsg(r133, @selector(isEqual:), @"floor");
     if (!r136) goto label_0x2c5774;

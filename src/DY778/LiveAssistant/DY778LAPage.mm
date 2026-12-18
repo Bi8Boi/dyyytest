@@ -38,7 +38,7 @@ DYVal hook_or_fn_0x2c2854(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     r2 = DYMsg(*(arg0 + 0x20), @selector(panelPositionKey));
     r3 = DYMsg(r2, @selector(length));
     if (!r3) goto label_0x2c2944;
-    r4 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r4 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r5 = DYMsg(objc_getClass("NSNumber"), @selector(numberWithDouble:), d0);
     r6 = DYMsg(objc_getClass("NSNumber"), @selector(numberWithDouble:), d0);
     r7 = DYMsg(objc_getClass("NSDictionary"), @selector(dictionaryWithObjects:forKeys:count:), &local_0x18, &local_0x8, 2);

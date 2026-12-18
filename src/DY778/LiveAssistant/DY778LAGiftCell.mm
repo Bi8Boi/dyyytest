@@ -42,7 +42,7 @@ DYVal hook_or_fn_0x29d86c(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
     r4 = DYMsg(objc_getClass("UIColor"), @selector(clearColor));
     r5 = DYMsg(r1, @selector(contentView));
     r6 = DYMsg(r5, @selector(setBackgroundColor:), r4);
-    r7 = DYMsg(UIBackgroundConfiguration, @selector(clearConfiguration));
+    r7 = DYMsg(objc_getClass("UIBackgroundConfiguration"), @selector(clearConfiguration));
     r8 = DYMsg(r1, @selector(setBackgroundConfiguration:), r7);
     r9 = DYMsg(r1, @selector(setSelectionStyle:), 0);
     r10 = DYMsg(objc_getClass("UIView"), @selector(new));

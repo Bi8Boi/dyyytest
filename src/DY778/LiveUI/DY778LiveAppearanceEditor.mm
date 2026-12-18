@@ -120,7 +120,7 @@ DYVal __global_block_invoke_0x2ca344(DYVal arg0, DYVal arg1, DYVal arg2, DYVal a
     DYVal r1, r2, r3, r4, r5;
     r1 = DYMsgSuper(self, class_getSuperclass(objc_getClass("DY778LiveAppearanceEditor")), @selector(initWithStyle:), 2);
     if (!r1) goto label_0x2ca418;
-    r2 = objc_getClass("NSUserDefaults").standardUserDefaults;
+    r2 = DYMsg(objc_getClass("NSUserDefaults"), @selector(standardUserDefaults));
     r3 = DYMsg(r2, @selector(objectForKey:), @"liveInfo.cardAppearance");
     r4 = DYMsg(DYMsg(objc_getClass("DY778LiveAppearanceDraft"), @selector(alloc)), @selector(initWithStoredValue:), r3);
     ((DY778LiveAppearanceEditor *)(id)DYVal(r1))->_draft = r4;

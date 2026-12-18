@@ -98,7 +98,7 @@ label_0x27cca8: ;
     DYVal v30, v6;
     r1 = DYMsg(self, @selector(setSource:), source);
     r2 = DYMsg(self, @selector(setWaiting:), waiting);
-    r3 = updateScore.length;
+    r3 = DYMsg(updateScore, @selector(length));
     if (!r3) goto label_0x27cd88;
     r4 = hook_or_fn_0x2b3818(updateScore, v30, waiting, source);
     r5 = DYMsg(r4, @selector(stringByAppendingString:), @" 分");

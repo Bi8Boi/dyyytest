@@ -117,7 +117,7 @@ label_0x2c2568: ;
     r39 = DYMsg(r1, @selector(setTitleColor:forState:), r38, 2);
     r40 = DYMsg(arg1, @selector(length));
     if (!r40) goto label_0x2c27a0;
-    r41 = DYMsg(UIImageSymbolConfiguration, @selector(configurationWithPointSize:weight:), 6, 2);
+    r41 = DYMsg(objc_getClass("UIImageSymbolConfiguration"), @selector(configurationWithPointSize:weight:), 6, 2);
     r42 = DYMsg(objc_getClass("UIImage"), @selector(systemImageNamed:withConfiguration:), arg1, r41);
     r43 = DYMsg(r1, @selector(setImage:forState:), r42, 0);
     r44 = DYMsg(arg1, @selector(length));

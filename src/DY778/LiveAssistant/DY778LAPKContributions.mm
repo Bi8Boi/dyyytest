@@ -340,8 +340,8 @@ DYVal __global_block_invoke_0x29afbc(DYVal arg0, DYVal arg1, DYVal arg2, DYVal a
     if (!r7) goto label_0x29b06c;
     r8 = DYMsg(r2, @selector(length));
     if (!r8) goto label_0x29b06c;
-    r9 = DYMsg(NSDecimalNumber, @selector(decimalNumberWithString:), r2);
-    r10 = DYMsg(NSDecimalNumber, @selector(decimalNumberWithString:), r1);
+    r9 = DYMsg(objc_getClass("NSDecimalNumber"), @selector(decimalNumberWithString:), r2);
+    r10 = DYMsg(objc_getClass("NSDecimalNumber"), @selector(decimalNumberWithString:), r1);
     r11 = DYMsg(r9, @selector(compare:), r10);
     if (r11) goto label_0x29b0ac;
 
