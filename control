@@ -1,0 +1,9 @@
+Package: com.dyins.plugin
+Name: DYins
+Version: 1.1.8
+Architecture: iphoneos-arm64
+Description: DYins iOS Tweak (Reconstructed from DYins.dylib v1.1.8)
+Maintainer: DYins
+Author: DYins
+Section: Tweaks
+Depends: mobilesubstrate (>= 0.9.5000), firmware (>= 14.0)

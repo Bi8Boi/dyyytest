@@ -1,0 +1,791 @@
+// ============================================================================
+//  DIInsIGCommentRowCell.mm
+//  Subsystem : DIIns / PlaybackAndOverlay
+//  Hierarchy : DIInsIGCommentRowCell : UITableViewCell
+//  Layout    : Binary Class @ 0x887370 | Instance Size: 128 bytes
+//  Members   : 15 ivars, 15 properties, 41 methods, 5 helper/hook funcs
+//  Class Refs: NSAttributedString, NSData, NSDictionary, NSMutableAttributedString, NSMutableParagraphStyle, NSString, NSURL, NSURLSession (+10 more)
+// ============================================================================
+
+#import "DYinsHeaders.h"
+#import "HostAppHeaders.h"
+
+#pragma mark - Associated Static Helpers, Block Callbacks & Hook Replacements
+
+// [0x39c1f4..0x39c270] // Refs: UIImage
+DYVal hook_or_fn_0x39c1f4(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
+    DYVal r1, r2, r3;
+    DYVal local_0x8;
+    r1 = [(id)arg1 length];
+    if (!r1) goto label_0x39c264;
+    r2 = [UIImage imageWithData:arg1];
+    if (!r2) goto label_0x39c264;
+    r3 = DY_SDK_CALL(dispatch_async, dispatch_main_q, &local_0x8, arg1, arg3);
+    return arg1;
+
+label_0x39c264: ;
+    return (DYVal)DYVal();
+}
+
+// [0x39c270..0x39c2ec] // GlobalBlock struct @ 0x7498b8 | Refs: NSData, UIImage
+DYVal __global_block_invoke_0x39c270(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
+    DYVal r1, r2, r3;
+    r1 = [NSData dataWithBytesNoCopy:/* Embedded Asset: Resources/asset_png_00_0x5d3b70.png */ &kAsset_0x5d3b70 length:0x417 freeWhenDone:0];
+    r2 = [UIImage imageWithData:r1 scale:0x417];
+    r3 = [(id)r2 imageWithRenderingMode:2];
+    g_data_0x88f2b8 = r3;
+    return r1;
+}
+
+// [0x39c2ec..0x39c34c] // GlobalBlock struct @ 0x749878 | Refs: UIGraphicsImageRenderer
+DYVal __global_block_invoke_0x39c2ec(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
+    DYVal r1, r2, r3;
+    r1 = [[UIGraphicsImageRenderer alloc] initWithSize:arg2];
+    r2 = [(id)r1 imageWithActions:__global_block_0x39c34c];
+    r3 = [(id)r2 imageWithRenderingMode:1];
+    g_data_0x88f2a8 = r3;
+    return r1;
+}
+
+// [0x39c34c..0x39c4c4] // GlobalBlock struct @ 0x749898 | Refs: UIBezierPath, UIColor
+DYVal __global_block_invoke_0x39c34c(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
+    DYVal r1, r2, r3, r4, r5, r6, r7, r8, r9, r10, r11, r12, r13, r14;
+    DYVal v4, v5;
+    r1 = [(id)arg1 CGContext];
+    r2 = [UIColor colorWithRed:arg2 green:arg3 blue:v4 alpha:v5];
+    r3 = [(id)r2 CGColor];
+    r4 = DY_SDK_CALL(CGContextSetFillColorWithColor, r1, r3, arg2, arg3);
+    r5 = [UIBezierPath bezierPath];
+    r6 = [(id)r5 moveToPoint:arg2];
+    r7 = [(id)r5 addCurveToPoint:arg2 controlPoint1:arg3 controlPoint2:v4];
+    r8 = [(id)r5 addCurveToPoint:arg2 controlPoint1:arg3 controlPoint2:v4];
+    r9 = [(id)r5 addCurveToPoint:arg2 controlPoint1:arg3 controlPoint2:v4];
+    r10 = [(id)r5 addCurveToPoint:arg2 controlPoint1:arg3 controlPoint2:v4];
+    r11 = [(id)r5 addCurveToPoint:arg2 controlPoint1:arg3 controlPoint2:v4];
+    r12 = [(id)r5 addCurveToPoint:arg2 controlPoint1:arg3 controlPoint2:v4];
+    r13 = [(id)r5 closePath];
+    r14 = [(id)r5 fill];
+    return r5;
+}
+
+// [0x39c4c4..0x39c534]
+DYVal hook_or_fn_0x39c4c4(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
+    DYVal r1, r2, r3;
+    DYVal v0;
+    if (!*(arg0 + 0x30)) goto label_0x39c52c;
+    r1 = DY_SDK_CALL(objc_getAssociatedObject, *(arg0 + 0x30), 0x88bec5, arg2, arg3);
+    r2 = [(id)r1 isEqualToString:arg0[0x20]];
+    if (!r2) goto label_0x39c52c;
+    r3 = [(id)*(arg0 + 0x30) setImage:arg0[0x28]];
+    return *(arg0 + 0x30);
+
+label_0x39c52c: ;
+    return v0;
+}
+
+#pragma mark - @implementation DIInsIGCommentRowCell
+
+@implementation DIInsIGCommentRowCell
+
+// [0x39a990..0x39ad70]
+- (id)initWithStyle:(NSInteger)style reuseIdentifier:(id)reuseIdentifier {
+    DYVal r1, r2, r3, r4, r5, r6, r7, r8, r9, r10, r11, r12, r13, r14, r15, r16;
+    DYVal r17, r18, r19, r20, r21, r22, r23, r24, r25, r26, r27, r28, r29, r30, r31, r32;
+    DYVal r33, r34, r35, r36, r37, r38, r39, r40, r41, r42, r43, r44, r45, r46, r47, r48;
+    DYVal r49, r50, r51, r52, r53, r54, r55, r56, r57, r58, r59, r60, r61, r62, r63, r64;
+    DYVal r65, r66, r67, r68, r69, r70, r71;
+    r1 = [super initWithStyle:style reuseIdentifier:reuseIdentifier];
+    if (!r1) goto label_0x39ad64;
+    r2 = [(id)r1 setSelectionStyle:0];
+    r3 = [UIColor clearColor];
+    r4 = [(id)r1 setBackgroundColor:r3];
+    r5 = [UIColor clearColor];
+    r6 = [(id)r1 contentView];
+    r7 = [(id)r6 setBackgroundColor:r5];
+    r8 = [UIImageView new];
+    r1->_avatarIV = r8;
+    r9 = [r1->_avatarIV setContentMode:2];
+    r10 = [r1->_avatarIV setClipsToBounds:1];
+    r11 = [r1->_avatarIV layer];
+    r12 = [(id)r11 setBorderWidth:0.5];
+    r13 = [r1->_avatarIV setUserInteractionEnabled:1];
+    r14 = [[UITapGestureRecognizer alloc] initWithTarget:r1 action:@selector(handleAuthor)];
+    r15 = [r1->_avatarIV addGestureRecognizer:r14];
+    r16 = [(id)r1 contentView];
+    r17 = [(id)r16 addSubview:r1->_avatarIV];
+    r18 = [UILabel new];
+    r1->_headerLbl = r18;
+    r19 = [r1->_headerLbl setNumberOfLines:1];
+    r20 = [r1->_headerLbl setLineBreakMode:4];
+    r21 = [r1->_headerLbl setUserInteractionEnabled:1];
+    r22 = [[UITapGestureRecognizer alloc] initWithTarget:r1 action:@selector(handleAuthor)];
+    r23 = [r1->_headerLbl addGestureRecognizer:r22];
+    r24 = [(id)r1 contentView];
+    r25 = [(id)r24 addSubview:r1->_headerLbl];
+    r26 = [UILabel new];
+    r1->_bodyLbl = r26;
+    r27 = [r1->_bodyLbl setNumberOfLines:0];
+    r28 = [(id)r1 contentView];
+    r29 = [(id)r28 addSubview:r1->_bodyLbl];
+    r30 = [UIImageView new];
+    r1->_attachIV = r30;
+    r31 = [r1->_attachIV setContentMode:2];
+    r32 = [r1->_attachIV setClipsToBounds:1];
+    r33 = [r1->_attachIV layer];
+    r34 = [(id)r33 setCornerRadius:10];
+    r35 = [r1->_attachIV setHidden:1];
+    r36 = [(id)r1 contentView];
+    r37 = [(id)r36 addSubview:r1->_attachIV];
+    r38 = [UIButton buttonWithType:0];
+    r1->_replyBtn = r38;
+    r39 = [UIFont systemFontOfSize:0 weight:@selector(handleAuthor)];
+    r40 = [r1->_replyBtn titleLabel];
+    r41 = [(id)r40 setFont:r39];
+    r42 = [r1->_replyBtn setContentHorizontalAlignment:1];
+    r43 = [r1->_replyBtn setTitle:@"回复" forState:0];
+    r44 = [r1->_replyBtn addTarget:r1 action:@selector(handleReply) forControlEvents:64];
+    r45 = [(id)r1 contentView];
+    r46 = [(id)r45 addSubview:r1->_replyBtn];
+    r47 = [UIView new];
+    r1->_expandWrap = r47;
+    r48 = [r1->_expandWrap setHidden:1];
+    r49 = [(id)r1 contentView];
+    r50 = [(id)r49 addSubview:r1->_expandWrap];
+    r51 = [UIView new];
+    r1->_expandDash = r51;
+    r52 = [r1->_expandWrap addSubview:r1->_expandDash];
+    r53 = [UIButton buttonWithType:0];
+    r1->_expandBtn = r53;
+    r54 = [UIFont systemFontOfSize:0 weight:@selector(handleReply)];
+    r55 = [r1->_expandBtn titleLabel];
+    r56 = [(id)r55 setFont:r54];
+    r57 = [r1->_expandBtn setContentHorizontalAlignment:1];
+    r58 = [r1->_expandBtn addTarget:r1 action:@selector(handleExpand) forControlEvents:64];
+    r59 = [r1->_expandWrap addSubview:r1->_expandBtn];
+    r60 = [UIButton buttonWithType:0];
+    r1->_likeBtn = r60;
+    r61 = [r1->_likeBtn imageView];
+    r62 = [(id)r61 setContentMode:1];
+    r63 = [r1->_likeBtn addTarget:r1 action:@selector(handleLike) forControlEvents:64];
+    r64 = [(id)r1 contentView];
+    r65 = [(id)r64 addSubview:r1->_likeBtn];
+    r66 = [UILabel new];
+    r1->_likeCntLbl = r66;
+    r67 = [UIFont systemFontOfSize:r1->_likeBtn weight:@selector(handleLike)];
+    r68 = [r1->_likeCntLbl setFont:r67];
+    r69 = [r1->_likeCntLbl setTextAlignment:1];
+    r70 = [(id)r1 contentView];
+    r71 = [(id)r70 addSubview:r1->_likeCntLbl];
+
+label_0x39ad64: ;
+    return r1;
+}
+
+// [0x39ad70..0x39ae04]
+- (void)prepareForReuse {
+    DYVal r1, r2, r3, r4, r5, r6, r7, r8, r9;
+    r1 = [super prepareForReuse];
+    r2 = [self avatarIV];
+    r3 = DY_SDK_CALL(objc_setAssociatedObject, r2, 0x88bec5, 0, 3);
+    r4 = [self avatarIV];
+    r5 = [(id)r4 setImage:0];
+    r6 = [self attachIV];
+    r7 = [(id)r6 setImage:0];
+    r8 = [self attachIV];
+    r9 = [(id)r8 setHidden:1];
+    return;
+}
+
+// [0x39ae04..0x39b920]
+- (void)configureWithItem:(id)item dark:(BOOL)dark {
+    DYVal r1, r2, r3, r4, r5, r6, r7, r8, r9, r10, r11, r12, r13, r14, r15, r16;
+    DYVal r17, r18, r19, r20, r21, r22, r23, r24, r25, r26, r27, r28, r29, r30, r31, r32;
+    DYVal r33, r34, r35, r36, r37, r38, r39, r40, r41, r42, r43, r44, r45, r46, r47, r48;
+    DYVal r49, r50, r51, r52, r53, r54, r55, r56, r57, r58, r59, r60, r61, r62, r63, r64;
+    DYVal r65, r66, r67, r68, r69, r70, r71, r72, r73, r74, r75, r76, r77, r78, r79, r80;
+    DYVal r81, r82, r83, r84, r85, r86, r87, r88, r89, r90, r91, r92, r93, r94, r95, r96;
+    DYVal r97, r98, r99, r100, r101, r102, r103, r104, r105, r106, r107, r108, r109, r110, r111, r112;
+    DYVal r113;
+    DYVal local_0x58, local_0x88, local_0x90, local_0xa0, local_0xb0;
+    DYVal stack_chk_guard, v0, v2, v29, v3, v4, v5, v8, w1;
+    r1 = [self setCommentItem:item];
+    if (!(dark & 1)) goto label_0x39af00;
+    r2 = [UIColor colorWithRed:item green:dark blue:v4 alpha:v5];
+    r3 = [UIColor colorWithRed:item green:dark blue:v4 alpha:v5];
+    r4 = [UIColor colorWithWhite:item alpha:dark];
+    r5 = [UIColor colorWithRed:item green:dark blue:v4 alpha:v5];
+    goto label_0x39afc8;
+
+label_0x39af00: ;
+    r6 = [(id)v0 colorWithRed:v2 green:v3 blue:v4 alpha:v5];
+    r7 = [UIColor colorWithRed:v2 green:v3 blue:v4 alpha:v5];
+    r8 = [UIColor colorWithRed:v2 green:v3 blue:v4 alpha:v5];
+    r9 = [UIColor colorWithRed:v2 green:v3 blue:v4 alpha:v5];
+
+label_0x39afc8: ;
+    r10 = [(id)v0 colorWithRed:v2 green:v3 blue:v4 alpha:v5];
+    r11 = [self avatarIV];
+    r12 = [(id)r11 setBackgroundColor:r10];
+    r13 = [(id)r8 CGColor];
+    r14 = [self avatarIV];
+    r15 = [(id)r14 layer];
+    r16 = [(id)r15 setBorderColor:r13];
+    r17 = [self avatarIV];
+    r18 = [item avatarURLs];
+    if (!r17) goto label_0x39b214;
+    r19 = [(id)r18 firstObject];
+    r20 = DY_SDK_CALL(objc_getAssociatedObject, r17, 0x88bec5, r13);
+    r21 = [((r19 == 0) ? @"" : r19) length];
+    if (!r21) goto label_0x39b0d0;
+    r22 = [(id)r20 isEqualToString:((r19 == 0) ? @"" : r19)];
+    if (!r22) goto label_0x39b0d0;
+    r23 = [(id)r17 image];
+    if (r23) goto label_0x39b20c;
+    r24 = DY_SDK_CALL(objc_setAssociatedObject, r17, 0x88bec5, ((r19 == 0) ? @"" : r19), 3);
+    r25 = DY_SDK_CALL(NSSelectorFromString, @"bd_cancelImageLoad", 0x88bec5, ((r19 == 0) ? @"" : r19), 3);
+    r26 = DY_SDK_CALL(objc_opt_respondsToSelector, r17, r25, ((r19 == 0) ? @"" : r19), 3);
+    if (!(r26 & 1)) goto label_0x39b0fc;
+    r27 = objc_msgSend(r17, r25, ((r19 == 0) ? @"" : r19));
+    r28 = [(id)r17 setImage:0];
+    r29 = [(id)r18 count];
+    if (!r29) goto label_0x39b20c;
+    r30 = DY_SDK_CALL(NSSelectorFromString, @"setImageWithURLArray:placeholder:", r25, 0, 3);
+    r31 = DY_SDK_CALL(NSSelectorFromString, @"bd_setImageWithURL:placeholder:", r25, 0, 3);
+    r32 = DY_SDK_CALL(objc_opt_respondsToSelector, r17, r30, 0, 3);
+    if (!(r32 & 1)) goto label_0x39b144;
+    r33 = objc_msgSend(r17, r30, r18);
+    goto label_0x39b20c;
+
+label_0x39b144: ;
+    r34 = [NSURL URLWithString:((r19 == 0) ? @"" : r19)];
+    if (!r34) goto label_0x39b208;
+    r35 = DY_SDK_CALL(objc_opt_respondsToSelector, r17, r31, ((r19 == 0) ? @"" : r19));
+    if (!(r35 & 1)) goto label_0x39b180;
+    r36 = objc_msgSend(r17, r31, r34);
+    goto label_0x39b208;
+
+label_0x39b180: ;
+    *&local_0x88 = /* weak */ r17;
+    r37 = [NSURLSession sharedSession];
+    r38 = [(id)r37 dataTaskWithURL:r34 completionHandler:&local_0x58];
+    r39 = [(id)r38 resume];
+    r40 = [item nickname];
+    r41 = [UIFont systemFontOfSize:r34 weight:&local_0x58];
+    r42 = [NSDictionary dictionaryWithObjects:(v29 - 0x90) forKeys:(v29 - 0xa0) count:2];
+    r43 = [[NSMutableAttributedString alloc] initWithString:((r40 == 0) ? @"" : r40) attributes:r42];
+    r44 = [item labelText];
+    r45 = [(id)r44 length];
+    if (((r45 == 0) & 1)) goto label_0x39b3d8;
+    r46 = [item labelText];
+    r47 = [NSString stringWithFormat:@" · %@"];
+    r48 = [UIFont systemFontOfSize:@" · %@" weight:r42];
+    r49 = [NSDictionary dictionaryWithObjects:(v29 - 0xb0) forKeys:&local_0xb0 count:2];
+    r50 = [[NSAttributedString alloc] initWithString:r47 attributes:r49];
+    r51 = [(id)r43 appendAttributedString:r50];
+
+label_0x39b3d8: ;
+    r52 = [item timeText];
+    r53 = [(id)r52 length];
+    if (((r53 == 0) & 1)) goto label_0x39b4ac;
+    r54 = [item timeText];
+    r55 = [NSString stringWithFormat:@"  %@"];
+    r56 = [UIFont systemFontOfSize:@"  %@" weight:v3];
+    r57 = [NSDictionary dictionaryWithObjects:&local_0xa0 forKeys:&local_0x90 count:2];
+    r58 = [[NSAttributedString alloc] initWithString:r55 attributes:r57];
+    r59 = [(id)r43 appendAttributedString:r58];
+
+label_0x39b4ac: ;
+    r60 = [self headerLbl];
+    r61 = [(id)r60 setAttributedText:r43];
+    r62 = [item text];
+    r63 = [DIInsIGCommentRowCell bodyAttributedText:r62 dark:dark];
+    r64 = [self bodyLbl];
+    r65 = [(id)r64 setAttributedText:r63];
+    r66 = [item localAttachImage];
+    r67 = [self attachIV];
+    r68 = [(id)r67 setHidden:(r66 == 0)];
+    r69 = [item localAttachImage];
+    r70 = [self attachIV];
+    r71 = [(id)r70 setImage:r69];
+    r72 = [self replyBtn];
+    r73 = [(id)r72 setTitleColor:r7 forState:0];
+    r74 = [item isSubReply];
+    if (!(r74 & 1)) goto label_0x39b5c0;
+    r75 = [self expandWrap];
+    r76 = [(id)r75 setHidden:1];
+    goto label_0x39b6a4;
+    r77 = [item replyTotal];
+    r78 = [self expandWrap];
+    r79 = [(id)r78 setHidden:(r77 < 1)];
+    if (((r77 < 1) & 1)) goto label_0x39b6a8;
+    r80 = [self expandDash];
+    r81 = [(id)r80 setBackgroundColor:r9];
+    r82 = [item loadingReplies];
+    if (!(r82 & 1)) goto label_0x39b624;
+    goto label_0x39b668;
+
+label_0x39b624: ;
+    r83 = [item repliesExpanded];
+    if (!(r83 & 1)) goto label_0x39b63c;
+    goto label_0x39b668;
+
+label_0x39b63c: ;
+    r84 = [item replyTotal];
+    r85 = [NSString stringWithFormat:@"查看其他 %lld 条回复"];
+
+label_0x39b668: ;
+    r86 = [self expandBtn];
+    r87 = [(id)r86 setTitle:r85 forState:0];
+    r88 = [self expandBtn];
+    r89 = [(id)r88 setTitleColor:r7 forState:0];
+
+label_0x39b6a8: ;
+    r90 = [item userDigged];
+    r91 = [self likeBtn];
+    if (!r90) goto label_0x39b6ec;
+    if (g_data_0x88f2b0 != -1) goto label_0x39b8b8;
+
+label_0x39b6d8: ;
+    r92 = [(id)r91 setImage:g_data_0x88f2a8 forState:0];
+    goto label_0x39b728;
+
+label_0x39b6ec: ;
+    if (g_data_0x88f2c0 != -1) goto label_0x39b8d0;
+
+label_0x39b6fc: ;
+    r93 = [(id)r91 setImage:g_data_0x88f2b8 forState:0];
+    r94 = [self likeBtn];
+    r95 = [(id)r94 setTintColor:r7];
+    r96 = [item diggCount];
+    if (r96 < 1) goto label_0x39b778;
+    if (r96 < 0x5f5e100) goto label_0x39b784;
+    r97 = [NSString stringWithFormat:@"%.1f亿"];
+    goto label_0x39b820;
+
+label_0x39b778: ;
+    goto label_0x39b824;
+    if (v8 < 0x271) goto label_0x39b7d0;
+    r98 = [NSString stringWithFormat:@"%.1f万"];
+    goto label_0x39b820;
+
+label_0x39b7d0: ;
+    if (v0 < 0x3e8) goto label_0x39b804;
+    r99 = [NSString stringWithFormat:@"%lld,%03lld"];
+    goto label_0x39b820;
+
+label_0x39b804: ;
+    r100 = [(id)v8 stringWithFormat:@"%lld"];
+
+label_0x39b820: ;
+    r101 = [(id)v0 length];
+    r102 = [self likeCntLbl];
+    r103 = [(id)r102 setHidden:(r101 == 0)];
+    r104 = [self likeCntLbl];
+    r105 = [(id)r104 setText:v0];
+    r106 = [self likeCntLbl];
+    r107 = [(id)r106 setTextColor:r7];
+    r108 = [self setNeedsLayout];
+    if ((*stack_chk_guard) != v8) goto label_0x39b8e8;
+    return;
+
+label_0x39b8b8: ;
+    r109 = DY_SDK_CALL(dispatch_once, 0x88f2b0, __global_block_0x39c2ec);
+    goto label_0x39b6d8;
+
+label_0x39b8d0: ;
+    r110 = DY_SDK_CALL(dispatch_once, 0x88f2c0, __global_block_0x39c270);
+    goto label_0x39b6fc;
+
+label_0x39b8e8: ;
+    goto label_0x39b8fc;
+    goto label_0x39b91c;
+    if (w1 != 1) goto label_0x39b91c;
+    r111 = DY_SDK_CALL(objc_begin_catch, &local_0x88);
+    r112 = DY_SDK_CALL(objc_end_catch, r111);
+    goto label_0x39b0fc;
+    r113 = __Unwind_Resume(r112);
+
+label_0x39b0d0: ;
+label_0x39b0fc: ;
+label_0x39b208: ;
+label_0x39b20c: ;
+label_0x39b214: ;
+label_0x39b5c0: ;
+label_0x39b6a4: ;
+label_0x39b728: ;
+label_0x39b784: ;
+label_0x39b824: ;
+label_0x39b8fc: ;
+label_0x39b91c: ;
+    return;
+}
+
+// [0x39b920..0x39bcc4]
+- (void)layoutSubviews {
+    DYVal r1, r2, r3, r4, r5, r6, r7, r8, r9, r10, r11, r12, r13, r14, r15, r16;
+    DYVal r17, r18, r19, r20, r21, r22, r23, r24, r25, r26, r27, r28, r29, r30, r31, r32;
+    DYVal r33, r34, r35, r36, r37, r38, r39, r40, r41, r42, r43, r44, r45, r46, r47;
+    DYVal v2;
+    double d1 = 0.0, d10 = 0.0, d3 = 0.0, d8 = 0.0;
+    r1 = [super layoutSubviews];
+    r2 = [self commentItem];
+    if (!r2) goto label_0x39bcbc;
+    r3 = [self contentView];
+    r4 = [(id)r3 bounds];
+    r5 = DY_SDK_CALL(CGRectGetWidth, r4, @selector(layoutSubviews));
+    r6 = [self commentItem];
+    r7 = [(id)r6 isSubReply];
+    r8 = [self avatarIV];
+    r9 = [(id)r8 setFrame:CGRectMake(12, 52, 84, 8)];
+    r10 = [self avatarIV];
+    r11 = [(id)r10 layer];
+    r12 = [(id)r11 setCornerRadius:0.5];
+    r13 = [self headerLbl];
+    r14 = [(id)r13 setFrame:CGRectMake(((d8 - d10) + -52), 120, 84, 17)];
+    r15 = [self bodyLbl];
+    r16 = [(id)r15 sizeThatFits:v2];
+    r17 = [self bodyLbl];
+    r18 = [(id)r17 setFrame:CGRectMake(20, 420, 84, 17)];
+    r19 = [self bodyLbl];
+    r20 = [(id)r19 frame];
+    r21 = DY_SDK_CALL(CGRectGetMaxY, r20, @selector(layoutSubviews));
+    r22 = [self attachIV];
+    r23 = [(id)r22 isHidden];
+    if ((r23 & 1)) goto label_0x39bb38;
+    r24 = [self attachIV];
+    r25 = [(id)r24 setFrame:CGRectMake(6, 420, 96, 86)];
+    r26 = [self attachIV];
+    r27 = [(id)r26 frame];
+    r28 = DY_SDK_CALL(CGRectGetMaxY, r27, @selector(layoutSubviews));
+
+label_0x39bb38: ;
+    r29 = [self replyBtn];
+    r30 = [(id)r29 setFrame:CGRectMake(5, d1, 56, 20)];
+    r31 = [self expandWrap];
+    r32 = [(id)r31 isHidden];
+    if ((r32 & 1)) goto label_0x39bc28;
+    r33 = [self replyBtn];
+    r34 = [(id)r33 frame];
+    r35 = DY_SDK_CALL(CGRectGetMaxY, r34);
+    r36 = [self expandWrap];
+    r37 = [(id)r36 setFrame:CGRectMake(5, 4, 56, 24)];
+    r38 = [self expandDash];
+    r39 = [(id)r38 setFrame:CGRectMake(0.0, 11.5, 22, 1)];
+    r40 = [self expandBtn];
+    r41 = [(id)r40 setFrame:CGRectMake(30, 0.0, 22, 24)];
+
+label_0x39bc28: ;
+    r42 = [self likeBtn];
+    r43 = [(id)r42 setFrame:CGRectMake(-10, d1, 36, d3)];
+    r44 = [self likeBtn];
+    r45 = [(id)r44 setImageEdgeInsets:v2];
+    r46 = [self likeCntLbl];
+    r47 = [(id)r46 setFrame:CGRectMake(-24, 10, 48, 15)];
+
+label_0x39bcbc: ;
+    return;
+}
+
+// [0x39bcc4..0x39bd40]
+- (void)handleAuthor {
+    DYVal r1, r2, r3, r4;
+    r1 = [self onAuthorTap];
+    if (!r1) goto label_0x39bd38;
+    r2 = [self commentItem];
+    if (!r2) goto label_0x39bd38;
+    r3 = [self onAuthorTap];
+    r4 = [self commentItem];
+    (r3[0x10])(r3, r4);
+    return;
+    return;
+
+label_0x39bd38: ;
+    return;
+}
+
+// [0x39bd40..0x39bdbc]
+- (void)handleReply {
+    DYVal r1, r2, r3, r4;
+    r1 = [self onReplyTap];
+    if (!r1) goto label_0x39bdb4;
+    r2 = [self commentItem];
+    if (!r2) goto label_0x39bdb4;
+    r3 = [self onReplyTap];
+    r4 = [self commentItem];
+    (r3[0x10])(r3, r4);
+    return;
+    return;
+
+label_0x39bdb4: ;
+    return;
+}
+
+// [0x39bdbc..0x39be38]
+- (void)handleExpand {
+    DYVal r1, r2, r3, r4;
+    r1 = [self onExpandTap];
+    if (!r1) goto label_0x39be30;
+    r2 = [self commentItem];
+    if (!r2) goto label_0x39be30;
+    r3 = [self onExpandTap];
+    r4 = [self commentItem];
+    (r3[0x10])(r3, r4);
+    return;
+    return;
+
+label_0x39be30: ;
+    return;
+}
+
+// [0x39be38..0x39becc]
+- (void)handleLike {
+    DYVal r1, r2, r3, r4, r5;
+    r1 = [self onLikeTap];
+    if (!r1) goto label_0x39bec4;
+    r2 = [self commentItem];
+    if (!r2) goto label_0x39bec4;
+    r3 = [self onLikeTap];
+    r4 = [self commentItem];
+    r5 = [self likeBtn];
+    (r3[0x10])(r3, r4, r5);
+    return;
+    return;
+
+label_0x39bec4: ;
+    return;
+}
+
+// [0x39becc..0x39bed8]
+- (id)commentItem {
+    return self->_commentItem;
+}
+
+// [0x39bed8..0x39bf04]
+- (void)setCommentItem:(id)commentItem {
+    self->_commentItem = commentItem;
+    return;
+}
+
+// [0x39bf04..0x39bf10]
+- (id)avatarIV {
+    return self->_avatarIV;
+}
+
+// [0x39bf10..0x39bf3c]
+- (void)setAvatarIV:(id)avatarIV {
+    self->_avatarIV = avatarIV;
+    return;
+}
+
+// [0x39bf3c..0x39bf48]
+- (id)headerLbl {
+    return self->_headerLbl;
+}
+
+// [0x39bf48..0x39bf74]
+- (void)setHeaderLbl:(id)headerLbl {
+    self->_headerLbl = headerLbl;
+    return;
+}
+
+// [0x39bf74..0x39bf80]
+- (id)bodyLbl {
+    return self->_bodyLbl;
+}
+
+// [0x39bf80..0x39bfac]
+- (void)setBodyLbl:(id)bodyLbl {
+    self->_bodyLbl = bodyLbl;
+    return;
+}
+
+// [0x39bfac..0x39bfb8]
+- (id)attachIV {
+    return self->_attachIV;
+}
+
+// [0x39bfb8..0x39bfe4]
+- (void)setAttachIV:(id)attachIV {
+    self->_attachIV = attachIV;
+    return;
+}
+
+// [0x39bfe4..0x39bff0]
+- (id)replyBtn {
+    return self->_replyBtn;
+}
+
+// [0x39bff0..0x39c01c]
+- (void)setReplyBtn:(id)replyBtn {
+    self->_replyBtn = replyBtn;
+    return;
+}
+
+// [0x39c01c..0x39c028]
+- (id)expandWrap {
+    return self->_expandWrap;
+}
+
+// [0x39c028..0x39c054]
+- (void)setExpandWrap:(id)expandWrap {
+    self->_expandWrap = expandWrap;
+    return;
+}
+
+// [0x39c054..0x39c060]
+- (id)expandDash {
+    return self->_expandDash;
+}
+
+// [0x39c060..0x39c08c]
+- (void)setExpandDash:(id)expandDash {
+    self->_expandDash = expandDash;
+    return;
+}
+
+// [0x39c08c..0x39c098]
+- (id)expandBtn {
+    return self->_expandBtn;
+}
+
+// [0x39c098..0x39c0c4]
+- (void)setExpandBtn:(id)expandBtn {
+    self->_expandBtn = expandBtn;
+    return;
+}
+
+// [0x39c0c4..0x39c0d0]
+- (id)likeBtn {
+    return self->_likeBtn;
+}
+
+// [0x39c0d0..0x39c0fc]
+- (void)setLikeBtn:(id)likeBtn {
+    self->_likeBtn = likeBtn;
+    return;
+}
+
+// [0x39c0fc..0x39c108]
+- (id)likeCntLbl {
+    return self->_likeCntLbl;
+}
+
+// [0x39c108..0x39c134]
+- (void)setLikeCntLbl:(id)likeCntLbl {
+    self->_likeCntLbl = likeCntLbl;
+    return;
+}
+
+// [0x39c134..0x39c140]
+- (id /* block */)onAuthorTap {
+    return self->_onAuthorTap;
+}
+
+// [0x39c140..0x39c14c]
+- (void)setOnAuthorTap:(id /* block */)onAuthorTap {
+    self->_onAuthorTap = onAuthorTap;
+    return;
+}
+
+// [0x39c14c..0x39c158]
+- (id /* block */)onReplyTap {
+    return self->_onReplyTap;
+}
+
+// [0x39c158..0x39c164]
+- (void)setOnReplyTap:(id /* block */)onReplyTap {
+    self->_onReplyTap = onReplyTap;
+    return;
+}
+
+// [0x39c164..0x39c170]
+- (id /* block */)onExpandTap {
+    return self->_onExpandTap;
+}
+
+// [0x39c170..0x39c17c]
+- (void)setOnExpandTap:(id /* block */)onExpandTap {
+    self->_onExpandTap = onExpandTap;
+    return;
+}
+
+// [0x39c17c..0x39c188]
+- (id /* block */)onLikeTap {
+    return self->_onLikeTap;
+}
+
+// [0x39c188..0x39c194]
+- (void)setOnLikeTap:(id /* block */)onLikeTap {
+    self->_onLikeTap = onLikeTap;
+    return;
+}
+
+// [0x39c194..0x39c1f4]
+- (void).cxx_destruct {
+    // Compiler-synthesized ARC ivar destructor (.cxx_destruct)
+    return;
+}
+
+// [0x39c534..0x39c66c]
++ (id)bodyAttributedText:(id)bodyAttributedText dark:(BOOL)dark {
+    DYVal r1, r2, r3, r4, r5, r6;
+    DYVal local_0x20, local_0x8;
+    DYVal stack_chk_guard, v0, v2, v3, v4, v5;
+    r1 = [NSMutableParagraphStyle new];
+    r2 = [(id)r1 setLineSpacing:bodyAttributedText];
+    if (!g_data_0x88f0d0) goto label_0x39c588;
+    goto label_0x39c5d4;
+    if (!(g_data_0x88f0d0 & 1)) goto label_0x39c5a8;
+    goto label_0x39c5c4;
+
+label_0x39c5a8: ;
+
+label_0x39c5c4: ;
+    r3 = [(id)v0 colorWithRed:v2 green:v3 blue:v4 alpha:v5];
+    r4 = [UIFont systemFontOfSize:v2 weight:v3];
+    r5 = [NSDictionary dictionaryWithObjects:&local_0x20 forKeys:&local_0x8 count:3];
+    r6 = [[NSAttributedString alloc] initWithString:((bodyAttributedText == 0) ? @"" : bodyAttributedText) attributes:r5];
+    if ((*stack_chk_guard) != (*stack_chk_guard)) goto label_0x39c668;
+    return r6;
+
+label_0x39c668: ;
+
+label_0x39c588: ;
+label_0x39c5d4: ;
+    return (id)DYVal();
+}
+
+// [0x39c66c..0x39c7f4]
++ (double)heightForItem:(id)heightForItem width:(double)width {
+    DYVal r1, r2, r3, r4, r5, r6, r7, r8, r9, r10, r11, r12, r13, r14;
+    DYVal v4;
+    double d8 = 0.0;
+    if (!heightForItem) goto label_0x39c7e4;
+    if (d8 > 100) goto label_0x39c7e4;
+    r1 = [heightForItem cachedRowWidth];
+    if (100 <= 0.5) goto label_0x39c6d0;
+    r2 = [heightForItem cachedRowHeight];
+    if (100 <= 0.0) goto label_0x39c6d0;
+    r3 = [heightForItem cachedRowHeight];
+    goto label_0x39c7e4;
+    r4 = [heightForItem isSubReply];
+    r5 = [heightForItem text];
+    r6 = [self bodyAttributedText:r5 dark:0];
+    r7 = [(id)r6 boundingRectWithSize:3 options:0 context:v4];
+    r8 = [heightForItem isSubReply];
+    r9 = [heightForItem localAttachImage];
+    r10 = [heightForItem isSubReply];
+    if ((r10 & 1)) goto label_0x39c7ac;
+    r11 = [heightForItem replyTotal];
+    r12 = [heightForItem isSubReply];
+    r13 = [heightForItem setCachedRowWidth:3];
+    r14 = [heightForItem setCachedRowHeight:3];
+    return 68;
+
+label_0x39c6d0: ;
+label_0x39c7ac: ;
+label_0x39c7e4: ;
+    return (double)DYVal();
+}
+
+@end

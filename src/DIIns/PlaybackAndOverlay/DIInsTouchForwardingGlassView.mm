@@ -1,0 +1,82 @@
+// ============================================================================
+//  DIInsTouchForwardingGlassView.mm
+//  Subsystem : DIIns / PlaybackAndOverlay
+//  Hierarchy : DIInsTouchForwardingGlassView : UIVisualEffectView
+//  Layout    : Binary Class @ 0x888a18 | Instance Size: 8 bytes
+//  Members   : 0 ivars, 0 properties, 4 methods, 2 helper/hook funcs
+//  Pref Keys : DYInsStyleFeedUI
+//  Class Refs: NSUserDefaults
+// ============================================================================
+
+#import "DYinsHeaders.h"
+#import "HostAppHeaders.h"
+
+#pragma mark - Associated Static Helpers, Block Callbacks & Hook Replacements
+
+// [0x4509b4..0x4509e8] // Keys: DYInsStyleFeedUI
+DYVal hook_or_fn_0x4509b4(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
+    DYVal r1, r2;
+    r1 = hook_or_fn_0x44d0c8(arg0, arg1, arg2, arg3);
+    if ((r1 & 1)) goto label_0x4509dc;
+    r2 = hook_or_fn_0x3812a4(r1, arg1, arg2, arg3);
+    if (!r2) goto label_0x4509dc;
+    return hook_or_fn_0x4509e8(@"DYInsStyleFeedUI", arg1, arg2, arg3);
+
+label_0x4509dc: ;
+    return 0;
+}
+
+// [0x4509e8..0x450a44] // Refs: NSUserDefaults
+DYVal hook_or_fn_0x4509e8(DYVal arg0, DYVal arg1, DYVal arg2, DYVal arg3) {
+    DYVal r1, r2, r3;
+    r1 = NSUserDefaults.standardUserDefaults;
+    r2 = [(id)r1 objectForKey:arg0];
+    if (!r2) goto label_0x450a30;
+    r3 = [(id)r1 boolForKey:arg0];
+    return r3;
+
+label_0x450a30: ;
+    return (DYVal)DYVal();
+}
+
+#pragma mark - @implementation DIInsTouchForwardingGlassView
+
+@implementation DIInsTouchForwardingGlassView
+
+// [0x450a44..0x450aa0]
+- (void)touchesBegan:(id)touchesBegan withEvent:(id)withEvent {
+    DYVal r1, r2, r3;
+    r1 = [super touchesBegan:touchesBegan withEvent:withEvent];
+    r2 = [self nextResponder];
+    r3 = [(id)r2 touchesBegan:touchesBegan withEvent:withEvent];
+    return;
+}
+
+// [0x450aa0..0x450afc]
+- (void)touchesMoved:(id)touchesMoved withEvent:(id)withEvent {
+    DYVal r1, r2, r3;
+    r1 = [super touchesMoved:touchesMoved withEvent:withEvent];
+    r2 = [self nextResponder];
+    r3 = [(id)r2 touchesMoved:touchesMoved withEvent:withEvent];
+    return;
+}
+
+// [0x450afc..0x450b58]
+- (void)touchesEnded:(id)touchesEnded withEvent:(id)withEvent {
+    DYVal r1, r2, r3;
+    r1 = [super touchesEnded:touchesEnded withEvent:withEvent];
+    r2 = [self nextResponder];
+    r3 = [(id)r2 touchesEnded:touchesEnded withEvent:withEvent];
+    return;
+}
+
+// [0x450b58..0x450bb4]
+- (void)touchesCancelled:(id)touchesCancelled withEvent:(id)withEvent {
+    DYVal r1, r2, r3;
+    r1 = [super touchesCancelled:touchesCancelled withEvent:withEvent];
+    r2 = [self nextResponder];
+    r3 = [(id)r2 touchesCancelled:touchesCancelled withEvent:withEvent];
+    return;
+}
+
+@end
